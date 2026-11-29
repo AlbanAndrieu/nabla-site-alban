@@ -42,7 +42,7 @@ test("remote architecture uses the v2 read model and never polls OWNER runtime",
 	);
 	assert.match(
 		poll,
-		/readOnly \? "\/api\/homelab-health-v2" : "\/api\/homelab-health"/,
+		/const owner = readOnly\s*\? Promise\.resolve\(null\)\s*:\s*fetch\("\/api\/homelab-health"/,
 	);
 	assert.match(poll, /parseSiteHealthV2\(await response.json\(\)\)/);
 	assert.match(runtime, /if \(readOnly\) \{/);
@@ -97,7 +97,7 @@ test("mode transitions mask previously fetched OWNER snapshots synchronously", (
 	);
 	assert.match(
 		architecture,
-		/const visibleSiteHealth = readOnly \? siteHealth : null;/,
+		/const visibleSiteHealth = siteHealth;/,
 	);
 	assert.match(architecture, /health: visibleHealth,/);
 	assert.match(architecture, /siteHealth: visibleSiteHealth,/);
@@ -133,7 +133,7 @@ test("Architecture downgrades old SERVICE evidence on return", () => {
 	const hook = source(
 		"app/[locale]/architecture/useArchitectureHealthPolling.ts",
 	);
-	assert.match(hook, /readOnly \?[\s\S]*?"\/api\/homelab-health-v2"/);
+	assert.match(hook, /fetch\("\/api\/homelab-health-v2"/);
 	assert.match(hook, /hiddenSince = Date\.now\(\)/);
 	assert.match(hook, /Date\.now\(\) - hiddenSince >= PUBLIC_EVIDENCE_STALE_AFTER_MS/);
 	assert.match(hook, /current \? markSiteHealthStale\(current\) : null/);
@@ -143,7 +143,7 @@ test("Architecture downgrades old SERVICE evidence on return", () => {
 	assert.match(hook, /if \(!active \|\| requestController\.signal\.aborted\) return;/);
 	assert.match(
 		hook,
-		/readOnly && current \? markSiteHealthStale\(current\) : null/,
+		/current \? markSiteHealthStale\(current\) : null/,
 	);
 	assert.equal((hook.match(/window\.setTimeout\(/g) ?? []).length, 1);
 });

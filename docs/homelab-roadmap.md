@@ -16,6 +16,16 @@
 
 Une entité du catalogue **déclare** un service, une relation et un cycle de vie ; elle ne démontre ni disponibilité, ni déploiement, ni succès du dernier contrôle. Les états `NOT_RUN`, `DENIED` et `STALE` ne deviennent jamais automatiquement `UP` ou `DOWN`.
 
+
+**S3/H17 (29/11) — CODED, TESTED ciblé :** le flux FastAPI V2 alimente cartes,
+décompte, filtres et graphe par référence/révision ; les sources et la fraîcheur
+sont présentées en FR/EN sans assimiler HTTP public ou historique à l'état courant.
+La recette reste NOT_RUN : après déploiement de FastAPI sur Cloud/TrueNAS,
+comparer les deux pages `/fr/truenas` et `/fr/architecture` (et EN) au DTO
+SERVICE V2 avant et après expiration du relais ; vérifier les états
+scheduled/unknown, les filtres et les frontières OWNER/SERVICE LAN/WAN.
+L2/L3 et le navigateur restent à exécuter au SHA déployé.
+
 ## Priorités de modularisation — G7 / G6 / G8
 
 - **G7 / S3–S4 :** `HomelabServicesBlock.tsx` (566 lignes au 14/11, **447** au 27/11) et `useHomelabHealth.ts` (562, **469** au 27/11), fortes concentrations de rendu et d'orchestration des preuves. Découper en fonctions pures/composants spécialisés seulement avec tests : détection de révision, état `unknown` et frontières OWNER/SERVICE inchangés. Pas de changement de fréquence de sondes sans mesure.

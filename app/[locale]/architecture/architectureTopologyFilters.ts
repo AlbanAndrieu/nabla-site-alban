@@ -78,7 +78,10 @@ export function effectiveState(
 	index: HealthIndex,
 ): HomelabHealthState {
 	const entry = canonicalHomelabEvidence(index.owner, serviceId);
-	if (entry) return resolveEffectiveServiceState(entry).effectiveState;
+	if (entry) {
+		const state = resolveEffectiveServiceState(entry).effectiveState;
+		if (state !== "unknown") return state;
+	}
 	return index.byRef.get(serviceId) ?? "unknown";
 }
 

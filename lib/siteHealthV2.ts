@@ -1,12 +1,21 @@
 /** Strict, non-operational SERVICE health contract. Never deserialize raw probes. */
 import type { HomelabHealthState } from "./homelabHealthTypes";
 
+export type SiteHealthObservationV2 = {
+	entityRef: string;
+	state: HomelabHealthState;
+	source: "fastapi-board" | "truenas-relay" | "public-http";
+	freshness: "fresh" | "stale";
+	ageSeconds?: number;
+};
+
 export type SiteHealthV2 = {
 	schemaVersion: 2;
 	model: "backstage-health";
 	catalogRevision: string;
 	boardState: "fresh" | "stale" | "pending";
 	services: { entityRef: string; state: HomelabHealthState }[];
+	observations?: SiteHealthObservationV2[];
 };
 
 const REVISION = /^sha256:[0-9a-f]{64}$/;
@@ -47,11 +56,63 @@ export function parseSiteHealthV2(value: unknown): SiteHealthV2 | null {
 		seen.add(entry.entityRef);
 		services.push({
 			entityRef: entry.entityRef,
-			state:
-				raw.boardState === "fresh"
-					? (entry.state as HomelabHealthState)
-					: "unknown",
+			state: entry.state as HomelabHealthState,
 		});
+	}
+	const observations: SiteHealthObservationV2[] = [];
+	const observed = new Set<string>();
+	if (raw.observations !== undefined) {
+		if (!Array.isArray(raw.observations) || raw.observations.length > 6000)
+			return null;
+		for (const item of raw.observations) {
+			if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+			const entry = item as Record<string, unknown>;
+			if (
+				typeof entry.entityRef !== "string" ||
+				!seen.has(entry.entityRef) ||
+				typeof entry.state !== "string" ||
+				entry.state === "unknown" ||
+				!STATES.has(entry.state) ||
+				typeof entry.source !== "string" ||
+				!["fastapi-board", "truenas-relay", "public-http"].includes(entry.source) ||
+				(entry.source === "public-http" && !["ok", "fail"].includes(entry.state)) ||
+				(entry.freshness !== "fresh" && entry.freshness !== "stale") ||
+				(entry.ageSeconds != null &&
+					(typeof entry.ageSeconds !== "number" ||
+						!Number.isSafeInteger(entry.ageSeconds) ||
+						entry.ageSeconds < 0)) ||
+				(entry.source === "truenas-relay" &&
+					(typeof entry.ageSeconds !== "number" ||
+						(entry.freshness === "fresh" && entry.ageSeconds >= 900)))
+			)
+				return null;
+			const key = `${entry.entityRef}:${entry.source}`;
+			if (observed.has(key)) return null;
+			observed.add(key);
+			observations.push({
+				entityRef: entry.entityRef,
+				state: entry.state as HomelabHealthState,
+				source: entry.source as SiteHealthObservationV2["source"],
+				freshness: entry.freshness,
+				...(typeof entry.ageSeconds === "number" ? { ageSeconds: entry.ageSeconds } : {}),
+			});
+		}
+	}
+	const verified = new Set(
+		observations
+			.filter((entry) => entry.source !== "public-http" && entry.freshness === "fresh")
+			.map((entry) => `${entry.entityRef}:${entry.state}`),
+	);
+	// Legacy fresh DTOs are supported. A new DTO must vouch for every verdict
+	// individually; a stale aggregate can still have unexpired probe rows.
+	for (const entry of services) {
+		if (
+			raw.boardState === "pending" ||
+			(raw.observations === undefined
+				? raw.boardState !== "fresh"
+				: !verified.has(`${entry.entityRef}:${entry.state}`))
+		)
+			entry.state = "unknown";
 	}
 	return {
 		schemaVersion: 2,
@@ -59,6 +120,7 @@ export function parseSiteHealthV2(value: unknown): SiteHealthV2 | null {
 		catalogRevision: raw.catalogRevision,
 		boardState: raw.boardState as SiteHealthV2["boardState"],
 		services,
+		...(raw.observations === undefined ? {} : { observations }),
 	};
 }
 
@@ -73,7 +135,35 @@ export function markSiteHealthStale(health: SiteHealthV2): SiteHealthV2 {
 			entityRef,
 			state: "unknown",
 		})),
+		// On client suspension the old age is no longer reliable. Do not
+		// keep it or represent earlier evidence as a fresh measurement.
+		...(health.observations ? { observations: [] } : {}),
 	};
+}
+
+export function hasCurrentSiteHealth(
+	health: SiteHealthV2 | null | undefined,
+): boolean {
+	return Boolean(
+		health &&
+			(health.boardState === "fresh" ||
+				(health.boardState === "stale" &&
+					health.services.some((entry) => entry.state !== "unknown"))),
+	);
+}
+
+export function siteHealthObservationIndex(
+	health: SiteHealthV2 | null | undefined,
+	catalogRevision: unknown,
+): Map<string, SiteHealthObservationV2[]> {
+	const index = new Map<string, SiteHealthObservationV2[]>();
+	if (!health || health.catalogRevision !== catalogRevision) return index;
+	for (const entry of health.observations ?? []) {
+		const rows = index.get(entry.entityRef) ?? [];
+		rows.push(entry);
+		index.set(entry.entityRef, rows);
+	}
+	return index;
 }
 
 export function siteHealthIndex(
@@ -82,13 +172,17 @@ export function siteHealthIndex(
 ): Map<string, HomelabHealthState> {
 	if (
 		!health ||
-		health.boardState !== "fresh" ||
+		!hasCurrentSiteHealth(health) ||
 		health.catalogRevision !== catalogRevision
 	)
 		return new Map();
-	// FastAPI currently reconciles probe rows by metadata.name, not entityRef.
-	// Distinct Backstage entities with the same name could inherit each other's
-	// health. Until the producer joins by entityRef, fail closed for all of them.
+	// Older producers may reconcile by short name. Only the new, explicit
+	// per-ref board evidence can disambiguate two identically named entities.
+	const explicit = new Set(
+		(health.observations ?? [])
+			.filter((entry) => entry.source === "fastapi-board" && entry.freshness === "fresh")
+			.map((entry) => `${entry.entityRef}:${entry.state}`),
+	);
 	const nameCounts = new Map<string, number>();
 	for (const entry of health.services) {
 		const name = entry.entityRef.slice(entry.entityRef.lastIndexOf("/") + 1);
@@ -99,7 +193,9 @@ export function siteHealthIndex(
 			const name = entry.entityRef.slice(entry.entityRef.lastIndexOf("/") + 1);
 			return [
 				entry.entityRef,
-				(nameCounts.get(name) ?? 0) > 1 ? "unknown" : entry.state,
+				(nameCounts.get(name) ?? 0) > 1 && !explicit.has(`${entry.entityRef}:${entry.state}`)
+					? "unknown"
+					: entry.state,
 			] as const;
 		}),
 	);

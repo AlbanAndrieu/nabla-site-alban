@@ -64,7 +64,7 @@ test("SERVICE mode cannot reuse a caller-provided OWNER snapshot or navigation i
 	);
 	assert.match(grid, /snapshot=\{snapshot\}/);
 	assert.match(grid, /siteHealthIndex\(siteHealth, catalog\.catalogRevision\)/);
-	assert.match(grid, /siteHealth\?\.boardState === "fresh"/);
+	assert.match(grid, /hasCurrentSiteHealth\(siteHealth\)/);
 	assert.match(
 		grid,
 		/siteHealth\.catalogRevision === catalog\.catalogRevision/,

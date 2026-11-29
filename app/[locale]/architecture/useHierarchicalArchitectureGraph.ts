@@ -6,6 +6,8 @@ import type {
 	HomelabHealthEntry,
 	HomelabHealthSnapshot,
 } from "@/lib/homelabHealth";
+import { type SiteHealthV2, siteHealthIndex } from "@/lib/siteHealthV2";
+import { uniqueHomelabEvidenceIndex } from "@/lib/homelabHealthIdentity";
 import type { HomelabServicesCatalog } from "@/lib/homelabServices";
 import type { HomelabStatusSnapshot } from "@/lib/homelabStatus";
 import { analyzeServiceCriticality } from "@/lib/serviceCriticality";
@@ -29,13 +31,7 @@ import useArchitectureRuntimeStatus from "./useArchitectureRuntimeStatus";
 function healthMap(
 	snapshot: HomelabHealthSnapshot | null,
 ): Map<string, HomelabHealthEntry> {
-	return new Map(
-		(snapshot?.services ?? [])
-			.filter((entry): entry is HomelabHealthEntry & { id: string } =>
-				Boolean(entry.id),
-			)
-			.map((entry) => [entry.id, entry]),
-	);
+	return uniqueHomelabEvidenceIndex(snapshot?.services ?? []).byId;
 }
 
 function observedOnlyEntities(
@@ -71,6 +67,7 @@ type GraphInputs = {
 	catalog: HomelabServicesCatalog;
 	topology: ServiceTopology;
 	healthStatus: HomelabHealthSnapshot | null;
+	siteHealth?: SiteHealthV2 | null;
 	readOnly?: boolean;
 	initialMode?: GraphMode;
 };
@@ -80,6 +77,7 @@ export default function useHierarchicalArchitectureGraph({
 	catalog,
 	topology,
 	healthStatus,
+	siteHealth,
 	readOnly = false,
 	initialMode = "ai",
 }: GraphInputs) {
@@ -102,7 +100,8 @@ export default function useHierarchicalArchitectureGraph({
 			),
 		[runtimeStatus],
 	);
-	const healthById = useMemo(() => healthMap(healthStatus), [healthStatus]);
+	const healthById = useMemo(() => healthMap(readOnly ? null : healthStatus), [healthStatus, readOnly]);
+	const healthByRef = useMemo(() => siteHealthIndex(siteHealth, catalog.catalogRevision), [siteHealth, catalog.catalogRevision]);
 	const criticality = useMemo(
 		() => analyzeServiceCriticality(topology),
 		[topology],
@@ -160,8 +159,9 @@ export default function useHierarchicalArchitectureGraph({
 				healthById,
 				criticality,
 				french,
+				healthByRef,
 			),
-		[criticality, french, groups, healthById, mode, statusById],
+		[criticality, french, groups, healthById, healthByRef, mode, statusById],
 	);
 	const edges = useMemo(
 		() =>

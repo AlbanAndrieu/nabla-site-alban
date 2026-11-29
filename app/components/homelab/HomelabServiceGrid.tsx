@@ -14,7 +14,7 @@ import {
 	type HomelabServicesCatalog,
 	homelabServiceId,
 } from "@/lib/homelabServices";
-import { type SiteHealthV2, siteHealthIndex } from "@/lib/siteHealthV2";
+import { hasCurrentSiteHealth, type SiteHealthV2, siteHealthIndex, siteHealthObservationIndex } from "@/lib/siteHealthV2";
 import HomelabServiceCard from "./HomelabServiceCard";
 import HomelabServiceGridLegends from "./HomelabServiceGridLegends";
 import { healthIndex, type ServiceEvidenceIndex } from "./homelabGridPresentation";
@@ -65,11 +65,16 @@ export default function HomelabServiceGrid({
 	const safeStatus = useMemo(
 		() =>
 			siteStatusIndex &&
-			siteHealth?.boardState === "fresh" &&
+			siteHealth &&
+			hasCurrentSiteHealth(siteHealth) &&
 			siteHealth.catalogRevision === catalog.catalogRevision
 				? siteStatusIndex
 				: siteHealthIndex(siteHealth, catalog.catalogRevision),
 		[siteStatusIndex, siteHealth, catalog.catalogRevision],
+	);
+	const observationIndex = useMemo(
+		() => siteHealthObservationIndex(siteHealth, catalog.catalogRevision),
+		[siteHealth, catalog.catalogRevision],
 	);
 	const navigationIndex = useMemo(
 		() =>
@@ -117,6 +122,7 @@ export default function HomelabServiceGrid({
 									? safeStatus.get(svc.entityRef)
 									: undefined
 							}
+							siteObservations={svc.entityRef ? observationIndex.get(svc.entityRef) : undefined}
 							serviceId={serviceId}
 							endpointUrl={endpointUrl}
 							readOnly={readOnly}

@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import type { SiteHealthObservationV2 } from "@/lib/siteHealthV2";
 import type {
 	HomelabHealthSnapshot,
 	HomelabHealthState,
@@ -34,6 +35,7 @@ import {
 	serviceIconPath,
 } from "./homelabGridPresentation";
 import ServiceHealthReasons from "./ServiceHealthReasons";
+import SiteHealthObservations from "./SiteHealthObservations";
 import HomelabServiceResources from "./HomelabServiceResources";
 import type { ServiceResourceMeasurement } from "@/lib/homelabResourceEvidence";
 import { describeServiceProbe } from "@/lib/homelabProbeEvidencePresentation";
@@ -41,6 +43,7 @@ import { describeServiceProbe } from "@/lib/homelabProbeEvidencePresentation";
 type Props = {
 	svc: HomelabService;
 	siteState?: HomelabHealthState;
+	siteObservations?: SiteHealthObservationV2[];
 	serviceId: string;
 	endpointUrl: string;
 	anchorId?: string;
@@ -62,6 +65,7 @@ type Props = {
 export default function HomelabServiceCard({
 	svc,
 	siteState,
+	siteObservations = [],
 	serviceId,
 	endpointUrl,
 	anchorId,
@@ -101,7 +105,7 @@ export default function HomelabServiceCard({
 	const runtimeInventoryConflict =
 		hasFreshRuntimeInventoryConflict(initialHealth);
 	const presentationState: HomelabHealthState =
-		initialHealth && !healthUnavailable
+		initialHealth && !healthUnavailable && resolvedHealth.effectiveState !== "unknown"
 			? resolvedHealth.effectiveState
 			: (siteState ?? "unknown");
 	const effectiveHealthLabel = t(EFFECTIVE_HEALTH_LABEL_KEY[presentationState]);
@@ -218,6 +222,7 @@ export default function HomelabServiceCard({
 							{effectiveHealthLabel}
 						</span>
 					</div>
+					<SiteHealthObservations observations={siteObservations} />
 					{initialHealth?.observation_stale === true && (
 						<p className={styles.serviceFreshness} data-health-stale>
 							<i className="fas fa-clock-rotate-left" aria-hidden="true" />{" "}
