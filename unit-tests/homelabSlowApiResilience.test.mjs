@@ -45,7 +45,11 @@ test("slow API requests are bounded in service cards and Architecture without OW
 		/readStalePublicHealthCache\(\s*publicStorage,\s*activeCatalogRevision,?\s*\)/,
 	);
 	assert.match(polling, /setHealth\(null\)/);
-	assert.match(polling, /setSiteHealth\(null\)/);
+	// A failed or missing SERVICE poll keeps IDs but drops every old verdict.
+	assert.match(
+		polling,
+		/setSiteHealth\(\(current\) => current \? markSiteHealthStale\(current\) : null\)/,
+	);
 	assert.doesNotMatch(polling, /HEALTH_POLL_REFRESHING_MS = 2_000/);
 	assert.match(architecture, /readPublicCatalogCache\(publicStorage\)/);
 	assert.match(architecture, /data-architecture-public-cache-stale/);

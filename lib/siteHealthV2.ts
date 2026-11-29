@@ -74,8 +74,11 @@ export function parseSiteHealthV2(value: unknown): SiteHealthV2 | null {
 				entry.state === "unknown" ||
 				!STATES.has(entry.state) ||
 				typeof entry.source !== "string" ||
-				!["fastapi-board", "truenas-relay", "public-http"].includes(entry.source) ||
-				(entry.source === "public-http" && !["ok", "fail"].includes(entry.state)) ||
+				!["fastapi-board", "truenas-relay", "public-http"].includes(
+					entry.source,
+				) ||
+				(entry.source === "public-http" &&
+					!["ok", "fail"].includes(entry.state)) ||
 				(entry.freshness !== "fresh" && entry.freshness !== "stale") ||
 				(entry.ageSeconds != null &&
 					(typeof entry.ageSeconds !== "number" ||
@@ -94,13 +97,18 @@ export function parseSiteHealthV2(value: unknown): SiteHealthV2 | null {
 				state: entry.state as HomelabHealthState,
 				source: entry.source as SiteHealthObservationV2["source"],
 				freshness: entry.freshness,
-				...(typeof entry.ageSeconds === "number" ? { ageSeconds: entry.ageSeconds } : {}),
+				...(typeof entry.ageSeconds === "number"
+					? { ageSeconds: entry.ageSeconds }
+					: {}),
 			});
 		}
 	}
 	const verified = new Set(
 		observations
-			.filter((entry) => entry.source !== "public-http" && entry.freshness === "fresh")
+			.filter(
+				(entry) =>
+					entry.source !== "public-http" && entry.freshness === "fresh",
+			)
 			.map((entry) => `${entry.entityRef}:${entry.state}`),
 	);
 	// Legacy fresh DTOs are supported. A new DTO must vouch for every verdict
@@ -148,6 +156,9 @@ export function hasCurrentSiteHealth(
 		health &&
 			(health.boardState === "fresh" ||
 				(health.boardState === "stale" &&
+					// Only a per-ref DTO can vouch for a verdict under a stale aggregate;
+					// a legacy stale board stays closed even if built outside the parser.
+					health.observations !== undefined &&
 					health.services.some((entry) => entry.state !== "unknown"))),
 	);
 }
@@ -180,7 +191,10 @@ export function siteHealthIndex(
 	// per-ref board evidence can disambiguate two identically named entities.
 	const explicit = new Set(
 		(health.observations ?? [])
-			.filter((entry) => entry.source === "fastapi-board" && entry.freshness === "fresh")
+			.filter(
+				(entry) =>
+					entry.source === "fastapi-board" && entry.freshness === "fresh",
+			)
 			.map((entry) => `${entry.entityRef}:${entry.state}`),
 	);
 	const nameCounts = new Map<string, number>();
@@ -193,7 +207,8 @@ export function siteHealthIndex(
 			const name = entry.entityRef.slice(entry.entityRef.lastIndexOf("/") + 1);
 			return [
 				entry.entityRef,
-				(nameCounts.get(name) ?? 0) > 1 && !explicit.has(`${entry.entityRef}:${entry.state}`)
+				(nameCounts.get(name) ?? 0) > 1 &&
+				!explicit.has(`${entry.entityRef}:${entry.state}`)
 					? "unknown"
 					: entry.state,
 			] as const;

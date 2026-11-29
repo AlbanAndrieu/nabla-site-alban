@@ -68,9 +68,11 @@ test("architecture route uses a static declared shell with live shared service h
 	assert.match(explorer, /health\?\.url \?\? entity\.url/);
 	assert.doesNotMatch(explorer, /parseHomelabHealthSnapshot/);
 	assert.match(healthPolling, /parseHomelabHealthSnapshot/);
+	// SERVICE v2 is always polled; OWNER is fetched only outside read-only mode.
+	assert.match(healthPolling, /fetch\("\/api\/homelab-health-v2"/);
 	assert.match(
 		healthPolling,
-		/readOnly \? "\/api\/homelab-health-v2" : "\/api\/homelab-health"/,
+		/const owner = readOnly\s*\? Promise\.resolve\(null\)\s*:\s*fetch\("\/api\/homelab-health"/,
 	);
 	assert.match(data, /iconSrc: serviceIconSrc\(service\)/);
 	assert.match(css, /background: #020617/);
