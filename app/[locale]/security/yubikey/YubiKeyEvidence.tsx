@@ -9,7 +9,7 @@ const upstreamCommit = "7d5dbee16e91c1cb3ae5ceb9657ec37bb96cfdd0";
 const repoRoot = "https://github.com/AlbanAndrieu/nabla-yubikey";
 const runbookRoot = `${repoRoot}/blob/${upstreamCommit}/docs/runbooks`;
 const repoPull = "https://github.com/AlbanAndrieu/nabla-yubikey/pull/1";
-const killSwitchDoc = `${repoRoot}/blob/29a5794e28f1c80b0b567a909de7de0dfb45c2da/docs/workstation-yubikey-full-capabilities.md#kill-switch-homelab-disarm-par-yubikey`;
+const killSwitchDoc = `${repoRoot}/blob/0db58a50501a38180e675b96fa22e43a7c6f9793/docs/workstation-yubikey-full-capabilities.md#kill-switch-homelab-disarm-par-yubikey`;
 
 const evidence = {
 	fr: {
@@ -67,9 +67,9 @@ const evidence = {
 				id: "killswitch",
 				tone: "pending",
 				label: "Kill switch du homelab",
-				state: "Slot 2 à arbitrer",
+				state: "Porte testée, disarm non lancé",
 				explanation:
-					"Enrôlement des deux clés exécuté le 29/11 (attesté par le propriétaire). Ce slot 2 est aussi celui de KeePassXC : son secret a été rétabli le jour même, donc les secrets enregistrés pour le disarm ne correspondent plus et l’arbitrage est en attente. Disarm de bout en bout avec une vraie clé : non exécuté (NOT_RUN).",
+					"Décision du 29/11 : le disarm se fait par une signature FIDO2 avec les clés SSH-sk existantes (PIN et toucher), clés publiques seules côté vérifieur ; le slot 2 reste à KeePassXC. Le premier design HMAC-SHA1 a été abandonné : il avait écrasé le secret du coffre, rétabli le jour même. Test de la porte avec chaque clé seule : réussi (observé par le propriétaire). arm et disarm sur le homelab : non exécutés (NOT_RUN).",
 				href: killSwitchDoc,
 			},
 		],
@@ -94,7 +94,8 @@ const evidence = {
 				href: `${runbookRoot}/vaultwarden-webauthn.md`,
 			},
 			{
-				label: "Kill switch du homelab — slot 2 et enrôlement (PR #6, Draft)",
+				label:
+					"Kill switch du homelab — disarm FIDO2 et incident du slot 2 (PR #6, Draft)",
 				href: killSwitchDoc,
 			},
 			{
@@ -161,9 +162,9 @@ const evidence = {
 				id: "killswitch",
 				tone: "pending",
 				label: "Homelab kill switch",
-				state: "Slot 2 to be arbitrated",
+				state: "Gate tested, disarm not run",
 				explanation:
-					"Both keys were enrolled on 29 Nov (attested by the owner). That slot 2 is also KeePassXC's: its secret was restored the same day, so the secrets recorded for the disarm no longer match and the decision is pending. End-to-end disarm with a real key: not run (NOT_RUN).",
+					"Decision of 29 Nov: the disarm uses a FIDO2 signature with the existing SSH-sk keys (PIN and touch), public keys only on the verifier; slot 2 stays with KeePassXC. The first HMAC-SHA1 design was dropped: it had overwritten the vault secret, restored the same day. Gate test with each key alone: passed (owner-observed). arm and disarm on the homelab: not run (NOT_RUN).",
 				href: killSwitchDoc,
 			},
 		],
@@ -188,7 +189,8 @@ const evidence = {
 				href: `${runbookRoot}/vaultwarden-webauthn.md`,
 			},
 			{
-				label: "Homelab kill switch — slot 2 and enrolment (PR #6, Draft)",
+				label:
+					"Homelab kill switch — FIDO2 disarm and slot 2 incident (PR #6, Draft)",
 				href: killSwitchDoc,
 			},
 			{

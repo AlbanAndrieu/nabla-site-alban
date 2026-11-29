@@ -202,8 +202,11 @@ test("kill switch use case documents arm and disarm in both locales without inte
 	assert.match(killSwitch, /kill-switch\.py check/);
 	assert.match(killSwitch, /kill-switch\.py arm --apply --acknowledge/);
 	assert.match(killSwitch, /kill-switch\.py disarm --apply/);
-	assert.match(killSwitch, /HMAC-SHA1/);
+	assert.match(killSwitch, /kill-switch\.py unlock-test/);
+	assert.match(killSwitch, /signature FIDO2/);
+	assert.match(killSwitch, /FIDO2 signature/);
 	assert.match(killSwitch, /slot 2/);
+	assert.doesNotMatch(killSwitch, /HMAC-SHA1/);
 	assert.doesNotMatch(
 		killSwitch,
 		/(?:172\.17\.0\.|10\.254\.255\.|unlock\.hmac|9922|-----BEGIN)/,

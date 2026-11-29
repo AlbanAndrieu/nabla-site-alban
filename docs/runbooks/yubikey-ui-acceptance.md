@@ -5,8 +5,8 @@ Ce runbook concerne **uniquement le site Next.js**. Il ne programme pas de YubiK
 ## État et périmètre
 
 - Fonctionnalité livrée dans la PR #264 (29/10), mémo bilingue dans la PR #277 (fusionnée le 01/11/2026).
-- Page mise à jour au 29/11/2026 depuis les runbooks de `nabla-yubikey` : **KeePassXC validé sur les deux clés** (slot 2 rétabli le 29/11), SSH GitHub validé avec chaque clé, NFC restreint, passkeys GitHub des deux clés, kill switch du homelab (slot 2 à arbitrer, disarm de bout en bout `NOT_RUN`), OpenPGP matériel non provisionné sur la carte inspectée. Ces informations sont historiques, pas un statut temps réel.
-- Les liens vers les runbooks de `nabla-yubikey` sont **épinglés au commit** `7d5dbee16e91c1cb3ae5ceb9657ec37bb96cfdd0` de `master`. La note du kill switch (slot 2) l'est sur le commit `29a5794e28f1c80b0b567a909de7de0dfb45c2da` de la PR #6, encore en Draft : la repointer sur `master` après sa fusion.
+- Page mise à jour au 29/11/2026 depuis les runbooks de `nabla-yubikey` : **KeePassXC validé sur les deux clés** (slot 2 rétabli le 29/11), SSH GitHub validé avec chaque clé, NFC restreint, passkeys GitHub des deux clés, kill switch du homelab (disarm par signature FIDO2, slot 2 laissé à KeePassXC ; porte testée avec chaque clé, `arm`/`disarm --apply` `NOT_RUN`), OpenPGP matériel non provisionné sur la carte inspectée. Ces informations sont historiques, pas un statut temps réel.
+- Les liens vers les runbooks de `nabla-yubikey` sont **épinglés au commit** `7d5dbee16e91c1cb3ae5ceb9657ec37bb96cfdd0` de `master`. La note du kill switch (slot 2) l'est sur le commit `0db58a50501a38180e675b96fa22e43a7c6f9793` de la PR #6, encore en Draft : la repointer sur `master` après sa fusion.
 - Deux routes : `/fr/security/yubikey` et `/security/yubikey`.
 - 15 exemples d'usage et 25 entrées de lexique **par langue**.
 - Navigation partagée : icône Home, bouton Back to Home et bouton Back to Top.

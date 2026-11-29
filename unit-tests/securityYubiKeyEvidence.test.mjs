@@ -31,9 +31,9 @@ test("FR/EN reconcile new evidence instead of declaring all recovery checks comp
 		"Verified for GitHub",
 		"Configuré, principale à rejouer",
 		"Configured, primary to replay",
-		"Slot 2 à arbitrer",
-		"Slot 2 to be arbitrated",
-		"non exécuté (NOT_RUN)",
+		"Porte testée, disarm non lancé",
+		"Gate tested, disarm not run",
+		"non exécutés (NOT_RUN)",
 		"not run (NOT_RUN)",
 		"À compléter",
 		"Incomplete",
@@ -55,7 +55,7 @@ test("FR/EN reconcile new evidence instead of declaring all recovery checks comp
 
 test("source links stay pinned to commits, the kill switch note to its Draft PR commit", () => {
 	assert.match(evidence, /7d5dbee16e91c1cb3ae5ceb9657ec37bb96cfdd0/);
-	assert.match(evidence, /29a5794e28f1c80b0b567a909de7de0dfb45c2da/);
+	assert.match(evidence, /0db58a50501a38180e675b96fa22e43a7c6f9793/);
 	assert.match(evidence, /nabla-yubikey\/pull\/1/);
 	assert.equal((evidence.match(/id: "/g) ?? []).length, 12);
 	for (const doc of ["keepassxc.md", "ssh-fido2.md", "inventaire-applets.md"]) {
