@@ -3,6 +3,7 @@
 import { Background, Controls, MiniMap, ReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type { HomelabHealthSnapshot } from "@/lib/homelabHealth";
+import type { SiteHealthV2 } from "@/lib/siteHealthV2";
 import { homelabHealthColor } from "@/lib/homelabHealthPresentation";
 import type { HomelabServicesCatalog } from "@/lib/homelabServices";
 import type {
@@ -31,6 +32,7 @@ type Props = {
 	topology: ServiceTopology;
 	topologySource: ServiceTopologySource;
 	healthStatus: HomelabHealthSnapshot | null;
+	siteHealth?: SiteHealthV2 | null;
 	healthSource: ArchitectureHealthSource;
 	readOnly?: boolean;
 	initialMode?: GraphMode;
@@ -43,6 +45,7 @@ export default function HierarchicalArchitectureExplorer({
 	topology,
 	topologySource,
 	healthStatus,
+	siteHealth,
 	healthSource,
 	readOnly = false,
 	initialMode = "ai",
@@ -68,6 +71,7 @@ export default function HierarchicalArchitectureExplorer({
 		catalog,
 		topology,
 		healthStatus,
+		siteHealth,
 		readOnly,
 		initialMode,
 	});

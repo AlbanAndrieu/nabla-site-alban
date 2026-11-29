@@ -22,7 +22,7 @@ Le format accepté est `{ schemaVersion: 2, model: "backstage", catalogRevision:
 | `albandrieu.com/business-criticality` | Criticité métier | Déclarée ; ne remplace pas le score technique |
 | `metadata.tags` | Catégorie affichable et analyse NIST | Tags filtrés côté serveur |
 | `spec.dependsOn`, `consumesApis`, `providesApis`, `subcomponentOf` | Liens canoniques du graphe | Pas de relation synthétique ou implicite |
-| Santé `/api/site/health/v2` | État `ok/warn/fail/unknown` joint par `entityRef` + révision | Fraîcheur, échec et accès refusé distincts |
+| Santé `/api/site/health/v2` | État `ok/warn/fail/unknown/scheduled` joint par `entityRef` + révision | Fraîcheur, échec et accès refusé distincts |
 
 ## Frontières de confidentialité
 
@@ -30,13 +30,24 @@ Le format accepté est `{ schemaVersion: 2, model: "backstage", catalogRevision:
 - **OWNER :** runtime et endpoints peuvent apparaître uniquement après autorisation serveur, depuis un instantané FastAPI daté ; un lien déclaré sans preuve n'est pas une URL de navigation.
 - **Révisions :** santé, graphe et cache ne se mélangent pas si leur `catalogRevision` diffère. Un HTTP 401/403, une sonde `NOT_RUN` ou une absence de métrique ne prouvent pas la panne du service.
 
+### Observations de santé V2
+
+Le flux SERVICE V2 ajoute des observations optionnelles, filtrées par la même
+`catalogRevision` et `entityRef` : `fastapi-board`, `truenas-relay` et
+`public-http`, avec état, fraîcheur et âge (si connu). Les cartes affichent
+ces données en FR/EN ; l'historique est distinct du verdict courant. Le graphe
+utilise les états V2 des nœuds, sans en déduire de preuve de dépendance.
+OWNER conserve ses preuves détaillées lorsqu'elles sont valides ; SERVICE
+n'appelle pas les endpoints privés. L'accessibilité HTTP seule n'est pas une
+preuve de santé interne. L'ancien DTO reste accepté pendant le déploiement.
+
 ## Présentation et maîtrise du coût client
 
 Les deux pages réutilisent `lib/homelabCatalogSearch.ts` pour la recherche sur les **seules** facettes déclaratives autorisées. Les titres et les groupes sont centralisés dans `lib/servicePresentationLabels.ts`.
 
 Pour les cartes OWNER, `lib/homelabOwnerServiceNavigation.ts` construit un index par snapshot et écarte tout identifiant ambigu ; les deux pages réutilisent cet index et leurs index de santé. La grille n'accède jamais à une observation OWNER après passage en lecture seule ou à une frontière d'accès refusée. Les alertes TrueNAS n'apparaissent qu'une fois dans le répertoire.
 
-La fraîcheur des ressources horodatées est recalculée depuis une seule horloge côté TrueNAS, mise en pause lorsque l'onglet est caché. Un cache ou une réponse `boardState=stale` ne transforme jamais un statut ancien en `ok`.
+La fraîcheur des ressources horodatées est recalculée depuis une seule horloge côté TrueNAS, mise en pause lorsque l'onglet est caché. Un cache ou une réponse `boardState=stale` ne transforme jamais un statut ancien en `ok`. Une preuve individuelle fraîche du tableau FastAPI peut cependant rester valide jusqu'à son propre délai de péremption.
 
 Ces règles de coût client n'ont **pas** été chronométrées sur un navigateur réel dans cette PR ; elles ne constituent ni une réduction démontrée du CPU Vercel ni une preuve de santé de service.
 

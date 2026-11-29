@@ -195,6 +195,7 @@ export default function ArchitectureTopologyView({
 					topology={topology}
 					topologySource={topologySource}
 					healthStatus={health}
+					siteHealth={siteHealth}
 					healthSource={healthSource}
 					readOnly={readOnly}
 				/>

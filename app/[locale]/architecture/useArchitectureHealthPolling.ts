@@ -6,6 +6,7 @@ import {
 	parseHomelabHealthSnapshot,
 } from "@/lib/homelabHealth";
 import {
+	hasCurrentSiteHealth,
 	markSiteHealthStale,
 	parseSiteHealthV2,
 	type SiteHealthV2,
@@ -72,52 +73,37 @@ export default function useArchitectureHealthPolling(readOnly = false) {
 			const requestController = new AbortController();
 			controller = requestController;
 			setRefreshing(true);
+			const options = () => ({
+				cache: "no-store" as const,
+				signal: boundedHomelabSignal(requestController.signal),
+				headers: { Accept: "application/json" },
+			});
 			try {
-				const response = await fetch(
-					readOnly ? "/api/homelab-health-v2" : "/api/homelab-health",
-					{
-						cache: "no-store",
-						signal: boundedHomelabSignal(requestController.signal),
-						headers: { Accept: "application/json" },
-					},
-				);
+				// The SERVICE projection is always available to authorized views.
+				// OWNER details are independent and must never be requested publicly.
+				const service = fetch("/api/homelab-health-v2", options())
+					.then(async (response) => response.ok ? parseSiteHealthV2(await response.json()) : null)
+					.catch(() => null);
+				const owner = readOnly
+					? Promise.resolve(null)
+					: fetch("/api/homelab-health", options())
+						.then(async (response) => response.ok ? parseHomelabHealthSnapshot(await response.json()) : null)
+						.catch(() => null);
+				const [projected, parsed] = await Promise.all([service, owner]);
 				if (!active || requestController.signal.aborted) return;
-				if (!response.ok) throw new Error(`health HTTP ${response.status}`);
-				if (readOnly) {
-					const projected = parseSiteHealthV2(await response.json());
-					if (!active || requestController.signal.aborted) return;
-					if (!projected) throw new Error("invalid v2 health projection");
-					consecutiveFailures = 0;
-					latestSnapshot = null;
-					latestUnavailable = projected.boardState !== "fresh";
-					if (active) {
-						setSiteHealth(projected);
-						setHealth(null);
-						setHealthUnavailable(latestUnavailable);
-					}
-				} else {
-					const parsed = parseHomelabHealthSnapshot(await response.json());
-					if (!active || requestController.signal.aborted) return;
-					if (!parsed) throw new Error("invalid health payload");
-					consecutiveFailures = 0;
-					latestSnapshot = parsed;
-					latestUnavailable = false;
-					if (active) {
-						setHealth(parsed);
-						setSiteHealth(null);
-						setHealthUnavailable(false);
-					}
-				}
+				latestSnapshot = parsed;
+				latestUnavailable = !parsed && !hasCurrentSiteHealth(projected);
+				consecutiveFailures = latestUnavailable ? consecutiveFailures + 1 : 0;
+				setSiteHealth((current) => projected ?? (current ? markSiteHealthStale(current) : null));
+				setHealth(parsed);
+				setHealthUnavailable(latestUnavailable);
 			} catch {
 				if (active && !requestController.signal.aborted) {
+					latestSnapshot = null;
 					latestUnavailable = true;
 					consecutiveFailures += 1;
-					// Keep only the last PUBLIC identities, never old healthy
-					// evidence; OWNER diagnostics are cleared on every failure.
 					setHealth(null);
-					setSiteHealth((current) =>
-						readOnly && current ? markSiteHealthStale(current) : null,
-					);
+					setSiteHealth((current) => current ? markSiteHealthStale(current) : null);
 					setHealthUnavailable(true);
 				}
 			} finally {
@@ -138,13 +124,13 @@ export default function useArchitectureHealthPolling(readOnly = false) {
 			}
 			// Preserve the authorized SERVICE view while invalidating old evidence.
 			if (
-				readOnly &&
 				hiddenSince !== null &&
 				Date.now() - hiddenSince >= PUBLIC_EVIDENCE_STALE_AFTER_MS
 			) {
 				setSiteHealth((current) =>
 					current ? markSiteHealthStale(current) : null,
 				);
+				setHealth(null);
 				setHealthUnavailable(true);
 			}
 			hiddenSince = null;
@@ -161,15 +147,13 @@ export default function useArchitectureHealthPolling(readOnly = false) {
 
 	// Access changes can precede effect cleanup. Mask cached OWNER data immediately.
 	const visibleHealth = readOnly ? null : health;
-	const visibleSiteHealth = readOnly ? siteHealth : null;
-	const healthSource: ArchitectureHealthSource = healthUnavailable
-		? "unavailable"
-		: readOnly
-			? visibleSiteHealth
-				? "site-v2"
-				: "loading"
-			: visibleHealth
-				? "fastapi"
+	const visibleSiteHealth = siteHealth;
+	const healthSource: ArchitectureHealthSource = visibleHealth
+		? "fastapi"
+		: visibleSiteHealth
+			? "site-v2"
+			: healthUnavailable
+				? "unavailable"
 				: "loading";
 
 	return {
