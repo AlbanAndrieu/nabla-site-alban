@@ -41,7 +41,8 @@ export function effectiveState(
 	const serviceId = homelabServiceId(service);
 	const entry = canonicalHomelabEvidence(index, serviceId);
 	if (entry && !healthUnavailable) {
-		return resolveEffectiveServiceState(entry).effectiveState;
+		const state = resolveEffectiveServiceState(entry).effectiveState;
+		if (state !== "unknown") return state;
 	}
 	if (typeof service.entityRef === "string") {
 		const state = index.byRef.get(service.entityRef);

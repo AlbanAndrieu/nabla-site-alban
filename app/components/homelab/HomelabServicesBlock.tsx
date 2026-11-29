@@ -411,12 +411,13 @@ export default function HomelabServicesBlock({
 							topology={graphTopology}
 							topologySource={state.topology ? "fastapi" : "local-fallback"}
 							healthStatus={readOnly ? null : state.snapshot}
+							siteHealth={state.siteHealth}
 							healthSource={
 								readOnly
 									? "site-v2"
 									: state.snapshot
 										? "fastapi"
-										: "unavailable"
+										: state.siteHealth ? "site-v2" : "unavailable"
 							}
 							readOnly={readOnly}
 							initialMode="services"

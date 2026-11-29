@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+	hasCurrentSiteHealth,
 	markSiteHealthStale,
+	siteHealthObservationIndex,
 	parseSiteHealthV2,
 	siteHealthIndex,
 } from "../lib/siteHealthV2";
@@ -158,4 +160,44 @@ test("stale SERVICE health preserves IDs, not previous statuses", () => {
 	assert.ok(stale.services.every((service) => service.state === "unknown"));
 	assert.equal(siteHealthIndex(stale, REVISION).size, 0);
 	assert.equal(JSON.stringify(current), before);
+});
+
+
+test("fresh per-ref evidence survives a stale aggregate but history never drives health", () => {
+	const parsed = parseSiteHealthV2({
+		...DTO,
+		boardState: "stale",
+		services: [DTO.services[0], { ...DTO.services[1], state: "fail" }],
+		observations: [
+			{ ...DTO.services[0], source: "fastapi-board", freshness: "fresh", ageSeconds: 60 },
+			{ ...DTO.services[1], state: "fail", source: "truenas-relay", freshness: "stale", ageSeconds: 900 },
+			{ ...DTO.services[1], state: "ok", source: "public-http", freshness: "fresh", token: "SECRET" },
+		],
+	});
+	assert.ok(parsed);
+	assert.equal(hasCurrentSiteHealth(parsed), true);
+	assert.equal(siteHealthIndex(parsed, REVISION).get(DTO.services[0].entityRef), "ok");
+	assert.equal(siteHealthIndex(parsed, REVISION).get(DTO.services[1].entityRef), "unknown");
+	assert.equal(siteHealthObservationIndex(parsed, REVISION).get(DTO.services[1].entityRef)?.length, 2);
+	assert.equal(siteHealthObservationIndex(parsed, "other").size, 0);
+	assert.doesNotMatch(JSON.stringify(parsed), /SECRET/);
+	const expired = markSiteHealthStale(parsed);
+	assert.equal(hasCurrentSiteHealth(expired), false);
+	assert.equal(siteHealthObservationIndex(expired, REVISION).size, 0);
+});
+
+test("new evidence is bounded, unique by source and never associates an undeclared ref", () => {
+	const row = { ...DTO.services[0], source: "truenas-relay", freshness: "fresh", ageSeconds: 1 };
+	for (const observations of [
+		[row, row],
+		[{ ...row, entityRef: "component:default/not-declared" }],
+		[{ ...row, source: "private-probe-url" }],
+		[{ ...row, ageSeconds: -1 }],
+	]) assert.equal(parseSiteHealthV2({ ...DTO, observations }), null);
+	const publicOnly = parseSiteHealthV2({
+		...DTO,
+		observations: [{ ...row, source: "public-http" }],
+	});
+	assert.ok(publicOnly);
+	assert.equal(siteHealthIndex(publicOnly, REVISION).get(row.entityRef), "unknown");
 });

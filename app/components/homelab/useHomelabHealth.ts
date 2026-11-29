@@ -23,6 +23,7 @@ import {
 } from "@/lib/homelabSlowApiPolicy";
 import type { ServiceTopology } from "@/lib/serviceTopology";
 import {
+	hasCurrentSiteHealth,
 	markSiteHealthStale,
 	parseSiteHealthV2,
 	type SiteHealthV2,
@@ -241,12 +242,12 @@ export function useHomelabHealth(readOnly = false): HomelabServicesState {
 						...current,
 						siteHealth,
 						snapshot: null,
-						healthUnavailable: siteHealth?.boardState !== "fresh",
+						healthUnavailable: !hasCurrentSiteHealth(siteHealth),
 						healthStatus: status,
 						healthRefreshing: false,
 					}));
 				}
-				recordCycle(siteHealth?.boardState === "fresh");
+				recordCycle(hasCurrentSiteHealth(siteHealth));
 				return;
 			}
 
@@ -272,7 +273,7 @@ export function useHomelabHealth(readOnly = false): HomelabServicesState {
 					if (!signal.aborted)
 						setState((current) => ({
 							...current,
-							siteHealth,
+							siteHealth: activeCatalogRevision && siteHealth?.catalogRevision !== activeCatalogRevision ? null : siteHealth,
 							siteHealthTraceId: traceId,
 							siteHealthTraceConfirmed: Boolean(traceId && confirmed),
 						}));
@@ -462,7 +463,7 @@ export function useHomelabHealth(readOnly = false): HomelabServicesState {
 			siteHealthTraceConfirmed: false,
 			ownerBoundary: false,
 			healthStatus: null,
-			healthUnavailable: state.siteHealth?.boardState !== "fresh",
+			healthUnavailable: !hasCurrentSiteHealth(state.siteHealth),
 		};
 	}
 	return state;
