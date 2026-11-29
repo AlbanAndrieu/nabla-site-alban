@@ -7,30 +7,30 @@ const copy = {
 	fr: {
 		title: "Mes deux YubiKey — mémo rapide",
 		intro:
-			"Vue de type ykman, fondée sur les contrôles du 31 octobre 2026. Ce n’est pas un inventaire en direct : chaque état reste limité au test réalisé.",
+			"Vue de type ykman, fondée sur les contrôles du 31 octobre au 4 novembre 2026 et sur le rétablissement du slot 2 le 29 novembre. Ce n’est pas un inventaire en direct : chaque état reste limité au test réalisé.",
 		keys: [
 			{
 				name: "Principale",
-				connector: "USB-C · NFC · firmware 5.4.3",
+				connector: "USB-C · NFC (PIV et OpenPGP coupés) · firmware 5.4.3",
 				otp1: "Programmé · type à confirmer",
-				otp2: "HMAC-SHA1 · ouverture KeePassXC validée",
-				piv: "9A : inventaire à confirmer",
-				fido: "SSH-sk : accès GitHub validé · autres comptes à vérifier",
+				otp2: "HMAC-SHA1 · ouverture KeePassXC validée · slot laissé à KeePassXC",
+				piv: "9A seul occupé · 82 vide (03/11)",
+				fido: "SSH-sk et passkeys GitHub validés · signature kill switch testée (29/11)",
 			},
 			{
 				name: "Secours",
-				connector: "USB-A · NFC · firmware 5.4.3",
+				connector: "USB-A · NFC (PIV et OpenPGP coupés) · firmware 5.4.3",
 				otp1: "Programmé · type à confirmer",
-				otp2: "HMAC-SHA1 · ouverture KeePassXC validée",
-				piv: "9A : certificat historique expiré · 82 libre au dernier contrôle",
-				fido: "SSH-sk : clé créée · test GitHub final à refaire",
+				otp2: "HMAC-SHA1 · ouverture KeePassXC validée · slot laissé à KeePassXC",
+				piv: "9A : certificat historique expiré · 82 vide (03/11)",
+				fido: "SSH-sk et passkeys GitHub validés (01/11) · signature kill switch testée (29/11)",
 			},
 		],
 		slotsTitle: "Que font les deux touches / slots OTP ?",
 		slotOne:
-			"Slot 1 = appui court : déclenche la configuration OTP n° 1 (par exemple Yubico OTP ou mot de passe statique). Son type exact reste à vérifier.",
+			"Slot 1 = appui court : déclenche la configuration OTP n° 1, ici Yubico OTP utilisé par Vaultwarden (WebAuthn en cours de mise en place). Un effleurement a déjà tapé un code dans un terminal.",
 		slotTwo:
-			"Slot 2 = appui long (~3 s) pour les sorties OTP clavier. Mais en mode HMAC-SHA1, KeePassXC envoie lui-même un défi à la clé : un appui long seul ne saisit aucun code. Un toucher de confirmation peut être requis.",
+			"Slot 2 = appui long (~3 s) pour les sorties OTP clavier. Mais en mode HMAC-SHA1, KeePassXC envoie lui-même un défi à la clé : un appui long seul ne saisit aucun code. Un toucher de confirmation peut être requis. Le kill switch du homelab n’utilise pas ce slot : son disarm passe par une signature FIDO2 (décidé le 29/11 après un conflit avec KeePassXC).",
 		slotNote:
 			"Le toucher demandé par FIDO2, SSH ou PIV n’est pas un slot OTP. Les slots PIV 9A/82 sont encore un autre espace.",
 		pinsTitle: "PIN, PUK : lequel et combien d’essais ?",
@@ -55,7 +55,7 @@ const copy = {
 		locations: [
 			[
 				"SSH FIDO2",
-				"Création des deux clés SSH résidentes sur la workstation (~/.ssh). Le fichier _sk est un descripteur récupérable, pas la clé privée matérielle. Accès GitHub validé avec la principale ; test final de la secondaire à refaire.",
+				"Création des deux clés SSH résidentes sur la workstation (~/.ssh). Le fichier _sk est un descripteur récupérable, pas la clé privée matérielle. Accès GitHub validé avec chaque clé (secondaire le 01/11).",
 			],
 			[
 				"GPG / OpenPGP",
@@ -63,7 +63,7 @@ const copy = {
 			],
 			[
 				"KeePassXC",
-				"Base KDBX chiffrée conservée séparément de son fichier clé, situé localement sous ~/.local/share/keepassxc (mode 600). Copie NAS à actualiser et copie hors ligne du fichier clé encore à confirmer.",
+				"Base KDBX chiffrée conservée séparément de son fichier clé, situé localement sous ~/.local/share/keepassxc (mode 600). Copie NAS actualisée le 31/10 ; copie hors ligne du fichier clé faite le 01/11 (archive age relue).",
 			],
 			[
 				"SOPS / age",
@@ -84,30 +84,30 @@ const copy = {
 	en: {
 		title: "My two YubiKeys — quick reference",
 		intro:
-			"ykman-style view based on 31 October 2026 inspections, not a live scan. Each state only describes the specific check performed.",
+			"ykman-style view based on inspections from 31 October to 4 November 2026 and on the slot 2 restoration of 29 November, not a live scan. Each state only describes the specific check performed.",
 		keys: [
 			{
 				name: "Primary",
-				connector: "USB-C · NFC · firmware 5.4.3",
+				connector: "USB-C · NFC (PIV and OpenPGP off) · firmware 5.4.3",
 				otp1: "Configured · type to confirm",
-				otp2: "HMAC-SHA1 · KeePassXC unlock verified",
-				piv: "9A: inventory to confirm",
-				fido: "SSH-sk: GitHub access verified · other accounts pending",
+				otp2: "HMAC-SHA1 · KeePassXC unlock verified · slot kept for KeePassXC",
+				piv: "9A only slot in use · 82 clear (3 Nov)",
+				fido: "SSH-sk and GitHub passkeys verified · kill switch signature tested (29 Nov)",
 			},
 			{
 				name: "Backup",
-				connector: "USB-A · NFC · firmware 5.4.3",
+				connector: "USB-A · NFC (PIV and OpenPGP off) · firmware 5.4.3",
 				otp1: "Configured · type to confirm",
-				otp2: "HMAC-SHA1 · KeePassXC unlock verified",
-				piv: "9A: expired legacy certificate · 82 clear at last inspection",
-				fido: "SSH-sk: key created · final GitHub test pending",
+				otp2: "HMAC-SHA1 · KeePassXC unlock verified · slot kept for KeePassXC",
+				piv: "9A: expired legacy certificate · 82 clear (3 Nov)",
+				fido: "SSH-sk and GitHub passkeys verified (1 Nov) · kill switch signature tested (29 Nov)",
 			},
 		],
 		slotsTitle: "What do OTP slots 1 and 2 do?",
 		slotOne:
-			"Slot 1 = short touch: triggers OTP configuration 1 (such as Yubico OTP or a static password). The exact type remains unverified.",
+			"Slot 1 = short touch: triggers OTP configuration 1, here Yubico OTP used by Vaultwarden (WebAuthn being rolled out). A stray touch has already typed a code into a terminal.",
 		slotTwo:
-			"Slot 2 = long touch (~3 s) for keyboard OTP output. In HMAC-SHA1 mode, KeePassXC sends a challenge to the key: a long touch alone does not type any code. An approval touch may be required.",
+			"Slot 2 = long touch (~3 s) for keyboard OTP output. In HMAC-SHA1 mode, KeePassXC sends a challenge to the key: a long touch alone does not type any code. An approval touch may be required. The homelab kill switch does not use this slot: its disarm uses a FIDO2 signature (decided on 29 Nov after a conflict with KeePassXC).",
 		slotNote:
 			"FIDO2, SSH or PIV touch confirmation does not trigger an OTP slot. PIV slots 9A/82 are a separate namespace.",
 		pinsTitle: "PIN and PUK: which one and how many retries?",
@@ -128,7 +128,7 @@ const copy = {
 		locations: [
 			[
 				"FIDO2 SSH",
-				"Both resident SSH keys generated on the workstation (~/.ssh). The _sk file is a recoverable handle, not the hardware private key. GitHub access verified with the primary; final backup-key test pending.",
+				"Both resident SSH keys generated on the workstation (~/.ssh). The _sk file is a recoverable handle, not the hardware private key. GitHub access verified with each key (backup key on 1 Nov).",
 			],
 			[
 				"GPG / OpenPGP",
@@ -136,7 +136,7 @@ const copy = {
 			],
 			[
 				"KeePassXC",
-				"Encrypted KDBX database kept separate from its local key file under ~/.local/share/keepassxc (mode 600). The NAS copy needs updating and the offline key-file copy still needs confirmation.",
+				"Encrypted KDBX database kept separate from its local key file under ~/.local/share/keepassxc (mode 600). The NAS copy was refreshed on 31 Oct; an offline key-file copy was made on 1 Nov (age archive read back).",
 			],
 			[
 				"SOPS / age",
@@ -159,7 +159,7 @@ const copy = {
 const recoveryRunbook =
 	"https://github.com/AlbanAndrieu/nabla-compose/blob/master/docs/runbooks/sops-age-usb-disaster-recovery.md";
 const stateRunbook =
-	"https://github.com/AlbanAndrieu/nabla-yubikey/blob/91898cf4901c28856293fe568f4c6f60be46ed22/docs/roadmap.md";
+	"https://github.com/AlbanAndrieu/nabla-yubikey/blob/7d5dbee16e91c1cb3ae5ceb9657ec37bb96cfdd0/docs/roadmap.md";
 
 export default function YubiKeyPocketManual({
 	locale,

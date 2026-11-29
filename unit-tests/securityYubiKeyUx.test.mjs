@@ -31,11 +31,11 @@ test("examples only reveal commands after the reader opens the safety detail", (
 test("redacted historical results have textual statuses, semantic time and no live probes", () => {
 	const evidence = read("YubiKeyEvidence.tsx");
 	const styles = read("YubiKeyEvidence.module.css");
-	for (const tone of ["verified", "partial", "inventory", "pending"]) {
+	for (const tone of ["verified", "partial", "pending"]) {
 		assert.match(evidence, new RegExp('tone: "' + tone + '"'));
 		assert.match(styles, new RegExp('data-tone="' + tone + '"'));
 	}
-	assert.match(evidence, /<time dateTime="2026-10-31">/);
+	assert.match(evidence, /<time dateTime="2026-11-29">/);
 	assert.match(evidence, /tabIndex=\{0\}/);
 	assert.doesNotMatch(evidence, /fetch\(|localStorage|sessionStorage/);
 });
