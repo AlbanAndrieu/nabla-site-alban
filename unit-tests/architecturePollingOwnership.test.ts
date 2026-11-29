@@ -65,7 +65,10 @@ test("architecture health polling has a single owner and adaptive schedule", asy
 	assert.match(view, /useArchitectureHealthPolling/);
 	assert.match(view, /healthStatus=\{health\}/);
 	assert.match(view, /siteHealth=\{siteHealth\}/);
-	assert.match(explorer, /siteHealthIndex\(siteHealth, catalog.catalogRevision\)/);
+	assert.match(
+		explorer,
+		/siteHealthIndex\(siteHealth, catalog.catalogRevision\)/,
+	);
 	assert.match(explorer, /healthByRef\.get\(entity.id\)/);
 	assert.match(view, /healthSource=\{healthSource\}/);
 	assert.doesNotMatch(view, /fetch\("\/api\/homelab-health"/);

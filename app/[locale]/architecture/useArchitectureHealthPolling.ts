@@ -6,12 +6,15 @@ import {
 	parseHomelabHealthSnapshot,
 } from "@/lib/homelabHealth";
 import {
+	boundedHomelabSignal,
+	homelabRetryDelayMs,
+} from "@/lib/homelabSlowApiPolicy";
+import {
 	hasCurrentSiteHealth,
 	markSiteHealthStale,
 	parseSiteHealthV2,
 	type SiteHealthV2,
 } from "@/lib/siteHealthV2";
-import { boundedHomelabSignal, homelabRetryDelayMs } from "@/lib/homelabSlowApiPolicy";
 
 export type ArchitectureHealthSource =
 	| "loading"
@@ -82,19 +85,28 @@ export default function useArchitectureHealthPolling(readOnly = false) {
 				// The SERVICE projection is always available to authorized views.
 				// OWNER details are independent and must never be requested publicly.
 				const service = fetch("/api/homelab-health-v2", options())
-					.then(async (response) => response.ok ? parseSiteHealthV2(await response.json()) : null)
+					.then(async (response) =>
+						response.ok ? parseSiteHealthV2(await response.json()) : null,
+					)
 					.catch(() => null);
 				const owner = readOnly
 					? Promise.resolve(null)
 					: fetch("/api/homelab-health", options())
-						.then(async (response) => response.ok ? parseHomelabHealthSnapshot(await response.json()) : null)
-						.catch(() => null);
+							.then(async (response) =>
+								response.ok
+									? parseHomelabHealthSnapshot(await response.json())
+									: null,
+							)
+							.catch(() => null);
 				const [projected, parsed] = await Promise.all([service, owner]);
 				if (!active || requestController.signal.aborted) return;
 				latestSnapshot = parsed;
 				latestUnavailable = !parsed && !hasCurrentSiteHealth(projected);
 				consecutiveFailures = latestUnavailable ? consecutiveFailures + 1 : 0;
-				setSiteHealth((current) => projected ?? (current ? markSiteHealthStale(current) : null));
+				setSiteHealth(
+					(current) =>
+						projected ?? (current ? markSiteHealthStale(current) : null),
+				);
 				setHealth(parsed);
 				setHealthUnavailable(latestUnavailable);
 			} catch {
@@ -103,7 +115,9 @@ export default function useArchitectureHealthPolling(readOnly = false) {
 					latestUnavailable = true;
 					consecutiveFailures += 1;
 					setHealth(null);
-					setSiteHealth((current) => current ? markSiteHealthStale(current) : null);
+					setSiteHealth((current) =>
+						current ? markSiteHealthStale(current) : null,
+					);
 					setHealthUnavailable(true);
 				}
 			} finally {

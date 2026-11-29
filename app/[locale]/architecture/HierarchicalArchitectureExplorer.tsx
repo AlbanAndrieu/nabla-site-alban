@@ -3,13 +3,13 @@
 import { Background, Controls, MiniMap, ReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type { HomelabHealthSnapshot } from "@/lib/homelabHealth";
-import type { SiteHealthV2 } from "@/lib/siteHealthV2";
 import { homelabHealthColor } from "@/lib/homelabHealthPresentation";
 import type { HomelabServicesCatalog } from "@/lib/homelabServices";
 import type {
 	ServiceTopology,
 	ServiceTopologySource,
 } from "@/lib/serviceTopology";
+import type { SiteHealthV2 } from "@/lib/siteHealthV2";
 import { ArchitectureDependencyEvidenceLegend } from "./ArchitectureDependencyEvidence";
 import styles from "./HierarchicalArchitectureExplorer.module.css";
 import {

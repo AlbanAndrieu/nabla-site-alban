@@ -1,6 +1,9 @@
 import { type Edge, MarkerType, type Node } from "@xyflow/react";
 import { catalogEntitySlug } from "@/lib/homelabCatalogV2Names";
-import type { HomelabHealthEntry, HomelabHealthState } from "@/lib/homelabHealth";
+import type {
+	HomelabHealthEntry,
+	HomelabHealthState,
+} from "@/lib/homelabHealth";
 import {
 	cloudflareIndicatorColor,
 	hasCloudflareEvidence,
@@ -129,8 +132,12 @@ export function buildGroupedNodes(
 					healthState: health?.application_error
 						? "fail"
 						: health
-							? (resolvedHealth.effectiveState !== "unknown" ? resolvedHealth.effectiveState : healthByRef.get(entity.id) ?? "unknown")
-							: mode === "services" ? healthByRef.get(entity.id) : undefined,
+							? resolvedHealth.effectiveState !== "unknown"
+								? resolvedHealth.effectiveState
+								: (healthByRef.get(entity.id) ?? "unknown")
+							: mode === "services"
+								? healthByRef.get(entity.id)
+								: undefined,
 					localHealthState: health ? resolvedHealth.localState : undefined,
 					blockedBy: blockers,
 					degradedBy: degraded,

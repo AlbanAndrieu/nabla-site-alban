@@ -6,12 +6,12 @@ import type {
 	HomelabHealthEntry,
 	HomelabHealthSnapshot,
 } from "@/lib/homelabHealth";
-import { type SiteHealthV2, siteHealthIndex } from "@/lib/siteHealthV2";
 import { uniqueHomelabEvidenceIndex } from "@/lib/homelabHealthIdentity";
 import type { HomelabServicesCatalog } from "@/lib/homelabServices";
 import type { HomelabStatusSnapshot } from "@/lib/homelabStatus";
 import { analyzeServiceCriticality } from "@/lib/serviceCriticality";
 import type { ServiceTopology } from "@/lib/serviceTopology";
+import { type SiteHealthV2, siteHealthIndex } from "@/lib/siteHealthV2";
 import {
 	AI_ENTITIES,
 	AI_RELATIONS,
@@ -100,8 +100,14 @@ export default function useHierarchicalArchitectureGraph({
 			),
 		[runtimeStatus],
 	);
-	const healthById = useMemo(() => healthMap(readOnly ? null : healthStatus), [healthStatus, readOnly]);
-	const healthByRef = useMemo(() => siteHealthIndex(siteHealth, catalog.catalogRevision), [siteHealth, catalog.catalogRevision]);
+	const healthById = useMemo(
+		() => healthMap(readOnly ? null : healthStatus),
+		[healthStatus, readOnly],
+	);
+	const healthByRef = useMemo(
+		() => siteHealthIndex(siteHealth, catalog.catalogRevision),
+		[siteHealth, catalog.catalogRevision],
+	);
 	const criticality = useMemo(
 		() => analyzeServiceCriticality(topology),
 		[topology],

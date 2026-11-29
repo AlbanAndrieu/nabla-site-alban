@@ -417,7 +417,9 @@ export default function HomelabServicesBlock({
 									? "site-v2"
 									: state.snapshot
 										? "fastapi"
-										: state.siteHealth ? "site-v2" : "unavailable"
+										: state.siteHealth
+											? "site-v2"
+											: "unavailable"
 							}
 							readOnly={readOnly}
 							initialMode="services"

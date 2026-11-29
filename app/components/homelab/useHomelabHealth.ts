@@ -273,7 +273,11 @@ export function useHomelabHealth(readOnly = false): HomelabServicesState {
 					if (!signal.aborted)
 						setState((current) => ({
 							...current,
-							siteHealth: activeCatalogRevision && siteHealth?.catalogRevision !== activeCatalogRevision ? null : siteHealth,
+							siteHealth:
+								activeCatalogRevision &&
+								siteHealth?.catalogRevision !== activeCatalogRevision
+									? null
+									: siteHealth,
 							siteHealthTraceId: traceId,
 							siteHealthTraceConfirmed: Boolean(traceId && confirmed),
 						}));
