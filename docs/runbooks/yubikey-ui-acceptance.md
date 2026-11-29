@@ -8,7 +8,7 @@ Ce runbook concerne **uniquement le site Next.js**. Il ne programme pas de YubiK
 - Page mise à jour depuis les runbooks datés du 31/10 : **KeePassXC validé sur les deux clés**, SSH GitHub principale validé, test secondaire final en attente, OpenPGP matériel non provisionné sur la carte inspectée. Ces informations sont historiques, pas un statut temps réel.
 - Les liens vers les runbooks de `nabla-yubikey` sont **épinglés au commit** `91898cf4901c28856293fe568f4c6f60be46ed22` de la PR #1 : éviter les liens cassés vers `master` tant que les runbooks ne sont pas fusionnés.
 - Deux routes : `/fr/security/yubikey` et `/security/yubikey`.
-- 14 exemples d'usage et 25 entrées de lexique **par langue**.
+- 15 exemples d'usage et 25 entrées de lexique **par langue**.
 - Navigation partagée : icône Home, bouton Back to Home et bouton Back to Top.
 - Graphe ReactFlow : 11 boutons de sélection accessibles au clavier et liste textuelle des relations séparée, sans tabulations redondantes sur les nœuds/liens graphiques. La sélection à la souris reste disponible.
 - Ne pas confondre un Vercel `READY` avec une recette navigateur `PASS`.

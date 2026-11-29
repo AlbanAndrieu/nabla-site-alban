@@ -37,7 +37,7 @@ for (const locale of ["fr", "en"] as const) {
 	const backupLabel = locale === "fr" ? "YubiKey secondaire" : "Backup YubiKey";
 
 	test.describe(`YubiKey Security (${locale})`, () => {
-		test("renders localized content, metadata and 14 sourced examples", async ({ page }) => {
+		test("renders localized content, metadata and 15 sourced examples", async ({ page }) => {
 			await openGuide(page, path);
 			await expect(page.locator("html")).toHaveAttribute("lang", locale);
 			await expect(page.locator(".page-security header h1")).toBeVisible();
@@ -46,8 +46,8 @@ for (const locale of ["fr", "en"] as const) {
 				new RegExp(path + "$"),
 			);
 			const cases = page.locator('#yubikey-use-cases article[id^="yubikey-use-"]');
-			await expect(cases).toHaveCount(14);
-			await expect(cases.locator('a[href^="https://"]')).toHaveCount(14);
+			await expect(cases).toHaveCount(15);
+			await expect(cases.locator('a[href^="https://"]')).toHaveCount(15);
 			await expect(page.locator("#yubikey-glossary article")).toHaveCount(25);
 			await expect(
 				page.getByRole("navigation", {
@@ -82,7 +82,7 @@ for (const locale of ["fr", "en"] as const) {
 			const levelGroup = section.getByRole("group", {
 				name: locale === "fr" ? "Niveau des usages" : "Use case level",
 			});
-			await expect(cards).toHaveCount(14);
+			await expect(cards).toHaveCount(15);
 			await expect(levelGroup.getByRole("button", {
 				name: locale === "fr" ? "Tous" : "All",
 			})).toHaveAttribute("aria-pressed", "true");
@@ -91,7 +91,7 @@ for (const locale of ["fr", "en"] as const) {
 			}).click();
 			const advancedCount = await cards.count();
 			expect(advancedCount).toBeGreaterThan(0);
-			expect(advancedCount).toBeLessThan(14);
+			expect(advancedCount).toBeLessThan(15);
 			await expect(cards.locator('[data-level="common"]')).toHaveCount(0);
 
 			await search.fill("unmatched-phrase-2026");
@@ -105,8 +105,8 @@ for (const locale of ["fr", "en"] as const) {
 				name: locale === "fr" ? "Effacer les filtres" : "Clear filters",
 			}).first().click();
 			await expect(search).toHaveValue("");
-			await expect(cards).toHaveCount(14);
-			await expect(section.getByRole("status")).toContainText("14");
+			await expect(cards).toHaveCount(15);
+			await expect(section.getByRole("status")).toContainText("15");
 		});
 
 		test("supports keyboard graph selection and shared footer controls", async ({ page }) => {

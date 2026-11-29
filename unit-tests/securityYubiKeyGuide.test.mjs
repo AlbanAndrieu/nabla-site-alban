@@ -193,6 +193,23 @@ test("YubiKey use cases cover both locales and do not confuse hardware mechanism
 	);
 });
 
+test("kill switch use case documents arm and disarm in both locales without internals", () => {
+	const killSwitch = read(base + "useCasesKillSwitch.ts");
+	const cases = read(base + "useCases.ts");
+	assert.equal(killSwitch.match(/id: "homelab-killswitch"/g)?.length, 2);
+	assert.match(cases, /KILL_SWITCH_USE_CASE\.fr/);
+	assert.match(cases, /KILL_SWITCH_USE_CASE\.en/);
+	assert.match(killSwitch, /kill-switch\.py check/);
+	assert.match(killSwitch, /kill-switch\.py arm --apply --acknowledge/);
+	assert.match(killSwitch, /kill-switch\.py disarm --apply/);
+	assert.match(killSwitch, /HMAC-SHA1/);
+	assert.match(killSwitch, /slot 2/);
+	assert.doesNotMatch(
+		killSwitch,
+		/(?:172\.17\.0\.|10\.254\.255\.|unlock\.hmac|9922|-----BEGIN)/,
+	);
+});
+
 test("YubiKey use-case discovery stays local, accessible and bilingual", () => {
 	const explorer = read(base + "YubiKeyUseCases.tsx");
 	const css = read(base + "page.module.css");

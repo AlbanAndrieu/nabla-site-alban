@@ -1,3 +1,5 @@
+import { KILL_SWITCH_USE_CASE } from "./useCasesKillSwitch";
+
 /** Public examples: no secrets, device identifiers or environment-specific hosts. */
 export type UseCase = {
 	id: string;
@@ -251,6 +253,7 @@ export const USE_CASES: Record<"fr" | "en", readonly UseCase[]> = {
 				label: "Yubico Authenticator",
 			},
 		},
+		KILL_SWITCH_USE_CASE.fr,
 	],
 	en: [
 		{
@@ -491,6 +494,7 @@ export const USE_CASES: Record<"fr" | "en", readonly UseCase[]> = {
 				label: "Yubico Authenticator",
 			},
 		},
+		KILL_SWITCH_USE_CASE.en,
 	],
 };
 
