@@ -67,7 +67,7 @@ for (const locale of ["fr", "en"] as const) {
 			await expect(page.locator("#yubikey-graph-title")).toBeVisible();
 			await expect(page.getByText(locale === "fr" ? "Liste accessible des relations du diagramme" : "Accessible list of diagram relationships")).toBeVisible();
 			await expect(page.locator("#yubikey-use-cases")).toBeVisible();
-			await expect(page.locator("#yubikey-evidence article")).toHaveCount(4);
+			await expect(page.locator("#yubikey-evidence article")).toHaveCount(6);
 			const inspect = page.locator("#yubikey-evidence details").first();
 			await inspect.locator("summary").click();
 			await expect(inspect).toHaveAttribute("open", "");

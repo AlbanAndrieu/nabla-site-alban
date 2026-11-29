@@ -53,7 +53,7 @@ test("public manual links to canonical recovery runbooks without exposing secret
 	assert.match(manual, /sops-age-usb-disaster-recovery\.md/);
 	assert.match(
 		manual,
-		/nabla-yubikey\/blob\/91898cf4901c28856293fe568f4c6f60be46ed22\/docs\/roadmap\.md/,
+		/nabla-yubikey\/blob\/7d5dbee16e91c1cb3ae5ceb9657ec37bb96cfdd0\/docs\/roadmap\.md/,
 	);
 	assert.match(manual, /ouverture KeePassXC validée/);
 	assert.match(manual, /KeePassXC unlock verified/);

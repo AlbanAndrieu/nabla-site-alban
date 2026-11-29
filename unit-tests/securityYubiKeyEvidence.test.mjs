@@ -23,14 +23,18 @@ test("site imports historical evidence before the graph, without live inventory"
 
 test("FR/EN reconcile new evidence instead of declaring all recovery checks complete", () => {
 	for (const term of [
-		"31 octobre 2026",
-		"31 October 2026",
+		"29 novembre 2026",
+		"29 November 2026",
 		"Validé sur les deux clés",
 		"Verified with both keys",
-		"Partiellement validé",
-		"Partially verified",
-		"Inventaire seulement",
-		"Inventory only",
+		"Validé pour GitHub",
+		"Verified for GitHub",
+		"Configuré, principale à rejouer",
+		"Configured, primary to replay",
+		"Slot 2 à arbitrer",
+		"Slot 2 to be arbitrated",
+		"non exécuté (NOT_RUN)",
+		"not run (NOT_RUN)",
 		"À compléter",
 		"Incomplete",
 		"GO ne garantit pas",
@@ -49,9 +53,11 @@ test("FR/EN reconcile new evidence instead of declaring all recovery checks comp
 	);
 });
 
-test("new source links remain pinned while dedicated migration PR is unmerged", () => {
-	assert.match(evidence, /91898cf4901c28856293fe568f4c6f60be46ed22/);
+test("source links stay pinned to commits, the kill switch note to its Draft PR commit", () => {
+	assert.match(evidence, /7d5dbee16e91c1cb3ae5ceb9657ec37bb96cfdd0/);
+	assert.match(evidence, /29a5794e28f1c80b0b567a909de7de0dfb45c2da/);
 	assert.match(evidence, /nabla-yubikey\/pull\/1/);
+	assert.equal((evidence.match(/id: "/g) ?? []).length, 12);
 	for (const doc of ["keepassxc.md", "ssh-fido2.md", "inventaire-applets.md"]) {
 		assert.ok(evidence.includes(doc), doc);
 	}
