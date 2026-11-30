@@ -1,0 +1,26 @@
+{
+	"permissions": {
+		"allow": [
+			"Bash(ssh -O check *)",
+			"Bash(dig *)",
+			"Bash(mise which *)",
+			"Bash(git rev-list *)",
+			"Bash(git merge-base *)",
+			"Bash(systemctl is-active *)",
+			"Bash(kubectl get *)",
+			"Bash(ip route)",
+			"Bash(npm run test:unit)",
+			"mcp__terminal__read_terminal",
+			"mcp__terminal__list_terminal_tabs",
+			"mcp__ccd_pr__get_status",
+			"mcp__ccd_session_mgmt__list_sessions",
+			"mcp__ccd_session_mgmt__search_session_transcripts",
+			"mcp__ccd_session_mgmt__list_events",
+			"mcp__context7__query-docs",
+			"mcp__context7__resolve-library-id",
+			"mcp__plugin_vercel_vercel__get_runtime_logs",
+			"mcp__plugin_vercel_vercel__list_deployments",
+			"mcp__bitwarden-local__status"
+		]
+	}
+}
