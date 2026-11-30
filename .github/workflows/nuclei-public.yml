@@ -15,7 +15,10 @@ concurrency:
 jobs:
   public-dast:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # ~4,800 requests at 2 req/s take ~40 min: 45 min cancelled the 30/11 run.
+    timeout-minutes: 75
+    env:
+      BASE_URL: "https://www.albanandrieu.com"
     steps:
       - name: Checkout exact PR head
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -68,10 +71,36 @@ jobs:
           echo "NUCLEI_TEMPLATE_DIR=$templates_dir" >> "$GITHUB_ENV"
           echo "Templates commit: $actual (YAML files: $count)" >> "$GITHUB_STEP_SUMMARY"
 
+      # Vercel bot protection answers 429 to unauthenticated scanners: without the
+      # bypass header the scan only ever sees the challenge page (23/11, 30/11).
+      - name: Verify Nuclei can reach the application
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${VERCEL_AUTOMATION_BYPASS_SECRET:-}" ]]; then
+            echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET is required for the Nuclei scan."
+            exit 1
+          fi
+          response_headers="$(mktemp)"
+          trap 'rm -f "$response_headers"' EXIT
+          status="$(curl --silent --show-error --output /dev/null --dump-header "$response_headers" --write-out '%{http_code}' --header "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" "$BASE_URL/")"
+          mitigated="$(awk 'BEGIN { IGNORECASE=1 } /^x-vercel-mitigated:/ { sub(/^[^:]+:[[:space:]]*/, ""); sub(/\r$/, ""); print; exit }' "$response_headers")"
+          if [[ "$status" == "429" || -n "${mitigated:-}" ]]; then
+            echo "::error::NUCLEI_WAF_PREFLIGHT_BLOCK: Vercel rate limit/challenge; no scan started (INCOMPLETE / NOT_RUN)."
+            exit 1
+          fi
+          if [[ "$status" != "200" ]]; then
+            echo "::error::Nuclei preflight did not reach the application (HTTP $status); no scan started."
+            exit 1
+          fi
+
       - name: Scan public website (bounded HTTP templates)
         id: nuclei
         shell: bash
         env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
           NUCLEI_DISABLE_UPDATE_CHECK: "true"
           NUCLEI_NO_COLOR: "true"
         run: |
@@ -96,7 +125,8 @@ jobs:
             exclusion_args=(-eid "$joined")
           fi
           "${RUNNER_TEMP}/nuclei" \
-            -u https://albanandrieu.com \
+            -u "$BASE_URL" \
+            -H "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" \
             -t "$NUCLEI_TEMPLATE_DIR" \
             -pt http -ni \
             -tags cve,misconfig,exposure \

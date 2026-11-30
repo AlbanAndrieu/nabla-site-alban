@@ -19,7 +19,7 @@ test("Nuclei production scan is scheduled or manually dispatched, never on push/
 		triggers,
 		/^ {2}(?:push|pull_request|pull_request_target):$/m,
 	);
-	assert.match(workflow, /timeout-minutes: 45/);
+	assert.match(workflow, /timeout-minutes: 75/);
 	assert.match(workflow, /-rl 2 -c 1 -timeout 5 -retries 0/);
 	assert.match(workflow, /-tags cve,misconfig,exposure/);
 	assert.match(workflow, /-severity medium,high,critical/);
@@ -55,4 +55,18 @@ test("Nuclei template corpus is SHA-pinned, validated before production scanning
 	assert.ok(!workflow.includes("GITHUB_TOKEN:"));
 	assert.match(workflow, /-rl 2 -c 1 -timeout 5 -retries 0/);
 	assert.doesNotMatch(workflow, /-rl [3-9]|-c [2-9]/);
+});
+
+test("Nuclei goes through the Vercel bypass and stops on a challenge before scanning", () => {
+	assert.match(workflow, /BASE_URL: "https:\/\/www\.albanandrieu\.com"/);
+	assert.match(workflow, /-u "\$BASE_URL"/);
+	assert.match(
+		workflow,
+		/-H "x-vercel-protection-bypass: \$VERCEL_AUTOMATION_BYPASS_SECRET"/,
+	);
+	assert.match(workflow, /NUCLEI_WAF_PREFLIGHT_BLOCK/);
+	const preflight = workflow.indexOf("Verify Nuclei can reach the application");
+	assert.ok(
+		preflight > 0 && preflight < workflow.indexOf("Scan public website"),
+	);
 });

@@ -986,6 +986,37 @@
 					}
 				]
 			}
-		]
+		],
+		"filters": {
+			"role": "Role",
+			"domain": "Domain",
+			"jurisdiction": "Jurisdiction",
+			"all": "All",
+			"reset": "Reset filters",
+			"results": "{count} references",
+			"empty": "No reference matches these filters.",
+			"roles": {
+				"ciso": "CISO / security lead",
+				"dpo": "DPO / privacy",
+				"engineering": "Engineering / DevSecOps",
+				"risk": "Risk and compliance"
+			},
+			"domains": {
+				"governance": "Governance and controls",
+				"privacy": "Privacy",
+				"resilience": "Resilience and incidents",
+				"ai": "Artificial intelligence",
+				"appsec": "Application security",
+				"threat": "Threat intelligence",
+				"financial": "Financial sector and payments"
+			},
+			"jurisdictions": {
+				"eu": "European Union",
+				"fr": "France",
+				"uk": "United Kingdom",
+				"us": "United States",
+				"international": "International"
+			}
+		}
 	}
 }
