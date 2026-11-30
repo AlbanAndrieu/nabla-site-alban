@@ -6,7 +6,7 @@ async function source(path: string) {
 	return readFile(new URL(`../${path}`, import.meta.url), "utf8");
 }
 
-test("semantic-release bootstraps Site Alban at 0.0.1 after green master CI", async () => {
+test("semantic-release versions Site Alban after green master CI", async () => {
 	const [pkgRaw, release, config, changelog] = await Promise.all([
 		source("package.json"),
 		source(".github/workflows/release.yml"),
@@ -15,7 +15,8 @@ test("semantic-release bootstraps Site Alban at 0.0.1 after green master CI", as
 	]);
 	const pkg = JSON.parse(pkgRaw) as { version?: string };
 
-	assert.equal(pkg.version, "0.0.1");
+	// semantic-release bumps this on every release commit ([skip ci]), so pin the format, not a value.
+	assert.match(pkg.version ?? "", /^\d+\.\d+\.\d+$/);
 	assert.match(release, /workflow_run:/);
 	assert.match(release, /CI \(Quality and Security\)/);
 	assert.match(release, /workflow_run:[\s\S]*?branches:\s*\n\s*- master/);
