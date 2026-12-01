@@ -1,6 +1,6 @@
 # Roadmap générale — produit et ingénierie Site Alban
 
-> Réconciliation mise à jour le 2026-11-30 (master 49a58f9)
+> Réconciliation mise à jour le 2026-12-01 (master f2d2e70)
 
 **Réconciliée le 14 novembre 2026.** Autorité des priorités **transverses du site** (Next.js, sécurité, qualité, SEO, finances, livraison). Les détails de l'interface homelab sont suivis uniquement dans la [roadmap d'ingénierie homelab](homelab-roadmap.md). Les composants FastAPI et TrueNAS ne constituent **pas** une dette d'implémentation de ce dépôt.
 
