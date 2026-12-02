@@ -177,7 +177,9 @@ export default function ArchitectureHealthDashboard({
 						<option value="ok">{french ? "Sain" : "Healthy"}</option>
 						<option value="warn">{french ? "Dégradé" : "Degraded"}</option>
 						<option value="fail">{french ? "En échec" : "Failed"}</option>
-						<option value="scheduled">{french ? "Planifié" : "Scheduled"}</option>
+						<option value="scheduled">
+							{french ? "Planifié" : "Scheduled"}
+						</option>
 						<option value="unknown">{french ? "Inconnu" : "Unknown"}</option>
 					</select>
 				</label>

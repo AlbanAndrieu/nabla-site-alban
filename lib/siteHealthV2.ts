@@ -172,8 +172,8 @@ export function hasCurrentSiteHealth(
 	if (health.boardState === "fresh") return true;
 	if (health.observations === undefined) return false;
 	const verified = freshVerdictKeys(health.observations);
-	return health.services.some(
-		(entry) => verified.has(`${entry.entityRef}:${entry.state}`),
+	return health.services.some((entry) =>
+		verified.has(`${entry.entityRef}:${entry.state}`),
 	);
 }
 
@@ -211,9 +211,10 @@ export function siteHealthIndex(
 			)
 			.map((entry) => `${entry.entityRef}:${entry.state}`),
 	);
-	const verified = health.observations === undefined
-		? null
-		: freshVerdictKeys(health.observations);
+	const verified =
+		health.observations === undefined
+			? null
+			: freshVerdictKeys(health.observations);
 	const nameCounts = new Map<string, number>();
 	for (const entry of health.services) {
 		const name = entry.entityRef.slice(entry.entityRef.lastIndexOf("/") + 1);
@@ -226,7 +227,8 @@ export function siteHealthIndex(
 				entry.entityRef,
 				((nameCounts.get(name) ?? 0) > 1 &&
 					!explicit.has(`${entry.entityRef}:${entry.state}`)) ||
-				(verified !== null && !verified.has(`${entry.entityRef}:${entry.state}`))
+				(verified !== null &&
+					!verified.has(`${entry.entityRef}:${entry.state}`))
 					? "unknown"
 					: entry.state,
 			] as const;

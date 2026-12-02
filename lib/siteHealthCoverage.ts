@@ -22,11 +22,13 @@ export function siteHealthCoverage(
 	catalogRevision: string | undefined,
 	services: readonly { entityRef?: string }[],
 ): SiteHealthCoverage {
-	const refs = new Set(services.flatMap((service) =>
-		typeof service.entityRef === "string" && service.entityRef
-			? [service.entityRef]
-			: [],
-	));
+	const refs = new Set(
+		services.flatMap((service) =>
+			typeof service.entityRef === "string" && service.entityRef
+				? [service.entityRef]
+				: [],
+		),
+	);
 	const declared = refs.size;
 	const result: SiteHealthCoverage = {
 		status: !health
@@ -52,15 +54,40 @@ export function siteHealthCoverage(
 		if (state !== undefined && state !== "unknown") result.confirmed += 1;
 		const rows = observations.get(ref) ?? [];
 		if (rows.some((row) => row.freshness === "stale")) result.historical += 1;
-		if (rows.some((row) => row.source === "fastapi-board" && row.freshness === "fresh"))
+		if (
+			rows.some(
+				(row) => row.source === "fastapi-board" && row.freshness === "fresh",
+			)
+		)
 			result.fastapi += 1;
-		if (rows.some((row) =>
-			row.source === "truenas-relay" && row.freshness === "fresh" &&
-			row.ageSeconds !== undefined && row.ageSeconds >= 0 && row.ageSeconds < 900,
-		)) result.truenas += 1;
-		if (rows.some((row) => row.source === "public-http" && row.freshness === "fresh" && row.state === "ok"))
+		if (
+			rows.some(
+				(row) =>
+					row.source === "truenas-relay" &&
+					row.freshness === "fresh" &&
+					row.ageSeconds !== undefined &&
+					row.ageSeconds >= 0 &&
+					row.ageSeconds < 900,
+			)
+		)
+			result.truenas += 1;
+		if (
+			rows.some(
+				(row) =>
+					row.source === "public-http" &&
+					row.freshness === "fresh" &&
+					row.state === "ok",
+			)
+		)
 			result.httpReachable += 1;
-		if (rows.some((row) => row.source === "public-http" && row.freshness === "fresh" && row.state === "fail"))
+		if (
+			rows.some(
+				(row) =>
+					row.source === "public-http" &&
+					row.freshness === "fresh" &&
+					row.state === "fail",
+			)
+		)
 			result.httpUnreachable += 1;
 	}
 	result.unknown = declared - result.confirmed;

@@ -23,13 +23,21 @@ export default function SiteHealthCoverage({
 		[french ? "Tableau FastAPI" : "FastAPI board", coverage.fastapi],
 		[french ? "Relais TrueNAS" : "TrueNAS relay", coverage.truenas],
 		[french ? "HTTP joignable" : "HTTP reachable", coverage.httpReachable],
-		[french ? "HTTP injoignable" : "HTTP unreachable", coverage.httpUnreachable],
+		[
+			french ? "HTTP injoignable" : "HTTP unreachable",
+			coverage.httpUnreachable,
+		],
 		[french ? "Avec historique" : "With history", coverage.historical],
 	] as const;
 	return (
-		<details className="border rounded p-3 my-3" data-site-v2-coverage={coverage.status}>
+		<details
+			className="border rounded p-3 my-3"
+			data-site-v2-coverage={coverage.status}
+		>
 			<summary>
-				<strong>{french ? "Couverture FastAPI V2" : "FastAPI V2 coverage"}</strong>
+				<strong>
+					{french ? "Couverture FastAPI V2" : "FastAPI V2 coverage"}
+				</strong>
 				{" · "}
 				{french
 					? `${coverage.confirmed}/${coverage.declared} statuts confirmés`
