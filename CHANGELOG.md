@@ -1,5 +1,17 @@
 # Changelog
 
+# [0.2.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.1.0...v0.2.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* **release:** ensure version 0.0.1 for release workflow and CI tests ([#353](https://github.com/AlbanAndrieu/nabla-site-alban/issues/353)) ([8c2787c](https://github.com/AlbanAndrieu/nabla-site-alban/commit/8c2787c3d53d1aa117af9e61fad833b504feed02))
+
+
+### Features
+
+* **security:** compliance filters, quieter CTID refresh, Nuclei through the Vercel bypass ([#356](https://github.com/AlbanAndrieu/nabla-site-alban/issues/356)) ([9e6251d](https://github.com/AlbanAndrieu/nabla-site-alban/commit/9e6251d443dd69667a90ba65db859c29d5572041))
+
 # [0.1.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.0.0...v0.1.0) (2026-11-29)
 
 
