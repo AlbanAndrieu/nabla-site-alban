@@ -1,6 +1,21 @@
-import { expect, request as playwrightRequest, test } from "@playwright/test";
+import { expect, request as playwrightRequest, test, type TestInfo } from "@playwright/test";
 
 const canonicalOrigin = "https://www.albanandrieu.com";
+
+// A one-hop SEO check must observe the application redirect, not Vercel's
+// temporary redirect that sets a protection-bypass cookie.
+async function createRedirectRequest(testInfo: TestInfo) {
+	const baseURL = testInfo.project.use.baseURL;
+	expect(typeof baseURL).toBe("string");
+	const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET?.trim();
+	const extraHTTPHeaders: Record<string, string> | undefined = bypassSecret
+		? { "x-vercel-protection-bypass": bypassSecret }
+		: undefined;
+	return playwrightRequest.newContext({
+		baseURL: String(baseURL),
+		...(extraHTTPHeaders ? { extraHTTPHeaders } : {}),
+	});
+}
 
 const policySlugs = [
 	"accessibility_statement",
@@ -142,13 +157,7 @@ test.describe("SEO indexing policy", () => {
 	});
 
 	test("migrated html SEO URLs permanently redirect to clean routes", async ({}, testInfo) => {
-		const baseURL = testInfo.project.use.baseURL;
-		expect(typeof baseURL).toBe("string");
-		const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET?.trim();
-		const extraHTTPHeaders: Record<string, string> | undefined = bypassSecret
-			? { "x-vercel-protection-bypass": bypassSecret }
-			: undefined;
-		const redirectRequest = await playwrightRequest.newContext({ baseURL: String(baseURL), ...(extraHTTPHeaders ? { extraHTTPHeaders } : {}) });
+		const redirectRequest = await createRedirectRequest(testInfo);
 		try {
 			for (const slug of migratedSeoSlugs) {
 				for (const [oldPath, destination] of [[`/${slug}.html`, `/${slug}`], [`/en/${slug}.html`, `/${slug}`], [`/fr/${slug}.html`, `/fr/${slug}`]] as const) {
@@ -162,31 +171,27 @@ test.describe("SEO indexing policy", () => {
 		}
 	});
 
-	test("former CISO and CTID routes permanently redirect in one hop", async ({ request }) => {
-		for (const slug of ["ciso", "ctid"]) {
-			for (const prefix of ["", "/en", "/fr"]) {
-				for (const suffix of ["", ".html"]) {
-					const oldPath = `${prefix}/${slug}${suffix}`;
-					const destination = `${prefix === "/fr" ? "/fr" : ""}/security/${slug}`;
-					const response = await request.get(oldPath, { maxRedirects: 0 });
-					expect([301, 308], oldPath).toContain(response.status());
-					expect(response.headers().location).toBe(destination);
+	test("former CISO and CTID routes permanently redirect in one hop", async ({}, testInfo) => {
+		const redirectRequest = await createRedirectRequest(testInfo);
+		try {
+			for (const slug of ["ciso", "ctid"]) {
+				for (const prefix of ["", "/en", "/fr"]) {
+					for (const suffix of ["", ".html"]) {
+						const oldPath = `${prefix}/${slug}${suffix}`;
+						const destination = `${prefix === "/fr" ? "/fr" : ""}/security/${slug}`;
+						const response = await redirectRequest.get(oldPath, { maxRedirects: 0 });
+						expect([301, 308], oldPath).toContain(response.status());
+						expect(response.headers().location).toBe(destination);
+					}
 				}
 			}
+		} finally {
+			await redirectRequest.dispose();
 		}
 	});
 
 	test("legacy policy html URLs permanently redirect to native routes", async ({}, testInfo) => {
-		const baseURL = testInfo.project.use.baseURL;
-		expect(typeof baseURL).toBe("string");
-		const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET?.trim();
-		const extraHTTPHeaders: Record<string, string> | undefined = bypassSecret
-			? { "x-vercel-protection-bypass": bypassSecret }
-			: undefined;
-		const redirectRequest = await playwrightRequest.newContext({
-			baseURL: String(baseURL),
-			...(extraHTTPHeaders ? { extraHTTPHeaders } : {}),
-		});
+		const redirectRequest = await createRedirectRequest(testInfo);
 		try {
 			for (const slug of policySlugs) {
 				for (const [oldPath, destination] of [[`/policy/${slug}.html`, `/policy/${slug}`], [`/en/policy/${slug}.html`, `/policy/${slug}`], [`/fr/policy/${slug}.html`, `/fr/policy/${slug}`]] as const) {

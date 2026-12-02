@@ -13,6 +13,12 @@ Recette **privée** sur `alban-site.int.albandrieu.com` via le Traefik du cluste
 
 `Dockerfile` produit la **vraie application Next.js** SSR/API port 3000 : Node 24.22.1 LTS, npm 12.2, sortie `standalone` opt-in et UID/GID 10001. Le contexte Docker racine exclut `.git`, les secrets `.env*` et les clés. Pas de clé de diagnostic dans l'image.
 
+### Correctif Alpine — 2 décembre 2026
+
+Le rapport [Trivy de la PR #359](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/46854550428) identifie sept occurrences HIGH : CVE-2026-140044 (`busybox`, `busybox-binsh`, `ssl_client`) et CVE-2026-107494 / CVE-2026-124709 (`libcrypto3`, `libssl3`). Elles concernent l'image Alpine et non la mise à jour npm de Cross-spawn. Le runtime conserve le digest Node immuable et exige les versions corrigées minimales de ces cinq paquets via le dépôt officiel Alpine de l'image. Le build échoue si elles sont indisponibles ; aucun CVE ignoré, aucun changement de seuil Trivy. Les mises à jour apk sont résolues par le dépôt au build : le digest publié, pas le tag, identifie l'image finale.
+
+Recette sur workstation : construire avec `--pull`, vérifier les versions installées avec `docker run --rm --entrypoint apk nabla-site-alban:talos info -v`, puis exécuter le smoke et le scan bloquant ci-dessous. Le correctif ne vaut pas preuve de scan ; le build/Trivy du nouveau SHA restent NOT_RUN en mode source-only.
+
 ## Build, contrôle et image immuable
 
 Depuis un checkout complet et une machine avec Docker, hors GitHub Actions :
