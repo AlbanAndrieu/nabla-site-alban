@@ -202,10 +202,10 @@ export default function ThreatFeed({
 			() => void loadFeeds(controller.signal),
 			0,
 		);
-		const refresh = window.setInterval(
-			() => void loadFeeds(controller.signal),
-			600_000,
-		);
+		// A hidden tab skips the poll: the CDN copy lives 10 min anyway (SEC-07).
+		const refresh = window.setInterval(() => {
+			if (!document.hidden) void loadFeeds(controller.signal);
+		}, 600_000);
 		return () => {
 			controller.abort();
 			window.clearTimeout(initialLoad);

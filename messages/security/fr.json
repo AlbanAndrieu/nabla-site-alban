@@ -986,6 +986,37 @@
 					}
 				]
 			}
-		]
+		],
+		"filters": {
+			"role": "Rôle",
+			"domain": "Domaine",
+			"jurisdiction": "Juridiction",
+			"all": "Tous",
+			"reset": "Réinitialiser les filtres",
+			"results": "{count} références",
+			"empty": "Aucune référence ne correspond à ces filtres.",
+			"roles": {
+				"ciso": "RSSI / responsable sécurité",
+				"dpo": "DPO / données personnelles",
+				"engineering": "Ingénierie / DevSecOps",
+				"risk": "Risques et conformité"
+			},
+			"domains": {
+				"governance": "Gouvernance et contrôles",
+				"privacy": "Données personnelles",
+				"resilience": "Résilience et incidents",
+				"ai": "Intelligence artificielle",
+				"appsec": "Sécurité applicative",
+				"threat": "Renseignement sur la menace",
+				"financial": "Secteur financier et paiements"
+			},
+			"jurisdictions": {
+				"eu": "Union européenne",
+				"fr": "France",
+				"uk": "Royaume-Uni",
+				"us": "États-Unis",
+				"international": "International"
+			}
+		}
 	}
 }
