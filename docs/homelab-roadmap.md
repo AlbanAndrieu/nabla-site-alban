@@ -1,6 +1,6 @@
 # Roadmap d'ingénierie — interfaces homelab Site Alban
 
-**Réconciliée le 14 novembre 2026** au HEAD GitHub. Ce backlog ne porte que sur le consommateur **Next.js/React** de Backstage V2 : pages `/fr/truenas` et `/fr/architecture`, affichage des services, cache et confidentialité OWNER/SERVICE. Les priorités transverses et la gate L3 appartiennent à la [roadmap générale](quality-roadmap.md).
+**Réconciliée le 2 décembre 2026** au HEAD GitHub. Ce backlog ne porte que sur le consommateur **Next.js/React** de Backstage V2 : pages `/fr/truenas` et `/fr/architecture`, affichage des services, cache et confidentialité OWNER/SERVICE. Les priorités transverses et la gate L3 appartiennent à la [roadmap générale](quality-roadmap.md).
 
 [Archive avant réconciliation](archive/homelab-roadmap-before-v2-reconciliation-2026-11-14.txt) · [Contrat V2 vivant](homelab-services-catalog.md) · [Runbook frontend](frontend-runtime-scripts-runbook.md) · [Contrat de santé](homelab-dependency-health-ui.md).
 
@@ -25,6 +25,8 @@ comparer les deux pages `/fr/truenas` et `/fr/architecture` (et EN) au DTO
 SERVICE V2 avant et après expiration du relais ; vérifier les états
 scheduled/unknown, les filtres et les frontières OWNER/SERVICE LAN/WAN.
 L2/L3 et le navigateur restent à exécuter au SHA déployé.
+
+**S1/S3/S4 (02/12) — CODED, TESTED ciblé (29 tests Node 24 sur snapshot) :** [Site #348](https://github.com/AlbanAndrieu/nabla-site-alban/pull/348) et [FastAPI #472](https://github.com/AlbanAndrieu/fastapi-sample/pull/472) sont fusionnées. TrueNAS et Architecture partagent un résumé V2 par référence : statuts confirmés/inconnus, tableau FastAPI, relais TrueNAS, HTTP joignable/injoignable et historique (sources non exclusives). Un DTO sans preuve individuelle ne peut promouvoir un verdict périmé, même s'il est passé directement à l'index. Le filtre Architecture propose aussi `scheduled` dans le sélecteur. Aucun polling supplémentaire. La recette LAN/WAN et L3 au SHA déployé restent NOT_RUN.
 
 ## Priorités de modularisation — G7 / G6 / G8
 

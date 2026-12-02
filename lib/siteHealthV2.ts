@@ -25,6 +25,27 @@ const REF =
 	/^(component|resource|api):[a-z0-9][a-z0-9._-]{0,62}\/[a-z0-9][a-z0-9._-]{0,62}$/;
 const STATES = new Set(["ok", "warn", "fail", "unknown", "scheduled"]);
 
+/** A current verdict needs actual non-HTTP evidence on the same ref/state. */
+function freshVerdictKeys(
+	observations: readonly SiteHealthObservationV2[],
+): Set<string> {
+	return new Set(
+		observations
+			.filter(
+				(entry) =>
+					entry.freshness === "fresh" &&
+					entry.state !== "unknown" &&
+					(entry.source === "fastapi-board" ||
+						(entry.source === "truenas-relay" &&
+							typeof entry.ageSeconds === "number" &&
+							Number.isSafeInteger(entry.ageSeconds) &&
+							entry.ageSeconds >= 0 &&
+							entry.ageSeconds < 900)),
+			)
+			.map((entry) => `${entry.entityRef}:${entry.state}`),
+	);
+}
+
 export function parseSiteHealthV2(value: unknown): SiteHealthV2 | null {
 	if (!value || typeof value !== "object" || Array.isArray(value)) return null;
 	const raw = value as Record<string, unknown>;
@@ -103,14 +124,7 @@ export function parseSiteHealthV2(value: unknown): SiteHealthV2 | null {
 			});
 		}
 	}
-	const verified = new Set(
-		observations
-			.filter(
-				(entry) =>
-					entry.source !== "public-http" && entry.freshness === "fresh",
-			)
-			.map((entry) => `${entry.entityRef}:${entry.state}`),
-	);
+	const verified = freshVerdictKeys(observations);
 	// Legacy fresh DTOs are supported. A new DTO must vouch for every verdict
 	// individually; a stale aggregate can still have unexpired probe rows.
 	for (const entry of services) {
@@ -152,14 +166,14 @@ export function markSiteHealthStale(health: SiteHealthV2): SiteHealthV2 {
 export function hasCurrentSiteHealth(
 	health: SiteHealthV2 | null | undefined,
 ): boolean {
-	return Boolean(
-		health &&
-			(health.boardState === "fresh" ||
-				(health.boardState === "stale" &&
-					// Only a per-ref DTO can vouch for a verdict under a stale aggregate;
-					// a legacy stale board stays closed even if built outside the parser.
-					health.observations !== undefined &&
-					health.services.some((entry) => entry.state !== "unknown"))),
+	if (!health || health.boardState === "pending") return false;
+	// A fresh aggregate still represents a successful transport even if its
+	// individual statuses are all unknown. Avoid changing the polling cadence.
+	if (health.boardState === "fresh") return true;
+	if (health.observations === undefined) return false;
+	const verified = freshVerdictKeys(health.observations);
+	return health.services.some(
+		(entry) => verified.has(`${entry.entityRef}:${entry.state}`),
 	);
 }
 
@@ -197,6 +211,9 @@ export function siteHealthIndex(
 			)
 			.map((entry) => `${entry.entityRef}:${entry.state}`),
 	);
+	const verified = health.observations === undefined
+		? null
+		: freshVerdictKeys(health.observations);
 	const nameCounts = new Map<string, number>();
 	for (const entry of health.services) {
 		const name = entry.entityRef.slice(entry.entityRef.lastIndexOf("/") + 1);
@@ -207,8 +224,9 @@ export function siteHealthIndex(
 			const name = entry.entityRef.slice(entry.entityRef.lastIndexOf("/") + 1);
 			return [
 				entry.entityRef,
-				(nameCounts.get(name) ?? 0) > 1 &&
-				!explicit.has(`${entry.entityRef}:${entry.state}`)
+				((nameCounts.get(name) ?? 0) > 1 &&
+					!explicit.has(`${entry.entityRef}:${entry.state}`)) ||
+				(verified !== null && !verified.has(`${entry.entityRef}:${entry.state}`))
 					? "unknown"
 					: entry.state,
 			] as const;
