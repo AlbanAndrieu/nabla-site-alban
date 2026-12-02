@@ -201,3 +201,19 @@ test("new evidence is bounded, unique by source and never associates an undeclar
 	assert.ok(publicOnly);
 	assert.equal(siteHealthIndex(publicOnly, REVISION).get(row.entityRef), "unknown");
 });
+
+test("typed direct callers cannot promote stale or unsupported verdicts", () => {
+	const legacy = parseSiteHealthV2(DTO);
+	assert.ok(legacy);
+	const unsupported = { ...legacy, boardState: "stale" as const, observations: [] };
+	assert.equal(hasCurrentSiteHealth(unsupported), false);
+	assert.equal(siteHealthIndex(unsupported, REVISION).size, 0);
+	const unsupportedFresh = { ...unsupported, boardState: "fresh" as const };
+	assert.equal(siteHealthIndex(unsupportedFresh, REVISION).get(DTO.services[0].entityRef), "unknown");
+	const relay = { ...DTO.services[0], source: "truenas-relay" as const, freshness: "fresh" as const, ageSeconds: 900 };
+	const expired = { ...unsupported, observations: [relay] };
+	assert.equal(hasCurrentSiteHealth(expired), false);
+	const valid = { ...unsupported, observations: [{ ...relay, ageSeconds: 899 }] };
+	assert.equal(hasCurrentSiteHealth(valid), true);
+	assert.equal(siteHealthIndex(valid, REVISION).get(relay.entityRef), "ok");
+});

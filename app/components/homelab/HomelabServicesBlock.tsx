@@ -26,6 +26,7 @@ import HomelabServiceFilters, {
 import HomelabServiceGrid from "./HomelabServiceGrid";
 import styles from "./HomelabServicesBlock.module.css";
 import HomelabStatusOverview from "./HomelabStatusOverview";
+import SiteHealthCoverage from "./SiteHealthCoverage";
 import {
 	ALL_GROUPS,
 	filterHierarchyGroups,
@@ -306,6 +307,8 @@ export default function HomelabServicesBlock({
 					onSnapshot={setResourceSnapshot}
 				/>
 			)}
+
+			<SiteHealthCoverage catalog={state.catalog} health={state.siteHealth} french={french} />
 
 			<HomelabServiceFilters
 				healthRefreshing={state.healthRefreshing}

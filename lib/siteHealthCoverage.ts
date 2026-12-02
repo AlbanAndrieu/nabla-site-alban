@@ -1,0 +1,68 @@
+import {
+	type SiteHealthV2,
+	siteHealthIndex,
+	siteHealthObservationIndex,
+} from "./siteHealthV2";
+
+export type SiteHealthCoverage = {
+	status: "unavailable" | "revision-mismatch" | "legacy" | "matching";
+	declared: number;
+	confirmed: number;
+	unknown: number;
+	fastapi: number;
+	truenas: number;
+	httpReachable: number;
+	httpUnreachable: number;
+	historical: number;
+};
+
+/** Count distinct declared services, never count a probe as a distinct service. */
+export function siteHealthCoverage(
+	health: SiteHealthV2 | null | undefined,
+	catalogRevision: string | undefined,
+	services: readonly { entityRef?: string }[],
+): SiteHealthCoverage {
+	const refs = new Set(services.flatMap((service) =>
+		typeof service.entityRef === "string" && service.entityRef
+			? [service.entityRef]
+			: [],
+	));
+	const declared = refs.size;
+	const result: SiteHealthCoverage = {
+		status: !health
+			? "unavailable"
+			: health.catalogRevision !== catalogRevision
+				? "revision-mismatch"
+				: health.observations === undefined
+					? "legacy"
+					: "matching",
+		declared,
+		confirmed: 0,
+		unknown: declared,
+		fastapi: 0,
+		truenas: 0,
+		httpReachable: 0,
+		httpUnreachable: 0,
+		historical: 0,
+	};
+	const states = siteHealthIndex(health, catalogRevision);
+	const observations = siteHealthObservationIndex(health, catalogRevision);
+	for (const ref of refs) {
+		const state = states.get(ref);
+		if (state !== undefined && state !== "unknown") result.confirmed += 1;
+		const rows = observations.get(ref) ?? [];
+		if (rows.some((row) => row.freshness === "stale")) result.historical += 1;
+		if (rows.some((row) => row.source === "fastapi-board" && row.freshness === "fresh"))
+			result.fastapi += 1;
+		if (rows.some((row) =>
+			row.source === "truenas-relay" && row.freshness === "fresh" &&
+			row.ageSeconds !== undefined && row.ageSeconds >= 0 && row.ageSeconds < 900,
+		)) result.truenas += 1;
+		if (rows.some((row) => row.source === "public-http" && row.freshness === "fresh" && row.state === "ok"))
+			result.httpReachable += 1;
+		if (rows.some((row) => row.source === "public-http" && row.freshness === "fresh" && row.state === "fail"))
+			result.httpUnreachable += 1;
+	}
+	result.unknown = declared - result.confirmed;
+	return result;
+}

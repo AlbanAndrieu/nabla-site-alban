@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import CriticalDependencyHierarchy from "@/app/components/homelab/CriticalDependencyHierarchy";
+import SiteHealthCoverage from "@/app/components/homelab/SiteHealthCoverage";
 import homelabStyles from "@/app/components/homelab/HomelabServicesBlock.module.css";
 import type { HomelabServicesCatalog } from "@/lib/homelabServices";
 import { analyzeServicePresentation } from "@/lib/servicePresentation";
@@ -145,6 +146,8 @@ export default function ArchitectureTopologyView({
 						totalCount={catalog.services.length}
 					/>
 				</section>
+
+				<SiteHealthCoverage catalog={catalog} health={siteHealth} french={french} />
 
 				<ArchitectureServiceHierarchy
 					readOnly={readOnly}

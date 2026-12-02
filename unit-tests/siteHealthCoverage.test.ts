@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { siteHealthCoverage } from "../lib/siteHealthCoverage";
+import { markSiteHealthStale, parseSiteHealthV2 } from "../lib/siteHealthV2";
+
+const REVISION = "sha256:" + "a".repeat(64);
+const REF_A = "component:default/a";
+const REF_B = "component:default/b";
+const REF_C = "component:default/c";
+const REF_D = "component:default/d";
+const services = [REF_A, REF_B, REF_C, REF_D].map((entityRef) => ({ entityRef }));
+
+test("V2 coverage counts services and sources independently, not HTTP as health", () => {
+	const health = parseSiteHealthV2({
+		schemaVersion: 2,
+		model: "backstage-health",
+		catalogRevision: REVISION,
+		boardState: "stale",
+		services: [
+			{ entityRef: REF_A, state: "ok" },
+			{ entityRef: REF_B, state: "fail" },
+			{ entityRef: REF_C, state: "ok" },
+			{ entityRef: "resource:default/not-in-catalog", state: "ok" },
+		],
+		observations: [
+			{ entityRef: REF_A, state: "ok", source: "fastapi-board", freshness: "fresh" },
+			{ entityRef: REF_A, state: "ok", source: "truenas-relay", freshness: "fresh", ageSeconds: 100 },
+			{ entityRef: REF_B, state: "fail", source: "truenas-relay", freshness: "stale", ageSeconds: 1000 },
+			{ entityRef: REF_B, state: "ok", source: "public-http", freshness: "fresh" },
+			{ entityRef: REF_C, state: "fail", source: "public-http", freshness: "fresh" },
+			{ entityRef: "resource:default/not-in-catalog", state: "ok", source: "fastapi-board", freshness: "fresh" },
+		],
+	});
+	assert.ok(health);
+	assert.deepEqual(siteHealthCoverage(health, REVISION, [...services, services[0]]), {
+		status: "matching",
+		declared: 4,
+		confirmed: 1,
+		unknown: 3,
+		fastapi: 1,
+		truenas: 1,
+		httpReachable: 1,
+		httpUnreachable: 1,
+		historical: 1,
+	});
+	const mismatch = siteHealthCoverage(health, "sha256:" + "b".repeat(64), services);
+	assert.equal(mismatch.status, "revision-mismatch");
+	assert.equal(mismatch.confirmed, 0);
+	assert.equal(mismatch.fastapi, 0);
+	assert.equal(mismatch.httpReachable, 0);
+	assert.equal(siteHealthCoverage(markSiteHealthStale(health), REVISION, services).confirmed, 0);
+});
+
+test("legacy and unavailable sources remain distinct", () => {
+	const health = parseSiteHealthV2({
+		schemaVersion: 2,
+		model: "backstage-health",
+		catalogRevision: REVISION,
+		boardState: "fresh",
+		services: [{ entityRef: REF_A, state: "scheduled" }],
+	});
+	assert.ok(health);
+	const legacy = siteHealthCoverage(health, REVISION, services);
+	assert.equal(legacy.status, "legacy");
+	assert.equal(legacy.confirmed, 1);
+	assert.equal(legacy.unknown, 3);
+	assert.equal(siteHealthCoverage(null, REVISION, services).status, "unavailable");
+});
+
+test("both health surfaces share the same coverage component without polling", async () => {
+	const { readFile } = await import("node:fs/promises");
+	const source = (path: string) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+	const [block, architecture, summary] = await Promise.all([
+		source("app/components/homelab/HomelabServicesBlock.tsx"),
+		source("app/[locale]/architecture/ArchitectureTopologyView.tsx"),
+		source("app/components/homelab/SiteHealthCoverage.tsx"),
+	]);
+	assert.match(block, /<SiteHealthCoverage\s+catalog=\{state.catalog\}\s+health=\{state.siteHealth\}/);
+	assert.match(architecture, /<SiteHealthCoverage\s+catalog=\{catalog\}\s+health=\{siteHealth\}/);
+	assert.doesNotMatch(summary, /fetch\(|setInterval|setTimeout|localStorage|sessionStorage/);
+});
