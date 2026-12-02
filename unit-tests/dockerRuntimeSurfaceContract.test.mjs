@@ -40,6 +40,9 @@ test("runtime independently requires patched Alpine packages before switching UI
 		"libcrypto3>=3.5.10-r0",
 		"libssl3>=3.5.10-r0",
 	]) {
-		assert.ok(runtime.slice(patch, user).includes(`'${requirement}'`), requirement);
+		assert.ok(
+			runtime.slice(patch, user).includes(`'${requirement}'`),
+			requirement,
+		);
 	}
 });
