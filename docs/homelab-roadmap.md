@@ -1,113 +1,85 @@
 # Roadmap d'ingénierie — interfaces homelab Site Alban
 
-**Réconciliée le 2 décembre 2026** au HEAD GitHub. Ce backlog ne porte que sur le consommateur **Next.js/React** de Backstage V2 : pages `/fr/truenas` et `/fr/architecture`, affichage des services, cache et confidentialité OWNER/SERVICE. Les priorités transverses et la gate L3 appartiennent à la [roadmap générale](quality-roadmap.md).
+> Réconciliation mise à jour le 2026-12-02 (master cd1cc59)
 
-[Archive avant réconciliation](archive/homelab-roadmap-before-v2-reconciliation-2026-11-14.txt) · [Contrat V2 vivant](homelab-services-catalog.md) · [Runbook frontend](frontend-runtime-scripts-runbook.md) · [Contrat de santé](homelab-dependency-health-ui.md).
+Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architecture, FR/EN, cartes, états, graphes, accès et cache. Gates transverses, FinOps et sécurité applicative : [roadmap générale](quality-roadmap.md).
 
-## État réel au 14 novembre
+[Historique au 02/12 avant consolidation](https://github.com/AlbanAndrieu/nabla-site-alban/blob/87657ab95712aba8e7a39d795060084fb374e5cc/docs/homelab-roadmap.md) · [Archive au 14/11](archive/homelab-roadmap-before-v2-reconciliation-2026-11-14.txt) · [Contrat V2 vivant](homelab-services-catalog.md) · [Runbook frontend](frontend-runtime-scripts-runbook.md) · [Contrat de santé](homelab-dependency-health-ui.md).
 
-| Objet | Réalisé dans le code | Preuve à conserver |
+## État réel au 2 décembre
+
+| Chantier | Réalisé dans Git | Limite de preuve |
 | --- | --- | --- |
-| **S0 — Coupure V1 → V2** | **MERGED** [#301](https://github.com/AlbanAndrieu/nabla-site-alban/pull/301) le 13/11 : `/api/homelab-catalog-v2`, source FastAPI, aucune route/fallback V1 ; `entityRef`, `catalogRevision`, cache public dédié | Réception navigateur et runtime **NOT_VERIFIED** ; ne pas refaire le cutover |
-| **S1 — Affichage Backstage V2** | **CODED sur la PR courante** : types, cycle de vie, criticité opérationnelle/métier, recherche enrichie et cache SERVICE expurgé ; icônes locales conservées | Tests ciblés et L3 exact-SHA à exécuter, puis FR/EN en conditions réelles |
-| **S2 — Santé et diagnostic** | **CODED antérieurement** : distinction santé effective / runtime / sonde LAN, traces, signaux `unknown` / `stale` | Corrélation et fraîcheur observées sur le même `catalogRevision` à confirmer |
-| **S3 — Visibilité OWNER/SERVICE** | Routes et composants d'accès séparés, cache public allowlisté, refus d'URL de service dans le DTO SERVICE | Tests LAN et WAN véritables, purge OWNER lors de la révocation |
-| **S4 — Architecture et icônes** | ReactFlow, références d'entité, associations d'icônes locales | Vérifier cohérence du graphe, absence d'arêtes inventées et icônes de toutes les cartes |
+| S0/H17 — Coupure V1 → V2 (clos côté Site) | [#301](https://github.com/AlbanAndrieu/nabla-site-alban/pull/301), [#329](https://github.com/AlbanAndrieu/nabla-site-alban/pull/329) fusionnées ; seuls `/api/site/catalog/v2` et `/api/site/health/v2` sont consommés ; garde `homelabNoLegacyCatalogReaders.test.mjs` | Pas de nouvelle migration V1 à faire ; parité du producteur et du déploiement à réceptionner |
+| S1/S2 — Catalogue, données, permissions | [#303](https://github.com/AlbanAndrieu/nabla-site-alban/pull/303), [#305](https://github.com/AlbanAndrieu/nabla-site-alban/pull/305), [#306](https://github.com/AlbanAndrieu/nabla-site-alban/pull/306) fusionnées ; types, cycle de vie, criticités, FR/EN, cache SERVICE allowlisté, liens et détails OWNER isolés | Recette LAN/WAN sur vrais accès et révocation non attestée |
+| S3/S4 — Observations plutôt que déclarations | [Site #348](https://github.com/AlbanAndrieu/nabla-site-alban/pull/348), [#352](https://github.com/AlbanAndrieu/nabla-site-alban/pull/352), [FastAPI #472](https://github.com/AlbanAndrieu/fastapi-sample/pull/472) fusionnées ; état, provenance et fraîcheur, HTTP distinct de santé, protection des boards legacy périmés | Corrélation par référence/révision sur le DTO réel des deux producteurs |
+| S5/S6 — UX, icônes, topo | [#321](https://github.com/AlbanAndrieu/nabla-site-alban/pull/321), [#336](https://github.com/AlbanAndrieu/nabla-site-alban/pull/336), [#340](https://github.com/AlbanAndrieu/nabla-site-alban/pull/340), [#359](https://github.com/AlbanAndrieu/nabla-site-alban/pull/359) fusionnées ; focus, CSS, retrait pfSense, icônes, extraction hooks et cibles SSD accessibles | Preview #359 verte, aucun test LAN/OWNER déduit ; contrôler rendu de toutes les cartes |
+| S9 — Fenêtre nocturne | [#320](https://github.com/AlbanAndrieu/nabla-site-alban/pull/320) fusionnée ; état `scheduled` violet avec lune, pas un UP/DOWN | Recette jour/nuit après déploiement producteur |
+| Lot #360 — Couverture des preuves et filtre | **CODED / Draft** : résumé commun TrueNAS/Architecture ; déclarés, confirmés, inconnus, sources et observations historiques, statut du catalogue et filtre scheduled dans Architecture | 29/29 tests Node 24 ciblés sur snapshot exact `87657ab` ; recette et L3 du HEAD final non attestées |
 
-Une entité du catalogue **déclare** un service, une relation et un cycle de vie ; elle ne démontre ni disponibilité, ni déploiement, ni succès du dernier contrôle. Les états `NOT_RUN`, `DENIED` et `STALE` ne deviennent jamais automatiquement `UP` ou `DOWN`.
+### Invariants de réception
 
-
-**S3/H17 (29/11) — CODED, TESTED ciblé :** le flux FastAPI V2 alimente cartes,
-décompte, filtres et graphe par référence/révision ; les sources et la fraîcheur
-sont présentées en FR/EN sans assimiler HTTP public ou historique à l'état courant.
-La recette reste NOT_RUN : après déploiement de FastAPI sur Cloud/TrueNAS,
-comparer les deux pages `/fr/truenas` et `/fr/architecture` (et EN) au DTO
-SERVICE V2 avant et après expiration du relais ; vérifier les états
-scheduled/unknown, les filtres et les frontières OWNER/SERVICE LAN/WAN.
-L2/L3 et le navigateur restent à exécuter au SHA déployé.
-
-**S1/S3/S4 (02/12) — CODED, TESTED ciblé (29 tests Node 24 sur snapshot) :** [Site #348](https://github.com/AlbanAndrieu/nabla-site-alban/pull/348) et [FastAPI #472](https://github.com/AlbanAndrieu/fastapi-sample/pull/472) sont fusionnées. TrueNAS et Architecture partagent un résumé V2 par référence : statuts confirmés/inconnus, tableau FastAPI, relais TrueNAS, HTTP joignable/injoignable et historique (sources non exclusives). Un DTO sans preuve individuelle ne peut promouvoir un verdict périmé, même s'il est passé directement à l'index. Le filtre Architecture propose aussi `scheduled` dans le sélecteur. Aucun polling supplémentaire. La recette LAN/WAN et L3 au SHA déployé restent NOT_RUN.
-
-## Priorités de modularisation — G7 / G6 / G8
-
-- **G7 / S3–S4 :** `HomelabServicesBlock.tsx` (566 lignes au 14/11, **447** au 27/11) et `useHomelabHealth.ts` (562, **469** au 27/11), fortes concentrations de rendu et d'orchestration des preuves. Découper en fonctions pures/composants spécialisés seulement avec tests : détection de révision, état `unknown` et frontières OWNER/SERVICE inchangés. Pas de changement de fréquence de sondes sans mesure.
-  - **27/11 — CODED, TESTED (L1)** : lecteurs HTTP bornés (`fetchCatalog`, `fetchHealth`, `fetchProbeHealth`, `CatalogV2Unavailable`) extraits sans modification vers `app/components/homelab/homelabHealthFetchers.ts` ; `useHomelabHealth.ts` passe de 579 à 469 lignes, API `HealthFetchResult` réexportée. Les contrats source (routes, `no-store`, `boundedHomelabSignal`, `owner-boundary`) lisent désormais le nouveau module ; `npm run test:unit` PASS. Aucun changement de cadence, de cache ni de frontière OWNER/SERVICE ; navigateur et L3 `NOT_RUN`. Même jour : l'horloge de fraîcheur des ressources (une seule, suspendue onglet caché) et le montage ReactFlow près du viewport passent dans `homelabServicesBlockEffects.ts` (`useResourceStale`, `useGraphNearViewport`), code inchangé ; `HomelabServicesBlock.tsx` passe de 552 à 503 lignes, contrats source étendus au nouveau module. Passe 2 : restauration des liens profonds `#service-*` (`useServiceDeepLink`) et état « catalogue indisponible » (`HomelabCatalogUnavailable.tsx`) extraits ; le bloc tombe à **447 lignes**. Le détail d'incident reste OWNER-only : le bloc passe `incident={readOnly ? null : …}`, contrat `homelabCatalogFailureStage` adapté. Navigateur et L3 `NOT_RUN` au moment de l'écriture.
-- **G6 / S5–S6 :** CSS Architecture `HierarchicalArchitectureExplorer.module.css` (774 lignes) ; modulariser les styles sans perte de clavier, de lisibilité à 320/390 px ou d'accessibilité FR/EN. Captures et Playwright/Axe exigés avant conclusion.
-- **G8 / S7 :** inventaire du script `post-deploy-smoke.mjs` (508 lignes), suppression des seuls doublons prouvés ; les scripts de `nabla-compose` et `fastapi-sample` ne doivent pas être recopiés ici. Relever le volume avec `just code-footprint` sur workstation ; la comparabilité entre deux dépôts est documentée dans [la roadmap générale](quality-roadmap.md#taille-du-code-et-recommandations--référence-du-14-novembre-2026).
-
-### G7/S3 — Santé publique après suspension de l'onglet (CODED, NOT_RUN)
-
-Lors d'un retour après une suspension d'au moins `PUBLIC_HEALTH_REFRESH_MS` (120 s), la vue **SERVICE** conserve les identités publiques et le catalogue déjà autorisé, mais invalide en mémoire les précédents statuts « ok/warn/fail » en `UNKNOWN` / `boardState=stale` avant la nouvelle réponse. Une sonde qui ne répond pas ne devient pas une panne confirmée. La logique OWNER, les URL internes et le cache persistant restent inchangés ; **aucun nouveau polling ni appel Vercel**. Tests de transformation pure et contrats source ajoutés, recette navigateur et preuve L3 `NOT_RUN`.
-
-**Complément G7/S3 Architecture (16/11, CODED / NOT_RUN).** Le hook de santé de la vue Architecture invalide désormais les preuves SERVICE conservées en mémoire après au moins 120 s en arrière-plan, à l'aide du même sélecteur pur `markSiteHealthStale` que TrueNAS. Les cartes peuvent rester affichées mais les anciennes observations deviennent `stale/unknown` avant le chargement suivant ; **une erreur réseau conserve aussi les seules identités publiques, sans recycler des statuts observés**. OWNER et `/api/homelab-health` restent isolés ; aucun nouveau timer, intervalle, stockage ou appel réseau. Le contrat source est étendu ; recette navigateur et L3 encore `NOT_RUN`. **Coordination :** [PR #320](https://github.com/AlbanAndrieu/nabla-site-alban/pull/320) traite l'état `scheduled` et touche la roadmap ; réconcilier ce document et `lib/siteHealthV2.ts` avant fusion, sans écraser les évolutions `scheduled`.
-
-## Passe roadmap du 21 novembre 2026
-
-Branche `feat/roadmap-20261121`, base `master@6d76870`. État de la boucle et questions : [runbook de la passe](runbooks/2026-11-21-roadmap-loop-state.md).
-
-- **pfSense retiré le 18/11 — CODED, TESTED (L1).** La page `/pfsense` affiche l'avis de retrait FR/EN (la Freebox assure l'accès Internet, le Netgear R7000 sert de routeur LAN, aucun remplaçant en service). Le contrat d'exposition de l'Architecture marque le chemin direct `pfSense:7000 → HAProxy` comme retiré et ne présente plus l'administration pfSense. Le graphe réseau OWNER est recâblé en passe 2 (voir ci-dessous).
-- **H17, part Site — CODED, TESTED (L1).** Le site ne lit que `/api/site/catalog/v2` et `/api/site/health/v2` (bascule #301, contrat #329). Le garde `unit-tests/homelabNoLegacyCatalogReaders.test.mjs` vérifie qu'aucun code de `app/`, `lib/`, `components/` ou `scripts/` ne lit une route V1 ou un export legacy de nabla-compose (`catalog/generated/`, `operator-inventory`, JSON de secours). Côté Site, rien n'empêche donc Compose de supprimer ses exports legacy ; la parité `entityRef`/`catalogRevision` sur le SHA déployé reste `NOT_VERIFIED`.
-- **S1 (L1).** `npm run test:catalog:v2` : 88 tests PASS le 21/11. Recette navigateur FR/EN `NOT_RUN`.
-- **S6 icônes — CODED, TESTED (L1), passe 2.** Accord du propriétaire le 21/11. Les 9 fichiers manquants sont ajoutés dans `public/assets/selfh-icons/` et `lib/homelabCatalogIcons.generated.ts` est régénéré depuis `nabla-compose@origin/master` (22 correspondances ajoutées, 4 retirées : aistor, elasticsearch, kibana, wordpress). Sept icônes viennent de selfh.st (bazarr, bitcoin, gluetun, jellyfin, qbittorrent, recyclarr, seerr), `apisix.svg` du logo officiel Apache APISIX, `honeypot.svg` est le repli générique ; provenance et licences dans [les attributions](homelab-icon-attributions.md). `sync-homelab-icons.mjs --check` PASS, tests d'icônes PASS. Contrôle visuel des cartes `NOT_RUN`.
-- **Graphe réseau OWNER recâblé — CODED, TESTED (L1), passe 2.** Accord du propriétaire le 21/11. Topologie : Internet → Freebox (routeur WAN, sans DMZ ni redirection) → Netgear R7000 (routeur LAN `172.17.0.1`, double NAT, DHCP, Wi-Fi, relais DNS) → Pi-hole `172.17.0.24:53` comme DNS du LAN, upstreams AdGuard `:553` puis Quad9. Les nœuds pfSense, Unbound, HAProxy et le commutateur WAN sortent du graphe ; le filtre de chemin « direct » est supprimé (`PathMode` = tout, tunnel, DNS, LAN). Aucun chemin public direct : le trafic public n'entre que par le Cloudflare Tunnel, jusqu'à un nouveau pare-feu. Tests `homelabNetworkFlow*` mis à jour (19 nœuds). Observation OWNER dans le navigateur `NOT_RUN`.
+- Joindre uniquement par `entityRef` et `catalogRevision` identiques. Une entité déclarée n'est ni une observation ni une attestation de disponibilité.
+- Sources non exclusives : tableau FastAPI, relais TrueNAS, HTTP public joignable/injoignable, historique. Ne pas additionner ces compteurs comme s'il s'agissait de services distincts.
+- Un verdict du DTO avec observations exige une preuve individuelle non-HTTP correspondante et fraîche ; un DTO legacy, une révision divergente, une absence de preuve ou un relais périmé restent explicitement distingués. Le relais TrueNAS frais a un âge strictement inférieur à 900 s.
+- HTTP seul n'est pas la santé ; une sonde refusée, absente, périmée ou non exécutée n'est pas un DOWN. `scheduled` n'est pas Healthy ; un badge coloré ne vaut pas preuve.
+- OWNER seulement après autorisation serveur, révocation = retrait immédiat des données privées ; SERVICE expurgé, aucun lien privé, secret ou état OWNER dans le cache. Aucun polling supplémentaire, aucune arête inventée.
 
 ## Backlog restant — options de priorité
 
-| ID | P | Objectif / critère d'acceptation |
+| ID | P | Action vérifiable / critère de clôture |
 | --- | --- | --- |
-| **S1** | **P0** | **Figer et valider le rendu V2** (PR courante) : types/criticités/lifecycle sans URL ni secret en SERVICE, FR/EN, tests de parité cartes ↔ architecture, filtre et cache |
-| **S2** | **P0** | **Recette OWNER/LAN et SERVICE/WAN** : vérification SHA, accès `/api/homelab-access?diagnose=1`, refus attendus, observation de l'UI, purge de l'état privé |
-| **S3** | **P1** | **Santé des services** : joindre santé V2, Gatus/Prometheus et sondes OWNER par `entityRef` + révision ; absence de métrique = inconnu, pas panne |
-| **S4** | **P1** | **Lisibilité UX** : distinguer « déclaré », « sans sonde », « preuve ancienne », « indisponible » ; mettre en évidence les dérives runtime et dépendances sans inventer de source |
-| **S5** | **P1** | **Accessibilité et performance** : badges et icônes accessibles, clavier/lecteur d'écran, mobile 320/390 px ; mesurer ReactFlow et taille du catalogue |
-| **S6** | **P1** | **C4 et navigation** : arêtes canoniques uniquement, liens OWNER basés sur les observations autorisées, revisiter les icônes après synchronisation Compose |
-| **S7** | **P2** | **Dette technique** : dédoublonner les adaptateurs et scripts réellement redondants, inventorier les références V1 historiques avant tout retrait, garder les tests négatifs |
-| **S8** | **P2** | **Ressources CPU/RAM/GPU/ZFS** : afficher uniquement des mesures producteur horodatées et autorisées ; jamais de CPU inventé depuis le catalogue |
-| **S9** | **P1** | **Fenêtre nocturne** : état `scheduled` (violet, icône lune) pour une App étiquetée `albandrieu.com/operational-schedule: night` et arrêtée hors de 01:00-07:00 ; **CODED**, tests unitaires. Recette après déploiement de FastAPI Sample : bitcoind et paperless violets de jour, état normal la nuit |
+| **S1** | P0 | Valider #360 puis parité cartes/graphe, identités, types, criticités et lifecycle, cache SERVICE expurgé, filtres et libellés FR/EN. Exécuter `npm run test:catalog:v2` et L3 au HEAD exact |
+| **S2** | P0 | Recette OWNER/LAN et SERVICE/WAN sur SHA réellement déployé. Vérifier `/api/homelab-access?diagnose=1`, refus attendus, retrait des vues privées à révocation et inspection du stockage navigateur |
+| **S3** | P1 | Comparer les observations Cloud/TrueNAS, Gatus/Prometheus et sondes OWNER effectivement disponibles, par ref/révision/fraîcheur. Réconcilier totaux avec DTO avant/après expiration du relais ; toute métrique absente = inconnu |
+| **S4** | P1 | Recette UX du résumé #360 : révision incompatible, format ancien, déclaré sans sonde, historique, indisponibilité, états confirmés/inconnus ; aucun statut vert/rouge fabriqué, sources et historique non exclusifs |
+| **S5** | P1 | Mesurer ReactFlow/taille catalogue et tester navigation clavier, lecteur d'écran, thèmes, badges, axe WCAG et 320/390 px sur vrais parcours FR/EN |
+| **S6** | P1 | Vérifier icônes pour chaque service déclaré par Compose ; C4/topologie avec arêtes canoniques uniquement, liens OWNER sur preuve autorisée. Contrôler retrait pfSense et navigation profonde |
+| **S7** | P2 | Refactoriser les modules et scripts du consommateur uniquement après inventaire, tests et mesure. Ne pas réintroduire de lecteurs V1 ; ne pas recopier des scripts producteurs |
+| **S8** | P2 | Afficher CPU/RAM/GPU/ZFS uniquement si les producteurs fournissent des mesures horodatées autorisées ; valider couverture et unités, sinon inconnu. Dimensionnement infrastructure dans Compose |
+| **S9** | P1 | Vérifier `scheduled` de jour et état observé dans la fenêtre 01:00–07:00 pour les apps réellement étiquetées ; filtre commun cartes/Architecture, pas d'inférence de disponibilité |
 
-**Ordre confirmé par le propriétaire (14/11) : G7 puis G6 puis G8**. Sur l'interface homelab, traiter S3/S4 (preuves et libellés) puis S5 (FR/EN, WCAG, mobile), avant S7 (suppression des doublons). Les filtres traduits et la région de résultats accessible ont été fusionnés via #306 ; L3, Playwright OWNER/SERVICE et mesures restent NOT_RUN. La qualité L3 et Vercel restent dans la roadmap générale. L'intégration V2 **S0** est clôturée côté code et ne figure plus parmi les migrations à réaliser.
+**Ordre retenu : G7 (S1–S4/S9) → G6 (S5–S6) → G8 (S7).** S2 et la qualité A1 sont des gates, non des tâches implicitement validées. Le chantier S8 conserve exclusivement les ressources homelab. La sélection FreshRSS IA (ancien doublon S8) relève de [SEC-06](quality-roadmap.md#portail-cyber--lot-validé-le-28-novembre-2026) et de FastAPI.
 
 ## Critères de clôture
 
-- [ ] **S1 :** exécuter `npm run test:catalog:v2` et L3 au SHA de la PR, puis contrôler les badges V2 sur TrueNAS et Architecture FR/EN.
-- [ ] **S2 :** consigner une recette LAN OWNER et WAN SERVICE réels, y compris révocation et absence de fuite dans le cache ou les liens.
-- [ ] **S3 :** comparer une preuve FastAPI horodatée, sa révision de catalogue et l'état rendu, sans faux vert ni faux rouge.
+1. **L0/L1 :** SHA de la branche et de la base, contrat V2 et tests ciblés ; L2/L3 selon [AGENTS.md](../AGENTS.md). Une preuve sur snapshot n'est pas L3.
+2. **Recette réelle :** sur `/truenas` et `/architecture` (et préfixe FR), comparer déclarés/confirmés/inconnus, `entityRef`, révision et preuves horodatées aux réponses SERVICE ; répéter depuis LAN/OWNER et WAN/SERVICE, avant/après révocation et expiration.
+3. **Cas négatifs :** board pending/stale, refus d'accès, format legacy et catalogue incompatible ; secrets et données privées ne doivent pas apparaître dans les sorties publiques. Les statuts 401/403/429 ne prouvent pas une panne du service amont.
+4. **UI et coût :** clavier, responsive 320/390, axe, parité FR/EN et icônes ; capturer une baseline de latence, rendu et requêtes avant toute modification de cadence. Ne pas simuler un LAN autorisé par en-têtes.
+
+## Priorités de modularisation — G7 / G6 / G8
+
+- **G7 :** historiques au 27/11, `HomelabServicesBlock.tsx` 447 lignes et `useHomelabHealth.ts` 469 lignes après extractions de lecteurs, horloge et liens profonds. Prochain lot : mesurer au HEAD final, extraire sélecteurs/composants sur la base de tests, préserver identité, état, cache et cadence.
+- **G6 :** découpage CSS Architecture déjà fusionné (#321). Refaire inventaire/captures, ne pas refaire le découpage historique ni retirer des styles sans comparaison visuelle.
+- **G8 :** inventorier les consommateurs avant toute suppression de wrapper ; smoke production et scripts opérateur suivent A8. `just code-footprint` ; [ancien relevé comparatif](quality-roadmap.md#taille-du-code-et-recommandations--référence-du-14-novembre-2026).
 
 ## Optimisations de rendu codées (non mesurées)
 
-- **G7/S4 — Topologie de secours :** la construction `declared-only` est extraite dans `app/components/homelab/declaredServiceTopology.ts` (branche Draft du 15/11). Quand le graphe est absent, seules les entités du catalogue sont projetées, avec `entityRef`, `catalogRevision` et **zéro relation inventée** ; les URLs internes restent exclues. Deux tests ajoutés à la suite V2, exécution locale/L3 et réception navigateur `NOT_RUN`. Cette extraction n'invente pas de service disponible ni de gain CPU.
+Index OWNER O(N), index de santé communs, horloge unique suspendue en arrière-plan, alerte runtime unique, fallback topologie declared-only (zéro relation inventée), recherche et libellés communs, extraction des lecteurs HTTP bornés, effets et liens profonds. Les vues SERVICE invalident les anciennes observations après suspension d'au moins 120 s et ne réutilisent pas un ancien UP/DOWN après erreur réseau. Ces changements sont intégrés dans les PR antérieures ; #360 poursuit la couverture des preuves sans ajouter de polling. Aucune économie CPU/INP/CLS n'est mesurée ici.
 
-- **O(N) plutôt que des scans O(N²) pour les cartes OWNER :** index `indexOwnerNavigation` construit une fois par snapshot et partagé dans les deux pages. Les identifiants dupliqués sont rejetés. Un index est une optimisation de recherche, jamais une nouvelle source de vérité.
-- **Calculs communs :** la carte reçoit les index de santé du parent et conserve la vérification stricte de `catalogRevision` et `boardState=fresh` avant un état SERVICE.
-- **Une horloge par page :** la mesure de fraîcheur des ressources n'est plus répétée par groupe ; elle s'arrête lorsque l'onglet est caché et reprend à la visibilité. OWNER est masqué si accès révoqué.
-- **Une alerte runtime par page :** les groupes ne répètent plus les mêmes avertissements ; les déclarations, preuves et incidents restent séparés.
-- **Durcissement S2 / PR #305 :** `readOnly` traverse `ArchitectureTopologyView` → `ArchitectureServiceHierarchy` → `HomelabServiceGrid` et `HomelabRuntimeWarnings`. Les liens, snapshots et index OWNER sont masqués en SERVICE ; validation navigateur **NOT_RUN**.
-- **Horloge Architecture :** aucun timer sans horodatage OWNER ; `Date.now()` hors rendu initial et suspension si l'onglet est caché. Gain CPU **NOT_MEASURED**.
-- **Recherche et libellés uniques :** `lib/homelabCatalogSearch.ts` et `lib/servicePresentationLabels.ts` alimentent TrueNAS et Architecture ; le regroupement ne recopie plus les tableaux croissants.
-- **Preuve manquante :** aucune mesure comparative réelle CPU/INP/CLS, aucun test L3 exact-SHA ; ne pas appeler ces changements un gain mesuré.
+## Passe roadmap du 21 novembre 2026
+
+Historique intégré par #336 : retrait de pfSense, H17, synchronisation des icônes Compose et mise à jour du graphe OWNER. [Runbook de la passe](runbooks/2026-11-21-roadmap-loop-state.md) · [Attribution des icônes](homelab-icon-attributions.md). Seuls S1/S2/S6 restent ouverts côté réception ; ne pas recopier la topologie opérationnelle dans la roadmap.
 
 ## Vérifications disponibles
 
 ```bash
 npm ci
+npm run test:catalog:v2
 npm run test:unit
 npm run lint
 npm run lint:css
 npm run typecheck
 npm run build
 npm run quality:agent:publish
-# Rapports métier : just icons-local-check (si just installé).
+# Sur réseau autorisé uniquement : just audit-owner / just audit-service.
 ```
 
-Aucun test sur la workstation ou sur TrueNAS n'est présumé exécuté par cette PR. Les codes `401`/`403`/`429` ne sont pas automatiquement des échecs du service amont. Aucune donnée OWNER ou inventaire secret n'est persisté dans le cache SERVICE.
+Construction, gate L2/L3 et parcours LAN/WAN du HEAD final ne sont pas déclarés exécutés par cette consolidation.
 
 ## Propriété
 
-**Site :** cartes, filtres, métadonnées, accessibilité, C4 et sélecteurs. **FastAPI :** états et diagnostics (producteur). **Compose :** catalogue source, policy d'exposition, déploiements, probes et métriques. L'ancienne roadmap au 30/10 est archivée, sans rouvrir les points déjà livrés.
+**Site :** cartes, filtres, accessibilité, C4, sélecteurs, cache et recette. **FastAPI :** read-models V2, observations, provenance/fraîcheur, agrégation et alertes. **Compose :** catalogue source, services, exposition, probes, métriques, scripts système. Les tâches producteur/infrastructure ne restent pas comme implémentation dans le backlog Site.
 
-
-### S8 — Publication FreshRSS filtrée IA (28/11/2026)
-
-**CODED — PR dédiée** : le serveur Next.js rapproche les identifiants GReader publics approuvés des décisions LiteLLM publiées par `fastapi-sample`, sans passer titre/résumé au Cloud. Le mode `ai-filtered` est exposé dans la page CISO, le RSS public et `/api/ciso/threat-feed`; fallback lexical conservé si décision indisponible. `FRESHRSS_AI_SELECTION_ENABLED` est un coupe-circuit opt-in. Tests hermétiques d'identité/hash, de schéma et de jointure ajoutés.
-
-**VALIDATION NON EFFECTUÉE SUR TRUE NAS / VERCEL** : provisionner le compte public FreshRSS et les secrets, publier le prompt Langfuse, faire ingérer au moins un lot signé par FastAPI Cloud avec Redis, activer le flag sur Vercel, comparer preview/prod et vérifier la confidentialité des articles et l'absence de refresh/CPU excessif. CI L2/L3 et navigateur FR/EN sur SHA final requis.
+Les historiques détaillés, décisions et résultats datés restent dans [Git au 02/12](https://github.com/AlbanAndrieu/nabla-site-alban/blob/87657ab95712aba8e7a39d795060084fb374e5cc/docs/homelab-roadmap.md) et les archives de l'index. Le backlog actif ne les répète pas.
