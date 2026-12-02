@@ -2,6 +2,14 @@ import { getTranslations } from "next-intl/server";
 import { HARDWARE_UPGRADE_SOURCES } from "./hardwarePlan";
 
 const failureTone = { color: "var(--ui-danger-text)" } as const;
+const ssdOptionTouchTargetStyle = {
+	display: "inline-flex",
+	alignItems: "center",
+	minHeight: 44,
+	minWidth: 44,
+	maxWidth: "100%",
+	overflowWrap: "anywhere",
+} as const;
 
 export default async function FastPoolPlan() {
 	const t = await getTranslations("truenas.upgrades.fastPool");
@@ -17,10 +25,20 @@ export default async function FastPoolPlan() {
 				<p className="fw-semibold mb-2">{t("capacity")}</p>
 				<ul className="small mb-2" aria-label={t("optionsLabel")}>
 					<li>
-						<a href={HARDWARE_UPGRADE_SOURCES.kioxia}>{t("kioxia")}</a>
+						<a
+							href={HARDWARE_UPGRADE_SOURCES.kioxia}
+							style={ssdOptionTouchTargetStyle}
+						>
+							{t("kioxia")}
+						</a>
 					</li>
 					<li>
-						<a href={HARDWARE_UPGRADE_SOURCES.lexar}>{t("lexar")}</a>
+						<a
+							href={HARDWARE_UPGRADE_SOURCES.lexar}
+							style={ssdOptionTouchTargetStyle}
+						>
+							{t("lexar")}
+						</a>
 					</li>
 				</ul>
 				<p className="small text-muted mb-3">{t("priceNote")}</p>
