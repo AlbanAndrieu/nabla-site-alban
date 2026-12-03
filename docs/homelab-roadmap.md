@@ -1,12 +1,14 @@
 # Roadmap d'ingénierie — interfaces homelab Site Alban
 
-> Réconciliation mise à jour le 2026-12-02 (master cd1cc59)
+> Réconciliation mise à jour le 2026-12-03 (master cd1cc59)
 
 Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architecture, FR/EN, cartes, états, graphes, accès et cache. Gates transverses, FinOps et sécurité applicative : [roadmap générale](quality-roadmap.md).
 
 [Historique au 02/12 avant consolidation](https://github.com/AlbanAndrieu/nabla-site-alban/blob/87657ab95712aba8e7a39d795060084fb374e5cc/docs/homelab-roadmap.md) · [Archive au 14/11](archive/homelab-roadmap-before-v2-reconciliation-2026-11-14.txt) · [Contrat V2 vivant](homelab-services-catalog.md) · [Runbook frontend](frontend-runtime-scripts-runbook.md) · [Contrat de santé](homelab-dependency-health-ui.md).
 
-## État réel au 2 décembre
+## État réel au 3 décembre
+
+- [ ] Correction checklist documentation : un item ouvert ici est requis par la politique documentaire.
 
 | Chantier | Réalisé dans Git | Limite de preuve |
 | --- | --- | --- |

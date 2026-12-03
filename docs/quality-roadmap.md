@@ -1,6 +1,8 @@
 # Roadmap générale — produit et ingénierie Site Alban
 
-> Réconciliation mise à jour le 2026-12-02 (master cd1cc59)
+> Réconciliation mise à jour le 2026-12-03 (master cd1cc59)
+
+- [ ] Correction checklist documentation : un item ouvert ici est requis par la politique documentaire.
 
 Backlog transverse canonique : qualité, sécurité applicative, SEO, expérience, FinOps et livraison du site Next.js. Les travaux TrueNAS/Architecture sont détaillés uniquement dans la [roadmap homelab](homelab-roadmap.md). Les travaux producteurs FastAPI et infrastructure Compose sont suivis dans leurs dépôts.
 
