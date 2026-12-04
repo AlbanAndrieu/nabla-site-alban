@@ -11,7 +11,17 @@ The short `AGENTS.md` retains the mandatory safety contract and this page provid
 | Workstation with Git but missing deps | `just node22-fast` L1, static/shell checks, local offline cache; `npm ci` only when intentionally allowed | Typecheck/build/L3 PASS |
 | Codex/remote agent with GitHub connector only | exact-HEAD code review, docs/skills, targeted source contracts and safe Draft PR; obtain immutable source snapshot if available | Host resources, live probes, OWNER identity, browser acceptance or L3 PASS |
 
-The task router `scripts/agent-task-context.mjs` reports `LOCAL_READY`, `LOCAL_LIMITED` or `REMOTE_SOURCE` without network calls. `AGENT_EXECUTION_MODE=remote` forces conservative routing; `workstation` never upgrades a missing checkout to a valid proof. No diagnostic script must run on a network the agent cannot actually reach. Use explicit `BASE_URL` and `HOMELAB_AUDIT_EXPECT` for real network audits and redact all findings. Keep `CLAUDE.md` as `@AGENTS.md` (no duplicate policy).
+The task router `scripts/agent-task-context.mjs` reports `LOCAL_READY`, `LOCAL_LIMITED` or `REMOTE_SOURCE` without network calls. `AGENT_EXECUTION_MODE=offline` (alias `remote`) forces conservative routing. `workstation` never upgrades a missing checkout to a valid proof. No diagnostic script must run on a network the agent cannot actually reach. Use explicit `BASE_URL` and `HOMELAB_AUDIT_EXPECT` for real network audits and redact all findings. Keep `CLAUDE.md` as `@AGENTS.md` (no duplicate policy).
+
+### Configuration Codex du dépôt
+
+[.codex/config.toml](../.codex/config.toml) borne à trois le nombre de tâches
+déléguées simultanées pour les clients qui chargent la configuration d'un
+projet approuvé. Réserver la délégation aux analyses indépendantes et laisser
+chacune travailler dans sa propre worktree. Le choix du modèle, les permissions
+et les connecteurs restent configurés côté utilisateur ou organisation.
+Pour une passe roadmap, le routeur accepte `--task roadmap` et indique le
+skill à lire ainsi que les commandes disponibles sans `just`.
 
 ## Anti-conflit entre agents et réutilisation des PR (14 novembre 2026)
 

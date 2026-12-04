@@ -5,6 +5,25 @@ import type { HomelabServicesCatalog } from "@/lib/homelabServices";
 import { siteHealthCoverage } from "@/lib/siteHealthCoverage";
 import type { SiteHealthV2 } from "@/lib/siteHealthV2";
 
+const coverageMessages = {
+	"revision-mismatch": {
+		fr: "Révision du catalogue différente : rapprochement refusé.",
+		en: "Catalog revision mismatch: join rejected.",
+	},
+	pending: {
+		fr: "En attente des observations du tableau FastAPI V2.",
+		en: "Waiting for observations from the FastAPI V2 board.",
+	},
+	legacy: {
+		fr: "Ancien format : provenance détaillée indisponible.",
+		en: "Older format: detailed provenance unavailable.",
+	},
+	unavailable: {
+		fr: "Flux de santé V2 indisponible.",
+		en: "V2 health feed unavailable.",
+	},
+};
+
 /** Public-only coverage; not a claim about OWNER/runtime probe availability. */
 export default function SiteHealthCoverage({
 	catalog,
@@ -23,13 +42,21 @@ export default function SiteHealthCoverage({
 		[french ? "Tableau FastAPI" : "FastAPI board", coverage.fastapi],
 		[french ? "Relais TrueNAS" : "TrueNAS relay", coverage.truenas],
 		[french ? "HTTP joignable" : "HTTP reachable", coverage.httpReachable],
-		[french ? "HTTP injoignable" : "HTTP unreachable", coverage.httpUnreachable],
+		[
+			french ? "HTTP injoignable" : "HTTP unreachable",
+			coverage.httpUnreachable,
+		],
 		[french ? "Avec historique" : "With history", coverage.historical],
 	] as const;
 	return (
-		<details className="border rounded p-3 my-3" data-site-v2-coverage={coverage.status}>
+		<details
+			className="border rounded p-3 my-3"
+			data-site-v2-coverage={coverage.status}
+		>
 			<summary>
-				<strong>{french ? "Couverture FastAPI V2" : "FastAPI V2 coverage"}</strong>
+				<strong>
+					{french ? "Couverture FastAPI V2" : "FastAPI V2 coverage"}
+				</strong>
 				{" · "}
 				{french
 					? `${coverage.confirmed}/${coverage.declared} statuts confirmés`
@@ -58,17 +85,7 @@ export default function SiteHealthCoverage({
 				</>
 			) : (
 				<p className="small mb-0">
-					{coverage.status === "revision-mismatch"
-						? french
-							? "Révision du catalogue différente : rapprochement refusé."
-							: "Catalog revision mismatch: join rejected."
-						: coverage.status === "legacy"
-							? french
-								? "Ancien format : provenance détaillée indisponible."
-								: "Older format: detailed provenance unavailable."
-							: french
-								? "Flux de santé V2 indisponible."
-								: "V2 health feed unavailable."}
+					{coverageMessages[coverage.status][french ? "fr" : "en"]}
 				</p>
 			)}
 		</details>

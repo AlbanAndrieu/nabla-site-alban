@@ -1,14 +1,12 @@
 # Roadmap d'ingénierie — interfaces homelab Site Alban
 
-> Réconciliation mise à jour le 2026-12-03 (master cd1cc59)
+> Réconciliation mise à jour le 2026-12-04 (master ec38963)
 
 Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architecture, FR/EN, cartes, états, graphes, accès et cache. Gates transverses, FinOps et sécurité applicative : [roadmap générale](quality-roadmap.md).
 
 [Historique au 02/12 avant consolidation](https://github.com/AlbanAndrieu/nabla-site-alban/blob/87657ab95712aba8e7a39d795060084fb374e5cc/docs/homelab-roadmap.md) · [Archive au 14/11](archive/homelab-roadmap-before-v2-reconciliation-2026-11-14.txt) · [Contrat V2 vivant](homelab-services-catalog.md) · [Runbook frontend](frontend-runtime-scripts-runbook.md) · [Contrat de santé](homelab-dependency-health-ui.md).
 
-## État réel au 3 décembre
-
-- [ ] Correction checklist documentation : un item ouvert ici est requis par la politique documentaire.
+## État réel au 4 décembre
 
 | Chantier | Réalisé dans Git | Limite de preuve |
 | --- | --- | --- |
@@ -17,7 +15,7 @@ Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architect
 | S3/S4 — Observations plutôt que déclarations | [Site #348](https://github.com/AlbanAndrieu/nabla-site-alban/pull/348), [#352](https://github.com/AlbanAndrieu/nabla-site-alban/pull/352), [FastAPI #472](https://github.com/AlbanAndrieu/fastapi-sample/pull/472) fusionnées ; état, provenance et fraîcheur, HTTP distinct de santé, protection des boards legacy périmés | Corrélation par référence/révision sur le DTO réel des deux producteurs |
 | S5/S6 — UX, icônes, topo | [#321](https://github.com/AlbanAndrieu/nabla-site-alban/pull/321), [#336](https://github.com/AlbanAndrieu/nabla-site-alban/pull/336), [#340](https://github.com/AlbanAndrieu/nabla-site-alban/pull/340), [#359](https://github.com/AlbanAndrieu/nabla-site-alban/pull/359) fusionnées ; focus, CSS, retrait pfSense, icônes, extraction hooks et cibles SSD accessibles | Preview #359 verte, aucun test LAN/OWNER déduit ; contrôler rendu de toutes les cartes |
 | S9 — Fenêtre nocturne | [#320](https://github.com/AlbanAndrieu/nabla-site-alban/pull/320) fusionnée ; état `scheduled` violet avec lune, pas un UP/DOWN | Recette jour/nuit après déploiement producteur |
-| Lot #360 — Couverture des preuves et filtre | **CODED / Draft** : résumé commun TrueNAS/Architecture ; déclarés, confirmés, inconnus, sources et observations historiques, statut du catalogue et filtre scheduled dans Architecture | 29/29 tests Node 24 ciblés sur snapshot exact `87657ab` ; recette et L3 du HEAD final non attestées |
+| Lot #360 — Couverture des preuves et filtre | [#360](https://github.com/AlbanAndrieu/nabla-site-alban/pull/360) fusionnée. Résumé commun TrueNAS/Architecture, historique et filtre scheduled | 29/29 tests ciblés sur le snapshot `87657ab`. Recette du déploiement à faire |
 
 ### Invariants de réception
 
@@ -31,10 +29,10 @@ Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architect
 
 | ID | P | Action vérifiable / critère de clôture |
 | --- | --- | --- |
-| **S1** | P0 | Valider #360 puis parité cartes/graphe, identités, types, criticités et lifecycle, cache SERVICE expurgé, filtres et libellés FR/EN. Exécuter `npm run test:catalog:v2` et L3 au HEAD exact |
+| **S1** | P0 | Valider la parité cartes/graphe, les identités, types, criticités, cycles de vie, le cache SERVICE expurgé, les filtres et libellés FR/EN |
 | **S2** | P0 | Recette OWNER/LAN et SERVICE/WAN sur SHA réellement déployé. Vérifier `/api/homelab-access?diagnose=1`, refus attendus, retrait des vues privées à révocation et inspection du stockage navigateur |
 | **S3** | P1 | Comparer les observations Cloud/TrueNAS, Gatus/Prometheus et sondes OWNER effectivement disponibles, par ref/révision/fraîcheur. Réconcilier totaux avec DTO avant/après expiration du relais ; toute métrique absente = inconnu |
-| **S4** | P1 | Recette UX du résumé #360 : révision incompatible, format ancien, déclaré sans sonde, historique, indisponibilité, états confirmés/inconnus ; aucun statut vert/rouge fabriqué, sources et historique non exclusifs |
+| **S4** | P1 | **CODED** dans #363 : le résumé identifie explicitement le tableau en attente et affiche zéro statut confirmé. Recetter aussi révision incompatible, format ancien, déclaré sans sonde, historique et indisponibilité. Les sources et l'historique restent non exclusifs |
 | **S5** | P1 | Mesurer ReactFlow/taille catalogue et tester navigation clavier, lecteur d'écran, thèmes, badges, axe WCAG et 320/390 px sur vrais parcours FR/EN |
 | **S6** | P1 | Vérifier icônes pour chaque service déclaré par Compose ; C4/topologie avec arêtes canoniques uniquement, liens OWNER sur preuve autorisée. Contrôler retrait pfSense et navigation profonde |
 | **S7** | P2 | Refactoriser les modules et scripts du consommateur uniquement après inventaire, tests et mesure. Ne pas réintroduire de lecteurs V1 ; ne pas recopier des scripts producteurs |
@@ -44,6 +42,8 @@ Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architect
 **Ordre retenu : G7 (S1–S4/S9) → G6 (S5–S6) → G8 (S7).** S2 et la qualité A1 sont des gates, non des tâches implicitement validées. Le chantier S8 conserve exclusivement les ressources homelab. La sélection FreshRSS IA (ancien doublon S8) relève de [SEC-06](quality-roadmap.md#portail-cyber--lot-validé-le-28-novembre-2026) et de FastAPI.
 
 ## Critères de clôture
+
+- [ ] **S1–S4** : rapprocher en FR/EN les données des deux vues sur le SHA déployé, avec les parcours OWNER/LAN et SERVICE/WAN du runbook.
 
 1. **L0/L1 :** SHA de la branche et de la base, contrat V2 et tests ciblés ; L2/L3 selon [AGENTS.md](../AGENTS.md). Une preuve sur snapshot n'est pas L3.
 2. **Recette réelle :** sur `/truenas` et `/architecture` (et préfixe FR), comparer déclarés/confirmés/inconnus, `entityRef`, révision et preuves horodatées aux réponses SERVICE ; répéter depuis LAN/OWNER et WAN/SERVICE, avant/après révocation et expiration.

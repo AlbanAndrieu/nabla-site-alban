@@ -27,21 +27,26 @@ question; keep going with the rest.
 
 ## One PR
 
-Reuse the open PR (`gh pr list --author @me --state open`); with none, create
-`feat/roadmap-<YYYYMMDD>` from an up-to-date `master`. Batch every pass into
-it, push once per verified batch, keep it Draft.
+Inspect all open PRs with a single bounded `gh pr list --state open`. Reuse
+the compatible PR after verifying its base, HEAD and changed paths. If no PR
+matches, use `codex/roadmap-<YYYYMMDD>` from the fetched `origin/master`.
+Use an isolated worktree. Batch related changes, publish once after verification
+and keep the PR Draft.
 
 ## The loop
 
 A pass walks `docs/quality-roadmap.md`, `docs/homelab-roadmap.md` and the
 roadmaps they link (`docs/stripe-hardening-roadmap.md`, ...). For each item:
 
-1. `git fetch`; skip what `origin/master` or another open PR already covers
-   (`node scripts/agent-pr-guard.mjs --paths FILE ...`).
+1. Run `node scripts/agent-task-context.mjs --task roadmap` and fetch once
+   before selecting the batch. Compare against `origin/master` and open PRs
+   with `node scripts/agent-pr-guard.mjs --paths FILE ...`. Synchronize the
+   isolated branch before editing. Refresh the base and recheck the pinned PR
+   HEAD before publication.
 2. Smallest complete change plus its test; run the focused L1/L2 test.
-3. Record `CODED`, `TESTED`, `DEPLOYED` or `ACCEPTED` with the SHA in the
-   roadmap line. Merge and Vercel deploy belong to the owner: never claim
-   `DEPLOYED` from a push.
+3. Record the state and remaining acceptance criterion in the roadmap line.
+   Record the exact SHA of the committed evidence in the PR after validation.
+   Merge and Vercel deploy belong to the owner.
 4. Blocked by a credential, LAN access, a paid plan or an owner decision: park
    it in the state runbook and move on. Owner-deprioritized items (FinOps A4
    since 27/11) are skipped, not parked.
@@ -62,12 +67,14 @@ duplication with tests.
 
 ## Pitfalls
 
-- The shell `node` may be v20: prepend
-  `$(dirname $(mise which node)):$(dirname $(mise which npm))` to `PATH`;
-  `mise exec` alone still mixed Node 20 with npm 12 and rewrote `mise.lock`.
+- Check `node --version` and `npm --version` in the same shell that runs
+  the gate. If needed, put verified toolchain directories first in `PATH`.
+  Without `just`, use `bash scripts/agent-offline-context.sh context` then
+  `bash scripts/agent-offline-context.sh preflight`.
 - The Playwright dev server rewrites `next-env.d.ts`: restore it before commit.
-- Stash the owner's `.claude/settings.local.json` and `.claude/security/`
-  (after `git reset`) before the fix/publish gates, pop afterwards.
+- Leave an owner's dirty checkout intact. Create a dedicated worktree with
+  independent dependencies and build outputs. If delegation is unavailable,
+  continue the focused checks in that worktree.
 - Source-contract tests read component files by path: when extracting a
   module, point them at the new file without dropping assertions.
 - Playwright on WebKit: a `fill` before hydration never reaches React state,

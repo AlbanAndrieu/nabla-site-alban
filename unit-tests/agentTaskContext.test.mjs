@@ -4,6 +4,7 @@ import {
 	formatContext,
 	inspectGit,
 	parseTask,
+	resolveExecutionProfile,
 	TASKS,
 } from "../scripts/agent-task-context.mjs";
 
@@ -47,6 +48,36 @@ test("always leaves strict L3 publication gate intact", () => {
 		assert.match(out, /NOT_RUN/);
 		assert.ok(out.length < 750);
 	}
+});
+
+test("offline mode remains conservative even with a checkout and dependencies", () => {
+	for (const mode of ["offline", "remote"]) {
+		assert.equal(
+			resolveExecutionProfile(snapshot.head, true, mode),
+			"REMOTE_SOURCE",
+		);
+	}
+	assert.equal(
+		resolveExecutionProfile("UNAVAILABLE", false, "workstation"),
+		"REMOTE_SOURCE",
+	);
+	assert.throws(
+		() => resolveExecutionProfile(snapshot.head, true, "unknown"),
+		/AGENT_EXECUTION_MODE_INVALID/,
+	);
+});
+
+test("roadmap routing points to the sprint skill and a command without just", () => {
+	const out = formatContext("roadmap", { ...snapshot, profile: "LOCAL_READY" });
+	assert.match(
+		out,
+		/Read only: \.agents\/skills\/nabla-roadmap-loop\/SKILL\.md/,
+	);
+	assert.match(
+		out,
+		/First check: bash scripts\/agent-offline-context\.sh context/,
+	);
+	assert.match(out, /scripts\/agent-pr-guard\.mjs/);
 });
 
 test("cannot mark missing checkout or cached refs as verified", () => {
