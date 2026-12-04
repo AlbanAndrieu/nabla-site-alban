@@ -1,0 +1,3 @@
+# Limite la délégation concurrente pour les sessions de ce dépôt.
+[agents]
+max_threads = 3

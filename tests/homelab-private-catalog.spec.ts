@@ -27,6 +27,50 @@ const v2Entity = (kind: "Component" | "Resource", name: string, title: string) =
 	spec: {},
 });
 
+for (const { path, summary, message } of [
+	{
+		path: "/fr/truenas",
+		summary: "0/1 statuts confirmés",
+		message: "En attente des observations du tableau FastAPI V2.",
+	},
+	{
+		path: "/architecture",
+		summary: "0/1 confirmed statuses",
+		message: "Waiting for observations from the FastAPI V2 board.",
+	},
+]) {
+	test(`pending FastAPI coverage is explicit on ${path}`, async ({ page }) => {
+		await mockOwner(page);
+		const catalogRevision = "sha256:" + "a".repeat(64);
+		const entity = v2Entity("Component", "prometheus", "Prometheus");
+		await page.route("**/api/homelab-catalog-v2", (route) =>
+			route.fulfill({
+				json: { schemaVersion: 2, model: "backstage", catalogRevision, entities: [entity] },
+			}),
+		);
+		await page.route("**/api/homelab-health-v2", (route) =>
+			route.fulfill({
+				json: {
+					schemaVersion: 2,
+					model: "backstage-health",
+					catalogRevision,
+					boardState: "pending",
+					services: [{ entityRef: entity.entityRef, state: "ok" }],
+					observations: [
+						{ entityRef: entity.entityRef, state: "ok", source: "fastapi-board", freshness: "fresh" },
+					],
+				},
+			}),
+		);
+		await page.goto(path);
+		const coverage = page.locator('[data-site-v2-coverage="pending"]');
+		await expect(coverage.locator("summary")).toContainText(summary);
+		await coverage.locator("summary").click();
+		await expect(coverage.getByText(message)).toBeVisible();
+		await expect(coverage.locator("dl")).toHaveCount(0);
+	});
+}
+
 test("owner cards render from the Backstage v2 catalog alone", async ({
 	page,
 }) => {

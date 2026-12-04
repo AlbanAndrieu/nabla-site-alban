@@ -2,12 +2,17 @@
 /** Read-only task router. No network, installs, CI, secrets, or publication proof. */
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { dirname, resolve, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const TASKS = Object.freeze({
+	roadmap: Object.freeze({
+		guide: ".agents/skills/nabla-roadmap-loop/SKILL.md",
+		first: "bash scripts/agent-offline-context.sh context",
+		next: "pin PR HEAD/base and check planned paths with scripts/agent-pr-guard.mjs",
+	}),
 	agent: Object.freeze({
 		guide: ".agents/skills/local-first-quality/SKILL.md",
 		first: "node --test unit-tests/agentTaskContext.test.mjs",
@@ -45,7 +50,7 @@ export function parseTask(argv) {
 				: null;
 	if (!task || !Object.hasOwn(TASKS, task)) {
 		throw new Error(
-			"AGENT_TASK_INVALID: use --task agent|ui|homelab|ci|security",
+			"AGENT_TASK_INVALID: use --task roadmap|agent|ui|homelab|ci|security",
 		);
 	}
 	return task;
@@ -62,11 +67,22 @@ function git(args, cwd = ROOT) {
 }
 
 /** Profiles describe available evidence, never inferred LAN authorization. */
-export function resolveExecutionProfile(head, dependencies, requested = "auto") {
-	if (!["auto", "workstation", "remote"].includes(requested)) {
-		throw new Error("AGENT_EXECUTION_MODE_INVALID: use auto|workstation|remote");
+export function resolveExecutionProfile(
+	head,
+	dependencies,
+	requested = "auto",
+) {
+	if (!["auto", "workstation", "offline", "remote"].includes(requested)) {
+		throw new Error(
+			"AGENT_EXECUTION_MODE_INVALID: use auto|workstation|offline|remote",
+		);
 	}
-	if (requested === "remote" || head === "UNAVAILABLE") return "REMOTE_SOURCE";
+	if (
+		requested === "offline" ||
+		requested === "remote" ||
+		head === "UNAVAILABLE"
+	)
+		return "REMOTE_SOURCE";
 	return dependencies ? "LOCAL_READY" : "LOCAL_LIMITED";
 }
 
@@ -78,10 +94,17 @@ export function inspectGit(cwd = ROOT) {
 		cwd,
 	);
 	const base = git(["rev-parse", "--verify", "origin/master^{commit}"], cwd);
-	const resolvedHead = head && /^[a-f0-9]{40}$/.test(head) ? head : "UNAVAILABLE";
-	const dependencies = existsSync(join(cwd, "node_modules", ".package-lock.json"));
+	const resolvedHead =
+		head && /^[a-f0-9]{40}$/.test(head) ? head : "UNAVAILABLE";
+	const dependencies = existsSync(
+		join(cwd, "node_modules", ".package-lock.json"),
+	);
 	return {
-		profile: resolveExecutionProfile(resolvedHead, dependencies, process.env.AGENT_EXECUTION_MODE ?? "auto"),
+		profile: resolveExecutionProfile(
+			resolvedHead,
+			dependencies,
+			process.env.AGENT_EXECUTION_MODE ?? "auto",
+		),
 		head: resolvedHead,
 		branch: branch || "DETACHED_OR_NO_GIT",
 		worktree: status === null ? "UNKNOWN" : status === "" ? "CLEAN" : "DIRTY",

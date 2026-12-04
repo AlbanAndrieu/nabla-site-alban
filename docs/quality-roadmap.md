@@ -1,6 +1,6 @@
 # Roadmap générale — produit et ingénierie Site Alban
 
-> Réconciliation mise à jour le 2026-12-02 (master cd1cc59)
+> Réconciliation mise à jour le 2026-12-04 (master ec38963)
 
 Backlog transverse canonique : qualité, sécurité applicative, SEO, expérience, FinOps et livraison du site Next.js. Les travaux TrueNAS/Architecture sont détaillés uniquement dans la [roadmap homelab](homelab-roadmap.md). Les travaux producteurs FastAPI et infrastructure Compose sont suivis dans leurs dépôts.
 
@@ -16,7 +16,7 @@ Backlog transverse canonique : qualité, sécurité applicative, SEO, expérienc
 | Portail cyber et conformité | [#343](https://github.com/AlbanAndrieu/nabla-site-alban/pull/343), [#356](https://github.com/AlbanAndrieu/nabla-site-alban/pull/356) fusionnées ; CISO/CTID sous Security, CTEM, normes, filtres, cadence CTID bornée | Recette visuelle et contenu/source des alertes restent à valider (SEC) |
 | FreshRSS et support | [#341](https://github.com/AlbanAndrieu/nabla-site-alban/pull/341), [#342](https://github.com/AlbanAndrieu/nabla-site-alban/pull/342), [#345](https://github.com/AlbanAndrieu/nabla-site-alban/pull/345) fusionnées ; sélection IA opt-in, garde-fous du bot et télémétrie | Activation/recette auprès des producteurs non déduite des fusions (SEC-06, A9) |
 | Publication Vercel et FinOps | [#285](https://github.com/AlbanAndrieu/nabla-site-alban/pull/285), [#288](https://github.com/AlbanAndrieu/nabla-site-alban/pull/288), [#293](https://github.com/AlbanAndrieu/nabla-site-alban/pull/293), [#295](https://github.com/AlbanAndrieu/nabla-site-alban/pull/295), [#297](https://github.com/AlbanAndrieu/nabla-site-alban/pull/297), [#298](https://github.com/AlbanAndrieu/nabla-site-alban/pull/298) fusionnées ; Vercel READY et [smoke production 46957306072](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/46957306072) **PASS** sur master `cd1cc59` | CPU/mémoire/invocations réelles **NOT_MEASURED** ; smoke ≠ L3 ni réception métier |
-| Couverture FastAPI V2 | [#360](https://github.com/AlbanAndrieu/nabla-site-alban/pull/360) **Draft** : compteurs de preuves, états historiques et filtre scheduled | 29/29 tests Node 24 ciblés exécutés sur snapshot exact `87657ab` ; recette et L3 du HEAD final requises |
+| Couverture FastAPI V2 | [#360](https://github.com/AlbanAndrieu/nabla-site-alban/pull/360) fusionnée. Compteurs de preuves, états historiques et filtre scheduled | 29/29 tests ciblés sur le snapshot `87657ab`. Recette du déploiement à faire |
 
 **Lecture des preuves :** MERGED = intégré dans Git ; CODED = implémenté mais non réceptionné ; PASS = contrôle exécuté sur le SHA indiqué ; NOT_RUN / NOT_VERIFIED / NOT_MEASURED = aucune preuve équivalente. Un contrôle ignoré ne vaut pas PASS. Les preuves historiques ne sont pas transférables à un nouveau SHA.
 
@@ -24,21 +24,21 @@ Backlog transverse canonique : qualité, sécurité applicative, SEO, expérienc
 
 | ID | P | Reste à réaliser / critère de clôture | Dépendance ou preuve |
 | --- | --- | --- | --- |
-| **A1** | P0 | Qualité L3 exact-HEAD : valider #360, corriger les éventuels défauts, gate locale, FR/EN et contrôles obligatoires avant Ready. Vérifier la CI du SHA final | [AGENTS.md](../AGENTS.md), [procédure](agent-policy-details.md) |
+| **A1** | P0 | Qualité L3 sur le HEAD de la prochaine livraison, FR/EN et contrôles obligatoires avant Ready. Vérifier la CI du SHA final | [AGENTS.md](../AGENTS.md), [procédure](agent-policy-details.md) |
 | **A2** | P0 | Réception du catalogue V2 sur TrueNAS et Architecture : même révision, preuves par service, frontière OWNER/SERVICE, révocation, cache et icônes | [S1–S9](homelab-roadmap.md) ; FastAPI Cloud/TrueNAS déployés et poste autorisé |
 | **A3** | P0 | Réconcilier rulesets et résultats SAST/SCA/DAST ; exécuter Nuclei réel, vérifier le corpus et les rapports expurgés puis l'import DefectDojo | [Ruleset](github-master-ruleset.md), [ZAP/WAF](runbooks/vercel-waf-zap-acceptance.md), [Nuclei](nuclei-security-scan.md), [STRIDE](security-threat-model.md) |
 | **A4** | P0 | Mesurer Fluid Active CPU, mémoire, invocations et requêtes sur fenêtre vérifiée ; établir baseline par projet et routes, avant optimisation ou activation de polling | [FinOps](vercel-finops-runbook.md), export Usage/mesures réelles |
 | **A5** | P0 (paiement) | Relier la base Supabase existante à Vercel avec secrets serveur ; vérifier idempotence avec 1 événement de test et rejeu, définir fulfillment, puis seulement activer webhook live | [Runbook Stripe](stripe-hardening-roadmap.md#runbook) ; table/RLS créées selon #345, activation par propriétaire |
 | **A6** | P1 | Recette navigateur et visuelle FR/EN : WCAG 2.2 AA, clavier, thèmes, mobile 320/390 px, canonical/hreflang/sitemap, YubiKey, parcours Security (SEC-01–05) | [Vérification production](runbooks/site-production-verification.md) ; Preview #359 verte, pas de recette humaine du SHA courant |
 | **A7** | P1 | Mesurer LCP/INP/CLS et coûts SSR ; réduire CSS/Bootstrap hérité et hydrations coûteuses sur base de mesures, sans cache partagé OWNER | [Baseline performance](performance-baseline.md) |
-| **A8** | P2 | G8 : inventorier les consommateurs des scripts, réduire les doublons, mesurer la dette et le temps agent ; ne supprimer qu'après preuve de non-usage et prévoir rollback | [Scripts](../scripts/README.md), `just code-footprint`, `just code-footprint-compare` |
+| **A8** | P2 | **CODED** dans #363 : profil offline reconnu, routage roadmap sans dépendance à `just`, trois délégations concurrentes au maximum dans Codex. Reste à mesurer le temps de préparation des passes et à inventorier les scripts avant retrait | [Procédure agent](agent-policy-details.md), `just code-footprint` |
 | **A9** | P1 | Recette du support en vrai FR/EN : budget LiteLLM, quota IP, kill switch, contact humain, citations, rétention et score Langfuse corrélé ; vérifier propagation de trace de bout en bout | [Étude et exploitation](support-chatbot-study.md) ; propriétaire + [Compose #455](https://github.com/AlbanAndrieu/nabla-compose/pull/455) |
 
 **Ordre retenu : G7 → G6 → G8.** Finir S1–S4 et les gates P0 avant G6 (A6/S5–S6), puis G8 (A8/S7). A3/A4 restent transverses ; A5 interdit l'activation d'un paiement non réceptionné mais ne bloque pas une livraison indépendante qui ne l'affecte pas.
 
 ## Livrables ouverts et garde-fous
 
-- **A1 — qualité :** Node 24 / npm 12 selon `package.json`, `npm ci`, `npm run test:unit`, lint, lint CSS, typecheck, build, `npm run quality:agent:publish` puis `-- --status`. Une preuve locale L3 ne se déduit pas de CI verte. Respecter les crédits et ne pas relancer manuellement un workflow payant.
+- [ ] **A1 — qualité** : consigner le résultat de la gate locale au HEAD de livraison et vérifier les contrôles GitHub au même SHA. Procédure et restrictions dans [AGENTS.md](../AGENTS.md).
 - **A3 — sécurité :** audit du 21/11 signalant que `quality` et `CI policy guard` n'étaient pas exigés et un bypass applicatif ; revalider administrativement les [règles Protect master](https://github.com/AlbanAndrieu/nabla-site-alban/rules/27355874) et [Code quality](https://github.com/AlbanAndrieu/nabla-site-alban/rules/27677122), sans ajouter de ruleset concurrent. Le relevé du 01/12 confirme protection, historique linéaire et GitGuardian requis ; pas de nouvelle vérification administrative dans #360.
 - **A3 — DAST :** ZAP production du 29/11 rapporté success et Preview #359 verte ; maintenir limitation 1 req/s et arrêt sur mitigation. Nuclei : 23/11 sans templates, [30/11 annulé](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/46452927584) ; correction #356 avec précontrôle WAF, cible www, 75 min. Prochain scan effectif à vérifier, **NOT_RUN** dans cette passe ; aucune absence de findings déduite. Vérifier HTML/SARIF expurgés, JSON collecteur et import autorisé selon [contrat DefectDojo](nuclei-security-scan.md#intégration-réelle-du-collecteur-privé-defectdojo-2026-10-19). Terraform WAF reste dans Compose ; aucune règle appliquée ici.
 - **A5 — paiement :** la route registre échoue fermée sans clé serveur ou insertion réussie. Ne pas enregistrer de webhook live avant la recette sandbox ; ne pas supposer que le registre réalise le fulfillment.

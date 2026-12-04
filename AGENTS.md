@@ -4,13 +4,13 @@ Next.js 16 / React 19 / next-intl. Toolchain: `package.json`. Procedures: `docs/
 
 ## Execution profile
 
-- **Workstation (Claude Code):** use checkout, cached deps, focused tests, Playwright FR/EN and strict publication. OWNER/LAN probes require authorized network/identity.
-- **Remote (Codex/connector only):** inspect exact-SHA source/PR/contracts. Without Git, deps or LAN, builds/browser/OWNER/L3 are `NOT_RUN`; do not retry blocked network.
-- `node scripts/agent-task-context.mjs --task homelab` reports `LOCAL_READY`, `LOCAL_LIMITED` or `REMOTE_SOURCE`; override with `AGENT_EXECUTION_MODE=remote|workstation`. Never infer LAN access.
+- **Local checkout:** verify toolchain, dependencies and access before tests or publication. OWNER/LAN probes require authorized network/identity.
+- **API-only:** use `AGENT_EXECUTION_MODE=offline` (alias `remote`); inspect exact-SHA source and PR. Record unavailable checks as `NOT_RUN`.
+- `node scripts/agent-task-context.mjs --task roadmap` routes a sprint. Never infer LAN access.
 
 ## Efficient work loop
 
-1. **OBSERVE:** run `just context` / `just preflight`; before editing inspect PR overlaps via `node scripts/agent-pr-guard.mjs --paths FILE ...` (or connector). Reuse open PR; pin HEAD/base.
+1. **OBSERVE:** run `just context` / `just preflight` (fallback: `bash scripts/agent-offline-context.sh context|preflight`, one mode per call). Before edits run `node scripts/agent-pr-guard.mjs --paths FILE ...` or use the connector. Reuse a compatible PR; pin HEAD/base.
 2. **ROUTE:** load one `.agents/skills/*/SKILL.md` and its nearest contract.
 3. **CHANGE:** synchronize the selected PR with `master` before editing, resolve real conflicts, then make one coherent batch; inspect changed paths and first failed test, not full logs.
 4. **FIX:** `npm run quality:agent:fix` only on a complete local checkout.
