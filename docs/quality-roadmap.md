@@ -78,3 +78,9 @@ Les incidents, métriques historiques et anciens états de PR restent dans [Git 
 ## Consolidation de la passe du 2026-12-05 — boucle 2 (doublons/obsolètes)
 
 - Fusion du suivi d'inventaire scripts dans S7/A8 avec une commande unique (`npm run audit:homelab:inventory`) pour éviter la duplication d'actions entre roadmap qualité et roadmap homelab.
+
+## Recommandations de la passe du 2026-12-05
+
+1. `scripts/homelab-script-inventory.mjs:8` : réduire le bruit de l'inventaire en séparant explicitement les scripts « homelab » des scripts seulement référencés par npm (preuve : sortie `npm run audit:homelab:inventory` avec `domain=indirect`; effort S).
+2. `scripts/homelab-script-inventory.mjs:55` : ajouter un mode `--only-unreferenced` pour cibler directement les wrappers candidats au retrait progressif (preuve : `INVENTORY homelab-audit-policy.mjs refs=none`; effort S).
+3. `docs/homelab-roadmap.md:36` : compléter S7 par une mesure de temps avant/après pour objectiver le gain sur la préparation des passes (preuve : item S7 encore ouvert avec « Reste à mesurer les temps de préparation » ; effort M).
