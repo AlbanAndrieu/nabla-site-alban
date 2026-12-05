@@ -36,7 +36,7 @@ Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architect
 | **S4** | P1 | **CODED** : #363 distingue le tableau en attente. #365 aligne TrueNAS sur Architecture quand les révisions divergent, avec zéro statut confirmé et sans mise en cache des observations incompatibles. Recetter ces cas sur le déploiement, ainsi que format ancien, déclaré sans sonde, historique et indisponibilité |
 | **S5** | P1 | Mesurer ReactFlow/taille catalogue et tester navigation clavier, lecteur d'écran, thèmes, badges, axe WCAG et 320/390 px sur vrais parcours FR/EN |
 | **S6** | P1 | Vérifier icônes pour chaque service déclaré par Compose ; C4/topologie avec arêtes canoniques uniquement, liens OWNER sur preuve autorisée. Contrôler retrait pfSense et navigation profonde |
-| **S7** | P2 | Refactoriser les modules et scripts du consommateur uniquement après inventaire, tests et mesure. Ne pas réintroduire de lecteurs V1 ; ne pas recopier des scripts producteurs |
+| **S7** | P2 | **CODED** : inventaire automatique des scripts homelab ajouté via `npm run audit:homelab:inventory` pour préparer le retrait ciblé des wrappers. Reste à mesurer les temps de préparation et exécuter le retrait progressif avec tests | `scripts/homelab-script-inventory.mjs`, `unit-tests/homelabScriptInventory.test.mjs`, `npm run audit:homelab:inventory` |
 | **S8** | P2 | Afficher CPU/RAM/GPU/ZFS uniquement si les producteurs fournissent des mesures horodatées autorisées ; valider couverture et unités, sinon inconnu. Dimensionnement infrastructure dans Compose |
 | **S9** | P1 | Vérifier `scheduled` de jour et état observé dans la fenêtre 01:00–07:00 pour les apps réellement étiquetées ; filtre commun cartes/Architecture, pas d'inférence de disponibilité |
 
