@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import type { ChangeEvent } from "react";
 import Container from "@/components/ui/Container";
+import { canonicalPagePath } from "@/lib/sitePageCatalog";
 import styles from "./RouteHeader.module.css";
 
 export const ROUTE_HEADER_LANGUAGE_SWITCHER_ENABLED =
@@ -20,6 +21,15 @@ const ROUTE_HEADER_LABELS = {
 		home: "Accueil",
 	},
 } as const;
+
+const PRIMARY_PAGES = [
+	"index",
+	"expertise",
+	"security",
+	"nabla",
+	"truenas",
+	"contact",
+] as const;
 
 function routeParts(pathname: string) {
 	const parts = pathname.split("/").filter(Boolean);
@@ -55,8 +65,6 @@ export default function RouteHeader() {
 	const showNavigation = parts.length > 0;
 	const showLanguageSwitcher = ROUTE_HEADER_LANGUAGE_SWITCHER_ENABLED;
 	const labels = ROUTE_HEADER_LABELS[locale === "fr" ? "fr" : "en"];
-
-	if (!showNavigation && !showLanguageSwitcher) return null;
 
 	const parentParts = parts.slice(0, -1);
 	const parentSegment = parentParts.at(-1);
@@ -120,6 +128,33 @@ export default function RouteHeader() {
 						</select>
 					</label>
 				) : null}
+				<nav className={styles.primary} aria-label={t("navigation.label")}>
+					<ul className={styles.primaryList}>
+						{PRIMARY_PAGES.map((slug) => {
+							const href = canonicalPagePath(
+								slug,
+								locale === "fr" ? "fr" : "en",
+							);
+							const current =
+								slug === "index" ? !parts.length : parts.join("/") === slug;
+							const activeSection = slug !== "index" && parts[0] === slug;
+							return (
+								<li key={slug}>
+									<Link
+										className={styles.primaryLink}
+										href={href}
+										prefetch={false}
+										aria-current={
+											current ? "page" : activeSection ? "location" : undefined
+										}
+									>
+										{t(`navigation.${slug}`)}
+									</Link>
+								</li>
+							);
+						})}
+					</ul>
+				</nav>
 			</Container>
 		</header>
 	);

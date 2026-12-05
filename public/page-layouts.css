@@ -738,22 +738,11 @@ body.site-content-page.page-ciso .feed-item p {
 .page-ciso .ciso-metric {
 	flex: 0 1 250px;
 	width: min(100%, 250px);
-	padding: 2rem 1.5rem;
+	padding: var(--ui-space-lg);
 	background: var(--bg-white, var(--bg-card));
-	border: 2px solid var(--accent-color, #f59e0b);
-	border-radius: 16px;
-	box-shadow: 0 4px 20px
-		color-mix(in srgb, var(--accent-color, #f59e0b) 18%, transparent);
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius-card);
 	text-align: center;
-	transition:
-		transform 0.3s ease,
-		box-shadow 0.3s ease;
-}
-
-.page-ciso .ciso-compliance-grid > div:hover,
-.page-ciso .ciso-metric:hover {
-	transform: translateY(-5px);
-	box-shadow: 0 10px 30px var(--shadow-hover-color, var(--shadow-color));
 }
 
 .page-ciso .ciso-compliance-grid dt,
@@ -778,9 +767,9 @@ body.site-content-page.page-ciso .feed-item p {
 
 .page-ciso .ciso-compliance-grid dd {
 	margin: 0.75rem 0 0;
-	color: #b45309;
-	font-size: 1.25rem;
-	font-weight: 700;
+	color: var(--ui-text-secondary);
+	font-size: 1rem;
+	font-weight: 600;
 }
 
 .page-ciso .ciso-metrics {
@@ -803,9 +792,9 @@ body.site-content-page.page-ciso .feed-item p {
 
 .page-ciso .ciso-metric p {
 	margin: 0.5rem 0 0;
-	color: var(--text-primary);
-	font-size: 1.65rem;
-	font-weight: 700;
+	color: var(--ui-text-secondary);
+	font-size: 1rem;
+	font-weight: 600;
 }
 
 .page-ciso .ciso-feed-item a,

@@ -1,0 +1,37 @@
+.hero {
+	padding: clamp(2rem, 6vw, 4rem) var(--ui-space-lg);
+	border-bottom: 1px solid var(--ui-border);
+	background: var(--ui-surface-muted);
+	color: var(--ui-text-primary);
+}
+
+.content {
+	width: min(100%, 72rem);
+	margin-inline: auto;
+}
+
+.content h1 {
+	max-width: 22ch;
+	font-size: clamp(2rem, 5vw, 3.75rem);
+	line-height: 1.1;
+	text-wrap: balance;
+}
+
+.content p {
+	max-width: 65ch;
+	margin-block: var(--ui-space-md) var(--ui-space-lg);
+	color: var(--ui-text-secondary);
+	font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-sm);
+}
+
+@media (max-width: 36rem) {
+	.actions > * {
+		flex: 1 1 100%;
+	}
+}

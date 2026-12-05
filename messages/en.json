@@ -19,7 +19,16 @@
 		"switchLanguage": "Switch language",
 		"rssFeedAria": "RSS feed for this site",
 		"copyright": "© {year} Alban Andrieu. Independent DevSecOps Professional.",
-		"support": "Support"
+		"support": "Support",
+		"navigation": {
+			"label": "Main navigation",
+			"index": "Home",
+			"expertise": "Expertise",
+			"security": "Security",
+			"nabla": "Nabla",
+			"truenas": "TrueNAS",
+			"contact": "Contact"
+		}
 	},
 	"checkout": {
 		"sessionCreateError": "Could not create checkout session.",
@@ -100,15 +109,17 @@
 		"subtitle": "Threat intelligence, security metrics, and compliance monitoring",
 		"curatedBy": "Curated by",
 		"compliance": "Compliance & risk monitoring",
-		"complianceIntro": "A concise view of the current control and certification posture.",
-		"audit": "Regular reviews keep evidence, risks, and remediation plans current.",
+		"complianceIntro": "Security and compliance frameworks. No assessed status, certification or verified evidence is published here.",
+		"audit": "Use the frameworks and checklist to structure a documented assessment with scope, date and evidence.",
 		"checklist": "Open the security checklist",
-		"inProgress": "In progress",
+		"unverified": "Unverified",
+		"unpublished": "Not published",
+		"metricsIntro": "Metrics to measure: no verified value, measurement period or source is published here.",
 		"metrics": "Key security metrics",
 		"metricItems": [
-			["fa-stopwatch", "Incident response time", "15 min"],
-			["fa-screwdriver-wrench", "Patching effectiveness", "92%"],
-			["fa-gauge-high", "Risk rating", "Medium"]
+			["fa-stopwatch", "Incident response time"],
+			["fa-screwdriver-wrench", "Patching effectiveness"],
+			["fa-gauge-high", "Risk rating"]
 		],
 		"threats": "Threat intelligence",
 		"threatsIntro": "Recent headlines from a small, curated set of established security sources."
@@ -1001,6 +1012,13 @@
 		"reasonLine4": " (Google Help). That policy shift is why this mailbox will no longer be used."
 	},
 	"nabla": {
+		"hero": {
+			"title": "Nabla — DevSecOps lab",
+			"lead": "Explore open-source projects, automation, and security, cloud and artificial intelligence experiments.",
+			"homelab": "Explore the homelab",
+			"architecture": "View architecture",
+			"security": "Security portal"
+		},
 		"metadata": {
 			"title": "Nabla — DevSecOps homelab and cloud platform",
 			"description": "Explore the Nabla homelab, its automation, DevSecOps tooling, and cloud, security, and AI experiments."

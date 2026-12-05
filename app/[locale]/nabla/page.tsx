@@ -8,7 +8,6 @@ import {
 	canonicalPageAlternates,
 	canonicalPagePath,
 } from "@/lib/sitePageCatalog";
-import Hero from "../../components/Hero";
 import HomelabServicesSection from "../../components/homelab/HomelabServicesSection";
 import AnsibleHeroCard from "../../components/nabla/AnsibleHeroCard";
 import CollaborateToolsSection from "../../components/nabla/CollaborateToolsSection";
@@ -16,6 +15,7 @@ import ContactSection from "../../components/nabla/ContactSection";
 import DockerHeroCard from "../../components/nabla/DockerHeroCard";
 import GoogleCSEClientOnly from "../../components/nabla/GoogleCSEClientOnly";
 import NablaDevSecOpsHeroCard from "../../components/nabla/NablaDevSecOpsHeroCard";
+import NablaHero from "../../components/nabla/NablaHero";
 import NablaPlatformsSection from "../../components/nabla/NablaPlatformsSection";
 import ServiceCardsSection from "../../components/nabla/ServiceCardsSection";
 
@@ -57,7 +57,7 @@ export default async function NablaPage({
 		<div className="site-content-page page-dark">
 			<TopAnchor />
 			<main id="main-content" role="main" className="mb-5">
-				<Hero />
+				<NablaHero locale={locale} />
 
 				<CollaborateToolsSection
 					heading={nabla("collaborate.heading")}

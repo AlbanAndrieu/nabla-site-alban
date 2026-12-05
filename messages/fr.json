@@ -19,7 +19,16 @@
 		"switchLanguage": "Changer de langue",
 		"rssFeedAria": "Flux RSS de ce site",
 		"copyright": "© {year} Alban Andrieu. Professionnel DevSecOps indépendant.",
-		"support": "Support"
+		"support": "Support",
+		"navigation": {
+			"label": "Navigation principale",
+			"index": "Accueil",
+			"expertise": "Expertise",
+			"security": "Sécurité",
+			"nabla": "Nabla",
+			"truenas": "TrueNAS",
+			"contact": "Contact"
+		}
 	},
 	"checkout": {
 		"sessionCreateError": "Impossible de créer la session de paiement.",
@@ -100,15 +109,17 @@
 		"subtitle": "Veille sur les menaces, indicateurs de sécurité et suivi de conformité",
 		"curatedBy": "Une sélection maintenue par",
 		"compliance": "Conformité et suivi des risques",
-		"complianceIntro": "Une vue synthétique de la posture actuelle des contrôles et certifications.",
-		"audit": "Des revues régulières maintiennent les preuves, les risques et les plans de remédiation à jour.",
+		"complianceIntro": "Référentiels de sécurité et de conformité. Aucune évaluation, certification ou preuve vérifiée n’est publiée ici.",
+		"audit": "Utiliser les référentiels et la checklist pour structurer une évaluation documentée, avec périmètre, date et preuves.",
 		"checklist": "Ouvrir la checklist de sécurité",
-		"inProgress": "En cours",
+		"unverified": "Non vérifié",
+		"unpublished": "Non publié",
+		"metricsIntro": "Indicateurs à mesurer : aucune valeur, période ou source de mesure vérifiée n’est publiée ici.",
 		"metrics": "Indicateurs clés de sécurité",
 		"metricItems": [
-			["fa-stopwatch", "Temps de réponse aux incidents", "15 min"],
-			["fa-screwdriver-wrench", "Efficacité des correctifs", "92%"],
-			["fa-gauge-high", "Niveau de risque", "Moyen"]
+			["fa-stopwatch", "Temps de réponse aux incidents"],
+			["fa-screwdriver-wrench", "Efficacité des correctifs"],
+			["fa-gauge-high", "Niveau de risque"]
 		],
 		"threats": "Veille sur les menaces",
 		"threatsIntro": "Actualités récentes issues d’une sélection limitée de sources de cybersécurité reconnues."
@@ -1001,6 +1012,13 @@
 		"reasonLine4": " (Aide Google). Ce changement explique la fermeture de cette boîte mail."
 	},
 	"nabla": {
+		"hero": {
+			"title": "Nabla — laboratoire DevSecOps",
+			"lead": "Explorer les projets open source, l’automatisation et les expérimentations de sécurité, de cloud et d’intelligence artificielle.",
+			"homelab": "Explorer le homelab",
+			"architecture": "Voir l’architecture",
+			"security": "Portail sécurité"
+		},
 		"metadata": {
 			"title": "Nabla — Homelab DevSecOps et plateforme cloud",
 			"description": "Découvrez le homelab Nabla, ses automatisations, ses outils DevSecOps et ses expérimentations cloud, sécurité et IA."
