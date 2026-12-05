@@ -36,11 +36,11 @@ Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architect
 | **S4** | P1 | **CODED** : #363 distingue le tableau en attente. #365 aligne TrueNAS sur Architecture quand les révisions divergent, avec zéro statut confirmé et sans mise en cache des observations incompatibles. Recetter ces cas sur le déploiement, ainsi que format ancien, déclaré sans sonde, historique et indisponibilité |
 | **S5** | P1 | Mesurer ReactFlow/taille catalogue et tester navigation clavier, lecteur d'écran, thèmes, badges, axe WCAG et 320/390 px sur vrais parcours FR/EN |
 | **S6** | P1 | Vérifier icônes pour chaque service déclaré par Compose ; C4/topologie avec arêtes canoniques uniquement, liens OWNER sur preuve autorisée. Contrôler retrait pfSense et navigation profonde |
-| **S7** | P2 | Refactoriser les modules et scripts du consommateur uniquement après inventaire, tests et mesure. Ne pas réintroduire de lecteurs V1 ; ne pas recopier des scripts producteurs |
+| **S7** | P2 | **CODED** : commit `7730103` ajoute l'inventaire automatique des scripts homelab via `npm run audit:homelab:inventory` pour préparer le retrait ciblé des wrappers. Reste à mesurer les temps de préparation et exécuter le retrait progressif avec tests | `scripts/homelab-script-inventory.mjs`, `unit-tests/homelabScriptInventory.test.mjs`, `npm run audit:homelab:inventory` |
 | **S8** | P2 | Afficher CPU/RAM/GPU/ZFS uniquement si les producteurs fournissent des mesures horodatées autorisées ; valider couverture et unités, sinon inconnu. Dimensionnement infrastructure dans Compose |
 | **S9** | P1 | Vérifier `scheduled` de jour et état observé dans la fenêtre 01:00–07:00 pour les apps réellement étiquetées ; filtre commun cartes/Architecture, pas d'inférence de disponibilité |
 
-**Ordre retenu : G7 (S1–S4/S9) → G6 (S5–S6) → G8 (S7).** S2 et la qualité A1 sont des gates, non des tâches implicitement validées. Le chantier S8 conserve exclusivement les ressources homelab. La sélection FreshRSS IA (ancien doublon S8) relève de [SEC-06](quality-roadmap.md#portail-cyber--lot-validé-le-28-novembre-2026) et de FastAPI.
+**Ordre retenu : G7 (S1–S4/S9) → G6 (S5–S6) → G8 (S7).** S2 et la qualité A1 sont des gates, non des tâches implicitement validées. Le chantier S8 conserve exclusivement les ressources homelab. La sélection FreshRSS IA (ancien doublon S8) relève de [SEC-06](quality-roadmap.md#portail-cyber--lot-validé-le-28-novembre-2026) et de FastAPI. Le suivi d'inventaire de scripts est désormais centralisé sur S7/A8 avec la commande unique `npm run audit:homelab:inventory`.
 
 ## Critères de clôture
 

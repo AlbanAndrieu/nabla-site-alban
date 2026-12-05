@@ -31,7 +31,7 @@ Backlog transverse canonique : qualité, sécurité applicative, SEO, expérienc
 | **A5** | P0 (paiement) | Relier la base Supabase existante à Vercel avec secrets serveur ; vérifier idempotence avec 1 événement de test et rejeu, définir fulfillment, puis seulement activer webhook live | [Runbook Stripe](stripe-hardening-roadmap.md#runbook) ; table/RLS créées selon #345, activation par propriétaire |
 | **A6** | P1 | **CODED** : navigation globale à six destinations sans préchargement automatique, navigation Security à huit destinations, cycle CTEM en cinq phases et accueil Nabla dédié ; recette navigateur et visuelle FR/EN : WCAG 2.2 AA, clavier, thèmes, mobile 320/390 px, canonical/hreflang/sitemap, YubiKey, parcours Security (SEC-01–05) | [Vérification production](runbooks/site-production-verification.md) ; Preview #359 verte, pas de recette humaine du SHA courant |
 | **A7** | P1 | Mesurer LCP/INP/CLS et coûts SSR ; réduire CSS/Bootstrap hérité et hydrations coûteuses sur base de mesures, sans cache partagé OWNER | [Baseline performance](performance-baseline.md) |
-| **A8** | P2 | **CODED** dans #363 : profil offline reconnu, routage roadmap sans dépendance à `just`, trois délégations concurrentes au maximum dans Codex. Reste à mesurer le temps de préparation des passes et à inventorier les scripts avant retrait | [Procédure agent](agent-policy-details.md), `just code-footprint` |
+| **A8** | P2 | **TESTED** : #363 conserve le profil offline et le routage roadmap sans dépendance à `just`; commit `7730103` ajoute l'inventaire automatisé via `npm run audit:homelab:inventory` (PASS le 2026-12-05). Reste à mesurer le temps de préparation des passes avant retrait progressif | [Procédure agent](agent-policy-details.md), `npm run audit:homelab:inventory`, `just code-footprint` |
 | **A9** | P1 | Recette du support en vrai FR/EN : budget LiteLLM, quota IP, kill switch, contact humain, citations, rétention et score Langfuse corrélé ; vérifier propagation de trace de bout en bout | [Étude et exploitation](support-chatbot-study.md) ; propriétaire + [Compose #455](https://github.com/AlbanAndrieu/nabla-compose/pull/455) |
 
 **Ordre retenu : G7 → G6 → G8.** Finir S1–S4 et les gates P0 avant G6 (A6/S5–S6), puis G8 (A8/S7). A3/A4 restent transverses ; A5 interdit l'activation d'un paiement non réceptionné mais ne bloque pas une livraison indépendante qui ne l'affecte pas.
@@ -69,3 +69,18 @@ Relevé **historique** (voir [snapshot](https://github.com/AlbanAndrieu/nabla-si
 - Bababou, OpenClaw : roadmaps et opérations propres, pas de seconde checklist.
 
 Les incidents, métriques historiques et anciens états de PR restent dans [Git au 02/12](https://github.com/AlbanAndrieu/nabla-site-alban/blob/87657ab95712aba8e7a39d795060084fb374e5cc/docs/quality-roadmap.md) et les [archives](README.md). Les runbooks gardent la procédure ; ce document garde exclusivement la prochaine action et ses preuves.
+
+## Consolidation de la passe du 2026-12-05 — boucle 1 (statuts)
+
+- **A8** confirmé `TESTED` sur `7730103` avec `npm run audit:homelab:inventory` (**PASS**) et test dédié `node --test unit-tests/homelabScriptInventory.test.mjs` (**PASS**).
+- **S7** reste côté roadmap homelab avec les preuves de code et de test associées ; fermeture complète conditionnée aux mesures de temps de préparation.
+
+## Consolidation de la passe du 2026-12-05 — boucle 2 (doublons/obsolètes)
+
+- Fusion du suivi d'inventaire scripts dans S7/A8 avec une commande unique (`npm run audit:homelab:inventory`) pour éviter la duplication d'actions entre roadmap qualité et roadmap homelab.
+
+## Recommandations de la passe du 2026-12-05
+
+1. `scripts/homelab-script-inventory.mjs:8` : réduire le bruit de l'inventaire en séparant explicitement les scripts « homelab » des scripts seulement référencés par npm (preuve : sortie `npm run audit:homelab:inventory` avec `domain=indirect`; effort S).
+2. `scripts/homelab-script-inventory.mjs:55` : ajouter un mode `--only-unreferenced` pour cibler directement les wrappers candidats au retrait progressif (preuve : `INVENTORY homelab-audit-policy.mjs refs=none`; effort S).
+3. `docs/homelab-roadmap.md:36` : compléter S7 par une mesure de temps avant/après pour objectiver le gain sur la préparation des passes (preuve : item S7 encore ouvert avec « Reste à mesurer les temps de préparation » ; effort M).
