@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.4.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.3.0...v0.4.0) (2026-12-05)
+
+
+### Features
+
+* **ui:** improve navigation and security evidence ([#365](https://github.com/AlbanAndrieu/nabla-site-alban/issues/365)) ([f0caf30](https://github.com/AlbanAndrieu/nabla-site-alban/commit/f0caf307b405fdb25b45be12982e00317d8a538e))
+
 # [0.3.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.2.0...v0.3.0) (2026-12-05)
 
 
