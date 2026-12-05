@@ -798,6 +798,14 @@
 			"Valider les observations et les faux positifs",
 			"Remédier, mesurer et vérifier de nouveau"
 		],
+		"stages": {
+			"scope": "Cadrage",
+			"discovery": "Découverte",
+			"prioritization": "Priorisation",
+			"validation": "Validation",
+			"mobilization": "Mobilisation"
+		},
+		"feedback": "Reprendre le cycle avec les nouvelles observations et le périmètre actualisé. Aucune étape ne représente une réalisation vérifiée.",
 		"toolsTitle": "Outils et responsabilités",
 		"tools": {
 			"oasm": "Découverte et inventaire de la surface d’attaque externe (POC isolé).",

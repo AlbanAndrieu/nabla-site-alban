@@ -7,16 +7,18 @@ test.describe("CISO Dashboard", () => {
 		{
 			pathname: "/security/ciso",
 			heading: "CISO Dashboard",
-			status: "In progress",
+			status: "Unverified",
+			unpublished: "Not published",
 		},
 		{
 			pathname: "/fr/security/ciso",
 			heading: "Tableau de bord RSSI",
-			status: "En cours",
+			status: "Non vérifié",
+			unpublished: "Non publié",
 		},
 	] as const;
 
-	for (const { pathname, heading, status } of cases) {
+	for (const { pathname, heading, status, unpublished } of cases) {
 		test(`${pathname} uses its next-intl catalog`, async ({ page }) => {
 			await page.goto(pathname);
 			await expect(page).toHaveURL(new RegExp(`${pathname}$`));
@@ -24,7 +26,12 @@ test.describe("CISO Dashboard", () => {
 				heading,
 			);
 			await expect(page).toHaveTitle(new RegExp(heading, "i"));
-			await expect(page.getByText(status, { exact: true })).toBeVisible();
+			const compliance = page.locator(".ciso-compliance-grid");
+			await expect(compliance.getByText(status, { exact: true })).toHaveCount(5);
+			const metrics = page.locator(".ciso-metrics");
+			await expect(metrics.getByText(unpublished, { exact: true })).toHaveCount(3);
+			await expect(compliance).not.toContainText(/95%|100%|10%/);
+			await expect(metrics).not.toContainText(/15 min|92%/);
 		});
 	}
 });

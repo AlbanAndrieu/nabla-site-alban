@@ -27,6 +27,30 @@ const v2Entity = (kind: "Component" | "Resource", name: string, title: string) =
 	spec: {},
 });
 
+async function mockV2Coverage(page: Page, boardState: "pending" | "fresh", mismatch = false) {
+	const catalogRevision = "sha256:" + "a".repeat(64);
+	const entity = v2Entity("Component", "prometheus", "Prometheus");
+	await page.route("**/api/homelab-catalog-v2", (route) =>
+		route.fulfill({
+			json: { schemaVersion: 2, model: "backstage", catalogRevision, entities: [entity] },
+		}),
+	);
+	await page.route("**/api/homelab-health-v2", (route) =>
+		route.fulfill({
+			json: {
+				schemaVersion: 2,
+				model: "backstage-health",
+				catalogRevision: mismatch ? "sha256:" + "b".repeat(64) : catalogRevision,
+				boardState,
+				services: [{ entityRef: entity.entityRef, state: "ok" }],
+				observations: [
+					{ entityRef: entity.entityRef, state: "ok", source: "fastapi-board", freshness: "fresh" },
+				],
+			},
+		}),
+	);
+}
+
 for (const { path, summary, message } of [
 	{
 		path: "/fr/truenas",
@@ -41,33 +65,57 @@ for (const { path, summary, message } of [
 ]) {
 	test(`pending FastAPI coverage is explicit on ${path}`, async ({ page }) => {
 		await mockOwner(page);
-		const catalogRevision = "sha256:" + "a".repeat(64);
-		const entity = v2Entity("Component", "prometheus", "Prometheus");
-		await page.route("**/api/homelab-catalog-v2", (route) =>
-			route.fulfill({
-				json: { schemaVersion: 2, model: "backstage", catalogRevision, entities: [entity] },
-			}),
-		);
-		await page.route("**/api/homelab-health-v2", (route) =>
-			route.fulfill({
-				json: {
-					schemaVersion: 2,
-					model: "backstage-health",
-					catalogRevision,
-					boardState: "pending",
-					services: [{ entityRef: entity.entityRef, state: "ok" }],
-					observations: [
-						{ entityRef: entity.entityRef, state: "ok", source: "fastapi-board", freshness: "fresh" },
-					],
-				},
-			}),
-		);
+		await mockV2Coverage(page, "pending");
 		await page.goto(path);
 		const coverage = page.locator('[data-site-v2-coverage="pending"]');
 		await expect(coverage.locator("summary")).toContainText(summary);
 		await coverage.locator("summary").click();
 		await expect(coverage.getByText(message)).toBeVisible();
 		await expect(coverage.locator("dl")).toHaveCount(0);
+	});
+}
+
+for (const { path, readOnly, summary, message } of [
+	{
+		path: "/fr/truenas",
+		readOnly: false,
+		summary: "0/1 statuts confirmés",
+		message: "Révision du catalogue différente : rapprochement refusé.",
+	},
+	{
+		path: "/truenas",
+		readOnly: true,
+		summary: "0/1 confirmed statuses",
+		message: "Catalog revision mismatch: join rejected.",
+	},
+	{
+		path: "/architecture",
+		readOnly: true,
+		summary: "0/1 confirmed statuses",
+		message: "Catalog revision mismatch: join rejected.",
+	},
+]) {
+	test(`FastAPI revision mismatch stays unconfirmed on ${path}`, async ({ page }) => {
+		if (readOnly) {
+			await page.route("**/api/homelab-access", (route) =>
+				route.fulfill({ json: { trusted: true, mode: "public-readonly" } }),
+			);
+		} else {
+			await mockOwner(page);
+		}
+		await mockV2Coverage(page, "fresh", true);
+		await page.goto(path);
+		const coverage = page.locator('[data-site-v2-coverage="revision-mismatch"]');
+		await expect(coverage.locator("summary")).toContainText(summary);
+		await coverage.locator("summary").click();
+		await expect(coverage.getByText(message)).toBeVisible();
+		await expect(coverage.locator("dl")).toHaveCount(0);
+		if (readOnly) {
+			const healthCached = await page.evaluate(() =>
+				localStorage.getItem("nabla:homelab:health-public-v2:1") !== null,
+			);
+			expect(healthCached).toBe(false);
+		}
 	});
 }
 

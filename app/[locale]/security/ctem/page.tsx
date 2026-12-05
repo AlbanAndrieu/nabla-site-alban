@@ -78,6 +78,13 @@ export default async function CtemPage({
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "ctemPage" });
 	const steps = t.raw("steps") as string[];
+	const stages = [
+		"scope",
+		"discovery",
+		"prioritization",
+		"validation",
+		"mobilization",
+	] as const;
 
 	return (
 		<>
@@ -114,10 +121,14 @@ export default async function CtemPage({
 									<span aria-hidden="true" className={styles.step}>
 										{index + 1}
 									</span>
-									<span>{step}</span>
+									<div>
+										<h3>{t(`stages.${stages[index]}`)}</h3>
+										<p>{step}</p>
+									</div>
 								</li>
 							))}
 						</ol>
+						<p className={styles.feedback}>{t("feedback")}</p>
 					</section>
 					<section
 						className="ciso-card ciso-card--wide"

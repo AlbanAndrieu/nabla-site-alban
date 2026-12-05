@@ -100,3 +100,60 @@ test.describe("Navigation and Links Tests", () => {
 		await expect(link).toBeVisible();
 	});
 });
+
+for (const { prefix, label, security } of [
+	{ prefix: "", label: "Main navigation", security: "Security" },
+	{ prefix: "/fr", label: "Navigation principale", security: "Sécurité" },
+]) {
+	test(`primary navigation remains available and marks the active section (${label})`, async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 640 });
+		await page.goto(`${prefix}/security/ctem`);
+		const nav = page.getByRole("navigation", { name: label, exact: true });
+		await expect(nav.getByRole("link")).toHaveCount(6);
+		const securityLink = nav.getByRole("link", { name: security, exact: true });
+		await expect(securityLink).toHaveAttribute("aria-current", "location");
+		await expect(securityLink).toHaveAttribute("href", `${prefix}/security`);
+		await expect(nav.getByRole("link", { name: "TrueNAS" })).toHaveAttribute("href", `${prefix}/truenas`);
+		await securityLink.focus();
+		await expect(securityLink).toBeFocused();
+		await securityLink.press("Enter");
+		await expect(page).toHaveURL(new RegExp(`${prefix}/security/?$`));
+		await expect(securityLink).toHaveAttribute("aria-current", "page");
+	});
+}
+
+for (const { prefix, label } of [
+	{ prefix: "", label: "Security navigation" },
+	{ prefix: "/fr", label: "Navigation sécurité" },
+]) {
+	test(`CTEM cycle is readable and security navigation fits mobile (${label})`, async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 640 });
+		await page.goto(`${prefix}/security/ctem`);
+		const nav = page.getByRole("navigation", { name: label, exact: true });
+		await expect(nav.getByRole("link")).toHaveCount(8);
+		const active = nav.getByRole("link", { name: "CTEM", exact: true });
+		await expect(active).toHaveAttribute("aria-current", "page");
+		await expect(page.locator('[aria-labelledby="ctem-cycle"] ol li')).toHaveCount(5);
+		const linkBoxes = await nav.getByRole("link").evaluateAll((links) =>
+			links.map((link) => {
+				const { x, width, height } = link.getBoundingClientRect();
+				return { x, width, height };
+			}),
+		);
+		for (const box of linkBoxes) {
+			expect(box.x).toBeGreaterThanOrEqual(0);
+			expect(box.x + box.width).toBeLessThanOrEqual(321);
+			expect(box.height).toBeGreaterThanOrEqual(44);
+		}
+	});
+
+	test(`Nabla hub links to localized services (${label})`, async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto(`${prefix}/nabla`);
+		const hero = page.getByRole("region", { name: /Nabla —/ });
+		await expect(hero.getByRole("heading", { level: 1 })).toBeVisible();
+		for (const slug of ["truenas", "architecture", "security"]) {
+			await expect(hero.locator(`a[href="${prefix}/${slug}"]`)).toBeVisible();
+		}
+	});
+}

@@ -11,15 +11,15 @@ import { buildPageMetadata } from "@/lib/socialMetadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
-const compliance = [
-	["fa-user-shield", "GDPR / RGPD", "95%"],
-	["fa-shield-halved", "ISO 27001", "100%"],
-	["fa-brain", "ISO 42001", "100%"],
-	["fa-clipboard-check", "SOC 2", "In progress"],
-	["fa-credit-card", "PCI DSS", "10%"],
+const complianceFrameworks = [
+	["fa-user-shield", "GDPR / RGPD"],
+	["fa-shield-halved", "ISO 27001"],
+	["fa-brain", "ISO 42001"],
+	["fa-clipboard-check", "SOC 2"],
+	["fa-credit-card", "PCI DSS"],
 ] as const;
 
-type MetricItem = readonly [icon: string, label: string, value: string];
+type MetricItem = readonly [icon: string, label: string];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale } = await params;
@@ -74,13 +74,13 @@ export default async function CisoPage({ params }: Props) {
 						</h2>
 						<p>{t("complianceIntro")}</p>
 						<dl className="ciso-compliance-grid">
-							{compliance.map(([icon, label, value]) => (
+							{complianceFrameworks.map(([icon, label]) => (
 								<div key={label}>
 									<dt>
 										<i className={`fa-solid ${icon}`} aria-hidden="true" />
 										<span>{label}</span>
 									</dt>
-									<dd>{value === "In progress" ? t("inProgress") : value}</dd>
+									<dd>{t("unverified")}</dd>
 								</div>
 							))}
 						</dl>
@@ -107,15 +107,16 @@ export default async function CisoPage({ params }: Props) {
 							<i className="fa-solid fa-chart-line" aria-hidden="true" />{" "}
 							{t("metrics")}
 						</h2>
+						<p>{t("metricsIntro")}</p>
 						<div className="ciso-metrics">
-							{metrics.map(([icon, label, value]) => (
+							{metrics.map(([icon, label]) => (
 								<article className="ciso-metric" key={label}>
 									<i
 										className={`fa-solid ${icon} ciso-metric-icon`}
 										aria-hidden="true"
 									/>
 									<h3>{label}</h3>
-									<p>{value}</p>
+									<p>{t("unpublished")}</p>
 								</article>
 							))}
 						</div>

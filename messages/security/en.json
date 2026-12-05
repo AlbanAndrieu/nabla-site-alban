@@ -798,6 +798,14 @@
 			"Validate observations and false positives",
 			"Remediate, measure and verify again"
 		],
+		"stages": {
+			"scope": "Scoping",
+			"discovery": "Discovery",
+			"prioritization": "Prioritization",
+			"validation": "Validation",
+			"mobilization": "Mobilization"
+		},
+		"feedback": "Repeat the cycle with new observations and updated scope. No step represents verified completion.",
 		"toolsTitle": "Tools and responsibilities",
 		"tools": {
 			"oasm": "External attack surface discovery and inventory (isolated proof of concept).",

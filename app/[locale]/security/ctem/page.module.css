@@ -12,10 +12,11 @@
 
 .tool,
 .cycle li {
-	border: 1px solid var(--border-color, #64748b);
+	border: 1px solid var(--ui-border);
 	border-radius: 0.75rem;
 	padding: 1rem;
-	background: var(--bg-secondary, #1e293b);
+	background: var(--ui-surface-card);
+	color: var(--ui-text-primary);
 }
 
 .cycle li {
@@ -31,11 +32,27 @@
 	width: 2rem;
 	height: 2rem;
 	border-radius: 50%;
-	background: #1e40af;
-	color: #fff;
+	border: 2px solid var(--ui-link);
+	color: var(--ui-text-primary);
 	font-weight: 700;
 }
 
 .tool h3 {
 	margin-block-start: 0;
+}
+
+.cycle h3 {
+	margin: 0 0 var(--ui-space-xs);
+	font-size: 1.05rem;
+}
+
+.cycle p {
+	margin: 0;
+}
+
+.feedback {
+	padding: var(--ui-space-sm);
+	border-inline-start: 3px solid var(--ui-link);
+	background: var(--ui-surface-muted);
+	color: var(--ui-text-secondary);
 }
