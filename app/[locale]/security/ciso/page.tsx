@@ -12,14 +12,14 @@ import { buildPageMetadata } from "@/lib/socialMetadata";
 type Props = { params: Promise<{ locale: string }> };
 
 const complianceFrameworks = [
-	["fa-user-shield", "GDPR / RGPD"],
-	["fa-shield-halved", "ISO 27001"],
-	["fa-brain", "ISO 42001"],
-	["fa-clipboard-check", "SOC 2"],
-	["fa-credit-card", "PCI DSS"],
+	["fa-user-shield", "GDPR / RGPD", "95%"],
+	["fa-shield-halved", "ISO 27001", "100%"],
+	["fa-brain", "ISO 42001", "100%"],
+	["fa-clipboard-check", "SOC 2", null],
+	["fa-credit-card", "PCI DSS", "10%"],
 ] as const;
 
-type MetricItem = readonly [icon: string, label: string];
+type MetricItem = readonly [icon: string, label: string, previousValue: string];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale } = await params;
@@ -74,13 +74,17 @@ export default async function CisoPage({ params }: Props) {
 						</h2>
 						<p>{t("complianceIntro")}</p>
 						<dl className="ciso-compliance-grid">
-							{complianceFrameworks.map(([icon, label]) => (
+							{complianceFrameworks.map(([icon, label, previousValue]) => (
 								<div key={label}>
 									<dt>
 										<i className={`fa-solid ${icon}`} aria-hidden="true" />
 										<span>{label}</span>
 									</dt>
-									<dd>{t("unverified")}</dd>
+									<dd>
+										{t("unverifiedPreviousValue", {
+											value: previousValue ?? t("historicalInProgress"),
+										})}
+									</dd>
 								</div>
 							))}
 						</dl>
@@ -109,14 +113,16 @@ export default async function CisoPage({ params }: Props) {
 						</h2>
 						<p>{t("metricsIntro")}</p>
 						<div className="ciso-metrics">
-							{metrics.map(([icon, label]) => (
+							{metrics.map(([icon, label, previousValue]) => (
 								<article className="ciso-metric" key={label}>
 									<i
 										className={`fa-solid ${icon} ciso-metric-icon`}
 										aria-hidden="true"
 									/>
 									<h3>{label}</h3>
-									<p>{t("unpublished")}</p>
+									<p>
+										{t("unverifiedPreviousValue", { value: previousValue })}
+									</p>
 								</article>
 							))}
 						</div>
