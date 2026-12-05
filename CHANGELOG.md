@@ -1,5 +1,19 @@
 # Changelog
 
+# [0.5.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.4.1...v0.5.0) (2026-12-05)
+
+
+### Bug Fixes
+
+* **agents:** move pass-triage details out of compact AGENTS.md ([#375](https://github.com/AlbanAndrieu/nabla-site-alban/issues/375)) ([48f58b8](https://github.com/AlbanAndrieu/nabla-site-alban/commit/48f58b8c9b209d755f320e01b0c9d3034ca94d2c))
+* **scripts:** format homelab scripts with Biome to unblock the quality gate ([#372](https://github.com/AlbanAndrieu/nabla-site-alban/issues/372)) ([67efa8b](https://github.com/AlbanAndrieu/nabla-site-alban/commit/67efa8b20e7f1b040e737f91117d7e97853fd923))
+* **scripts:** mark shebang scripts executable and guard them with a test ([#369](https://github.com/AlbanAndrieu/nabla-site-alban/issues/369)) ([74e5201](https://github.com/AlbanAndrieu/nabla-site-alban/commit/74e520182b700d1f0d2b0cb21459f014c12be601))
+
+
+### Features
+
+* **homelab:** inventory roadmap scripts before wrapper cleanup ([#367](https://github.com/AlbanAndrieu/nabla-site-alban/issues/367)) ([2ba8182](https://github.com/AlbanAndrieu/nabla-site-alban/commit/2ba81828c6bf0cdf00139543ee2b0d7037f5bbae))
+
 ## [0.4.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.4.0...v0.4.1) (2026-12-05)
 
 
