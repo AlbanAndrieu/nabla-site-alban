@@ -1,5 +1,13 @@
 # Changelog
 
+# [0.3.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.2.0...v0.3.0) (2026-12-05)
+
+
+### Features
+
+* **homelab:** couverture FastAPI V2 et réconciliation des roadmaps ([#360](https://github.com/AlbanAndrieu/nabla-site-alban/issues/360)) ([ec38963](https://github.com/AlbanAndrieu/nabla-site-alban/commit/ec389636acf64f9da3f022156ebd6377c22ad5f6))
+* **roadmap:** clarifier les preuves V2 et configurer Codex ([#363](https://github.com/AlbanAndrieu/nabla-site-alban/issues/363)) ([eb2aa1d](https://github.com/AlbanAndrieu/nabla-site-alban/commit/eb2aa1d417b8ae0a3b9b1bf208c322da7d26e5f7))
+
 # [0.2.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.1.0...v0.2.0) (2026-12-02)
 
 
