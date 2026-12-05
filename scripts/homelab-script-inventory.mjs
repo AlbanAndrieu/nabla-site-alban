@@ -59,7 +59,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	} else {
 		for (const item of inventory) {
 			const refs = item.npmRefs.length ? item.npmRefs.join(",") : "none";
-			console.log(`INVENTORY ${item.file} refs=${refs} domain=${item.inferredDomain}`);
+			console.log(
+				`INVENTORY ${item.file} refs=${refs} domain=${item.inferredDomain}`,
+			);
 		}
 	}
 
