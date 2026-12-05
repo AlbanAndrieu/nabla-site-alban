@@ -49,3 +49,8 @@ Refactor at **300 lines** (warning/review) and **600 lines** (split required), e
 Both use this file. `CLAUDE.md` remains exactly `@AGENTS.md` and `.claude/skills/*` are symlinks to `.agents/skills/*`; no copied policies. Use one `git worktree` per agent. Do not edit another agent's working tree or share writable build directories.
 
 Report only changed paths, PR and exact HEAD, L0/L1/L2/L3 actually executed, `NOT_RUN`/`BLOCKED`, risks and next action. Roadmap=open; runbook=procedure; incident=history; contract=invariant; Git=chronology.
+
+## Pass-triage integration
+
+For agent passes, use the reviewed [canonical engine](https://github.com/AlbanAndrieu/nabla-openclaw/blob/master/scripts/coder/devbox-pass-triage.py); [extension roadmap and contract](https://github.com/AlbanAndrieu/nabla-openclaw/pull/57). Keep the current Node guard and quality workflow until the integrated path is verified.
+Target: the common `pass-triage start --root /absolute/worktree` then `check` and `report` with that same root, with existing Site Alban PR guard, quality and OWNER/privacy checks as a registered extension if needed; never a second autonomous engine. Keep existing checks and workflows until parity at the exact SHA is proven. Do not fetch or install extension code automatically; local repo policy remains authoritative. See the roadmap; plugin implementation and runtime reception are `NOT_RUN` until proven.
