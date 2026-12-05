@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.4.0...v0.4.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **ciso:** rétablir les anciennes valeurs avec leur statut ([#366](https://github.com/AlbanAndrieu/nabla-site-alban/issues/366)) ([e1e617a](https://github.com/AlbanAndrieu/nabla-site-alban/commit/e1e617a3f4441cb7eeb360bf47fc760829c5e2b3))
+
 # [0.4.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.3.0...v0.4.0) (2026-12-05)
 
 
