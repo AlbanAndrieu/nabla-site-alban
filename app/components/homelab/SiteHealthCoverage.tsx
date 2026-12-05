@@ -28,16 +28,24 @@ const coverageMessages = {
 export default function SiteHealthCoverage({
 	catalog,
 	health,
+	revisionMismatch = false,
 	french,
 }: Readonly<{
 	catalog: HomelabServicesCatalog;
 	health: SiteHealthV2 | null;
+	revisionMismatch?: boolean;
 	french: boolean;
 }>) {
 	const coverage = useMemo(
-		() => siteHealthCoverage(health, catalog.catalogRevision, catalog.services),
-		[health, catalog.catalogRevision, catalog.services],
+		() =>
+			siteHealthCoverage(
+				revisionMismatch ? null : health,
+				catalog.catalogRevision,
+				catalog.services,
+			),
+		[health, revisionMismatch, catalog.catalogRevision, catalog.services],
 	);
+	const status = revisionMismatch ? "revision-mismatch" : coverage.status;
 	const rows = [
 		[french ? "Tableau FastAPI" : "FastAPI board", coverage.fastapi],
 		[french ? "Relais TrueNAS" : "TrueNAS relay", coverage.truenas],
@@ -49,10 +57,7 @@ export default function SiteHealthCoverage({
 		[french ? "Avec historique" : "With history", coverage.historical],
 	] as const;
 	return (
-		<details
-			className="border rounded p-3 my-3"
-			data-site-v2-coverage={coverage.status}
-		>
+		<details className="border rounded p-3 my-3" data-site-v2-coverage={status}>
 			<summary>
 				<strong>
 					{french ? "Couverture FastAPI V2" : "FastAPI V2 coverage"}
@@ -67,7 +72,7 @@ export default function SiteHealthCoverage({
 					? `${coverage.unknown} services sans statut courant confirmé.`
 					: `${coverage.unknown} services without a confirmed current status.`}
 			</p>
-			{coverage.status === "matching" ? (
+			{status === "matching" ? (
 				<>
 					<dl className="small mb-2">
 						{rows.map(([label, count]) => (
@@ -85,7 +90,7 @@ export default function SiteHealthCoverage({
 				</>
 			) : (
 				<p className="small mb-0">
-					{coverageMessages[coverage.status][french ? "fr" : "en"]}
+					{coverageMessages[status][french ? "fr" : "en"]}
 				</p>
 			)}
 		</details>

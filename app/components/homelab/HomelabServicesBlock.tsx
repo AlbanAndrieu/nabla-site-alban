@@ -26,7 +26,6 @@ import HomelabServiceFilters, {
 import HomelabServiceGrid from "./HomelabServiceGrid";
 import styles from "./HomelabServicesBlock.module.css";
 import HomelabStatusOverview from "./HomelabStatusOverview";
-import SiteHealthCoverage from "./SiteHealthCoverage";
 import {
 	ALL_GROUPS,
 	filterHierarchyGroups,
@@ -38,6 +37,7 @@ import {
 	useResourceStale,
 	useServiceDeepLink,
 } from "./homelabServicesBlockEffects";
+import SiteHealthCoverage from "./SiteHealthCoverage";
 import {
 	countHealthStates,
 	effectiveState,
@@ -308,7 +308,14 @@ export default function HomelabServicesBlock({
 				/>
 			)}
 
-			<SiteHealthCoverage catalog={state.catalog} health={state.siteHealth} french={french} />
+			<SiteHealthCoverage
+				catalog={state.catalog}
+				health={state.siteHealth}
+				revisionMismatch={
+					state.siteHealthMismatchFor === state.catalog.catalogRevision
+				}
+				french={french}
+			/>
 
 			<HomelabServiceFilters
 				healthRefreshing={state.healthRefreshing}
@@ -420,7 +427,9 @@ export default function HomelabServicesBlock({
 									? "site-v2"
 									: state.snapshot
 										? "fastapi"
-										: state.siteHealth ? "site-v2" : "unavailable"
+										: state.siteHealth
+											? "site-v2"
+											: "unavailable"
 							}
 							readOnly={readOnly}
 							initialMode="services"
