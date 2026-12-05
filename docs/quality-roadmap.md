@@ -69,3 +69,8 @@ Relevé **historique** (voir [snapshot](https://github.com/AlbanAndrieu/nabla-si
 - Bababou, OpenClaw : roadmaps et opérations propres, pas de seconde checklist.
 
 Les incidents, métriques historiques et anciens états de PR restent dans [Git au 02/12](https://github.com/AlbanAndrieu/nabla-site-alban/blob/87657ab95712aba8e7a39d795060084fb374e5cc/docs/quality-roadmap.md) et les [archives](README.md). Les runbooks gardent la procédure ; ce document garde exclusivement la prochaine action et ses preuves.
+
+## Consolidation de la passe du 2026-12-05 — boucle 1 (statuts)
+
+- **A8** confirmé `TESTED` sur `7730103` avec `npm run audit:homelab:inventory` (**PASS**) et test dédié `node --test unit-tests/homelabScriptInventory.test.mjs` (**PASS**).
+- **S7** reste côté roadmap homelab avec les preuves de code et de test associées ; fermeture complète conditionnée aux mesures de temps de préparation.
