@@ -52,5 +52,4 @@ Report only changed paths, PR and exact HEAD, L0/L1/L2/L3 actually executed, `NO
 
 ## Pass-triage integration
 
-For agent passes, use the reviewed [canonical engine](https://github.com/AlbanAndrieu/nabla-openclaw/blob/master/scripts/coder/devbox-pass-triage.py); [extension roadmap and contract](https://github.com/AlbanAndrieu/nabla-openclaw/pull/57). Keep the current Node guard and quality workflow until the integrated path is verified.
-Target: the common `pass-triage start --root /absolute/worktree` then `check` and `report` with that same root, with existing Site Alban PR guard, quality and OWNER/privacy checks as a registered extension if needed; never a second autonomous engine. Keep existing checks and workflows until parity at the exact SHA is proven. Do not fetch or install extension code automatically; local repo policy remains authoritative. See the roadmap; plugin implementation and runtime reception are `NOT_RUN` until proven.
+Agent passes: see `docs/agent-policy-details.md` (Pass-triage integration); local repo policy stays authoritative.

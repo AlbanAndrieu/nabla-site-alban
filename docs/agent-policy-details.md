@@ -236,3 +236,8 @@ when they preserve the established rendered behavior. Any architectural change t
 ## Next.js documentation
 
 Use the exact relevant guide under `node_modules/next/dist/docs/` after checking the installed Next.js version. Do not load broad documentation indexes.
+
+## Pass-triage integration
+
+For agent passes, use the reviewed [canonical engine](https://github.com/AlbanAndrieu/nabla-openclaw/blob/master/scripts/coder/devbox-pass-triage.py); [extension roadmap and contract](https://github.com/AlbanAndrieu/nabla-openclaw/pull/57). Keep the current Node guard and quality workflow until the integrated path is verified.
+Target: the common `pass-triage start --root /absolute/worktree` then `check` and `report` with that same root, with existing Site Alban PR guard, quality and OWNER/privacy checks as a registered extension if needed; never a second autonomous engine. Keep existing checks and workflows until parity at the exact SHA is proven. Do not fetch or install extension code automatically; local repo policy remains authoritative. See the roadmap; plugin implementation and runtime reception are `NOT_RUN` until proven.
