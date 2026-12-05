@@ -40,7 +40,7 @@ Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architect
 | **S8** | P2 | Afficher CPU/RAM/GPU/ZFS uniquement si les producteurs fournissent des mesures horodatées autorisées ; valider couverture et unités, sinon inconnu. Dimensionnement infrastructure dans Compose |
 | **S9** | P1 | Vérifier `scheduled` de jour et état observé dans la fenêtre 01:00–07:00 pour les apps réellement étiquetées ; filtre commun cartes/Architecture, pas d'inférence de disponibilité |
 
-**Ordre retenu : G7 (S1–S4/S9) → G6 (S5–S6) → G8 (S7).** S2 et la qualité A1 sont des gates, non des tâches implicitement validées. Le chantier S8 conserve exclusivement les ressources homelab. La sélection FreshRSS IA (ancien doublon S8) relève de [SEC-06](quality-roadmap.md#portail-cyber--lot-validé-le-28-novembre-2026) et de FastAPI.
+**Ordre retenu : G7 (S1–S4/S9) → G6 (S5–S6) → G8 (S7).** S2 et la qualité A1 sont des gates, non des tâches implicitement validées. Le chantier S8 conserve exclusivement les ressources homelab. La sélection FreshRSS IA (ancien doublon S8) relève de [SEC-06](quality-roadmap.md#portail-cyber--lot-validé-le-28-novembre-2026) et de FastAPI. Le suivi d'inventaire de scripts est désormais centralisé sur S7/A8 avec la commande unique `npm run audit:homelab:inventory`.
 
 ## Critères de clôture
 

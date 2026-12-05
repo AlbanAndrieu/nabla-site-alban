@@ -74,3 +74,7 @@ Les incidents, métriques historiques et anciens états de PR restent dans [Git 
 
 - **A8** confirmé `TESTED` sur `7730103` avec `npm run audit:homelab:inventory` (**PASS**) et test dédié `node --test unit-tests/homelabScriptInventory.test.mjs` (**PASS**).
 - **S7** reste côté roadmap homelab avec les preuves de code et de test associées ; fermeture complète conditionnée aux mesures de temps de préparation.
+
+## Consolidation de la passe du 2026-12-05 — boucle 2 (doublons/obsolètes)
+
+- Fusion du suivi d'inventaire scripts dans S7/A8 avec une commande unique (`npm run audit:homelab:inventory`) pour éviter la duplication d'actions entre roadmap qualité et roadmap homelab.
