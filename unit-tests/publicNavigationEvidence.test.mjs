@@ -37,14 +37,18 @@ test("primary navigation uses existing canonical paths and localized labels", ()
 	}
 });
 
-test("public CISO framework and metric labels never imply measured results", () => {
-	assert.match(ciso, /<dd>\{t\("unverified"\)\}<\/dd>/);
-	assert.match(ciso, /<p>\{t\("unpublished"\)\}<\/p>/);
-	assert.doesNotMatch(ciso, /"(?:95%|100%|10%|In progress)"/);
+test("public CISO values retain their unverified historical label in both sections", () => {
+	assert.match(ciso, /<dd>\s*\{t\("unverifiedPreviousValue",/);
+	assert.match(ciso, /<p>\s*\{t\("unverifiedPreviousValue",/);
 	for (const { ciso: copy } of catalogs) {
-		assert.ok(copy.unverified && copy.unpublished && copy.metricsIntro);
-		assert.equal(copy.metricItems.length, 3);
-		assert.ok(copy.metricItems.every((item) => item.length === 2));
+		assert.ok(copy.historicalInProgress && copy.metricsIntro);
+		assert.match(copy.unverifiedPreviousValue, /unverified|non vérifiée/i);
+		assert.match(copy.unverifiedPreviousValue, /previous|ancienne/i);
+		assert.match(copy.unverifiedPreviousValue, /\{value\}/);
+		assert.deepEqual(copy.metricItems.map((item) => item[2]).slice(0, 2), [
+			"15 min",
+			"92%",
+		]);
 	}
 });
 

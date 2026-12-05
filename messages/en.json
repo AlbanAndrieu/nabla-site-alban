@@ -109,17 +109,17 @@
 		"subtitle": "Threat intelligence, security metrics, and compliance monitoring",
 		"curatedBy": "Curated by",
 		"compliance": "Compliance & risk monitoring",
-		"complianceIntro": "Security and compliance frameworks. No assessed status, certification or verified evidence is published here.",
+		"complianceIntro": "Values previously displayed for these frameworks. No verified assessment or certification is published here.",
 		"audit": "Use the frameworks and checklist to structure a documented assessment with scope, date and evidence.",
 		"checklist": "Open the security checklist",
-		"unverified": "Unverified",
-		"unpublished": "Not published",
-		"metricsIntro": "Metrics to measure: no verified value, measurement period or source is published here.",
+		"unverifiedPreviousValue": "Unverified previous value: {value}",
+		"historicalInProgress": "In progress",
+		"metricsIntro": "Values previously displayed. Their measurement period and methodology are undocumented.",
 		"metrics": "Key security metrics",
 		"metricItems": [
-			["fa-stopwatch", "Incident response time"],
-			["fa-screwdriver-wrench", "Patching effectiveness"],
-			["fa-gauge-high", "Risk rating"]
+			["fa-stopwatch", "Incident response time", "15 min"],
+			["fa-screwdriver-wrench", "Patching effectiveness", "92%"],
+			["fa-gauge-high", "Risk rating", "Medium"]
 		],
 		"threats": "Threat intelligence",
 		"threatsIntro": "Recent headlines from a small, curated set of established security sources."

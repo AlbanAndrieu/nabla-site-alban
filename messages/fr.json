@@ -109,17 +109,17 @@
 		"subtitle": "Veille sur les menaces, indicateurs de sécurité et suivi de conformité",
 		"curatedBy": "Une sélection maintenue par",
 		"compliance": "Conformité et suivi des risques",
-		"complianceIntro": "Référentiels de sécurité et de conformité. Aucune évaluation, certification ou preuve vérifiée n’est publiée ici.",
+		"complianceIntro": "Valeurs précédemment affichées pour ces référentiels. Aucune évaluation ou certification vérifiée n’est publiée ici.",
 		"audit": "Utiliser les référentiels et la checklist pour structurer une évaluation documentée, avec périmètre, date et preuves.",
 		"checklist": "Ouvrir la checklist de sécurité",
-		"unverified": "Non vérifié",
-		"unpublished": "Non publié",
-		"metricsIntro": "Indicateurs à mesurer : aucune valeur, période ou source de mesure vérifiée n’est publiée ici.",
+		"unverifiedPreviousValue": "Ancienne valeur non vérifiée : {value}",
+		"historicalInProgress": "En cours",
+		"metricsIntro": "Valeurs précédemment affichées. Leur période et leur méthode de mesure ne sont pas documentées.",
 		"metrics": "Indicateurs clés de sécurité",
 		"metricItems": [
-			["fa-stopwatch", "Temps de réponse aux incidents"],
-			["fa-screwdriver-wrench", "Efficacité des correctifs"],
-			["fa-gauge-high", "Niveau de risque"]
+			["fa-stopwatch", "Temps de réponse aux incidents", "15 min"],
+			["fa-screwdriver-wrench", "Efficacité des correctifs", "92%"],
+			["fa-gauge-high", "Niveau de risque", "Moyen"]
 		],
 		"threats": "Veille sur les menaces",
 		"threatsIntro": "Actualités récentes issues d’une sélection limitée de sources de cybersécurité reconnues."

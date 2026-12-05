@@ -7,19 +7,24 @@ test.describe("CISO Dashboard", () => {
 		{
 			pathname: "/security/ciso",
 			heading: "CISO Dashboard",
-			status: "Unverified",
-			unpublished: "Not published",
+			valuePrefix: "Unverified previous value: ",
+			soc2: "In progress",
+			risk: "Medium",
 		},
 		{
 			pathname: "/fr/security/ciso",
 			heading: "Tableau de bord RSSI",
-			status: "Non vérifié",
-			unpublished: "Non publié",
+			valuePrefix: "Ancienne valeur non vérifiée : ",
+			soc2: "En cours",
+			risk: "Moyen",
 		},
 	] as const;
 
-	for (const { pathname, heading, status, unpublished } of cases) {
+	for (const { pathname, heading, valuePrefix, soc2, risk } of cases) {
 		test(`${pathname} uses its next-intl catalog`, async ({ page }) => {
+			await page.route("**/api/ciso/threat-feed", (route) =>
+				route.fulfill({ json: { mode: "ai-filtered", items: [] } }),
+			);
 			await page.goto(pathname);
 			await expect(page).toHaveURL(new RegExp(`${pathname}$`));
 			await expect(page.getByRole("heading", { level: 1 })).toContainText(
@@ -27,11 +32,13 @@ test.describe("CISO Dashboard", () => {
 			);
 			await expect(page).toHaveTitle(new RegExp(heading, "i"));
 			const compliance = page.locator(".ciso-compliance-grid");
-			await expect(compliance.getByText(status, { exact: true })).toHaveCount(5);
+			await expect(compliance.locator("dd")).toHaveText(
+				["95%", "100%", "100%", soc2, "10%"].map((value) => valuePrefix + value),
+			);
 			const metrics = page.locator(".ciso-metrics");
-			await expect(metrics.getByText(unpublished, { exact: true })).toHaveCount(3);
-			await expect(compliance).not.toContainText(/95%|100%|10%/);
-			await expect(metrics).not.toContainText(/15 min|92%/);
+			await expect(metrics.locator("article p")).toHaveText(
+				["15 min", "92%", risk].map((value) => valuePrefix + value),
+			);
 		});
 	}
 });
