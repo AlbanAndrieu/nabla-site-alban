@@ -10,7 +10,7 @@
 		},
 		{
 			"title": "CERT-FR",
-			"url": "https://www.cert.ssi.gouv.fr/feed/",
+			"url": "https://cert.cyber.gouv.fr/feed/",
 			"scope": "global",
 			"category": "security"
 		},
@@ -45,8 +45,8 @@
 			"category": "development"
 		},
 		{
-			"title": "GitHub Security",
-			"url": "https://github.blog/tag/security/feed/",
+			"title": "GitHub Security Lab",
+			"url": "https://securitylab.github.com/feed.xml",
 			"scope": "homelab",
 			"category": "development"
 		},
