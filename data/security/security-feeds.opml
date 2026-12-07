@@ -3,7 +3,7 @@
   <head><title>Nabla Site Alban - Security RSS Sources</title></head>
   <body>
     <outline type="rss" text="CISA Alerts" xmlUrl="https://www.cisa.gov/cybersecurity-advisories/all.xml" category="security" nablaCtidPriority="1" nablaScope="global" />
-    <outline type="rss" text="CERT-FR" xmlUrl="https://www.cert.ssi.gouv.fr/feed/" category="security" nablaCtidPriority="2" nablaScope="global" />
+    <outline type="rss" text="CERT-FR" xmlUrl="https://cert.cyber.gouv.fr/feed/" category="security" nablaCtidPriority="2" nablaScope="global" />
     <outline type="rss" text="CERT/CC" xmlUrl="https://www.kb.cert.org/vulfeed/" category="security" nablaCtidPriority="3" nablaScope="global" />
     <outline type="rss" text="blogs.jpcert.or.jp" xmlUrl="https://blogs.jpcert.or.jp/en/atom.xml" category="security" />
     <outline type="rss" text="www.incibe.es" xmlUrl="https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed" category="security" />
@@ -32,7 +32,7 @@
     <outline type="rss" text="blog.trailofbits.com" xmlUrl="https://blog.trailofbits.com/index.xml" category="development" />
     <outline type="rss" text="securitylabs.datadoghq.com" xmlUrl="https://securitylabs.datadoghq.com/rss/feed.xml" category="observability" />
     <outline type="rss" text="www.hashicorp.com" xmlUrl="https://www.hashicorp.com/blog/feed.xml" category="infrastructure" />
-    <outline type="rss" text="GitHub Security" xmlUrl="https://github.blog/tag/security/feed/" category="development" nablaCtidPriority="8" nablaScope="homelab" />
+    <outline type="rss" text="GitHub Security Lab" xmlUrl="https://securitylab.github.com/feed.xml" category="development" nablaCtidPriority="8" nablaScope="homelab" />
     <outline type="rss" text="Microsoft Security" xmlUrl="https://www.microsoft.com/en-us/security/blog/feed/" category="security" nablaCtidPriority="5" nablaScope="global" />
     <outline type="rss" text="Unit 42" xmlUrl="https://unit42.paloaltonetworks.com/feed/" category="security" nablaCtidPriority="9" nablaScope="global" />
     <outline type="rss" text="www.paloaltonetworks.com" xmlUrl="https://www.paloaltonetworks.com/blog/feed/" category="security" />

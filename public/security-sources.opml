@@ -7,7 +7,7 @@
       <outline type="rss" text="Snyk" title="Snyk" xmlUrl="https://snyk.io/blog/feed/" category="development" />
       <outline type="rss" text="OpenSSF" title="OpenSSF" xmlUrl="https://openssf.org/feed/" category="development" />
       <outline type="rss" text="blog.trailofbits.com" title="blog.trailofbits.com" xmlUrl="https://blog.trailofbits.com/index.xml" category="development" />
-      <outline type="rss" text="GitHub Security" title="GitHub Security" xmlUrl="https://github.blog/tag/security/feed/" category="development" />
+      <outline type="rss" text="GitHub Security Lab" title="GitHub Security Lab" xmlUrl="https://securitylab.github.com/feed.xml" category="development" />
       <outline type="rss" text="Google Project Zero" title="Google Project Zero" xmlUrl="https://projectzero.google/feed.xml" category="development" />
     </outline>
     <outline text="infrastructure" title="infrastructure">
@@ -26,7 +26,7 @@
     </outline>
     <outline text="security" title="security">
       <outline type="rss" text="CISA Alerts" title="CISA Alerts" xmlUrl="https://www.cisa.gov/cybersecurity-advisories/all.xml" category="security" />
-      <outline type="rss" text="CERT-FR" title="CERT-FR" xmlUrl="https://www.cert.ssi.gouv.fr/feed/" category="security" />
+      <outline type="rss" text="CERT-FR" title="CERT-FR" xmlUrl="https://cert.cyber.gouv.fr/feed/" category="security" />
       <outline type="rss" text="CERT/CC" title="CERT/CC" xmlUrl="https://www.kb.cert.org/vulfeed/" category="security" />
       <outline type="rss" text="blogs.jpcert.or.jp" title="blogs.jpcert.or.jp" xmlUrl="https://blogs.jpcert.or.jp/en/atom.xml" category="security" />
       <outline type="rss" text="www.incibe.es" title="www.incibe.es" xmlUrl="https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed" category="security" />

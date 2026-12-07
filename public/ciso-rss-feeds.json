@@ -1,7 +1,7 @@
 {
 	"feeds": [
 		"https://www.cisa.gov/cybersecurity-advisories/all.xml",
-		"https://www.cert.ssi.gouv.fr/feed/",
+		"https://cert.cyber.gouv.fr/feed/",
 		"https://www.kb.cert.org/vulfeed/",
 		"https://blogs.jpcert.or.jp/en/atom.xml",
 		"https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed",
@@ -30,7 +30,7 @@
 		"https://blog.trailofbits.com/index.xml",
 		"https://securitylabs.datadoghq.com/rss/feed.xml",
 		"https://www.hashicorp.com/blog/feed.xml",
-		"https://github.blog/tag/security/feed/",
+		"https://securitylab.github.com/feed.xml",
 		"https://www.microsoft.com/en-us/security/blog/feed/",
 		"https://unit42.paloaltonetworks.com/feed/",
 		"https://www.paloaltonetworks.com/blog/feed/",
@@ -86,7 +86,7 @@
 			"category": "security"
 		},
 		{
-			"url": "https://www.cert.ssi.gouv.fr/feed/",
+			"url": "https://cert.cyber.gouv.fr/feed/",
 			"title": "CERT-FR",
 			"category": "security"
 		},
@@ -231,8 +231,8 @@
 			"category": "infrastructure"
 		},
 		{
-			"url": "https://github.blog/tag/security/feed/",
-			"title": "GitHub Security",
+			"url": "https://securitylab.github.com/feed.xml",
+			"title": "GitHub Security Lab",
 			"category": "development"
 		},
 		{
