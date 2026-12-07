@@ -87,3 +87,7 @@ Construction, gate L2/L3 et parcours LAN/WAN du HEAD final ne sont pas déclaré
 **Site :** cartes, filtres, accessibilité, C4, sélecteurs, cache et recette. **FastAPI :** read-models V2, observations, provenance/fraîcheur, agrégation et alertes. **Compose :** catalogue source, services, exposition, probes, métriques, scripts système. Les tâches producteur/infrastructure ne restent pas comme implémentation dans le backlog Site.
 
 Les historiques détaillés, décisions et résultats datés restent dans [Git au 02/12](https://github.com/AlbanAndrieu/nabla-site-alban/blob/87657ab95712aba8e7a39d795060084fb374e5cc/docs/homelab-roadmap.md) et les archives de l'index. Le backlog actif ne les répète pas.
+
+## CRYPTO-01 / H13
+- Inventaire edge public par scan TLS [Compose](https://github.com/AlbanAndrieu/nabla-compose/pull/542) ; smoke de production refuse NODE_TLS_REJECT_UNAUTHORIZED=0 et minimum TLS inférieur à 1.2. Pour l'ingress Talos, options nommées après recette, pas de WAF assimilé à un filtre TLS.
+- Projection V2 sur données désensibilisées seulement : état classical, PQ transport/signature et fraîcheur du reçu OWNER, jamais inférer conformité à partir de TLS trusted ou publier clés/empreintes. Intégration UI, scan et recette runtime NOT_RUN.
