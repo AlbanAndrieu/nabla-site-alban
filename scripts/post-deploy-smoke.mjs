@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { Buffer } from "node:buffer";
+import tls from "node:tls";
 import { setTimeout as delay } from "node:timers/promises";
 import { linkHref, metaContent } from "./lib/production-smoke-html.mjs";
 export { decodeHtmlAttributeValue } from "./lib/production-smoke-html.mjs";
@@ -112,6 +113,11 @@ async function fetchResponse(
 	accept,
 	allowedFinalStatuses = new Set(),
 ) {
+	assertCondition(
+		process.env.NODE_TLS_REJECT_UNAUTHORIZED !== "0" &&
+			["TLSv1.2", "TLSv1.3"].includes(tls.DEFAULT_MIN_VERSION),
+		"Production smoke requires certificate verification and TLS 1.2+",
+	);
 	const target = new URL(pathname, baseUrl);
 	assertCondition(
 		target.origin === CANONICAL_ORIGIN,
