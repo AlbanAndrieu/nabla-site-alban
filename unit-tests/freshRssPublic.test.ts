@@ -68,6 +68,7 @@ test("FreshRSS refuses articles outside the canonical OPML-approved subscription
 			articles?.map((article) => article.title),
 			["Kubernetes security bulletin", "Additional public feed"],
 		);
+		assert.deepEqual(articles?.map((article) => article.sourceCategory), ["infrastructure", "security"]);
 	} finally {
 		globalThis.fetch = previousFetch;
 		if (previousEnabled === undefined)

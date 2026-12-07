@@ -1,43 +1,11 @@
 /** Name-only stack hints from nabla-compose catalog. NOT a runtime inventory or a vulnerability assessment. */
-const STACK_SIGNALS = [
-	{ name: "Azure API Management", terms: ["azure api management", "apim"] },
-	{
-		name: "Microsoft Entra ID",
-		terms: ["entra id", "entra-id", "azure active directory", "azure ad"],
-	},
-	{ name: "Kubernetes", terms: ["kubernetes", "k8s"] },
-	{ name: "Talos", terms: ["talos linux", "talos os"] },
-	{ name: "Docker", terms: ["docker", "containerd"] },
-	{ name: "Traefik", terms: ["traefik"] },
-	{ name: "Cloudflare", terms: ["cloudflare"] },
-	{ name: "pfSense", terms: ["pfsense", "pf sense"] },
-	{ name: "TrueNAS", terms: ["truenas"] },
-	{ name: "ZFS", terms: ["openzfs", "zfs"] },
-	{ name: "PostgreSQL", terms: ["postgresql", "postgres"] },
-	{ name: "Redis", terms: ["redis"] },
-	{ name: "ClickHouse", terms: ["clickhouse"] },
-	{ name: "Kafka", terms: ["apache kafka", "kafka"] },
-	{ name: "OpenSearch", terms: ["opensearch"] },
-	{ name: "Nginx", terms: ["nginx"] },
-	{ name: "Grafana", terms: ["grafana"] },
-	{ name: "Prometheus", terms: ["prometheus"] },
-	{ name: "Loki", terms: ["grafana loki"] },
-	{ name: "Sentry", terms: ["sentry"] },
-	{ name: "LiteLLM", terms: ["litellm"] },
-	{ name: "Ollama", terms: ["ollama"] },
-	{ name: "Langfuse", terms: ["langfuse"] },
-	{ name: "Vaultwarden", terms: ["vaultwarden"] },
-	{ name: "DefectDojo", terms: ["defectdojo"] },
-	{ name: "FreshRSS", terms: ["freshrss"] },
-	{ name: "Next.js", terms: ["next.js", "nextjs"] },
-	{ name: "React", terms: ["react", "reactjs"] },
-	{ name: "GitHub Actions", terms: ["github actions"] },
-] as const;
+import { type CatalogCategory, isCatalogCategory, technologyNames } from "./securityTaxonomy";
 
 export type FeedItem = {
 	title: string;
 	link: string;
 	source: string;
+	sourceCategory?: CatalogCategory;
 	pubDate?: string;
 	summary?: string;
 	/** SHA-256 of FreshRSS streamId + NUL + article id; no credentials. */
@@ -52,18 +20,6 @@ export type RankedFeedItem = FeedItem & {
 	urgent: boolean;
 };
 
-const signals = STACK_SIGNALS.map((signal) => ({
-	name: signal.name,
-	patterns: signal.terms.map(
-		(term) =>
-			new RegExp(
-				"(^|[^a-z0-9])" +
-					term.replace(/[.*+?^$()|[\]{}\\]/g, "\\$&") +
-					"(?=$|[^a-z0-9])",
-				"i",
-			),
-	),
-}));
 const urgency =
 	/\b(CVE-\d{4}-\d{4,}|actively exploited|exploited in the wild|zero.day|remote code execution|ransomware|critical vulnerability|supply.chain attack)\b/i;
 
@@ -130,6 +86,7 @@ export function normalizeArticle(input: Partial<FeedItem>): FeedItem | null {
 		link,
 		title,
 		source,
+		...(isCatalogCategory(input.sourceCategory) ? { sourceCategory: input.sourceCategory } : {}),
 		...(Number.isFinite(time) ? { pubDate: new Date(time).toISOString() } : {}),
 		...(summary ? { summary } : {}),
 		...(aiTechnologies ? { aiTechnologies } : {}),
@@ -155,11 +112,7 @@ export function rankArticles(input: FeedItem[]): RankedFeedItem[] {
 		const technologies = Array.from(
 			new Set([
 				...(item.aiTechnologies ?? []),
-				...signals
-					.filter((signal) =>
-						signal.patterns.some((pattern) => pattern.test(corpus)),
-					)
-					.map((signal) => signal.name),
+				...technologyNames(corpus),
 			]),
 		);
 		const urgent = urgency.test(corpus);

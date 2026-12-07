@@ -1,7 +1,8 @@
 "use client";
 
 import type { AppLocale } from "@/i18n/routing";
-import { categories, type NewsFilters } from "@/lib/ctidView";
+import type { NewsFilters } from "@/lib/ctidView";
+import { catalogCategories, securityTopics, type NewsCategory } from "@/lib/securityTaxonomy";
 import styles from "./CtidIntelligence.module.css";
 
 export const signalLabels = {
@@ -39,7 +40,10 @@ export type CtidCopy = {
 	original: string;
 	refreshed: string;
 	reset: string;
-	categories: Record<(typeof categories)[number], string>;
+	categories: Record<NewsCategory, string>;
+	catalogDomains: string;
+	securityTopics: string;
+	taxonomyNote: string;
 };
 
 export const initialFilters: NewsFilters = {
@@ -57,12 +61,14 @@ export default function CtidFilters({
 	filters,
 	setFilters,
 	sources,
+	counts,
 }: {
 	locale: AppLocale;
 	copy: CtidCopy;
 	filters: NewsFilters;
 	setFilters: (value: NewsFilters) => void;
 	sources: string[];
+	counts: Partial<Record<NewsCategory, number>>;
 }) {
 	return (
 		<div className={styles.filters}>
@@ -112,11 +118,16 @@ export default function CtidFilters({
 					}
 				>
 					<option value="all">{copy.all}</option>
-					{categories.map((category) => (
-						<option key={category} value={category}>
-							{copy.categories[category]}
-						</option>
-					))}
+					<optgroup label={copy.catalogDomains}>
+						{[...catalogCategories, "other" as const].map((category) => (
+							<option key={category} value={category}>{copy.categories[category]} ({counts[category] ?? 0})</option>
+						))}
+					</optgroup>
+					<optgroup label={copy.securityTopics}>
+						{securityTopics.map((topic) => (
+							<option key={topic} value={topic}>{copy.categories[topic]} ({counts[topic] ?? 0})</option>
+						))}
+					</optgroup>
 				</select>
 			</label>
 			<label>

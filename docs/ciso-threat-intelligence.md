@@ -50,9 +50,9 @@ Les pages CISO et CTID sont déjà servies par **Next.js App Router** ; la page 
 
 **Important :** « Critique / élevé / modéré / information » est une **sévérité éditoriale fondée sur les termes du titre ou de l'extrait**, ni score CVSS, ni risque avéré sur le homelab. La preuve scanner et la version affectée doivent encore être corrélées dans DefectDojo.
 
-### Les dix sources retenues
+### Sources publiques et dix sources de secours
 
-La liste allowlistée des sources est dans `public/ciso-security-sources.json`, exportable en `public/security-sources.opml`, avec : CISA, CERT-FR, CERT/CC, Kubernetes, CNCF, OpenSSF, Snyk, GitHub Security, Unit42 et Google Project Zero. Vérifier la disponibilité réelle des URL et leur fréquence de mise à jour après import.
+Les 78 sources publiques autorisées sont dans `public/ciso-rss-feeds.json` et dans l'export catégorisé `public/security-sources.opml`. Les dix sources de secours CTID (`public/ciso-security-sources.json`) restent : CISA, CERT-FR, CERT/CC, Kubernetes, CNCF, OpenSSF, Snyk, GitHub Security, Unit42 et Google Project Zero. Vérifier la disponibilité réelle des URL et leur fréquence de mise à jour après import.
 
 - **Ancien flux** `/feed.xml` conservé (actualités du site, lien CTID canonique migré ; GUID inchangé).
 - **Nouveau flux** `/security-feed.xml` : jusqu'aux 10 articles les mieux classés des abonnements publics du compte dédié ; RSS2 XML, publication dynamique et cache de 10 minutes. Retourne **503** en l'absence de source validée (ne génère aucun article fictif).
@@ -60,7 +60,7 @@ La liste allowlistée des sources est dans `public/ciso-security-sources.json`, 
 
 ### Configuration d'activation FreshRSS
 
-1. Dans l'interface FreshRSS existante, créer un utilisateur **`securitypublic` distinct** ; aucune source privée ni favoris personnels. Dans *Gestion des abonnements*, importer uniquement `public/security-sources.opml`, contrôler les dix URL et la fraîcheur effective, puis exporter un OPML pour prouver la parité.
+1. Dans l'interface FreshRSS existante, créer un utilisateur **`securitypublic` distinct** ; aucune source privée ni favoris personnels. Dans *Gestion des abonnements*, importer uniquement `public/security-sources.opml`, contrôler les 78 URL et la fraîcheur effective, puis exporter un OPML pour prouver la parité.
 2. Dans *Authentification / API*, activer Google Reader API, créer un **mot de passe API dédié**, puis effectuer un `POST /api/greader.php/accounts/ClientLogin` avec `Email` et `Passwd` pour récupérer la valeur `Auth`. Ne jamais écrire cette valeur dans le dépôt, les logs ou le navigateur.
 3. Provisionner **dans l'environnement serveur Vercel** `FRESHRSS_GREADER_AUTH=<Auth du seul compte securitypublic>` et `FRESHRSS_PUBLICATION_ENABLED=true`. La variable de publication est un coupe-circuit **désactivé par défaut**. Sans les deux, l'API et le RSS renvoient 503. Si l'origine est derrière Cloudflare Access, utiliser les variables serveur `FRESHRSS_CF_ACCESS_CLIENT_ID` et `FRESHRSS_CF_ACCESS_CLIENT_SECRET`, avec politique de service-token limitée au chemin API autorisé.
 4. Tester en preview : `GET /api/ciso/threat-feed` retourne `mode=freshrss` avec des articles **publics seulement**. `GET /security-feed.xml` renvoie au plus 10 items RSS2, HTTPS externes, titre/source, sans cookie, secret, PII ni IP de la stack. Contrôler le comportement d'arrêt par `FRESHRSS_PUBLICATION_ENABLED=false` et les 503 en mode non configuré.
@@ -77,7 +77,7 @@ DORA (règlement (UE) 2022/2554) : art. 10 détection, art. 13 apprentissage et 
 
 ### Filtre source côté serveur — garde de confidentialité
 
-Le serveur récupère aussi `subscription/list` et vérifie, avant toute publication, que `entry.origin.streamId` correspond à un abonnement dont l'URL figure **strictement** dans la liste de dix sources approuvées `public/ciso-security-sources.json`. Tout abonnement non mappé est rejeté (fail closed), y compris en présence d'un compte mal configuré ; l'identifiant du compte et les adresses privées ne sortent pas via l'API publique. Test de contrat `unit-tests/freshRssPublic.test.ts` avec un abonnement privé simulé. Un changement de source doit être approuvé et versionné, puis confirmé dans FreshRSS. Les caches CDN peuvent conserver un digest public jusqu'à expiration TTL, même après désactivation du flag : purger les caches en cas d'incident.
+Le serveur récupère aussi `subscription/list` et vérifie, avant toute publication, que `entry.origin.streamId` correspond à un abonnement dont l'URL figure **strictement** dans la liste des 78 sources approuvées `public/ciso-rss-feeds.json`. Tout abonnement non mappé est rejeté (fail closed), y compris en présence d'un compte mal configuré ; l'identifiant du compte et les adresses privées ne sortent pas via l'API publique. Test de contrat `unit-tests/freshRssPublic.test.ts` avec un abonnement privé simulé. Un changement de source doit être approuvé et versionné, puis confirmé dans FreshRSS. Les caches CDN peuvent conserver un digest public jusqu'à expiration TTL, même après désactivation du flag : purger les caches en cas d'incident.
 
 
 ## Provisionnement reproductible — intégration nabla-compose
@@ -89,18 +89,18 @@ Le serveur récupère aussi `subscription/list` et vérifie, avant toute publica
 - Le MCP déclaré dans `nabla-compose/.mcp.json` est **local stdio**, non accessible en réseau et limité à `list_security_feeds` et `recent_security_articles`, avec compte séparé et même liste allowlistée.
 - DefectDojo reçoit les scans via l'API **privée** depuis les jobs internes ; aucun accès public, port ouvert sur Internet ou service token Cloudflare n'est nécessaire pour cette voie.
 
-Ne pas activer `FRESHRSS_PUBLICATION_ENABLED` tant que l'identité, les dix sources, la confidentialité et les réponses RSS ne sont pas acceptées sur l'instance réelle.
+Ne pas activer `FRESHRSS_PUBLICATION_ENABLED` tant que l'identité, les 78 sources, la confidentialité et les réponses RSS ne sont pas acceptées sur l'instance réelle.
 
 
 ## Filtrage IA FreshRSS partagé avec FastAPI (28 novembre 2026)
 
 Le service Next.js continue de récupérer directement depuis le compte technique FreshRSS public et de n'accepter **que** les abonnements de `public/ciso-rss-feeds.json`. Lorsque `FRESHRSS_AI_SELECTION_ENABLED=true`, il demande au serveur FastAPI Cloud la projection `GET https://fastapi-sample.fastapicloud.dev/api/site/rss/v1` (sans clé ni privilège OWNER). Celle-ci ne contient que des SHA-256 d'identifiants d'articles, des tags de technologies, la révision du catalogue et la version du prompt Langfuse. Le serveur Next.js recalcule SHA-256 sur `streamId + NUL + id` pour faire la jointure; une décision d'article extérieur à la liste autorisée ne peut jamais publier son titre, lien ou contenu.
 
-- Si le lot IA valide est disponible, `/api/ciso/threat-feed` retourne `mode=ai-filtered` avec **uniquement** les correspondances; une sélection vide est légitime et ne déclenche pas la récupération du fournisseur tiers `rss2json`. La sélection influence aussi `/security-feed.xml`.
+- Si le lot IA valide est disponible, `/api/ciso/threat-feed?view=ctid` retourne `mode=freshrss-enriched` : les articles publics autorisés restent tous consultables dans CTID, avec les tags IA des correspondances. La vue CISO par défaut (`mode=ai-filtered`) et `/security-feed.xml` conservent leur sélection éditoriale IA ; une sélection vide est légitime. Les domaines du catalogue et thèmes transverses sont calculés par le même classificateur. Voir [le contrat OPML](security-rss-opml.md).
 - Sinon le classement lexical `mode=freshrss` existant reste disponible. Si FreshRSS échoue, l'ancien mode secours public s'applique.
 - Le classement IA propose des technologies en fonction des tags publics du catalogue et du modèle privé TrueNAS. Il ne prouve ni version installée, ni exposition réelle, ni vulnérabilité; ne pas mélanger ses étiquettes avec les constatations des sondes.
 - L'appel supplémentaire FastAPI est limité à 2,5 s et à 40 Kio, toujours HTTPS fixe, sans transfert du secret FreshRSS et sans redirection. Démarrage **désactivé par défaut** jusqu'à recette FreshRSS/Langfuse/LiteLLM/Redis et à l'activation du relais côté TrueNAS et Cloud.
-- Commandes : `node --import tsx --test unit-tests/rssRelevancePublic.test.ts`, `npm run typecheck`, `npm run test:unit`; puis tester les modes `ai-filtered`, `freshrss` et fallback en preview Vercel. Voir le runbook `fastapi-sample/docs/runbooks/freshrss-ai-publication.md`.
+- Commandes : `node --import tsx --test unit-tests/rssRelevancePublic.test.ts`, `npm run typecheck`, `npm run test:unit`; puis tester les modes `freshrss-enriched`, `freshrss` et fallback en preview Vercel. Voir le runbook `fastapi-sample/docs/runbooks/freshrss-ai-publication.md`.
 
 ## Portail sécurité et CTID — 28 novembre 2026
 

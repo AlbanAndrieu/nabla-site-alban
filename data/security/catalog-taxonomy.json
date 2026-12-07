@@ -1,0 +1,18 @@
+{
+	"catalogRevision": "sha256:3cc0819d107f62e09012e94a734eec6f83bf502d510f193039084b7e5ef3f630",
+	"sourceCommit": "a3b22417c5cdef90c85deef4d14620980ac54a50",
+	"categories": {
+		"ai": true,
+		"automation": true,
+		"data": true,
+		"development": true,
+		"infrastructure": true,
+		"iot": true,
+		"media": true,
+		"network": true,
+		"observability": true,
+		"operations": true,
+		"productivity": true,
+		"security": true
+	}
+}

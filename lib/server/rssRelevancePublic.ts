@@ -59,6 +59,7 @@ export function validClassifiedFeed(value: unknown): value is ClassifiedFeed {
 export function joinClassifiedArticles(
 	articles: FeedItem[],
 	classified: ClassifiedFeed,
+	keepUnmatched = false,
 ): FeedItem[] {
 	const decisions = new Map(
 		classified.items.map((row) => [row.article_id, row.matched]),
@@ -66,7 +67,7 @@ export function joinClassifiedArticles(
 	return articles.flatMap((article) => {
 		const id = article.rssId;
 		const matched = id && decisions.get(id);
-		return matched ? [{ ...article, aiTechnologies: matched }] : [];
+		return matched ? [{ ...article, aiTechnologies: matched }] : keepUnmatched ? [article] : [];
 	});
 }
 

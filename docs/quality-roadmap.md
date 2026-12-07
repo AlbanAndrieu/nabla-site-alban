@@ -53,7 +53,7 @@ Backlog transverse canonique : qualité, sécurité applicative, SEO, expérienc
 | SEC-02 | Fusionné #343/#359 ; Preview SEO verte | Contrôler les anciennes URL redirect 301/308 en un saut vers les canoniques publiques, sitemap et hreflang en production |
 | SEC-03 | Fusionné #343 ; amélioration CODED des cinq étapes CTEM, indicateurs CISO non vérifiés/non publiés | Recette FR/EN, lisibilité, absence de KPI privé ou fictif ; aucune preuve opérationnelle déduite |
 | SEC-04 | Fusionné #356 ; filtres sur 20 références, tests locaux rapportés 3/3 et 15/15 | Vérifier contrôle visuel Preview/production et parité FR/EN pour rôle, domaine, juridiction |
-| SEC-05 | Fusionné #343 | Tri global CTID, fenêtre récente, filtres source/catégorie/criticité, Microsoft APIM/Entra ID et distinction criticité éditoriale/CVSS |
+| SEC-05 | Fusionné #343 ; harmonisation V2 CODED, recette NOT_RUN | Tri global CTID, fenêtre récente, filtres source/catégorie/criticité ; 12 domaines catalogue + six thèmes transverses ; parité FR/EN et RSS ; validation en preview et couverture des sept domaines sans dossier RSS dédié à compléter |
 | SEC-06 | Fusionné #341 côté Site ; sélection FreshRSS IA opt-in, fallback lexical, rapprochement identifiants/hash | FastAPI : avis MSRC, KEV/EPSS, résumés FR et sélection publiée (Langfuse/LiteLLM). Confirmer le relais Cloud, compte RSS public, secrets, lot autorisé et parité API/RSS/UI ; activer `FRESHRSS_AI_SELECTION_ENABLED` seulement après preuve, pas de LLM par visite |
 | SEC-07 | Fusionné #356 : CDN 10 min, rafraîchissement widget 10 min suspendu si onglet caché | Mesurer consommation (A4), vérifier actualité des avis et cible collecteur 15 min ; aucune amplification réseau |
 
