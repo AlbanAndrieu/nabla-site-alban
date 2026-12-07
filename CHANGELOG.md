@@ -1,5 +1,19 @@
 # Changelog
 
+# [0.6.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.5.0...v0.6.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* **ci:** preserve TLS smoke hardening and apply observed import formatter patch ([#378](https://github.com/AlbanAndrieu/nabla-site-alban/issues/378)) ([a639f8f](https://github.com/AlbanAndrieu/nabla-site-alban/commit/a639f8fa63a6b07393354d06a8b3f212a43ea80f))
+* **security-rss:** use the final URLs of two redirected security feeds ([#380](https://github.com/AlbanAndrieu/nabla-site-alban/issues/380)) ([e6efa2c](https://github.com/AlbanAndrieu/nabla-site-alban/commit/e6efa2cc561009fc4c50135fb98ddf7ddef7fc8a))
+* **security:** enforce TLS verification in production smoke ([#376](https://github.com/AlbanAndrieu/nabla-site-alban/issues/376)) ([b235258](https://github.com/AlbanAndrieu/nabla-site-alban/commit/b2352589f6ff705a1ccd36fe5104536dbc96be18))
+
+
+### Features
+
+* **security:** align CTID and RSS with catalog domains ([#379](https://github.com/AlbanAndrieu/nabla-site-alban/issues/379)) ([5699a3f](https://github.com/AlbanAndrieu/nabla-site-alban/commit/5699a3ffdcd15ee35d27d929bda8977f3605ef96))
+
 # [0.5.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.4.1...v0.5.0) (2026-12-05)
 
 
