@@ -68,6 +68,10 @@ export default async function CTIDPage({
 							<a href="/security-feed.xml">
 								{fr ? "S'abonner au RSS sécurité" : "Subscribe to security RSS"}
 							</a>
+							{" · "}
+							<a href="/security-sources.opml">
+								{fr ? "Exporter les sources par catégorie (OPML)" : "Export categorized sources (OPML)"}
+							</a>
 						</p>
 					</div>
 				</section>

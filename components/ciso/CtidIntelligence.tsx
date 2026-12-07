@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AppLocale } from "@/i18n/routing";
 import { type FeedItem, normalizeArticle } from "@/lib/cisoThreatFeed";
 import { type CtidItem, selectCtidDigest } from "@/lib/ctidDigest";
-import { filterNews, type NewsFilters, newsCategory } from "@/lib/ctidView";
+import { categoryCounts, filterNews, type NewsFilters } from "@/lib/ctidView";
+import { type CatalogCategory, newsCategories } from "@/lib/securityTaxonomy";
 import CtidFilters, {
 	type CtidCopy,
 	initialFilters,
@@ -31,7 +32,9 @@ async function fetchNews(
 			mode:
 				data.mode === "ai-filtered"
 					? "FreshRSS · Langfuse / LiteLLM"
-					: "FreshRSS",
+					: data.mode === "freshrss-enriched"
+						? "FreshRSS · Langfuse / LiteLLM (tags)"
+						: "FreshRSS",
 		};
 	} catch {
 		if (signal.aborted) throw new Error("Aborted");
@@ -40,7 +43,7 @@ async function fetchNews(
 		});
 		if (!configResponse.ok) throw new Error("RSS fallback list unavailable");
 		const config = (await configResponse.json()) as {
-			sources?: Array<{ url?: string }>;
+			sources?: Array<{ url?: string; category?: CatalogCategory }>;
 		};
 		const sources = (config.sources ?? [])
 			.filter((entry) => {
@@ -73,6 +76,7 @@ async function fetchNews(
 						link: item.link,
 						pubDate: item.pubDate,
 						source: data.feed?.title ?? "RSS",
+						sourceCategory: entry.category,
 						summary: item.description,
 					});
 					return normalized ? [normalized] : [];
@@ -136,7 +140,9 @@ function CtidCard({
 					{signalLabels[locale][item.severity]}
 				</span>
 				<span>{item.source}</span>
-				<span>{copy.categories[newsCategory(item)]}</span>
+				{newsCategories(item).map((category) => (
+					<span className={styles.categoryTag} key={category}>{copy.categories[category]}</span>
+				))}
 				{item.pubDate && (
 					<time dateTime={item.pubDate}>
 						{new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
@@ -250,6 +256,7 @@ export default function CtidIntelligence({
 		() => filterNews(all, filters, fetchedAt),
 		[all, filters, fetchedAt],
 	);
+	const counts = useMemo(() => categoryCounts(all, filters, fetchedAt), [all, filters, fetchedAt]);
 	function refresh() {
 		setStatus("loading");
 		setAttempt((value) => value + 1);
@@ -280,12 +287,14 @@ export default function CtidIntelligence({
 				copy={copy}
 				onSelect={setFilters}
 			/>
+			<p className={styles.notice}>{copy.taxonomyNote}</p>
 			<CtidFilters
 				locale={locale}
 				copy={copy}
 				filters={filters}
 				setFilters={setFilters}
 				sources={sources}
+				counts={counts}
 			/>
 			<button type="button" className={styles.refresh} onClick={refresh}>
 				{copy.refresh}

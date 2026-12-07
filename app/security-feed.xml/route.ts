@@ -1,4 +1,5 @@
 import { rankArticles } from "@/lib/cisoThreatFeed";
+import { classifyNews } from "@/lib/securityTaxonomy";
 import { fetchFreshRssPublicSelection } from "@/lib/server/freshRssPublic";
 
 export const runtime = "nodejs";
@@ -28,24 +29,27 @@ export async function GET() {
 				headers: { "Cache-Control": "no-store" },
 			});
 		const top = rankArticles(selection.items).slice(0, 10);
-		const xmlItems = top
-			.map(
-				(article) => `
+		const xmlItems = top.map((article) => {
+			const { domains, topics } = classifyNews(article);
+			const categories = [
+				...domains.map((category) => `<category domain="nabla:catalog">${xml(category)}</category>`),
+				...topics.map((topic) => `<category domain="nabla:security-topic">${xml(topic)}</category>`),
+			].join("");
+			return `
 			<item>
 				<title>${xml(article.title)}</title>
 				<link>${xml(article.link)}</link>
 				<guid isPermaLink="true">${xml(article.link)}</guid>
 				<description>${xml(article.summary || article.title)}</description>
-				<category>${article.technologies.length ? "Stack signal" : "Global security"}</category>
+				${categories}
 				${article.pubDate ? `<pubDate>${new Date(article.pubDate).toUTCString()}</pubDate>` : ""}
-			</item>`,
-			)
-			.join("");
+			</item>`;
+		}).join("");
 		const content = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>Nabla — sélection de veille cybersécurité</title>
-<link>https://www.albanandrieu.com/security/ctid</link>
+<link>https://www.albanandrieu.com/fr/security/ctid</link>
 <description>Dix articles de veille sélectionnés, classés selon leur pertinence; aucune vulnérabilité confirmée.</description>
 <language>fr</language>
 <atom:link href="https://www.albanandrieu.com/security-feed.xml" rel="self" type="application/rss+xml"/>

@@ -1,8 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-	fetchFreshRssPublicArticles,
-	fetchFreshRssPublicSelection,
-} from "@/lib/server/freshRssPublic";
+import { fetchFreshRssPublicSelection } from "@/lib/server/freshRssPublic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,10 +7,9 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
 	try {
 		const allSources = new URL(request.url).searchParams.get("view") === "ctid";
-		const articles = allSources ? await fetchFreshRssPublicArticles() : null;
-		const selection = allSources
-			? articles && { items: articles, mode: "freshrss" }
-			: await fetchFreshRssPublicSelection();
+		// CTID keeps every approved article. Existing optional AI decisions
+		// enrich matching entries without filtering the global feed.
+		const selection = await fetchFreshRssPublicSelection(allSources ? "all" : "curated");
 		if (
 			!selection ||
 			(selection.items.length === 0 && selection.mode !== "ai-filtered")

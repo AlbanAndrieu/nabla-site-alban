@@ -1,43 +1,6 @@
 import type { CtidItem, PrioritySignal } from "./ctidDigest";
 
-export const categories = [
-	"api",
-	"identity",
-	"cloud",
-	"app",
-	"threat",
-	"other",
-] as const;
-export type Category = (typeof categories)[number];
-
-export function newsCategory(item: CtidItem): Category {
-	const text = [item.title, item.summary, ...item.technologies].join(" ");
-	if (/\b(apim|api management|api gateway|api security)\b/i.test(text))
-		return "api";
-	if (
-		/\b(entra(?:[ -]id)?|azure ad|azure active directory|oauth|oidc|saml|identity|iam|jwt)\b/i.test(
-			text,
-		)
-	)
-		return "identity";
-	if (
-		/\b(azure|aws|cloud|kubernetes|docker|truenas|linux|traefik)\b/i.test(text)
-	)
-		return "cloud";
-	if (
-		/\b(next\.js|react|npm|python|fastapi|dependency|supply.chain|github)\b/i.test(
-			text,
-		)
-	)
-		return "app";
-	if (
-		/\b(ransomware|malware|phishing|incident|breach|cve-\d{4}-\d+)\b/i.test(
-			text,
-		)
-	)
-		return "threat";
-	return "other";
-}
+import { type NewsCategory, newsCategories } from "./securityTaxonomy";
 
 const severityRank: Record<PrioritySignal, number> = {
 	critical: 4,
@@ -49,7 +12,7 @@ const severityRank: Record<PrioritySignal, number> = {
 export type NewsFilters = {
 	query: string;
 	source?: string;
-	category: Category | "all";
+	category: NewsCategory | "all";
 	severity: PrioritySignal | "all";
 	days: number;
 	sort: "risk" | "date";
@@ -68,7 +31,7 @@ export function filterNews(
 			const time = published(item);
 			if (filters.days && (!time || time < cutoff || time > now)) return false;
 			if (filters.source && item.source !== filters.source) return false;
-			if (filters.category !== "all" && newsCategory(item) !== filters.category)
+			if (filters.category !== "all" && !newsCategories(item).includes(filters.category))
 				return false;
 			if (filters.severity !== "all" && item.severity !== filters.severity)
 				return false;
@@ -116,7 +79,16 @@ export function recentSummary(items: CtidItem[], now: number) {
 		total: recent.length,
 		critical: recent.filter((item) => item.severity === "critical").length,
 		high: recent.filter((item) => item.severity === "high").length,
-		api: recent.filter((item) => newsCategory(item) === "api").length,
-		identity: recent.filter((item) => newsCategory(item) === "identity").length,
+		api: recent.filter((item) => newsCategories(item).includes("api")).length,
+		identity: recent.filter((item) => newsCategories(item).includes("identity")).length,
 	};
+}
+
+/** Count each article once per category in the current query, period and source. */
+export function categoryCounts(items: CtidItem[], filters: NewsFilters, now: number) {
+	const counts: Partial<Record<NewsCategory, number>> = {};
+	for (const item of filterNews(items, { ...filters, category: "all" }, now)) {
+		for (const category of newsCategories(item)) counts[category] = (counts[category] ?? 0) + 1;
+	}
+	return counts;
 }

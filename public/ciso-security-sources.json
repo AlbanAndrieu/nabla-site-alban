@@ -5,52 +5,62 @@
 		{
 			"title": "CISA Alerts",
 			"url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-			"scope": "global"
+			"scope": "global",
+			"category": "security"
 		},
 		{
 			"title": "CERT-FR",
 			"url": "https://www.cert.ssi.gouv.fr/feed/",
-			"scope": "global"
+			"scope": "global",
+			"category": "security"
 		},
 		{
 			"title": "CERT/CC",
 			"url": "https://www.kb.cert.org/vulfeed/",
-			"scope": "global"
+			"scope": "global",
+			"category": "security"
 		},
 		{
 			"title": "Kubernetes",
 			"url": "https://kubernetes.io/feed.xml",
-			"scope": "homelab"
+			"scope": "homelab",
+			"category": "infrastructure"
 		},
 		{
 			"title": "Microsoft Security",
 			"url": "https://www.microsoft.com/en-us/security/blog/feed/",
-			"scope": "global"
+			"scope": "global",
+			"category": "security"
 		},
 		{
 			"title": "OpenSSF",
 			"url": "https://openssf.org/feed/",
-			"scope": "homelab"
+			"scope": "homelab",
+			"category": "development"
 		},
 		{
 			"title": "Snyk",
 			"url": "https://snyk.io/blog/feed/",
-			"scope": "homelab"
+			"scope": "homelab",
+			"category": "development"
 		},
 		{
 			"title": "GitHub Security",
 			"url": "https://github.blog/tag/security/feed/",
-			"scope": "homelab"
+			"scope": "homelab",
+			"category": "development"
 		},
 		{
 			"title": "Unit 42",
 			"url": "https://unit42.paloaltonetworks.com/feed/",
-			"scope": "global"
+			"scope": "global",
+			"category": "security"
 		},
 		{
 			"title": "Google Project Zero",
 			"url": "https://projectzero.google/feed.xml",
-			"scope": "global"
+			"scope": "global",
+			"category": "development"
 		}
 	]
 }

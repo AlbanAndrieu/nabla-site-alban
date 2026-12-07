@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { type FeedItem, normalizeArticle } from "@/lib/cisoThreatFeed";
 import approvedSources from "../../public/ciso-rss-feeds.json";
+import { type CatalogCategory, isCatalogCategory } from "@/lib/securityTaxonomy";
 import {
 	fetchClassifiedFeed,
 	joinClassifiedArticles,
@@ -81,22 +82,23 @@ export async function fetchFreshRssPublicArticles(): Promise<
 	if (!Array.isArray(subscriptions.subscriptions)) {
 		throw new Error("Public feed subscriptions malformed");
 	}
-	const allowed = new Set(
-		approvedSources.feeds.map((url) => new URL(url).href),
-	);
-	const approvedStreamIds = new Set(
-		subscriptions.subscriptions.flatMap((subscription) => {
-			try {
-				return subscription.id &&
-					subscription.url &&
-					allowed.has(new URL(subscription.url).href)
-					? [subscription.id]
-					: [];
-			} catch {
-				return [];
-			}
-		}),
-	);
+	const allowed = new Map(approvedSources.sources.map(({ url, category }) => [new URL(url).href, category]));
+	const approvedStreamIds = new Map<string, CatalogCategory>();
+	const seen = new Set<string>();
+	for (const subscription of subscriptions.subscriptions) {
+		if (!subscription.id) continue;
+		if (seen.has(subscription.id)) {
+			approvedStreamIds.delete(subscription.id);
+			continue;
+		}
+		seen.add(subscription.id);
+		try {
+			const category = subscription.url && allowed.get(new URL(subscription.url).href);
+			if (isCatalogCategory(category)) approvedStreamIds.set(subscription.id, category);
+		} catch {
+			// Malformed/unapproved subscriptions never enter the public mapping.
+		}
+	}
 	return data.items.slice(0, 100).flatMap((entry) => {
 		// Fail closed: an account with extra private feeds cannot publish them.
 		if (
@@ -112,6 +114,7 @@ export async function fetchFreshRssPublicArticles(): Promise<
 			title: entry.title,
 			link: entry.canonical?.[0]?.href ?? entry.alternate?.[0]?.href,
 			source: entry.origin?.title,
+			sourceCategory: approvedStreamIds.get(entry.origin.streamId),
 			pubDate:
 				published && Number.isFinite(published.getTime())
 					? published.toISOString()
@@ -130,17 +133,17 @@ export async function fetchFreshRssPublicArticles(): Promise<
 }
 
 /** Distinguish an AI-curated batch from FreshRSS's existing lexical fallback. */
-export async function fetchFreshRssPublicSelection(): Promise<{
+export async function fetchFreshRssPublicSelection(view: "curated" | "all" = "curated"): Promise<{
 	items: FeedItem[];
-	mode: "freshrss" | "ai-filtered";
+	mode: "freshrss" | "ai-filtered" | "freshrss-enriched";
 } | null> {
 	const items = await fetchFreshRssPublicArticles();
 	if (!items) return null;
 	const classified = await fetchClassifiedFeed();
 	if (classified) {
 		return {
-			items: joinClassifiedArticles(items, classified),
-			mode: "ai-filtered",
+			items: joinClassifiedArticles(items, classified, view === "all"),
+			mode: view === "all" ? "freshrss-enriched" : "ai-filtered",
 		};
 	}
 	return { items, mode: "freshrss" };

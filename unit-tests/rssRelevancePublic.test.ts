@@ -90,3 +90,18 @@ test("an accepted empty AI selection is not an implicit unfiltered fallback", ()
 		[],
 	);
 });
+
+test("CTID preserves the entire public batch while sharing matched AI tags with RSS", () => {
+	const a = article("Matching article", "a");
+	const b = article("Global research", "b");
+	const classified = {
+		schemaVersion: 1 as const, model: "rss-relevance" as const, catalogRevision: REVISION, promptVersion: 3,
+		items: [{ article_id: a.rssId!, matched: ["ai", "ollama"] }],
+	};
+	const curated = joinClassifiedArticles([a, b], classified);
+	const full = joinClassifiedArticles([a, b], classified, true);
+	assert.equal(full.length, 2);
+	assert.deepEqual(curated[0], full[0]);
+	assert.deepEqual(full[1], b);
+	assert.deepEqual(joinClassifiedArticles([a, b], {...classified, items: []}, true), [a,b]);
+});

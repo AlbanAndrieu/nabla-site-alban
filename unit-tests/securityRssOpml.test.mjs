@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { generateFeedsJson, opmlToFeedUrls } from "../scripts/generate-security-rss.mjs";
+import { generateCtidJson, generateFeedsJson, generateGroupedOpml, opmlToFeedUrls, opmlToSources } from "../scripts/generate-security-rss.mjs";
 
 const source = readFileSync(
 	new URL("../data/security/security-feeds.opml", import.meta.url),
@@ -36,4 +36,20 @@ test("rejects duplicate URLs and insecure sources", () => {
 		() => opmlToFeedUrls(xml(["https://user:secret@example.com/"])),
 		/Unsafe/,
 	);
+});
+
+test("all 78 approved feeds and categorized exports share the canonical OPML", () => {
+	const rows = opmlToSources(source);
+	assert.equal(rows.length, 78);
+	assert.equal(generateCtidJson(source), readFileSync(new URL("../public/ciso-security-sources.json", import.meta.url), "utf8"));
+	const grouped = generateGroupedOpml(source);
+	assert.equal(grouped, readFileSync(new URL("../public/security-sources.opml", import.meta.url), "utf8"));
+	assert.deepEqual(opmlToFeedUrls(grouped).sort(), opmlToFeedUrls(source).sort());
+	assert.equal(new Set(rows.map(({ category }) => category)).size, 5);
+	assert.equal(JSON.parse(generateCtidJson(source)).sources.length, 10);
+});
+
+test("rejects unknown categories and duplicate fallback priorities", () => {
+	assert.throws(() => generateFeedsJson(source.replace('category="security"', 'category="invented"')), /category/);
+	assert.throws(() => generateCtidJson(source.replace('nablaCtidPriority="2"', 'nablaCtidPriority="1"')), /priorities/);
 });

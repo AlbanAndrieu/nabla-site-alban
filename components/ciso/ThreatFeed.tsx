@@ -7,6 +7,7 @@ import {
 	normalizeArticle,
 	rankArticles,
 } from "@/lib/cisoThreatFeed";
+import { type CatalogCategory, isCatalogCategory } from "@/lib/securityTaxonomy";
 
 const FEEDS_CONFIG_URL = "/ciso-rss-feeds.json";
 const FEED_CONCURRENCY = 4;
@@ -33,23 +34,29 @@ function safeFeedUrl(value: unknown): string | null {
 	}
 }
 
-async function loadFeedUrls(signal?: AbortSignal): Promise<string[]> {
+type PublicSource = { url: string; category?: CatalogCategory };
+
+async function loadFeedUrls(signal?: AbortSignal): Promise<PublicSource[]> {
 	const response = await fetch(FEEDS_CONFIG_URL, { signal });
 	if (!response.ok) throw new Error("RSS configuration unavailable");
-	const data = (await response.json()) as { feeds?: unknown };
+	const data = (await response.json()) as { feeds?: unknown; sources?: Array<{ url?: unknown; category?: unknown }> };
 	if (!Array.isArray(data.feeds)) throw new Error("No RSS feeds");
-	return Array.from(
-		new Set(data.feeds.flatMap((value) => safeFeedUrl(value) ?? [])),
-	).slice(0, MAX_FALLBACK_FEEDS);
+	const byUrl = new Map((Array.isArray(data.sources) ? data.sources : [])
+		.flatMap(({ url, category }) => {
+			const safe = safeFeedUrl(url);
+			return safe && isCatalogCategory(category) ? [[safe, category] as const] : [];
+		}));
+	return Array.from(new Set(data.feeds.flatMap((value) => safeFeedUrl(value) ?? [])))
+		.slice(0, MAX_FALLBACK_FEEDS).map((url) => ({ url, category: byUrl.get(url) }));
 }
 
 async function fetchPublicFeed(
-	feedUrl: string,
+	source: PublicSource,
 	signal?: AbortSignal,
 ): Promise<FeedItem[]> {
 	const endpoint =
 		"https://api.rss2json.com/v1/api.json?rss_url=" +
-		encodeURIComponent(feedUrl);
+		encodeURIComponent(source.url);
 	const response = await fetch(endpoint, { signal });
 	if (!response.ok) throw new Error("RSS proxy unavailable");
 	const data = (await response.json()) as {
@@ -65,8 +72,9 @@ async function fetchPublicFeed(
 		const item = normalizeArticle({
 			link: raw.link,
 			title: raw.title,
-			source: data.feed?.title ?? new URL(feedUrl).hostname,
+			source: data.feed?.title ?? new URL(source.url).hostname,
 			pubDate: raw.pubDate,
+			sourceCategory: source.category,
 			summary: raw.description,
 		});
 		return item ? [item] : [];

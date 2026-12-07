@@ -4,9 +4,9 @@ import { selectCtidDigest } from "../lib/ctidDigest";
 import {
 	filterNews,
 	type NewsFilters,
-	newsCategory,
 	recentSummary,
 } from "../lib/ctidView";
+import { newsCategories } from "../lib/securityTaxonomy";
 
 const now = Date.parse("2026-11-28T12:00:00Z");
 const filters: NewsFilters = {
@@ -52,8 +52,8 @@ test("CTID sorts critical recent APIM and Entra ID before informational news", (
 	const all = [...digest.homelab, ...digest.global, ...digest.other];
 	const visible = filterNews(all, filters, now);
 	assert.deepEqual(
-		visible.map((item) => newsCategory(item)),
-		["api", "identity", "cloud"],
+		visible.map((item) => newsCategories(item)),
+		[["infrastructure", "network", "security", "api", "vulnerability"], ["security", "identity", "vulnerability"], ["infrastructure"]],
 	);
 	assert.deepEqual(
 		visible.slice(0, 2).map((item) => item.severity),

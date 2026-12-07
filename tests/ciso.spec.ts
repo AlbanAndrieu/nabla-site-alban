@@ -100,6 +100,12 @@ test("CTID displays a filtered priority digest and service links", async ({ page
 	await page.goto("/fr/security/ctid");
 	await expect(page.getByRole("searchbox", { name: "Rechercher" })).toBeVisible();
 	await expect(page.locator("article")).toHaveCount(12);
+	await page.getByRole("combobox", { name: "Catégorie" }).selectOption("data");
+	await expect(page.locator("article")).toHaveCount(6);
+	await page.getByRole("combobox", { name: "Catégorie" }).selectOption("vulnerability");
+	await expect(page.locator("article")).toHaveCount(6);
+	await page.getByRole("combobox", { name: "Catégorie" }).selectOption("all");
+	await expect(page.getByRole("link", { name: /Exporter les sources par catégorie/ })).toHaveAttribute("href", "/security-sources.opml");
 	await page.getByRole("button", { name: /Élevés · 24 h/ }).click();
 	await expect(page.locator("article")).toHaveCount(6);
 	await page.getByRole("button", { name: "Réinitialiser" }).click();
