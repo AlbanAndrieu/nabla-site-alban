@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { CtidCopy } from "@/components/ciso/CtidFilters";
 import CtidIntelligence from "@/components/ciso/CtidIntelligence";
+import CtidSourceDirectory from "@/components/ciso/CtidSourceDirectory";
 import SiteWidgetsScript from "@/components/SiteWidgetsScript";
 import SecurityNav from "@/components/security/SecurityNav";
 import TopAnchor from "@/components/TopAnchor";
@@ -70,7 +71,9 @@ export default async function CTIDPage({
 							</a>
 							{" · "}
 							<a href="/security-sources.opml">
-								{fr ? "Exporter les sources par catégorie (OPML)" : "Export categorized sources (OPML)"}
+								{fr
+									? "Exporter les sources par catégorie (OPML)"
+									: "Export categorized sources (OPML)"}
 							</a>
 						</p>
 					</div>
@@ -85,6 +88,10 @@ export default async function CTIDPage({
 						{t("threatFeedTitle")}
 					</h2>
 					<p>{t("threatFeedIntro")}</p>
+					<CtidSourceDirectory
+						locale={locale}
+						categories={(view.raw("filters") as CtidCopy).categories}
+					/>
 					<CtidIntelligence
 						locale={fr ? "fr" : "en"}
 						copy={view.raw("filters") as CtidCopy}

@@ -1,6 +1,10 @@
 import type { CtidItem, PrioritySignal } from "./ctidDigest";
 
-import { type NewsCategory, newsCategories } from "./securityTaxonomy";
+import {
+	type NewsCategory,
+	newsCategories,
+	type SourceKind,
+} from "./securityTaxonomy";
 
 const severityRank: Record<PrioritySignal, number> = {
 	critical: 4,
@@ -12,6 +16,7 @@ const severityRank: Record<PrioritySignal, number> = {
 export type NewsFilters = {
 	query: string;
 	source?: string;
+	sourceKind?: SourceKind | "all";
 	category: NewsCategory | "all";
 	severity: PrioritySignal | "all";
 	days: number;
@@ -31,7 +36,16 @@ export function filterNews(
 			const time = published(item);
 			if (filters.days && (!time || time < cutoff || time > now)) return false;
 			if (filters.source && item.source !== filters.source) return false;
-			if (filters.category !== "all" && !newsCategories(item).includes(filters.category))
+			if (
+				filters.sourceKind &&
+				filters.sourceKind !== "all" &&
+				(item.sourceKind ?? "security") !== filters.sourceKind
+			)
+				return false;
+			if (
+				filters.category !== "all" &&
+				!newsCategories(item).includes(filters.category)
+			)
 				return false;
 			if (filters.severity !== "all" && item.severity !== filters.severity)
 				return false;
@@ -80,15 +94,21 @@ export function recentSummary(items: CtidItem[], now: number) {
 		critical: recent.filter((item) => item.severity === "critical").length,
 		high: recent.filter((item) => item.severity === "high").length,
 		api: recent.filter((item) => newsCategories(item).includes("api")).length,
-		identity: recent.filter((item) => newsCategories(item).includes("identity")).length,
+		identity: recent.filter((item) => newsCategories(item).includes("identity"))
+			.length,
 	};
 }
 
 /** Count each article once per category in the current query, period and source. */
-export function categoryCounts(items: CtidItem[], filters: NewsFilters, now: number) {
+export function categoryCounts(
+	items: CtidItem[],
+	filters: NewsFilters,
+	now: number,
+) {
 	const counts: Partial<Record<NewsCategory, number>> = {};
 	for (const item of filterNews(items, { ...filters, category: "all" }, now)) {
-		for (const category of newsCategories(item)) counts[category] = (counts[category] ?? 0) + 1;
+		for (const category of newsCategories(item))
+			counts[category] = (counts[category] ?? 0) + 1;
 	}
 	return counts;
 }

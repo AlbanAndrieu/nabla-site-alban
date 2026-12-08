@@ -45,6 +45,8 @@ Backlog transverse canonique : qualité, sécurité applicative, SEO, expérienc
 - [ ] **A6 — UX :** vérifier les navigations publique et Security, le cycle CTEM, les états CISO et le hub Nabla sur le SHA déployé. Garder le 404 statique protégé et les routes EN sans préfixe, FR sous `/fr`. Refaire la recette réelle et visuelle. Les tests locaux multi-navigateurs du 27/11 et la CI Preview #359 sont des preuves historiques consultables dans Git, pas une validation universelle.
 - **A9 — support :** prompt v8 appliqué et éval historique 20/20, p50 0,94 s (#345) ; seulement 1/10 réponses factuelles avec citation. Repli humain FR/EN testé, quota cible 6/300 s par IP, kill switch applicatif/WAF et score signé CODED. Recette production, budget et quotas réellement appliqués, citations améliorées, rétention/consentement et corrélation LiteLLM ↔ OpenWebUI ↔ Langfuse restent à prouver ; configuration et secrets dans les dépôts/opérations autorisés.
 
+- [ ] **SEO-CHATGPT — CODED / NOT_RUN** : préparer la découvrabilité ChatGPT Search, aligner le profil structuré sur le domaine canonique, puis vérifier le profil Business Hub, la preuve DNS si exigée et les statistiques agrégées. [Runbook Business Hub](chatgpt-business-hub.md). Pas de publication de données Insights ni d’exception WAF globale.
+
 ## Portail cyber — lot validé le 28 novembre 2026
 
 | ID | État du code | Reste à réceptionner |
@@ -53,7 +55,7 @@ Backlog transverse canonique : qualité, sécurité applicative, SEO, expérienc
 | SEC-02 | Fusionné #343/#359 ; Preview SEO verte | Contrôler les anciennes URL redirect 301/308 en un saut vers les canoniques publiques, sitemap et hreflang en production |
 | SEC-03 | Fusionné #343 ; amélioration CODED des cinq étapes CTEM, indicateurs CISO non vérifiés/non publiés | Recette FR/EN, lisibilité, absence de KPI privé ou fictif ; aucune preuve opérationnelle déduite |
 | SEC-04 | Fusionné #356 ; filtres sur 20 références, tests locaux rapportés 3/3 et 15/15 | Vérifier contrôle visuel Preview/production et parité FR/EN pour rôle, domaine, juridiction |
-| SEC-05 | Fusionné #343 ; harmonisation V2 CODED, recette NOT_RUN | Tri global CTID, fenêtre récente, filtres source/catégorie/criticité ; 12 domaines catalogue + six thèmes transverses ; parité FR/EN et RSS ; validation en preview et couverture des sept domaines sans dossier RSS dédié à compléter |
+| SEC-05 | Fusionnés #343 et #379 ; extension de couverture CODED, recette NOT_RUN | Tri global CTID, fenêtre récente, filtres source/catégorie/criticité ; 12 domaines catalogue + six thèmes transverses ; parité FR/EN et RSS ; 91 flux déclarés dont 13 nouveaux flux officiels de projets (HTTP/XML vérifiés le 08/12), 12 domaines couverts ; validation preview et import groupé FreshRSS via gitlink Compose, parité avec FastAPI à réception |
 | SEC-06 | Fusionné #341 côté Site ; sélection FreshRSS IA opt-in, fallback lexical, rapprochement identifiants/hash | FastAPI : avis MSRC, KEV/EPSS, résumés FR et sélection publiée (Langfuse/LiteLLM). Confirmer le relais Cloud, compte RSS public, secrets, lot autorisé et parité API/RSS/UI ; activer `FRESHRSS_AI_SELECTION_ENABLED` seulement après preuve, pas de LLM par visite |
 | SEC-07 | Fusionné #356 : CDN 10 min, rafraîchissement widget 10 min suspendu si onglet caché | Mesurer consommation (A4), vérifier actualité des avis et cible collecteur 15 min ; aucune amplification réseau |
 

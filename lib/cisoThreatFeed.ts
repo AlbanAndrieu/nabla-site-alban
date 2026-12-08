@@ -1,11 +1,17 @@
 /** Name-only stack hints from nabla-compose catalog. NOT a runtime inventory or a vulnerability assessment. */
-import { type CatalogCategory, isCatalogCategory, technologyNames } from "./securityTaxonomy";
+import {
+	type CatalogCategory,
+	isCatalogCategory,
+	type SourceKind,
+	technologyNames,
+} from "./securityTaxonomy";
 
 export type FeedItem = {
 	title: string;
 	link: string;
 	source: string;
 	sourceCategory?: CatalogCategory;
+	sourceKind?: SourceKind;
 	pubDate?: string;
 	summary?: string;
 	/** SHA-256 of FreshRSS streamId + NUL + article id; no credentials. */
@@ -86,7 +92,12 @@ export function normalizeArticle(input: Partial<FeedItem>): FeedItem | null {
 		link,
 		title,
 		source,
-		...(isCatalogCategory(input.sourceCategory) ? { sourceCategory: input.sourceCategory } : {}),
+		...(isCatalogCategory(input.sourceCategory)
+			? { sourceCategory: input.sourceCategory }
+			: {}),
+		...(input.sourceKind === "project"
+			? { sourceKind: "project" as const }
+			: {}),
 		...(Number.isFinite(time) ? { pubDate: new Date(time).toISOString() } : {}),
 		...(summary ? { summary } : {}),
 		...(aiTechnologies ? { aiTechnologies } : {}),
@@ -110,10 +121,7 @@ export function rankArticles(input: FeedItem[]): RankedFeedItem[] {
 		if (titleKey.length > 40) seen.add("title:" + titleKey);
 		const corpus = item.title + " " + (item.summary ?? "");
 		const technologies = Array.from(
-			new Set([
-				...(item.aiTechnologies ?? []),
-				...technologyNames(corpus),
-			]),
+			new Set([...(item.aiTechnologies ?? []), ...technologyNames(corpus)]),
 		);
 		const urgent = urgency.test(corpus);
 		ranked.push({

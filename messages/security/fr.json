@@ -873,6 +873,9 @@
 				"threat": "Menaces et incidents",
 				"governance": "Gouvernance et conformité"
 			},
+			"sourceKind": "Type de source",
+			"projectSource": "Actualités et versions des projets",
+			"securitySource": "Veille cybersécurité",
 			"source": "Source",
 			"recent": "Signaux publiés sur les dernières 24 h (sources récupérées)",
 			"critical24h": "Critiques · 24 h",

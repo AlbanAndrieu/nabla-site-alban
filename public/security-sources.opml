@@ -2,93 +2,120 @@
 <opml version="2.0">
   <head><title>Nabla — Security RSS by catalog domain</title></head>
   <body>
+    <outline text="ai" title="ai">
+      <outline type="rss" text="LiteLLM — releases" title="LiteLLM — releases" xmlUrl="https://github.com/BerriAI/litellm/releases.atom" category="ai" nablaKind="project" />
+      <outline type="rss" text="Langfuse — releases" title="Langfuse — releases" xmlUrl="https://github.com/langfuse/langfuse/releases.atom" category="ai" nablaKind="project" />
+      <outline type="rss" text="Ollama — releases" title="Ollama — releases" xmlUrl="https://github.com/ollama/ollama/releases.atom" category="ai" nablaKind="project" />
+    </outline>
+    <outline text="automation" title="automation">
+      <outline type="rss" text="n8n — releases" title="n8n — releases" xmlUrl="https://github.com/n8n-io/n8n/releases.atom" category="automation" nablaKind="project" />
+    </outline>
+    <outline text="data" title="data">
+      <outline type="rss" text="PostgreSQL — news" title="PostgreSQL — news" xmlUrl="https://www.postgresql.org/news.rss" category="data" nablaKind="project" />
+      <outline type="rss" text="Redis — releases" title="Redis — releases" xmlUrl="https://github.com/redis/redis/releases.atom" category="data" nablaKind="project" />
+      <outline type="rss" text="ClickHouse — releases" title="ClickHouse — releases" xmlUrl="https://github.com/clickhouse/ClickHouse/releases.atom" category="data" nablaKind="project" />
+    </outline>
     <outline text="development" title="development">
-      <outline type="rss" text="www.chainguard.dev" title="www.chainguard.dev" xmlUrl="https://www.chainguard.dev/unchained/rss.xml" category="development" />
-      <outline type="rss" text="Snyk" title="Snyk" xmlUrl="https://snyk.io/blog/feed/" category="development" />
-      <outline type="rss" text="OpenSSF" title="OpenSSF" xmlUrl="https://openssf.org/feed/" category="development" />
-      <outline type="rss" text="blog.trailofbits.com" title="blog.trailofbits.com" xmlUrl="https://blog.trailofbits.com/index.xml" category="development" />
-      <outline type="rss" text="GitHub Security Lab" title="GitHub Security Lab" xmlUrl="https://securitylab.github.com/feed.xml" category="development" />
-      <outline type="rss" text="Google Project Zero" title="Google Project Zero" xmlUrl="https://projectzero.google/feed.xml" category="development" />
+      <outline type="rss" text="www.chainguard.dev" title="www.chainguard.dev" xmlUrl="https://www.chainguard.dev/unchained/rss.xml" category="development" nablaKind="security" />
+      <outline type="rss" text="Snyk" title="Snyk" xmlUrl="https://snyk.io/blog/feed/" category="development" nablaKind="security" />
+      <outline type="rss" text="OpenSSF" title="OpenSSF" xmlUrl="https://openssf.org/feed/" category="development" nablaKind="security" />
+      <outline type="rss" text="blog.trailofbits.com" title="blog.trailofbits.com" xmlUrl="https://blog.trailofbits.com/index.xml" category="development" nablaKind="security" />
+      <outline type="rss" text="GitHub Security Lab" title="GitHub Security Lab" xmlUrl="https://securitylab.github.com/feed.xml" category="development" nablaKind="security" />
+      <outline type="rss" text="Google Project Zero" title="Google Project Zero" xmlUrl="https://projectzero.google/feed.xml" category="development" nablaKind="security" />
     </outline>
     <outline text="infrastructure" title="infrastructure">
-      <outline type="rss" text="Kubernetes" title="Kubernetes" xmlUrl="https://kubernetes.io/feed.xml" category="infrastructure" />
-      <outline type="rss" text="www.cncf.io" title="www.cncf.io" xmlUrl="https://www.cncf.io/feed/" category="infrastructure" />
-      <outline type="rss" text="www.wiz.io" title="www.wiz.io" xmlUrl="https://www.wiz.io/feed/rss.xml" category="infrastructure" />
-      <outline type="rss" text="www.hashicorp.com" title="www.hashicorp.com" xmlUrl="https://www.hashicorp.com/blog/feed.xml" category="infrastructure" />
+      <outline type="rss" text="Kubernetes" title="Kubernetes" xmlUrl="https://kubernetes.io/feed.xml" category="infrastructure" nablaKind="security" />
+      <outline type="rss" text="www.cncf.io" title="www.cncf.io" xmlUrl="https://www.cncf.io/feed/" category="infrastructure" nablaKind="security" />
+      <outline type="rss" text="www.wiz.io" title="www.wiz.io" xmlUrl="https://www.wiz.io/feed/rss.xml" category="infrastructure" nablaKind="security" />
+      <outline type="rss" text="www.hashicorp.com" title="www.hashicorp.com" xmlUrl="https://www.hashicorp.com/blog/feed.xml" category="infrastructure" nablaKind="security" />
+    </outline>
+    <outline text="iot" title="iot">
+      <outline type="rss" text="Home Assistant — blog" title="Home Assistant — blog" xmlUrl="https://www.home-assistant.io/atom.xml" category="iot" nablaKind="project" />
+    </outline>
+    <outline text="media" title="media">
+      <outline type="rss" text="Immich — releases" title="Immich — releases" xmlUrl="https://github.com/immich-app/immich/releases.atom" category="media" nablaKind="project" />
+      <outline type="rss" text="Jellyfin — releases" title="Jellyfin — releases" xmlUrl="https://github.com/jellyfin/jellyfin/releases.atom" category="media" nablaKind="project" />
     </outline>
     <outline text="network" title="network">
-      <outline type="rss" text="blogs.cisco.com" title="blogs.cisco.com" xmlUrl="https://blogs.cisco.com/security/feed" category="network" />
-      <outline type="rss" text="blog.gigamon.com" title="blog.gigamon.com" xmlUrl="https://blog.gigamon.com/feed/" category="network" />
+      <outline type="rss" text="blogs.cisco.com" title="blogs.cisco.com" xmlUrl="https://blogs.cisco.com/security/feed" category="network" nablaKind="security" />
+      <outline type="rss" text="blog.gigamon.com" title="blog.gigamon.com" xmlUrl="https://blog.gigamon.com/feed/" category="network" nablaKind="security" />
     </outline>
     <outline text="observability" title="observability">
-      <outline type="rss" text="securitylabs.datadoghq.com" title="securitylabs.datadoghq.com" xmlUrl="https://securitylabs.datadoghq.com/rss/feed.xml" category="observability" />
-      <outline type="rss" text="www.elastic.co" title="www.elastic.co" xmlUrl="https://www.elastic.co/security-labs/rss/feed.xml" category="observability" />
+      <outline type="rss" text="securitylabs.datadoghq.com" title="securitylabs.datadoghq.com" xmlUrl="https://securitylabs.datadoghq.com/rss/feed.xml" category="observability" nablaKind="security" />
+      <outline type="rss" text="www.elastic.co" title="www.elastic.co" xmlUrl="https://www.elastic.co/security-labs/rss/feed.xml" category="observability" nablaKind="security" />
+    </outline>
+    <outline text="operations" title="operations">
+      <outline type="rss" text="Dockhand — releases" title="Dockhand — releases" xmlUrl="https://github.com/Finsys/dockhand/releases.atom" category="operations" nablaKind="project" />
+    </outline>
+    <outline text="productivity" title="productivity">
+      <outline type="rss" text="FreshRSS — releases" title="FreshRSS — releases" xmlUrl="https://github.com/FreshRSS/FreshRSS/releases.atom" category="productivity" nablaKind="project" />
+      <outline type="rss" text="Paperless-ngx — releases" title="Paperless-ngx — releases" xmlUrl="https://github.com/paperless-ngx/paperless-ngx/releases.atom" category="productivity" nablaKind="project" />
     </outline>
     <outline text="security" title="security">
-      <outline type="rss" text="CISA Alerts" title="CISA Alerts" xmlUrl="https://www.cisa.gov/cybersecurity-advisories/all.xml" category="security" />
-      <outline type="rss" text="CERT-FR" title="CERT-FR" xmlUrl="https://cert.cyber.gouv.fr/feed/" category="security" />
-      <outline type="rss" text="CERT/CC" title="CERT/CC" xmlUrl="https://www.kb.cert.org/vulfeed/" category="security" />
-      <outline type="rss" text="blogs.jpcert.or.jp" title="blogs.jpcert.or.jp" xmlUrl="https://blogs.jpcert.or.jp/en/atom.xml" category="security" />
-      <outline type="rss" text="www.incibe.es" title="www.incibe.es" xmlUrl="https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed" category="security" />
-      <outline type="rss" text="isc.sans.edu" title="isc.sans.edu" xmlUrl="https://isc.sans.edu/rssfeed.xml" category="security" />
-      <outline type="rss" text="www.exploit-db.com" title="www.exploit-db.com" xmlUrl="https://www.exploit-db.com/rss.xml" category="security" />
-      <outline type="rss" text="feeds.feedburner.com" title="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/TheHackersNews" category="security" />
-      <outline type="rss" text="www.bleepingcomputer.com" title="www.bleepingcomputer.com" xmlUrl="https://www.bleepingcomputer.com/feed/" category="security" />
-      <outline type="rss" text="krebsonsecurity.com" title="krebsonsecurity.com" xmlUrl="https://krebsonsecurity.com/feed/" category="security" />
-      <outline type="rss" text="www.securityweek.com" title="www.securityweek.com" xmlUrl="https://www.securityweek.com/feed/" category="security" />
-      <outline type="rss" text="www.darkreading.com" title="www.darkreading.com" xmlUrl="https://www.darkreading.com/rss.xml" category="security" />
-      <outline type="rss" text="www.infosecurity-magazine.com" title="www.infosecurity-magazine.com" xmlUrl="https://www.infosecurity-magazine.com/rss/news/" category="security" />
-      <outline type="rss" text="therecord.media" title="therecord.media" xmlUrl="https://therecord.media/feed" category="security" />
-      <outline type="rss" text="www.schneier.com" title="www.schneier.com" xmlUrl="https://www.schneier.com/feed/" category="security" />
-      <outline type="rss" text="news.risky.biz" title="news.risky.biz" xmlUrl="https://news.risky.biz/rss/" category="security" />
-      <outline type="rss" text="securityaffairs.com" title="securityaffairs.com" xmlUrl="https://securityaffairs.com/feed" category="security" />
-      <outline type="rss" text="gbhackers.com" title="gbhackers.com" xmlUrl="https://gbhackers.com/feed/" category="security" />
-      <outline type="rss" text="techcrunch.com" title="techcrunch.com" xmlUrl="https://techcrunch.com/author/zack-whittaker/feed/" category="security" />
-      <outline type="rss" text="www.darknet.org.uk" title="www.darknet.org.uk" xmlUrl="https://www.darknet.org.uk/feed/" category="security" />
-      <outline type="rss" text="www.brighttalk.com" title="www.brighttalk.com" xmlUrl="https://www.brighttalk.com/channel/7451/feed/rss" category="security" />
-      <outline type="rss" text="Microsoft Security" title="Microsoft Security" xmlUrl="https://www.microsoft.com/en-us/security/blog/feed/" category="security" />
-      <outline type="rss" text="Unit 42" title="Unit 42" xmlUrl="https://unit42.paloaltonetworks.com/feed/" category="security" />
-      <outline type="rss" text="www.paloaltonetworks.com" title="www.paloaltonetworks.com" xmlUrl="https://www.paloaltonetworks.com/blog/feed/" category="security" />
-      <outline type="rss" text="security.googleblog.com" title="security.googleblog.com" xmlUrl="https://security.googleblog.com/feeds/posts/default?alt=rss" category="security" />
-      <outline type="rss" text="www.sentinelone.com" title="www.sentinelone.com" xmlUrl="https://www.sentinelone.com/blog/feed/" category="security" />
-      <outline type="rss" text="www.sentinelone.com" title="www.sentinelone.com" xmlUrl="https://www.sentinelone.com/labs/feed/" category="security" />
-      <outline type="rss" text="blog.talosintelligence.com" title="blog.talosintelligence.com" xmlUrl="https://blog.talosintelligence.com/rss/" category="security" />
-      <outline type="rss" text="www.crowdstrike.com" title="www.crowdstrike.com" xmlUrl="https://www.crowdstrike.com/en-us/blog/feed" category="security" />
-      <outline type="rss" text="research.checkpoint.com" title="research.checkpoint.com" xmlUrl="https://research.checkpoint.com/feed/" category="security" />
-      <outline type="rss" text="www.rapid7.com" title="www.rapid7.com" xmlUrl="https://www.rapid7.com/rss.xml" category="security" />
-      <outline type="rss" text="www.tenable.com" title="www.tenable.com" xmlUrl="https://www.tenable.com/blog/feed" category="security" />
-      <outline type="rss" text="www.recordedfuture.com" title="www.recordedfuture.com" xmlUrl="https://www.recordedfuture.com/feed" category="security" />
-      <outline type="rss" text="redcanary.com" title="redcanary.com" xmlUrl="https://redcanary.com/blog/feed/" category="security" />
-      <outline type="rss" text="www.huntress.com" title="www.huntress.com" xmlUrl="https://www.huntress.com/blog/rss.xml" category="security" />
-      <outline type="rss" text="www.greynoise.io" title="www.greynoise.io" xmlUrl="https://www.greynoise.io/blog/rss.xml" category="security" />
-      <outline type="rss" text="www.proofpoint.com" title="www.proofpoint.com" xmlUrl="https://www.proofpoint.com/us/rss.xml" category="security" />
-      <outline type="rss" text="www.proofpoint.com" title="www.proofpoint.com" xmlUrl="https://www.proofpoint.com/us/threat-insight-blog.xml" category="security" />
-      <outline type="rss" text="securelist.com" title="securelist.com" xmlUrl="https://securelist.com/feed/" category="security" />
-      <outline type="rss" text="www.welivesecurity.com" title="www.welivesecurity.com" xmlUrl="https://www.welivesecurity.com/en/rss/feed/" category="security" />
-      <outline type="rss" text="www.emsisoft.com" title="www.emsisoft.com" xmlUrl="https://www.emsisoft.com/en/blog/en/feed/" category="security" />
-      <outline type="rss" text="thedfirreport.com" title="thedfirreport.com" xmlUrl="https://thedfirreport.com/feed/" category="security" />
-      <outline type="rss" text="www.volexity.com" title="www.volexity.com" xmlUrl="https://www.volexity.com/feed/" category="security" />
-      <outline type="rss" text="specterops.io" title="specterops.io" xmlUrl="https://specterops.io/feed/" category="security" />
-      <outline type="rss" text="asec.ahnlab.com" title="asec.ahnlab.com" xmlUrl="https://asec.ahnlab.com/en/feed/" category="security" />
-      <outline type="rss" text="www.blackhillsinfosec.com" title="www.blackhillsinfosec.com" xmlUrl="https://www.blackhillsinfosec.com/feed/" category="security" />
-      <outline type="rss" text="www.curatedintel.org" title="www.curatedintel.org" xmlUrl="https://www.curatedintel.org/feeds/posts/default" category="security" />
-      <outline type="rss" text="blog.bushidotoken.net" title="blog.bushidotoken.net" xmlUrl="https://blog.bushidotoken.net/feeds/posts/default" category="security" />
-      <outline type="rss" text="forensicitguy.github.io" title="forensicitguy.github.io" xmlUrl="https://forensicitguy.github.io/feed.xml" category="security" />
-      <outline type="rss" text="www.maltego.com" title="www.maltego.com" xmlUrl="https://www.maltego.com/index.xml" category="security" />
-      <outline type="rss" text="www.bellingcat.com" title="www.bellingcat.com" xmlUrl="https://www.bellingcat.com/feed/" category="security" />
-      <outline type="rss" text="citizenlab.ca" title="citizenlab.ca" xmlUrl="https://citizenlab.ca/feed/" category="security" />
-      <outline type="rss" text="andreafortuna.org" title="andreafortuna.org" xmlUrl="https://andreafortuna.org/feed.xml" category="security" />
-      <outline type="rss" text="feeds.feedburner.com" title="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/PentestTools" category="security" />
-      <outline type="rss" text="www.hackingarticles.in" title="www.hackingarticles.in" xmlUrl="https://www.hackingarticles.in/feed/" category="security" />
-      <outline type="rss" text="cybersecuritynews.es" title="cybersecuritynews.es" xmlUrl="https://cybersecuritynews.es/feed/" category="security" />
-      <outline type="rss" text="cyberseguridad.net" title="cyberseguridad.net" xmlUrl="https://cyberseguridad.net/index.php?format=feed&amp;type=rss" category="security" />
-      <outline type="rss" text="ciberseguridadlatam.com" title="ciberseguridadlatam.com" xmlUrl="https://ciberseguridadlatam.com/feed/" category="security" />
-      <outline type="rss" text="www.ciberseguridadpyme.es" title="www.ciberseguridadpyme.es" xmlUrl="https://www.ciberseguridadpyme.es/feed/" category="security" />
-      <outline type="rss" text="ciberseguridad.blog" title="ciberseguridad.blog" xmlUrl="https://ciberseguridad.blog/rss/" category="security" />
-      <outline type="rss" text="www.seguridadjabali.com" title="www.seguridadjabali.com" xmlUrl="https://www.seguridadjabali.com/feeds/posts/default" category="security" />
-      <outline type="rss" text="feeds.feedburner.com" title="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/FluProject" category="security" />
-      <outline type="rss" text="feeds.feedburner.com" title="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/dragonjar/pKru" category="security" />
-      <outline type="rss" text="thehackerway.es" title="thehackerway.es" xmlUrl="https://thehackerway.es/feed/" category="security" />
+      <outline type="rss" text="CISA Alerts" title="CISA Alerts" xmlUrl="https://www.cisa.gov/cybersecurity-advisories/all.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="CERT-FR" title="CERT-FR" xmlUrl="https://cert.cyber.gouv.fr/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="CERT/CC" title="CERT/CC" xmlUrl="https://www.kb.cert.org/vulfeed/" category="security" nablaKind="security" />
+      <outline type="rss" text="blogs.jpcert.or.jp" title="blogs.jpcert.or.jp" xmlUrl="https://blogs.jpcert.or.jp/en/atom.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="www.incibe.es" title="www.incibe.es" xmlUrl="https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed" category="security" nablaKind="security" />
+      <outline type="rss" text="isc.sans.edu" title="isc.sans.edu" xmlUrl="https://isc.sans.edu/rssfeed.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="www.exploit-db.com" title="www.exploit-db.com" xmlUrl="https://www.exploit-db.com/rss.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="feeds.feedburner.com" title="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/TheHackersNews" category="security" nablaKind="security" />
+      <outline type="rss" text="www.bleepingcomputer.com" title="www.bleepingcomputer.com" xmlUrl="https://www.bleepingcomputer.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="krebsonsecurity.com" title="krebsonsecurity.com" xmlUrl="https://krebsonsecurity.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.securityweek.com" title="www.securityweek.com" xmlUrl="https://www.securityweek.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.darkreading.com" title="www.darkreading.com" xmlUrl="https://www.darkreading.com/rss.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="www.infosecurity-magazine.com" title="www.infosecurity-magazine.com" xmlUrl="https://www.infosecurity-magazine.com/rss/news/" category="security" nablaKind="security" />
+      <outline type="rss" text="therecord.media" title="therecord.media" xmlUrl="https://therecord.media/feed" category="security" nablaKind="security" />
+      <outline type="rss" text="www.schneier.com" title="www.schneier.com" xmlUrl="https://www.schneier.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="news.risky.biz" title="news.risky.biz" xmlUrl="https://news.risky.biz/rss/" category="security" nablaKind="security" />
+      <outline type="rss" text="securityaffairs.com" title="securityaffairs.com" xmlUrl="https://securityaffairs.com/feed" category="security" nablaKind="security" />
+      <outline type="rss" text="gbhackers.com" title="gbhackers.com" xmlUrl="https://gbhackers.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="techcrunch.com" title="techcrunch.com" xmlUrl="https://techcrunch.com/author/zack-whittaker/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.darknet.org.uk" title="www.darknet.org.uk" xmlUrl="https://www.darknet.org.uk/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.brighttalk.com" title="www.brighttalk.com" xmlUrl="https://www.brighttalk.com/channel/7451/feed/rss" category="security" nablaKind="security" />
+      <outline type="rss" text="Microsoft Security" title="Microsoft Security" xmlUrl="https://www.microsoft.com/en-us/security/blog/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="Unit 42" title="Unit 42" xmlUrl="https://unit42.paloaltonetworks.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.paloaltonetworks.com" title="www.paloaltonetworks.com" xmlUrl="https://www.paloaltonetworks.com/blog/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="security.googleblog.com" title="security.googleblog.com" xmlUrl="https://security.googleblog.com/feeds/posts/default?alt=rss" category="security" nablaKind="security" />
+      <outline type="rss" text="www.sentinelone.com" title="www.sentinelone.com" xmlUrl="https://www.sentinelone.com/blog/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.sentinelone.com" title="www.sentinelone.com" xmlUrl="https://www.sentinelone.com/labs/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="blog.talosintelligence.com" title="blog.talosintelligence.com" xmlUrl="https://blog.talosintelligence.com/rss/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.crowdstrike.com" title="www.crowdstrike.com" xmlUrl="https://www.crowdstrike.com/en-us/blog/feed" category="security" nablaKind="security" />
+      <outline type="rss" text="research.checkpoint.com" title="research.checkpoint.com" xmlUrl="https://research.checkpoint.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.rapid7.com" title="www.rapid7.com" xmlUrl="https://www.rapid7.com/rss.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="www.tenable.com" title="www.tenable.com" xmlUrl="https://www.tenable.com/blog/feed" category="security" nablaKind="security" />
+      <outline type="rss" text="www.recordedfuture.com" title="www.recordedfuture.com" xmlUrl="https://www.recordedfuture.com/feed" category="security" nablaKind="security" />
+      <outline type="rss" text="redcanary.com" title="redcanary.com" xmlUrl="https://redcanary.com/blog/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.huntress.com" title="www.huntress.com" xmlUrl="https://www.huntress.com/blog/rss.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="www.greynoise.io" title="www.greynoise.io" xmlUrl="https://www.greynoise.io/blog/rss.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="www.proofpoint.com" title="www.proofpoint.com" xmlUrl="https://www.proofpoint.com/us/rss.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="www.proofpoint.com" title="www.proofpoint.com" xmlUrl="https://www.proofpoint.com/us/threat-insight-blog.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="securelist.com" title="securelist.com" xmlUrl="https://securelist.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.welivesecurity.com" title="www.welivesecurity.com" xmlUrl="https://www.welivesecurity.com/en/rss/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.emsisoft.com" title="www.emsisoft.com" xmlUrl="https://www.emsisoft.com/en/blog/en/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="thedfirreport.com" title="thedfirreport.com" xmlUrl="https://thedfirreport.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.volexity.com" title="www.volexity.com" xmlUrl="https://www.volexity.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="specterops.io" title="specterops.io" xmlUrl="https://specterops.io/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="asec.ahnlab.com" title="asec.ahnlab.com" xmlUrl="https://asec.ahnlab.com/en/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.blackhillsinfosec.com" title="www.blackhillsinfosec.com" xmlUrl="https://www.blackhillsinfosec.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.curatedintel.org" title="www.curatedintel.org" xmlUrl="https://www.curatedintel.org/feeds/posts/default" category="security" nablaKind="security" />
+      <outline type="rss" text="blog.bushidotoken.net" title="blog.bushidotoken.net" xmlUrl="https://blog.bushidotoken.net/feeds/posts/default" category="security" nablaKind="security" />
+      <outline type="rss" text="forensicitguy.github.io" title="forensicitguy.github.io" xmlUrl="https://forensicitguy.github.io/feed.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="www.maltego.com" title="www.maltego.com" xmlUrl="https://www.maltego.com/index.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="www.bellingcat.com" title="www.bellingcat.com" xmlUrl="https://www.bellingcat.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="citizenlab.ca" title="citizenlab.ca" xmlUrl="https://citizenlab.ca/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="andreafortuna.org" title="andreafortuna.org" xmlUrl="https://andreafortuna.org/feed.xml" category="security" nablaKind="security" />
+      <outline type="rss" text="feeds.feedburner.com" title="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/PentestTools" category="security" nablaKind="security" />
+      <outline type="rss" text="www.hackingarticles.in" title="www.hackingarticles.in" xmlUrl="https://www.hackingarticles.in/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="cybersecuritynews.es" title="cybersecuritynews.es" xmlUrl="https://cybersecuritynews.es/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="cyberseguridad.net" title="cyberseguridad.net" xmlUrl="https://cyberseguridad.net/index.php?format=feed&amp;type=rss" category="security" nablaKind="security" />
+      <outline type="rss" text="ciberseguridadlatam.com" title="ciberseguridadlatam.com" xmlUrl="https://ciberseguridadlatam.com/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.ciberseguridadpyme.es" title="www.ciberseguridadpyme.es" xmlUrl="https://www.ciberseguridadpyme.es/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="ciberseguridad.blog" title="ciberseguridad.blog" xmlUrl="https://ciberseguridad.blog/rss/" category="security" nablaKind="security" />
+      <outline type="rss" text="www.seguridadjabali.com" title="www.seguridadjabali.com" xmlUrl="https://www.seguridadjabali.com/feeds/posts/default" category="security" nablaKind="security" />
+      <outline type="rss" text="feeds.feedburner.com" title="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/FluProject" category="security" nablaKind="security" />
+      <outline type="rss" text="feeds.feedburner.com" title="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/dragonjar/pKru" category="security" nablaKind="security" />
+      <outline type="rss" text="thehackerway.es" title="thehackerway.es" xmlUrl="https://thehackerway.es/feed/" category="security" nablaKind="security" />
     </outline>
   </body>
 </opml>

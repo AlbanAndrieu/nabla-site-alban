@@ -5,7 +5,12 @@ import test from "node:test";
 test("public security feed list declares ten HTTPS sources with unique URLs", async () => {
 	const file = new URL("../public/ciso-security-sources.json", import.meta.url);
 	const config = JSON.parse(await readFile(file, "utf8")) as {
-		sources: Array<{ title: string; url: string; scope: string; category: string }>;
+		sources: Array<{
+			title: string;
+			url: string;
+			scope: string;
+			category: string;
+		}>;
 	};
 	assert.equal(config.sources.length, 10);
 	assert.equal(new Set(config.sources.map((source) => source.url)).size, 10);
@@ -16,7 +21,7 @@ test("public security feed list declares ten HTTPS sources with unique URLs", as
 		new URL("../public/security-sources.opml", import.meta.url),
 		"utf8",
 	);
-	assert.equal((opml.match(/<outline type="rss"/g) ?? []).length, 78);
+	assert.equal((opml.match(/<outline type="rss"/g) ?? []).length, 91);
 	for (const source of config.sources)
 		assert.ok(opml.includes(source.url.replaceAll("&", "&amp;")));
 });

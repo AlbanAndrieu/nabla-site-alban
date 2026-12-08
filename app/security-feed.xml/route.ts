@@ -29,13 +29,21 @@ export async function GET() {
 				headers: { "Cache-Control": "no-store" },
 			});
 		const top = rankArticles(selection.items).slice(0, 10);
-		const xmlItems = top.map((article) => {
-			const { domains, topics } = classifyNews(article);
-			const categories = [
-				...domains.map((category) => `<category domain="nabla:catalog">${xml(category)}</category>`),
-				...topics.map((topic) => `<category domain="nabla:security-topic">${xml(topic)}</category>`),
-			].join("");
-			return `
+		const xmlItems = top
+			.map((article) => {
+				const { domains, topics } = classifyNews(article);
+				const categories = [
+					`<category domain="nabla:source-kind">${article.sourceKind ?? "security"}</category>`,
+					...domains.map(
+						(category) =>
+							`<category domain="nabla:catalog">${xml(category)}</category>`,
+					),
+					...topics.map(
+						(topic) =>
+							`<category domain="nabla:security-topic">${xml(topic)}</category>`,
+					),
+				].join("");
+				return `
 			<item>
 				<title>${xml(article.title)}</title>
 				<link>${xml(article.link)}</link>
@@ -44,7 +52,8 @@ export async function GET() {
 				${categories}
 				${article.pubDate ? `<pubDate>${new Date(article.pubDate).toUTCString()}</pubDate>` : ""}
 			</item>`;
-		}).join("");
+			})
+			.join("");
 		const content = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
