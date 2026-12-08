@@ -14,7 +14,7 @@ test("Production and Preview ZAP pass the exact run to a fail-closed Replacer ho
   assert.match(hook, /ZAP_SCAN_MARKER_NOT_ENABLED/);
   for (const name of ["master-dast.yml", "zap-preview.yml"]) {
     const source = read(".github/workflows/" + name);
-    assert.match(source, /--env ZAP_SCAN_RUN_ID="${GITHUB_RUN_ID}"/);
+    assert.ok(source.includes('--env ZAP_SCAN_RUN_ID="${GITHUB_RUN_ID}"'));
     assert.match(source, /--hook=\/zap\/wrk\/rate-limit-hook\.py/);
     assert.match(source, /ZAP_WAF_RATE_LIMIT_OR_CHALLENGE/);
   }
