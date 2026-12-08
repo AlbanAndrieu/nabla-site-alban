@@ -167,3 +167,12 @@ des journaux doit rapprocher run/SHA/heure, provenance egress et réponse
 Vercel. Si les en-têtes ne sont pas conservés par l'edge, observation
 `NOT_RUN` ; aucune affirmation de corrélation à la production.
 Référence commune : `nabla-compose/scripts/security/scan_attribution.py`.
+
+Les deux workflows ZAP (Preview et Production) transmettent désormais
+`ZAP_SCAN_RUN_ID` au hook à débit limité. Le Replacer ZAP ajoute
+`X-Nabla-Scan: nabla-site-alban/zap/<github_run_id>` et le User-Agent
+`Nabla-Security-Scan/1.0 (nabla-site-alban; zap)` aux requêtes HTTP.
+`unit-tests/zap-scan-attribution.test.mjs` verrouille le contrat CI et
+`unit-tests/test_zap_rate_limit_hook.py` couvre le comportement offline.
+L'efficacité dans les logs Vercel et la disponibilité de l'add-on Replacer
+restent `NOT_RUN` avant une recette autorisée ; aucun taux ni WAF modifié.
