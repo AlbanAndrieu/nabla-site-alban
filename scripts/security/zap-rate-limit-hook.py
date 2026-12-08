@@ -5,6 +5,8 @@ enabled, rather than accidentally flooding Vercel or masking WAF challenges.
 Never log URLs, cookies, request bodies, tokens or full scan evidence.
 """
 
+import os
+import re
 from urllib.parse import urlsplit
 
 MAX_RPS = "1"
@@ -33,4 +35,19 @@ def zap_started(zap, target):
     )
     if str(response).strip().lower() != "ok":
         raise RuntimeError("ZAP_THROTTLE_NOT_ENABLED")
+    run_id = os.environ.get("ZAP_SCAN_RUN_ID", "")
+    if not re.fullmatch(r"[0-9]{1,20}", run_id):
+        raise RuntimeError("ZAP_SCAN_ID_REQUIRED")
+    # Replacer headers identify HTTP scan traffic, not authorization.
+    for header, value in (
+        ("X-Nabla-Scan", "nabla-site-alban/zap/" + run_id),
+        ("User-Agent", "Nabla-Security-Scan/1.0 (nabla-site-alban; zap)"),
+    ):
+        marker = zap.replacer.add_rule(
+            description="alban-ci-attribution-" + header.lower(),
+            enabled="true", matchtype="REQ_HEADER", matchregex="false",
+            matchstring=header, replacement=value,
+        )
+        if str(marker).strip().lower() != "ok":
+            raise RuntimeError("ZAP_SCAN_MARKER_NOT_ENABLED")
     return zap, target
