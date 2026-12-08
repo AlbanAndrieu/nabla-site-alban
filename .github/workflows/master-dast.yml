@@ -116,6 +116,7 @@ jobs:
             --group-add "$(id -g)" \
             --env PYTHONDONTWRITEBYTECODE=1 \
             --env ZAP_AUTH_HEADER --env ZAP_AUTH_HEADER_VALUE --env ZAP_AUTH_HEADER_SITE \
+            --env ZAP_SCAN_RUN_ID="${GITHUB_RUN_ID}" \
             --volume "$scan_dir:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:2.17.0 \
             zap-baseline.py --autooff -t "$BASE_URL" -c rules.tsv \
