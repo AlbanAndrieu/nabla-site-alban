@@ -13,5 +13,5 @@ test("Alban Nuclei HTTP probes identify the same GitHub run as the WAF preflight
   assert.match(workflow, /-H "X-Nabla-Scan: nabla-site-alban\/nuclei\/\$\{GITHUB_RUN_ID\}"/);
   assert.match(workflow, /-rl 2 -c 1 -timeout 5 -retries 0/);
   assert.match(workflow, /-ni/);
-  assert.doesNotMatch(workflow, /echo "[^"]*VERCEL_AUTOMATION_BYPASS_SECRET/);
+  assert.doesNotMatch(workflow, /echo [^\n]*\$\{?VERCEL_AUTOMATION_BYPASS_SECRET/);
 });
