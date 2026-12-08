@@ -84,3 +84,7 @@ Les incidents, métriques historiques et anciens états de PR restent dans [Git 
 1. `scripts/homelab-script-inventory.mjs:8` : réduire le bruit de l'inventaire en séparant explicitement les scripts « homelab » des scripts seulement référencés par npm (preuve : sortie `npm run audit:homelab:inventory` avec `domain=indirect`; effort S).
 2. `scripts/homelab-script-inventory.mjs:55` : ajouter un mode `--only-unreferenced` pour cibler directement les wrappers candidats au retrait progressif (preuve : `INVENTORY homelab-audit-policy.mjs refs=none`; effort S).
 3. `docs/homelab-roadmap.md:36` : compléter S7 par une mesure de temps avant/après pour objectiver le gain sur la préparation des passes (preuve : item S7 encore ouvert avec « Reste à mesurer les temps de préparation » ; effort M).
+
+## A3 / SEC — H13 / SAST-01 (08/12)
+
+P1 : adopter le [contrat commun SARIF / pilote Compose #559](https://github.com/AlbanAndrieu/nabla-compose/pull/559) sur clone de source isolé, sans dupliquer les scanners, workflows ou collecteur; conserver Quality/SAST/SCA/DAST existants. P2 : enrichir CTEM via FastAPI V2, projection agrégée par severity/état, MTTR, régressions et SHA/fraîcheur; détail uniquement OWNER autorisé, aucun SARIF brut ni source/patch dans le site. L'absence d'une alerte n'est pas une résolution. Recette : scénario vulnérable/corrigé/réouvert, scan incomplet, ACL négative, WCAG et parité FR/EN. Dépendances Compose/FastAPI/OpenClaw ; L2/L3 et runtime NOT_RUN.
