@@ -91,7 +91,7 @@ test("Nuclei and ZAP workflows keep source-only receipts separate from scan gate
   for (const [file, scanner] of sources) {
     const source = readFileSync(new URL("../.github/workflows/" + file, import.meta.url), "utf8");
     assert.ok(source.includes("node scripts/security/scan-run-receipt.mjs " + scanner));
-    assert.match(source, /SCAN_STEP_OUTCOME: \$\{\{ steps\.(?:nuclei|zap)\.outcome \}\}/);
+    assert.match(source, /SCAN_STEP_OUTCOME: \$\{\{ steps\.(?:nuclei|zap|production-zap)\.outcome \}\}/);
     assert.ok(source.includes("if: always() && hashFiles('scripts/security/scan-run-receipt.mjs') != ''"));
     assert.doesNotMatch(source, /path:.*scan-run-receipt\.json/);
   }
