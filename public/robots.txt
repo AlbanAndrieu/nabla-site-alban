@@ -112,6 +112,31 @@ User-agent: Screaming Frog SEO Spider
 Allow: /
 Crawl-delay: 10
 
+# ChatGPT Search: public content only; independent of GPTBot training policy.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /*?*
+Disallow: /api/
+Disallow: /cdn-cgi/
+Disallow: /wp-admin/
+Disallow: /test
+Disallow: /fr/test
+Disallow: /login
+Disallow: /fr/login
+Disallow: /signup
+Disallow: /fr/signup
+Disallow: /payment
+Disallow: /fr/payment
+Disallow: /checkout
+Disallow: /fr/checkout
+Disallow: /success
+Disallow: /fr/success
+Disallow: /cancel
+Disallow: /fr/cancel
+Disallow: /startup-thanks
+Disallow: /fr/startup-thanks
+Crawl-delay: 10
+
 # AI bots
 User-agent: AI2Bot
 User-agent: Ai2Bot-Dolma
@@ -145,7 +170,6 @@ User-agent: ISSCyberRiskCrawler
 User-agent: Kangaroo Bot
 User-agent: Meta-ExternalAgent
 User-agent: Meta-ExternalFetcher
-User-agent: OAI-SearchBot
 User-agent: omgili
 User-agent: omgilibot
 User-agent: PanguBot

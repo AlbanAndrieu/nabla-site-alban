@@ -2,7 +2,11 @@
 
 import type { AppLocale } from "@/i18n/routing";
 import type { NewsFilters } from "@/lib/ctidView";
-import { catalogCategories, securityTopics, type NewsCategory } from "@/lib/securityTaxonomy";
+import {
+	catalogCategories,
+	type NewsCategory,
+	securityTopics,
+} from "@/lib/securityTaxonomy";
 import styles from "./CtidIntelligence.module.css";
 
 export const signalLabels = {
@@ -23,6 +27,9 @@ export const signalLabels = {
 export type CtidCopy = {
 	query: string;
 	source: string;
+	sourceKind: string;
+	projectSource: string;
+	securitySource: string;
 	recent: string;
 	critical24h: string;
 	high24h: string;
@@ -49,6 +56,7 @@ export type CtidCopy = {
 export const initialFilters: NewsFilters = {
 	query: "",
 	source: "",
+	sourceKind: "all",
 	category: "all",
 	severity: "all",
 	days: 7,
@@ -120,12 +128,16 @@ export default function CtidFilters({
 					<option value="all">{copy.all}</option>
 					<optgroup label={copy.catalogDomains}>
 						{[...catalogCategories, "other" as const].map((category) => (
-							<option key={category} value={category}>{copy.categories[category]} ({counts[category] ?? 0})</option>
+							<option key={category} value={category}>
+								{copy.categories[category]} ({counts[category] ?? 0})
+							</option>
 						))}
 					</optgroup>
 					<optgroup label={copy.securityTopics}>
 						{securityTopics.map((topic) => (
-							<option key={topic} value={topic}>{copy.categories[topic]} ({counts[topic] ?? 0})</option>
+							<option key={topic} value={topic}>
+								{copy.categories[topic]} ({counts[topic] ?? 0})
+							</option>
 						))}
 					</optgroup>
 				</select>
@@ -147,6 +159,22 @@ export default function CtidFilters({
 							{label}
 						</option>
 					))}
+				</select>
+			</label>
+			<label>
+				{copy.sourceKind}
+				<select
+					value={filters.sourceKind ?? "all"}
+					onChange={(event) =>
+						setFilters({
+							...filters,
+							sourceKind: event.target.value as NewsFilters["sourceKind"],
+						})
+					}
+				>
+					<option value="all">{copy.all}</option>
+					<option value="security">{copy.securitySource}</option>
+					<option value="project">{copy.projectSource}</option>
 				</select>
 			</label>
 			<label>

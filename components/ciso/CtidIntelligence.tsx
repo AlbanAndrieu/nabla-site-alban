@@ -140,8 +140,13 @@ function CtidCard({
 					{signalLabels[locale][item.severity]}
 				</span>
 				<span>{item.source}</span>
+				{item.sourceKind === "project" && (
+					<span className={styles.categoryTag}>{copy.projectSource}</span>
+				)}
 				{newsCategories(item).map((category) => (
-					<span className={styles.categoryTag} key={category}>{copy.categories[category]}</span>
+					<span className={styles.categoryTag} key={category}>
+						{copy.categories[category]}
+					</span>
 				))}
 				{item.pubDate && (
 					<time dateTime={item.pubDate}>
@@ -256,7 +261,10 @@ export default function CtidIntelligence({
 		() => filterNews(all, filters, fetchedAt),
 		[all, filters, fetchedAt],
 	);
-	const counts = useMemo(() => categoryCounts(all, filters, fetchedAt), [all, filters, fetchedAt]);
+	const counts = useMemo(
+		() => categoryCounts(all, filters, fetchedAt),
+		[all, filters, fetchedAt],
+	);
 	function refresh() {
 		setStatus("loading");
 		setAttempt((value) => value + 1);

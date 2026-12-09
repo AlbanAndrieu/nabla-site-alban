@@ -77,398 +77,567 @@
 		"https://www.seguridadjabali.com/feeds/posts/default",
 		"https://feeds.feedburner.com/FluProject",
 		"https://feeds.feedburner.com/dragonjar/pKru",
-		"https://thehackerway.es/feed/"
+		"https://thehackerway.es/feed/",
+		"https://github.com/BerriAI/litellm/releases.atom",
+		"https://github.com/langfuse/langfuse/releases.atom",
+		"https://github.com/ollama/ollama/releases.atom",
+		"https://github.com/n8n-io/n8n/releases.atom",
+		"https://www.postgresql.org/news.rss",
+		"https://github.com/redis/redis/releases.atom",
+		"https://github.com/clickhouse/ClickHouse/releases.atom",
+		"https://www.home-assistant.io/atom.xml",
+		"https://github.com/immich-app/immich/releases.atom",
+		"https://github.com/jellyfin/jellyfin/releases.atom",
+		"https://github.com/Finsys/dockhand/releases.atom",
+		"https://github.com/FreshRSS/FreshRSS/releases.atom",
+		"https://github.com/paperless-ngx/paperless-ngx/releases.atom"
 	],
 	"sources": [
 		{
 			"url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
 			"title": "CISA Alerts",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://cert.cyber.gouv.fr/feed/",
 			"title": "CERT-FR",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.kb.cert.org/vulfeed/",
 			"title": "CERT/CC",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://blogs.jpcert.or.jp/en/atom.xml",
 			"title": "blogs.jpcert.or.jp",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed",
 			"title": "www.incibe.es",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://isc.sans.edu/rssfeed.xml",
 			"title": "isc.sans.edu",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.exploit-db.com/rss.xml",
 			"title": "www.exploit-db.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://feeds.feedburner.com/TheHackersNews",
 			"title": "feeds.feedburner.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.bleepingcomputer.com/feed/",
 			"title": "www.bleepingcomputer.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://krebsonsecurity.com/feed/",
 			"title": "krebsonsecurity.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.securityweek.com/feed/",
 			"title": "www.securityweek.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.darkreading.com/rss.xml",
 			"title": "www.darkreading.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.infosecurity-magazine.com/rss/news/",
 			"title": "www.infosecurity-magazine.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://therecord.media/feed",
 			"title": "therecord.media",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.schneier.com/feed/",
 			"title": "www.schneier.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://news.risky.biz/rss/",
 			"title": "news.risky.biz",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://securityaffairs.com/feed",
 			"title": "securityaffairs.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://gbhackers.com/feed/",
 			"title": "gbhackers.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://techcrunch.com/author/zack-whittaker/feed/",
 			"title": "techcrunch.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.darknet.org.uk/feed/",
 			"title": "www.darknet.org.uk",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.brighttalk.com/channel/7451/feed/rss",
 			"title": "www.brighttalk.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://kubernetes.io/feed.xml",
 			"title": "Kubernetes",
-			"category": "infrastructure"
+			"category": "infrastructure",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.cncf.io/feed/",
 			"title": "www.cncf.io",
-			"category": "infrastructure"
+			"category": "infrastructure",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.wiz.io/feed/rss.xml",
 			"title": "www.wiz.io",
-			"category": "infrastructure"
+			"category": "infrastructure",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.chainguard.dev/unchained/rss.xml",
 			"title": "www.chainguard.dev",
-			"category": "development"
+			"category": "development",
+			"kind": "security"
 		},
 		{
 			"url": "https://snyk.io/blog/feed/",
 			"title": "Snyk",
-			"category": "development"
+			"category": "development",
+			"kind": "security"
 		},
 		{
 			"url": "https://openssf.org/feed/",
 			"title": "OpenSSF",
-			"category": "development"
+			"category": "development",
+			"kind": "security"
 		},
 		{
 			"url": "https://blog.trailofbits.com/index.xml",
 			"title": "blog.trailofbits.com",
-			"category": "development"
+			"category": "development",
+			"kind": "security"
 		},
 		{
 			"url": "https://securitylabs.datadoghq.com/rss/feed.xml",
 			"title": "securitylabs.datadoghq.com",
-			"category": "observability"
+			"category": "observability",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.hashicorp.com/blog/feed.xml",
 			"title": "www.hashicorp.com",
-			"category": "infrastructure"
+			"category": "infrastructure",
+			"kind": "security"
 		},
 		{
 			"url": "https://securitylab.github.com/feed.xml",
 			"title": "GitHub Security Lab",
-			"category": "development"
+			"category": "development",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.microsoft.com/en-us/security/blog/feed/",
 			"title": "Microsoft Security",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://unit42.paloaltonetworks.com/feed/",
 			"title": "Unit 42",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.paloaltonetworks.com/blog/feed/",
 			"title": "www.paloaltonetworks.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://security.googleblog.com/feeds/posts/default?alt=rss",
 			"title": "security.googleblog.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://projectzero.google/feed.xml",
 			"title": "Google Project Zero",
-			"category": "development"
+			"category": "development",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.sentinelone.com/blog/feed/",
 			"title": "www.sentinelone.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.sentinelone.com/labs/feed/",
 			"title": "www.sentinelone.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.elastic.co/security-labs/rss/feed.xml",
 			"title": "www.elastic.co",
-			"category": "observability"
+			"category": "observability",
+			"kind": "security"
 		},
 		{
 			"url": "https://blog.talosintelligence.com/rss/",
 			"title": "blog.talosintelligence.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.crowdstrike.com/en-us/blog/feed",
 			"title": "www.crowdstrike.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://research.checkpoint.com/feed/",
 			"title": "research.checkpoint.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://blogs.cisco.com/security/feed",
 			"title": "blogs.cisco.com",
-			"category": "network"
+			"category": "network",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.rapid7.com/rss.xml",
 			"title": "www.rapid7.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.tenable.com/blog/feed",
 			"title": "www.tenable.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.recordedfuture.com/feed",
 			"title": "www.recordedfuture.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://redcanary.com/blog/feed/",
 			"title": "redcanary.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.huntress.com/blog/rss.xml",
 			"title": "www.huntress.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.greynoise.io/blog/rss.xml",
 			"title": "www.greynoise.io",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.proofpoint.com/us/rss.xml",
 			"title": "www.proofpoint.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.proofpoint.com/us/threat-insight-blog.xml",
 			"title": "www.proofpoint.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://securelist.com/feed/",
 			"title": "securelist.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.welivesecurity.com/en/rss/feed/",
 			"title": "www.welivesecurity.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.emsisoft.com/en/blog/en/feed/",
 			"title": "www.emsisoft.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://thedfirreport.com/feed/",
 			"title": "thedfirreport.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.volexity.com/feed/",
 			"title": "www.volexity.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://specterops.io/feed/",
 			"title": "specterops.io",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://asec.ahnlab.com/en/feed/",
 			"title": "asec.ahnlab.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://blog.gigamon.com/feed/",
 			"title": "blog.gigamon.com",
-			"category": "network"
+			"category": "network",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.blackhillsinfosec.com/feed/",
 			"title": "www.blackhillsinfosec.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.curatedintel.org/feeds/posts/default",
 			"title": "www.curatedintel.org",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://blog.bushidotoken.net/feeds/posts/default",
 			"title": "blog.bushidotoken.net",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://forensicitguy.github.io/feed.xml",
 			"title": "forensicitguy.github.io",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.maltego.com/index.xml",
 			"title": "www.maltego.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.bellingcat.com/feed/",
 			"title": "www.bellingcat.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://citizenlab.ca/feed/",
 			"title": "citizenlab.ca",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://andreafortuna.org/feed.xml",
 			"title": "andreafortuna.org",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://feeds.feedburner.com/PentestTools",
 			"title": "feeds.feedburner.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.hackingarticles.in/feed/",
 			"title": "www.hackingarticles.in",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://cybersecuritynews.es/feed/",
 			"title": "cybersecuritynews.es",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://cyberseguridad.net/index.php?format=feed&type=rss",
 			"title": "cyberseguridad.net",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://ciberseguridadlatam.com/feed/",
 			"title": "ciberseguridadlatam.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.ciberseguridadpyme.es/feed/",
 			"title": "www.ciberseguridadpyme.es",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://ciberseguridad.blog/rss/",
 			"title": "ciberseguridad.blog",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://www.seguridadjabali.com/feeds/posts/default",
 			"title": "www.seguridadjabali.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://feeds.feedburner.com/FluProject",
 			"title": "feeds.feedburner.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://feeds.feedburner.com/dragonjar/pKru",
 			"title": "feeds.feedburner.com",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
 		},
 		{
 			"url": "https://thehackerway.es/feed/",
 			"title": "thehackerway.es",
-			"category": "security"
+			"category": "security",
+			"kind": "security"
+		},
+		{
+			"url": "https://github.com/BerriAI/litellm/releases.atom",
+			"title": "LiteLLM — releases",
+			"category": "ai",
+			"kind": "project"
+		},
+		{
+			"url": "https://github.com/langfuse/langfuse/releases.atom",
+			"title": "Langfuse — releases",
+			"category": "ai",
+			"kind": "project"
+		},
+		{
+			"url": "https://github.com/ollama/ollama/releases.atom",
+			"title": "Ollama — releases",
+			"category": "ai",
+			"kind": "project"
+		},
+		{
+			"url": "https://github.com/n8n-io/n8n/releases.atom",
+			"title": "n8n — releases",
+			"category": "automation",
+			"kind": "project"
+		},
+		{
+			"url": "https://www.postgresql.org/news.rss",
+			"title": "PostgreSQL — news",
+			"category": "data",
+			"kind": "project"
+		},
+		{
+			"url": "https://github.com/redis/redis/releases.atom",
+			"title": "Redis — releases",
+			"category": "data",
+			"kind": "project"
+		},
+		{
+			"url": "https://github.com/clickhouse/ClickHouse/releases.atom",
+			"title": "ClickHouse — releases",
+			"category": "data",
+			"kind": "project"
+		},
+		{
+			"url": "https://www.home-assistant.io/atom.xml",
+			"title": "Home Assistant — blog",
+			"category": "iot",
+			"kind": "project"
+		},
+		{
+			"url": "https://github.com/immich-app/immich/releases.atom",
+			"title": "Immich — releases",
+			"category": "media",
+			"kind": "project"
+		},
+		{
+			"url": "https://github.com/jellyfin/jellyfin/releases.atom",
+			"title": "Jellyfin — releases",
+			"category": "media",
+			"kind": "project"
+		},
+		{
+			"url": "https://github.com/Finsys/dockhand/releases.atom",
+			"title": "Dockhand — releases",
+			"category": "operations",
+			"kind": "project"
+		},
+		{
+			"url": "https://github.com/FreshRSS/FreshRSS/releases.atom",
+			"title": "FreshRSS — releases",
+			"category": "productivity",
+			"kind": "project"
+		},
+		{
+			"url": "https://github.com/paperless-ngx/paperless-ngx/releases.atom",
+			"title": "Paperless-ngx — releases",
+			"category": "productivity",
+			"kind": "project"
 		}
 	]
 }

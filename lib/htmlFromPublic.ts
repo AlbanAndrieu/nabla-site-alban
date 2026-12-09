@@ -1,5 +1,6 @@
 import { access, readFile } from "node:fs/promises";
 import type { Metadata } from "next";
+import { SITE_ORIGIN } from "@/lib/socialMetadata";
 
 export type HtmlExtractMode =
 	| "body"
@@ -52,7 +53,7 @@ export const HOME_JSON_LD = {
 	jobTitle: "Freelance DevSecOps Engineer & Cloud Architect",
 	description:
 		"Freelance DevSecOps engineer and cloud architect (AWS, Azure, OVH). Cloud security consultant for AI-driven and security-critical products; ISO 27001, SOC 2, GDPR-aligned delivery.",
-	url: "https://albandrieu.com/",
+	url: `${SITE_ORIGIN}/`,
 	email: "job@albandrieu.com",
 	sameAs: [
 		"https://www.linkedin.com/in/nabla/",

@@ -146,3 +146,33 @@ page de challenge. Le workflow vise désormais `www.albanandrieu.com` avec le
 même secret de contournement que le DAST ZAP, s'arrête avant le scan sur un 429
 ou un en-tête `x-vercel-mitigated` (`NUCLEI_WAF_PREFLIGHT_BLOCK`, INCOMPLETE /
 NOT_RUN), et dispose de 75 minutes. Dépôt public : minutes Actions gratuites.
+
+## Attribution dans les journaux HTTP — 08/12/2026
+
+Le précontrôle Vercel et les sondes Nuclei HTTP portent les mêmes
+en-têtes non sensibles, sur l'origine canonique autorisée :
+
+```http
+User-Agent: Nabla-Security-Scan/1.0 (nabla-site-alban; nuclei)
+X-Nabla-Scan: nabla-site-alban/nuclei/<github_run_id>
+```
+
+`github_run_id` provient de `GITHUB_RUN_ID` (run GitHub Actions exact).
+Contrat vérifié par `node --test unit-tests/nuclei-scan-attribution.test.mjs`.
+Ce marquage n'active pas de scanner supplémentaire et ne modifie ni
+le jeton Vercel existant, ni la cadence (2 req/s), ni le périmètre.
+Ne jamais considérer l'en-tête comme authentifiant : il est falsifiable
+et ne saurait constituer une exemption WAF/CrowdSec. La validation future
+des journaux doit rapprocher run/SHA/heure, provenance egress et réponse
+Vercel. Si les en-têtes ne sont pas conservés par l'edge, observation
+`NOT_RUN` ; aucune affirmation de corrélation à la production.
+Référence commune : `nabla-compose/scripts/security/scan_attribution.py`.
+
+Les deux workflows ZAP (Preview et Production) transmettent désormais
+`ZAP_SCAN_RUN_ID` au hook à débit limité. Le Replacer ZAP ajoute
+`X-Nabla-Scan: nabla-site-alban/zap/<github_run_id>` et le User-Agent
+`Nabla-Security-Scan/1.0 (nabla-site-alban; zap)` aux requêtes HTTP.
+`unit-tests/zap-scan-attribution.test.mjs` verrouille le contrat CI et
+`unit-tests/test_zap_rate_limit_hook.py` couvre le comportement offline.
+L'efficacité dans les logs Vercel et la disponibilité de l'add-on Replacer
+restent `NOT_RUN` avant une recette autorisée ; aucun taux ni WAF modifié.

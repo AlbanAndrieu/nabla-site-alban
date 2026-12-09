@@ -873,6 +873,9 @@
 				"threat": "Threats and incidents",
 				"governance": "Governance and compliance"
 			},
+			"sourceKind": "Source type",
+			"projectSource": "Project news and releases",
+			"securitySource": "Security intelligence",
 			"source": "Source",
 			"recent": "Signals published in the past 24 hours (retrieved sources)",
 			"critical24h": "Critical · 24 h",

@@ -1,7 +1,12 @@
 import { createHash } from "node:crypto";
 import { type FeedItem, normalizeArticle } from "@/lib/cisoThreatFeed";
+import {
+	type CatalogCategory,
+	isCatalogCategory,
+	isSecurityNews,
+	type SourceKind,
+} from "@/lib/securityTaxonomy";
 import approvedSources from "../../public/ciso-rss-feeds.json";
-import { type CatalogCategory, isCatalogCategory } from "@/lib/securityTaxonomy";
 import {
 	fetchClassifiedFeed,
 	joinClassifiedArticles,
@@ -82,8 +87,13 @@ export async function fetchFreshRssPublicArticles(): Promise<
 	if (!Array.isArray(subscriptions.subscriptions)) {
 		throw new Error("Public feed subscriptions malformed");
 	}
-	const allowed = new Map(approvedSources.sources.map(({ url, category }) => [new URL(url).href, category]));
-	const approvedStreamIds = new Map<string, CatalogCategory>();
+	const allowed = new Map(
+		approvedSources.sources.map((source) => [new URL(source.url).href, source]),
+	);
+	const approvedStreamIds = new Map<
+		string,
+		{ category: CatalogCategory; kind: SourceKind; title: string }
+	>();
 	const seen = new Set<string>();
 	for (const subscription of subscriptions.subscriptions) {
 		if (!subscription.id) continue;
@@ -93,8 +103,19 @@ export async function fetchFreshRssPublicArticles(): Promise<
 		}
 		seen.add(subscription.id);
 		try {
-			const category = subscription.url && allowed.get(new URL(subscription.url).href);
-			if (isCatalogCategory(category)) approvedStreamIds.set(subscription.id, category);
+			const source = subscription.url
+				? allowed.get(new URL(subscription.url).href)
+				: undefined;
+			if (
+				source &&
+				isCatalogCategory(source.category) &&
+				(source.kind === "project" || source.kind === "security")
+			)
+				approvedStreamIds.set(subscription.id, {
+					category: source.category,
+					kind: source.kind,
+					title: source.title,
+				});
 		} catch {
 			// Malformed/unapproved subscriptions never enter the public mapping.
 		}
@@ -110,11 +131,14 @@ export async function fetchFreshRssPublicArticles(): Promise<
 			typeof entry.published === "number"
 				? new Date(entry.published * 1000)
 				: null;
+		const source = approvedStreamIds.get(entry.origin.streamId);
+		if (!source) return [];
 		const article = normalizeArticle({
 			title: entry.title,
 			link: entry.canonical?.[0]?.href ?? entry.alternate?.[0]?.href,
-			source: entry.origin?.title,
-			sourceCategory: approvedStreamIds.get(entry.origin.streamId),
+			source: source.kind === "project" ? source.title : entry.origin?.title,
+			sourceCategory: source.category,
+			sourceKind: source.kind,
 			pubDate:
 				published && Number.isFinite(published.getTime())
 					? published.toISOString()
@@ -133,12 +157,15 @@ export async function fetchFreshRssPublicArticles(): Promise<
 }
 
 /** Distinguish an AI-curated batch from FreshRSS's existing lexical fallback. */
-export async function fetchFreshRssPublicSelection(view: "curated" | "all" = "curated"): Promise<{
+export async function fetchFreshRssPublicSelection(
+	view: "curated" | "all" = "curated",
+): Promise<{
 	items: FeedItem[];
 	mode: "freshrss" | "ai-filtered" | "freshrss-enriched";
 } | null> {
-	const items = await fetchFreshRssPublicArticles();
-	if (!items) return null;
+	const articles = await fetchFreshRssPublicArticles();
+	if (!articles) return null;
+	const items = view === "all" ? articles : articles.filter(isSecurityNews);
 	const classified = await fetchClassifiedFeed();
 	if (classified) {
 		return {

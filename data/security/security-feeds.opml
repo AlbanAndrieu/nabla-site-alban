@@ -80,5 +80,18 @@
     <outline type="rss" text="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/FluProject" category="security" />
     <outline type="rss" text="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/dragonjar/pKru" category="security" />
     <outline type="rss" text="thehackerway.es" xmlUrl="https://thehackerway.es/feed/" category="security" />
+    <outline type="rss" text="LiteLLM — releases" xmlUrl="https://github.com/BerriAI/litellm/releases.atom" category="ai" nablaKind="project" />
+    <outline type="rss" text="Langfuse — releases" xmlUrl="https://github.com/langfuse/langfuse/releases.atom" category="ai" nablaKind="project" />
+    <outline type="rss" text="Ollama — releases" xmlUrl="https://github.com/ollama/ollama/releases.atom" category="ai" nablaKind="project" />
+    <outline type="rss" text="n8n — releases" xmlUrl="https://github.com/n8n-io/n8n/releases.atom" category="automation" nablaKind="project" />
+    <outline type="rss" text="PostgreSQL — news" xmlUrl="https://www.postgresql.org/news.rss" category="data" nablaKind="project" />
+    <outline type="rss" text="Redis — releases" xmlUrl="https://github.com/redis/redis/releases.atom" category="data" nablaKind="project" />
+    <outline type="rss" text="ClickHouse — releases" xmlUrl="https://github.com/clickhouse/ClickHouse/releases.atom" category="data" nablaKind="project" />
+    <outline type="rss" text="Home Assistant — blog" xmlUrl="https://www.home-assistant.io/atom.xml" category="iot" nablaKind="project" />
+    <outline type="rss" text="Immich — releases" xmlUrl="https://github.com/immich-app/immich/releases.atom" category="media" nablaKind="project" />
+    <outline type="rss" text="Jellyfin — releases" xmlUrl="https://github.com/jellyfin/jellyfin/releases.atom" category="media" nablaKind="project" />
+    <outline type="rss" text="Dockhand — releases" xmlUrl="https://github.com/Finsys/dockhand/releases.atom" category="operations" nablaKind="project" />
+    <outline type="rss" text="FreshRSS — releases" xmlUrl="https://github.com/FreshRSS/FreshRSS/releases.atom" category="productivity" nablaKind="project" />
+    <outline type="rss" text="Paperless-ngx — releases" xmlUrl="https://github.com/paperless-ngx/paperless-ngx/releases.atom" category="productivity" nablaKind="project" />
   </body>
 </opml>
