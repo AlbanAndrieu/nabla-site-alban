@@ -89,6 +89,7 @@ jobs:
           sparse-checkout: |
             .zap/rules.tsv
             scripts/security/zap-rate-limit-hook.py
+            scripts/security/scan-run-receipt.mjs
           sparse-checkout-cone-mode: false
 
       - name: Request GitHub OIDC token for Vercel
@@ -331,6 +332,13 @@ jobs:
             echo "low=$low"
             echo "informational=$informational"
           } >> "$GITHUB_OUTPUT"
+
+      - name: Record non-secret ZAP run receipt
+        if: always() && hashFiles('scripts/security/scan-run-receipt.mjs') != ''
+        shell: bash
+        env:
+          SCAN_STEP_OUTCOME: ${{ steps.zap.outcome }}
+        run: node scripts/security/scan-run-receipt.mjs zap "$SCAN_STEP_OUTCOME"
 
       - name: Clean ZAP Preview workspace
         if: always()
