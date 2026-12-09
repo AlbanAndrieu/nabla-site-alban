@@ -176,3 +176,26 @@ Les deux workflows ZAP (Preview et Production) transmettent désormais
 `unit-tests/test_zap_rate_limit_hook.py` couvre le comportement offline.
 L'efficacité dans les logs Vercel et la disponibilité de l'add-on Replacer
 restent `NOT_RUN` avant une recette autorisée ; aucun taux ni WAF modifié.
+
+## H13 — reçus de run DAST, sans secrets (09/12/2026)
+
+Les workflows Nuclei et ZAP (production et Preview) génèrent un reçu
+de corrélation **dans le résumé GitHub Actions**, sans nouveau rapport
+brut ni modification du périmètre : `scripts/security/scan-run-receipt.mjs`.
+Le contrat v1 contient l'outil, le marqueur HTTP existant, le numéro du run,
+sa tentative, le SHA du workflow, le SHA du déploiement pour ZAP,
+le résultat de l'étape et l'heure **d'écriture du reçu**.
+
+Ce reçu est source-only et ne constitue pas un certificat d'origine
+de l'en-tête (falsifiable), un rapport terminé, ni la preuve d'une
+fenêtre UTC de scan. Il ne contient aucun en-tête d'authentification,
+jeton, URL de page ou données personnelles. Le check-out ZAP étant
+épinglé au déploiement, l'absence du nouveau fichier sur un ancien SHA
+ne doit pas être interprétée comme succès ou comme échec de sécurité.
+
+Validation : `node --test unit-tests/scanRunReceipt.test.mjs` et
+`npm run test:unit` au SHA exact. Collecte, IP egress et rapprochement
+des journaux Vercel : `NOT_RUN`. Le collecteur hors ligne préparé dans
+[nabla-compose #562](https://github.com/AlbanAndrieu/nabla-compose/pull/562)
+exige une provenance GitHub et une IP de sortie vérifiées indépendamment.
+Aucun bypass WAF, aucun scan automatique supplémentaire, ni publication.
