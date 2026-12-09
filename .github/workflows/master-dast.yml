@@ -52,6 +52,7 @@ jobs:
             .zap/rules.tsv
             scripts/security/minimize-zap-report.mjs
             scripts/security/zap-rate-limit-hook.py
+            scripts/security/scan-run-receipt.mjs
             scripts/security/render-zap-safe-report.mjs
           sparse-checkout-cone-mode: false
 
@@ -184,6 +185,13 @@ jobs:
           set -euo pipefail
           cat zap-production-safe/summary.md >> "$GITHUB_STEP_SUMMARY"
           echo "[Collector JSON](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts/${COLLECTOR_ARTIFACT_ID}) · [HTML / SARIF](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts/${VISUAL_ARTIFACT_ID})" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record non-secret ZAP run receipt
+        if: always() && hashFiles('scripts/security/scan-run-receipt.mjs') != ''
+        shell: bash
+        env:
+          SCAN_STEP_OUTCOME: ${{ steps.production-zap.outcome }}
+        run: node scripts/security/scan-run-receipt.mjs zap "$SCAN_STEP_OUTCOME"
 
       - name: Clean ZAP production workspace
         if: always()
