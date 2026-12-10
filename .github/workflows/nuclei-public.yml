@@ -157,6 +157,13 @@ jobs:
             node scripts/nuclei-summary.mjs nuclei-results/nuclei.raw.jsonl .nuclei/ignore-templates.txt >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Record non-secret Nuclei scan run receipt
+        if: always() && hashFiles('scripts/security/scan-run-receipt.mjs') != ''
+        shell: bash
+        env:
+          SCAN_STEP_OUTCOME: ${{ steps.nuclei.outcome }}
+        run: node scripts/security/scan-run-receipt.mjs nuclei "$SCAN_STEP_OUTCOME"
+
       - name: Delete raw Nuclei HTTP evidence before uploading artifacts
         if: always()
         shell: bash
