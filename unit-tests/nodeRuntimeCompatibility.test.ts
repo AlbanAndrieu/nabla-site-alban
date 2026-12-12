@@ -91,7 +91,6 @@ test("Node 24 CI follows production runtime inputs instead of generic maintenanc
 		"package-lock.json",
 		"tsconfig.json",
 		"next.config.mjs",
-		"proxy.ts",
 		"vercel.json",
 		"app/**",
 		"components/**",
