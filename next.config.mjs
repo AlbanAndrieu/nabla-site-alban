@@ -72,6 +72,32 @@ const policyHtmlRedirects = policyNames.flatMap((name) => [
 	},
 ]);
 
+/*
+ * Sans proxy Next : chaque appel du middleware coûtait ~86 ms de CPU actif
+ * Vercel (85 % du quota Hobby le 12/12/2026). Le préfixe `as-needed` de
+ * next-intl est rendu par des règles statiques, évaluées au CDN sans fonction.
+ * Pas de détection de langue : un navigateur français ne pourrait plus revenir
+ * à la version anglaise sans le cookie que posait le middleware.
+ */
+const DEFAULT_LOCALE = "en";
+const unprefixedLocaleRewrites = [
+	{ source: "/", destination: `/${DEFAULT_LOCALE}` },
+	{
+		// Exclut les locales, l'API, les internes Next/Vercel et tout fichier (point).
+		source: "/:path((?!api(?:/|$)|_next/|_vercel/|en(?:/|$)|fr(?:/|$))[^.]+)",
+		destination: `/${DEFAULT_LOCALE}/:path`,
+	},
+];
+/** URL canonique sans préfixe pour la locale par défaut, en 307 comme next-intl. */
+const defaultLocalePrefixRedirects = [
+	{ source: `/${DEFAULT_LOCALE}`, destination: "/", permanent: false },
+	{
+		source: `/${DEFAULT_LOCALE}/:path*`,
+		destination: "/:path*",
+		permanent: false,
+	},
+];
+
 const baselineSecurityHeaders = [
 	{ key: "X-Content-Type-Options", value: "nosniff" },
 	{ key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -113,11 +139,12 @@ const nextConfig = {
 			...seoIndexRedirects,
 			...canonicalHtmlRedirects,
 			...policyHtmlRedirects,
+			...defaultLocalePrefixRedirects,
 		];
 	},
 	async rewrites() {
 		return {
-			beforeFiles: [...htmlPageBeforeFiles],
+			beforeFiles: [...htmlPageBeforeFiles, ...unprefixedLocaleRewrites],
 			afterFiles: [],
 			fallback: [],
 		};
