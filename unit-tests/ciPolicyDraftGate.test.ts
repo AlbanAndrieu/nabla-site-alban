@@ -22,3 +22,16 @@ test("required non-draft CI policy still scans commit skip directives", () => {
 	assert.match(workflow, /core\.setFailed/);
 	assert.doesNotMatch(workflow, /actions\/checkout/);
 });
+
+test("pre-commit has an independent unfiltered Draft and Ready PR gate", () => {
+  const precommit = readFileSync(
+    new URL("../.github/workflows/pre-commit.yml", import.meta.url),
+    "utf8",
+  );
+  assert.match(precommit, /pull_request:\n/);
+  assert.match(precommit, /ready_for_review/);
+  assert.doesNotMatch(precommit, /paths:|pull_request_target:|if:.*\.draft/);
+  assert.match(precommit, /persist-credentials: false/);
+  assert.match(precommit, /bash scripts\/quality-gate\.sh/);
+  assert.match(precommit, /git log --format=%B/);
+});
