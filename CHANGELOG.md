@@ -1,5 +1,17 @@
 # Changelog
 
+# [0.7.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.6.0...v0.7.0) (2026-12-12)
+
+
+### Features
+
+* **dast:** add Nuclei and ZAP attribution receipts for CTEM ([#383](https://github.com/AlbanAndrieu/nabla-site-alban/issues/383)) ([4f87619](https://github.com/AlbanAndrieu/nabla-site-alban/commit/4f876196b4a38185e80dc0cc690ad92a9643744c))
+
+
+### Performance Improvements
+
+* **vercel:** supprimer le proxy Next, router les locales en statique ([#385](https://github.com/AlbanAndrieu/nabla-site-alban/issues/385)) ([cf6f427](https://github.com/AlbanAndrieu/nabla-site-alban/commit/cf6f4277ede25971a38961aadddcaed64cb130c9))
+
 # [0.6.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.5.0...v0.6.0) (2026-12-07)
 
 
