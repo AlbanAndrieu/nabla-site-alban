@@ -73,7 +73,7 @@ test("Nuclei goes through the Vercel bypass and stops on a challenge before scan
 
 test("Nuclei delegates HTTP validation to the immutable shared Compose CLI", () => {
 	assert.match(workflow, /repository: AlbanAndrieu\/nabla-compose/);
-	assert.ok(workflow.includes("ref: 6d1a9d1aff45229a846b5950c08a2d2142ff010a"));
+	assert.ok(workflow.includes("ref: 60862754a5ffa5050e20cabc88151a323df199f6"));
 	assert.match(workflow, /scan-contract\.py" http-preflight/);
 	assert.match(workflow, /--mode exact200/);
 	assert.doesNotMatch(
