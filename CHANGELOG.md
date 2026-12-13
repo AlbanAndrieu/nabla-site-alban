@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.8.0...v0.8.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ci:** pin the Compose scan contract to its durable squash revision ([#397](https://github.com/AlbanAndrieu/nabla-site-alban/issues/397)) ([728850c](https://github.com/AlbanAndrieu/nabla-site-alban/commit/728850c46fe11d9f37a98f5a31abe556a3377768)), closes [#603](https://github.com/AlbanAndrieu/nabla-site-alban/issues/603) [#603](https://github.com/AlbanAndrieu/nabla-site-alban/issues/603)
+
 # [0.8.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.7.0...v0.8.0) (2026-12-13)
 
 
