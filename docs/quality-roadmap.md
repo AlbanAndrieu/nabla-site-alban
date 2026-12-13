@@ -1,6 +1,6 @@
 # Roadmap générale — produit et ingénierie Site Alban
 
-> Réconciliation mise à jour le 2026-12-05 (base master 6528c5c)
+> Réconciliation et ordre validés par le propriétaire le 2026-12-13 (base master `79165eaf12b6`).
 
 Backlog transverse canonique : qualité, sécurité applicative, SEO, expérience, FinOps et livraison du site Next.js. Les travaux TrueNAS/Architecture sont détaillés uniquement dans la [roadmap homelab](homelab-roadmap.md). Les travaux producteurs FastAPI et infrastructure Compose sont suivis dans leurs dépôts.
 
@@ -20,28 +20,47 @@ Backlog transverse canonique : qualité, sécurité applicative, SEO, expérienc
 
 **Lecture des preuves :** MERGED = intégré dans Git ; CODED = implémenté mais non réceptionné ; PASS = contrôle exécuté sur le SHA indiqué ; NOT_RUN / NOT_VERIFIED / NOT_MEASURED = aucune preuve équivalente. Un contrôle ignoré ne vaut pas PASS. Les preuves historiques ne sont pas transférables à un nouveau SHA.
 
-## Décision de priorité — choisir la prochaine vague
+## Priorités validées le 13 décembre 2026
+
+**Ordre Site : A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6. A5 différé.**
+
+Les gates de sécurité, de qualité L3 et de confidentialité OWNER/SERVICE restent obligatoires.
+L'ordre de développement Site ne modifie pas les dépendances de réception producteurs H17/H05/H13.
 
 | ID | P | Reste à réaliser / critère de clôture | Dépendance ou preuve |
 | --- | --- | --- | --- |
-| **A1** | P0 | Qualité L3 sur le HEAD de la prochaine livraison, FR/EN et contrôles obligatoires avant Ready. Vérifier la CI du SHA final | [AGENTS.md](../AGENTS.md), [procédure](agent-policy-details.md) |
-| **A2** | P0 | Réception du catalogue V2 sur TrueNAS et Architecture : même révision, preuves par service, frontière OWNER/SERVICE, révocation, cache et icônes | [S1–S9](homelab-roadmap.md) ; FastAPI Cloud/TrueNAS déployés et poste autorisé |
-| **A3** | P0 | Réconcilier rulesets et résultats SAST/SCA/DAST ; exécuter Nuclei réel, vérifier le corpus et les rapports expurgés puis l'import DefectDojo | [Ruleset](github-master-ruleset.md), [ZAP/WAF](runbooks/vercel-waf-zap-acceptance.md), [Nuclei](nuclei-security-scan.md), [STRIDE](security-threat-model.md) |
-| **A4** | P0 | Mesurer Fluid Active CPU, mémoire, invocations et requêtes sur fenêtre vérifiée ; établir baseline par projet et routes, avant optimisation ou activation de polling | [FinOps](vercel-finops-runbook.md), export Usage/mesures réelles |
-| **A5** | P0 (paiement) | Relier la base Supabase existante à Vercel avec secrets serveur ; vérifier idempotence avec 1 événement de test et rejeu, définir fulfillment, puis seulement activer webhook live | [Runbook Stripe](stripe-hardening-roadmap.md#runbook) ; table/RLS créées selon #345, activation par propriétaire |
-| **A6** | P1 | **CODED** : navigation globale à six destinations sans préchargement automatique, navigation Security à huit destinations, cycle CTEM en cinq phases et accueil Nabla dédié ; recette navigateur et visuelle FR/EN : WCAG 2.2 AA, clavier, thèmes, mobile 320/390 px, canonical/hreflang/sitemap, YubiKey, parcours Security (SEC-01–05) | [Vérification production](runbooks/site-production-verification.md) ; Preview #359 verte, pas de recette humaine du SHA courant |
-| **A7** | P1 | Mesurer LCP/INP/CLS et coûts SSR ; réduire CSS/Bootstrap hérité et hydrations coûteuses sur base de mesures, sans cache partagé OWNER | [Baseline performance](performance-baseline.md) |
-| **A8** | P2 | **TESTED** : #363 conserve le profil offline et le routage roadmap sans dépendance à `just`; commit `7730103` ajoute l'inventaire automatisé via `npm run audit:homelab:inventory` (PASS le 2026-12-05). Reste à mesurer le temps de préparation des passes avant retrait progressif | [Procédure agent](agent-policy-details.md), `npm run audit:homelab:inventory`, `just code-footprint` **PT-01 — NOT_RUN** : intégrer pass-triage ([moteur principal](https://github.com/AlbanAndrieu/nabla-openclaw/blob/master/scripts/coder/devbox-pass-triage.py) ; [contrat d'extensions et déploiement](https://github.com/AlbanAndrieu/nabla-openclaw/pull/57)) via profil commun et, si nécessaire, adaptateur des contrôles Node (PR guard, L3, FR/EN, sécurité/OWNER et qualité). Parité des protections au SHA exact et `npm run quality:agent:publish` avant bascule ; aucune nouvelle logique de triage autonome. [décision factory SF-04/SF-05](https://github.com/AlbanAndrieu/nabla-openclaw/pull/58) : OpenHands Community privé Talos, workers isolés Workstation ; aucune activation avant parité PT-01, gates qualité/FR-EN et sécurité existantes. |
-| **A9** | P1 | Recette du support en vrai FR/EN : budget LiteLLM, quota IP, kill switch, contact humain, citations, rétention et score Langfuse corrélé ; vérifier propagation de trace de bout en bout | [Étude et exploitation](support-chatbot-study.md) ; propriétaire + [Compose #455](https://github.com/AlbanAndrieu/nabla-compose/pull/455) |
+| **A1** | P0 | Rang 1 : rétablir Quality master ; identifier la première erreur réelle, corriger la base de comparaison et le bootstrap de remédiation ; L3 au HEAD, deux runs master réussis avant tri des incidents ; parité Bababou avant retrait des contrôles redondants | [#387](https://github.com/AlbanAndrieu/nabla-site-alban/pull/387) fusionnée, Pre-commit PASS ; [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) ouvert |
+| **A3** | P0 | Rang 2 : intégrer le corpus HTTP de 38 scénarios à révision épinglée ; harmoniser Nuclei, ZAP, Trivy, Semgrep/OpenGrep et BetterLeaks, sans dupliquer les scanners ; couverture, SARIF, ACK DefectDojo et CTEM agrégé | Site [#383](https://github.com/AlbanAndrieu/nabla-site-alban/pull/383), Compose [#583](https://github.com/AlbanAndrieu/nabla-compose/pull/583) et [#591](https://github.com/AlbanAndrieu/nabla-compose/pull/591) fusionnées ; [ruleset](github-master-ruleset.md), [Nuclei](nuclei-security-scan.md) |
+| **A4** | P0 | Rang 3 avec A7 : comparer Vercel avant/après #385, Fluid Active CPU, mémoire, invocations et requêtes par projet/routes, pas de polling supplémentaire | [FinOps](vercel-finops-runbook.md), export Usage réel NOT_MEASURED |
+| **A7** | P0 | Rang 3 avec A4 : mesurer LCP/INP/CLS, routes dynamiques et hydratations ; réduire CSS/Bootstrap hérité sur mesure, sans cache OWNER partagé | [#385](https://github.com/AlbanAndrieu/nabla-site-alban/pull/385) proxy supprimé/routage statique fusionné ; [baseline](performance-baseline.md) |
+| **A2** | P1 | Rang 4 : réception V2 sur SHAs déployés, même révision, preuves par service, OWNER/SERVICE, révocation, cache, icônes et ressources physiques | [S1–S9](homelab-roadmap.md), H17/H05 ; FastAPI [#535](https://github.com/AlbanAndrieu/fastapi-sample/pull/535) parqué RUNTIME, réception inter-dépôts ouverte |
+| **A8** | P1 | Rang 5 : intégrer profil commun pass-triage, réutiliser skill #386, mesurer temps/coût/fiabilité et supprimer uniquement wrappers sans consommateurs ; PT-01 parité avant bascule | [#386](https://github.com/AlbanAndrieu/nabla-site-alban/pull/386), OpenClaw [#78](https://github.com/AlbanAndrieu/nabla-openclaw/pull/78), [#81](https://github.com/AlbanAndrieu/nabla-openclaw/pull/81), inventaire `npm run audit:homelab:inventory` ; OpenHands privé déployé selon Compose #567, recette Site NOT_RUN |
+| **SEC** | P1 | Rang 6 : réception CTID/FreshRSS des 91 flux déclarés et 12 catégories ; sélection IA opt-in, KEV/EPSS/MSRC, pertinence ; CTEM/CISO/conformité sur preuves, pas de LLM par visite | SEC-01–07 ci-dessous ; Compose/FastAPI producteurs |
+| **A9** | P1 | Rang 7 : réception support FR/EN, budget LiteLLM, quota IP, kill switch, contact humain, citations, rétention, score et trace Langfuse | [Étude et exploitation](support-chatbot-study.md), propriétaire + [Compose #455](https://github.com/AlbanAndrieu/nabla-compose/pull/455) |
+| **A6** | P2 | Rang 8 : recette navigateur FR/EN, WCAG 2.2 AA, clavier, thèmes, 320/390 px, canonical/hreflang/sitemap, YubiKey, parcours Security et découvrabilité ChatGPT | [Vérification production](runbooks/site-production-verification.md), [Business Hub](chatgpt-business-hub.md) ; association/DNS NOT_RUN |
 
-**Ordre retenu : G7 → G6 → G8.** Finir S1–S4 et les gates P0 avant G6 (A6/S5–S6), puis G8 (A8/S7). A3/A4 restent transverses ; A5 interdit l'activation d'un paiement non réceptionné mais ne bloque pas une livraison indépendante qui ne l'affecte pas.
+### A5 — différé par décision opérateur (PARKED / OPERATOR)
+
+Pas d'activation paiement ni de travail de livraison Stripe dans les passes automatiques.
+Reprendre uniquement sur décision du propriétaire : base Supabase existante, secrets
+serveur, événement sandbox et rejeu idempotent, fulfillment défini puis webhook live.
+[Runbook Stripe](stripe-hardening-roadmap.md#runbook). Les protections existantes restent obligatoires.
+
+**Ordre interne homelab : G7 → G6 → G8.** La réception S1–S4/S9 précède les travaux G6/S5–S6 ; les inventaires A8/S7 sont mutualisés, sans imposer une nouvelle priorité globale.
+
+### A1 — incident actif, preuves du 13/12
+
+- [Pre-commit du HEAD #387](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49108806966) PASS ; [Quality PR](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49125355406) FAIL (base devenue obsolète).
+- [Quality master](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49125362891) FAIL : la séquence de maintenance a échoué ; le reporter dot et la sortie tronquée masquent le test précis. Ce n'est pas une preuve d'échec SAST ou runtime.
+- [Remédiation](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49125706276) : issue #388 ; auto-fix ESLint avec téléchargement implicite de 10.17 malgré la version épinglée 9.39.5. Corriger le bootstrap depuis le lockfile, interdire le téléchargement implicite et afficher les identités de tests en échec.
+- Demander au poste local la reproduction avec Node 24/npm 12, `npm run test:unit:verbose`, logs privés bornés, et preuve de publication L3. Aucun changement de code de gate ni PASS déduit de cette réconciliation.
 
 ## Livrables ouverts et garde-fous
 
 - [ ] **A1 — qualité** : consigner le résultat de la gate locale au HEAD de livraison et vérifier les contrôles GitHub au même SHA. Procédure et restrictions dans [AGENTS.md](../AGENTS.md).
 - **A3 — sécurité :** audit du 21/11 signalant que `quality` et `CI policy guard` n'étaient pas exigés et un bypass applicatif ; revalider administrativement les [règles Protect master](https://github.com/AlbanAndrieu/nabla-site-alban/rules/27355874) et [Code quality](https://github.com/AlbanAndrieu/nabla-site-alban/rules/27677122), sans ajouter de ruleset concurrent. Le relevé du 01/12 confirme protection, historique linéaire et GitGuardian requis ; pas de nouvelle vérification administrative dans #360.
 - **A3 — DAST :** ZAP production du 29/11 rapporté success et Preview #359 verte ; maintenir limitation 1 req/s et arrêt sur mitigation. Nuclei : 23/11 sans templates, [30/11 annulé](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/46452927584) ; correction #356 avec précontrôle WAF, cible www, 75 min. Prochain scan effectif à vérifier, **NOT_RUN** dans cette passe ; aucune absence de findings déduite. Vérifier HTML/SARIF expurgés, JSON collecteur et import autorisé selon [contrat DefectDojo](nuclei-security-scan.md#intégration-réelle-du-collecteur-privé-defectdojo-2026-10-19). Terraform WAF reste dans Compose ; aucune règle appliquée ici.
-- **A5 — paiement :** la route registre échoue fermée sans clé serveur ou insertion réussie. Ne pas enregistrer de webhook live avant la recette sandbox ; ne pas supposer que le registre réalise le fulfillment.
+- **A5 — paiement différé :** la route registre échoue fermée sans clé serveur ou insertion réussie. Ne pas enregistrer de webhook live avant la recette sandbox ; ne pas supposer que le registre réalise le fulfillment.
 - [ ] **A6 — UX :** vérifier les navigations publique et Security, le cycle CTEM, les états CISO et le hub Nabla sur le SHA déployé. Garder le 404 statique protégé et les routes EN sans préfixe, FR sous `/fr`. Refaire la recette réelle et visuelle. Les tests locaux multi-navigateurs du 27/11 et la CI Preview #359 sont des preuves historiques consultables dans Git, pas une validation universelle.
 - **A9 — support :** prompt v8 appliqué et éval historique 20/20, p50 0,94 s (#345) ; seulement 1/10 réponses factuelles avec citation. Repli humain FR/EN testé, quota cible 6/300 s par IP, kill switch applicatif/WAF et score signé CODED. Recette production, budget et quotas réellement appliqués, citations améliorées, rétention/consentement et corrélation LiteLLM ↔ OpenWebUI ↔ Langfuse restent à prouver ; configuration et secrets dans les dépôts/opérations autorisés.
 
@@ -55,7 +74,7 @@ Backlog transverse canonique : qualité, sécurité applicative, SEO, expérienc
 | SEC-02 | Fusionné #343/#359 ; Preview SEO verte | Contrôler les anciennes URL redirect 301/308 en un saut vers les canoniques publiques, sitemap et hreflang en production |
 | SEC-03 | Fusionné #343 ; amélioration CODED des cinq étapes CTEM, indicateurs CISO non vérifiés/non publiés | Recette FR/EN, lisibilité, absence de KPI privé ou fictif ; aucune preuve opérationnelle déduite |
 | SEC-04 | Fusionné #356 ; filtres sur 20 références, tests locaux rapportés 3/3 et 15/15 | Vérifier contrôle visuel Preview/production et parité FR/EN pour rôle, domaine, juridiction |
-| SEC-05 | Fusionnés #343 et #379 ; extension de couverture CODED, recette NOT_RUN | Tri global CTID, fenêtre récente, filtres source/catégorie/criticité ; 12 domaines catalogue + six thèmes transverses ; parité FR/EN et RSS ; 91 flux déclarés dont 13 nouveaux flux officiels de projets (HTTP/XML vérifiés le 08/12), 12 domaines couverts ; validation preview et import groupé FreshRSS via gitlink Compose, parité avec FastAPI à réception |
+| SEC-05 | Fusionnés #343, #379 et #381 ; extension de couverture CODED, recette NOT_RUN | Tri global CTID, fenêtre récente, filtres source/catégorie/criticité ; 12 domaines catalogue + six thèmes transverses ; parité FR/EN et RSS ; 91 flux déclarés dont 13 nouveaux flux officiels de projets (HTTP/XML vérifiés le 08/12), 12 domaines couverts ; validation preview et import groupé FreshRSS via gitlink Compose, parité avec FastAPI à réception |
 | SEC-06 | Fusionné #341 côté Site ; sélection FreshRSS IA opt-in, fallback lexical, rapprochement identifiants/hash | FastAPI : avis MSRC, KEV/EPSS, résumés FR et sélection publiée (Langfuse/LiteLLM). Confirmer le relais Cloud, compte RSS public, secrets, lot autorisé et parité API/RSS/UI ; activer `FRESHRSS_AI_SELECTION_ENABLED` seulement après preuve, pas de LLM par visite |
 | SEC-07 | Fusionné #356 : CDN 10 min, rafraîchissement widget 10 min suspendu si onglet caché | Mesurer consommation (A4), vérifier actualité des avis et cible collecteur 15 min ; aucune amplification réseau |
 
