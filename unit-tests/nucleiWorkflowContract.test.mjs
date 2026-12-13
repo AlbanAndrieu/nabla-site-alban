@@ -76,5 +76,8 @@ test("Nuclei delegates HTTP validation to the immutable shared Compose CLI", () 
 	assert.ok(workflow.includes("ref: 6d1a9d1aff45229a846b5950c08a2d2142ff010a"));
 	assert.match(workflow, /scan-contract\.py" http-preflight/);
 	assert.match(workflow, /--mode exact200/);
-	assert.doesNotMatch(workflow, /node scripts\/security\/http-scan-preflight\.mjs/);
+	assert.doesNotMatch(
+		workflow,
+		/node scripts\/security\/http-scan-preflight\.mjs/,
+	);
 });
