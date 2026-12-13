@@ -76,3 +76,43 @@ test("Malformed Trivy finding containers are fail closed", () => {
 		2,
 	);
 });
+
+test("Trivy requires identified targets", () => {
+	for (const target of [null, [], {}, { Target: "" }, { Target: " " }]) {
+		const outcome = check({ Results: [target] });
+		assert.equal(outcome.status, 2);
+		assert.match(outcome.stderr, /TRIVY_REPORT_INVALID_TARGET/);
+	}
+});
+
+test("Trivy rejects invalid severities in every supported finding type", () => {
+	for (const key of ["Vulnerabilities", "Misconfigurations", "Licenses"]) {
+		for (const finding of [
+			null,
+			[],
+			{},
+			{ Severity: false },
+			{ Severity: "PRIVATE_INVALID" },
+		]) {
+			const outcome = check({
+				Results: [{ Target: "PRIVATE_TARGET", [key]: [finding] }],
+			});
+			assert.equal(outcome.status, 2);
+			assert.match(outcome.stderr, /TRIVY_REPORT_INVALID_SEVERITY/);
+			assert.doesNotMatch(outcome.stdout + outcome.stderr, /PRIVATE/);
+			assert.equal(outcome.stdout, "");
+		}
+	}
+});
+
+test("Trivy accepts native empty lists and explicit UNKNOWN severity", () => {
+	const outcome = check({
+		Results: [
+			{ Target: "package-lock.json", Vulnerabilities: null },
+			{ Target: "Dockerfile", Misconfigurations: [] },
+			{ Target: "license", Licenses: [{ Severity: "UNKNOWN" }] },
+		],
+	});
+	assert.equal(outcome.status, 0);
+	assert.match(outcome.stdout, /CRITICAL=0, HIGH=0, licenses-for-review=1/);
+});

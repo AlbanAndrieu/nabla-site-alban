@@ -53,6 +53,8 @@ jobs:
             scripts/security/minimize-zap-report.mjs
             scripts/security/zap-rate-limit-hook.py
             scripts/security/scan-run-receipt.mjs
+            scripts/security/http-scan-preflight.mjs
+            scripts/security/sarif-scan-evidence.mjs
             scripts/security/render-zap-safe-report.mjs
           sparse-checkout-cone-mode: false
 
@@ -66,26 +68,43 @@ jobs:
             echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET is required for production DAST."
             exit 1
           fi
-          response_headers="$(mktemp)"
-          trap 'rm -f "$response_headers"' EXIT
-          status="$(curl --silent --show-error --output /dev/null --dump-header "$response_headers" --write-out '%{http_code}' --header "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" "$BASE_URL/")"
-          mitigated="$(awk 'BEGIN { IGNORECASE=1 } /^x-vercel-mitigated:/ { sub(/^[^:]+:[[:space:]]*/, ""); sub(/\r$/, ""); print; exit }' "$response_headers")"
+          umask 077
+          if [[ ! "$GITHUB_RUN_ID" =~ ^[0-9]{1,20}$ ]]; then
+            echo "::error::ZAP_PREFLIGHT_INVALID_RUN"
+            exit 1
+          fi
+          if [[ ! -f scripts/security/http-scan-preflight.mjs ]]; then
+            echo "::error::ZAP_PREFLIGHT_POLICY_MISSING: deployed SHA predates the shared policy; scan NOT_RUN."
+            exit 1
+          fi
+          response_headers="$(mktemp "${RUNNER_TEMP}/zap-preflight.XXXXXX")"
+          trap 'rm -f -- "$response_headers"' EXIT
+          status="$(curl --disable --silent --connect-timeout 7 --max-time 25 \
+            --max-redirs 0 --proto '=https' --retry 0 \
+            --output /dev/null --dump-header "$response_headers" --write-out '%{http_code}' \
+            --header "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" \
+            --header "User-Agent: Nabla-Security-Scan/1.0 (nabla-site-alban; zap)" \
+            --header "X-Nabla-Scan: nabla-site-alban/zap/${GITHUB_RUN_ID}" \
+            -- "$BASE_URL/")" || {
+            echo "::error::ZAP_PREFLIGHT_UNREACHABLE: scan NOT_RUN"
+            exit 1
+          }
           # HTTP 402 is a Vercel account/quota gate, not a finding from ZAP.
-          # Fail closed without spending DAST minutes against a paused site.
           if [[ "$status" == "402" ]]; then
             echo "DAST_BLOCKER=vercel-http-402" >> "$GITHUB_ENV"
             echo "::error::VERCEL_DAST_HTTP_402: Vercel returned HTTP 402 (account/quota deployment pause likely). OWASP ZAP was not executed; review Vercel team Usage and fair-use status."
             exit 1
           fi
-          if [[ "$status" == "429" || -n "${mitigated:-}" ]]; then
+          if verdict="$(node scripts/security/http-scan-preflight.mjs "$status" "$response_headers" exact200)" && [[ "$verdict" == "OK" ]]; then
+            exit 0
+          fi
+          if [[ "$verdict" == "WAF_BLOCKED" ]]; then
             echo "DAST_BLOCKER=vercel-waf-checkpoint" >> "$GITHUB_ENV"
-            echo "::error::ZAP_WAF_PREFLIGHT_BLOCK: Vercel rate limit/challenge; no scan started."
-            exit 1
+            echo "::error::ZAP_WAF_PREFLIGHT_BLOCK: incomplete coverage; scanner NOT_RUN."
+          else
+            echo "::error::ZAP_PREFLIGHT_REJECTED: invalid or inaccessible response; scanner NOT_RUN."
           fi
-          if [[ "$status" != "200" ]]; then
-            echo "::error::Production DAST preflight did not reach the application (HTTP $status, x-vercel-mitigated=${mitigated:-none})."
-            exit 1
-          fi
+          exit 1
 
       # Do not use zaproxy/action-baseline here: it uploads raw HTTP evidence
       # before any producer-side redaction. The bounded CLI run writes locally
@@ -150,6 +169,7 @@ jobs:
           mv "$scan_dir/report_json.safe.json" zap-production-safe/report_json.json
           node scripts/security/render-zap-safe-report.mjs \
             zap-production-safe/report_json.json zap-production-safe
+          node scripts/security/sarif-scan-evidence.mjs zap-production-safe/report.sarif
 
       # The private TrueNAS collector requires exactly report_json.json in this ZIP.
       - name: Upload collector-compatible sanitized ZAP JSON
