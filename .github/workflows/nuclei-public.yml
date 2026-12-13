@@ -27,6 +27,19 @@ jobs:
           persist-credentials: false
           ref: ${{ github.sha }}
 
+      # Reviewed shared CLI; no token, no moving branch, no scanner-time download.
+      - name: Checkout shared H13 scan contract
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: AlbanAndrieu/nabla-compose
+          ref: 6d1a9d1aff45229a846b5950c08a2d2142ff010a
+          path: .security-scanners/nabla-contract
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/security/scan-contract.py
+            scripts/security/nuclei-preflight.py
+          sparse-checkout-cone-mode: false
+
       # Template files are untrusted scan inputs: pin their exact upstream Git
       # commit, and never execute scripts or GitHub Actions from that checkout.
       - name: Checkout immutable Nuclei template corpus
@@ -99,7 +112,9 @@ jobs:
             echo "::error::NUCLEI_PREFLIGHT_UNREACHABLE: scan NOT_RUN"
             exit 1
           }
-          if ! node scripts/security/http-scan-preflight.mjs "$status" "$response_headers" exact200; then
+          contract_dir="${GITHUB_WORKSPACE}/.security-scanners/nabla-contract"
+          test "$(git -C "$contract_dir" rev-parse HEAD)" = "6d1a9d1aff45229a846b5950c08a2d2142ff010a"
+          if ! python3 "$contract_dir/scripts/security/scan-contract.py" http-preflight "$status" "$response_headers" --mode exact200; then
             echo "::error::NUCLEI_WAF_PREFLIGHT_BLOCK: incomplete coverage; scanner NOT_RUN"
             exit 1
           fi

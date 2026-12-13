@@ -70,3 +70,14 @@ test("Nuclei goes through the Vercel bypass and stops on a challenge before scan
 		preflight > 0 && preflight < workflow.indexOf("Scan public website"),
 	);
 });
+
+test("Nuclei delegates HTTP validation to the immutable shared Compose CLI", () => {
+	assert.match(workflow, /repository: AlbanAndrieu\/nabla-compose/);
+	assert.ok(workflow.includes("ref: 6d1a9d1aff45229a846b5950c08a2d2142ff010a"));
+	assert.match(workflow, /scan-contract\.py" http-preflight/);
+	assert.match(workflow, /--mode exact200/);
+	assert.doesNotMatch(
+		workflow,
+		/node scripts\/security\/http-scan-preflight\.mjs/,
+	);
+});
