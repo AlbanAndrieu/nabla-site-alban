@@ -1,5 +1,18 @@
 # Changelog
 
+# [0.8.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.7.0...v0.8.0) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ci,security:** remédiation npm verrouillée et parité Nuclei H13 ([#390](https://github.com/AlbanAndrieu/nabla-site-alban/issues/390)) ([11fdb2b](https://github.com/AlbanAndrieu/nabla-site-alban/commit/11fdb2bf9d1da976cf38dd65a423bb695d3e50e9))
+* **ci:** unblock master lint and align ZAP preflight contract ([#395](https://github.com/AlbanAndrieu/nabla-site-alban/issues/395)) ([c037c41](https://github.com/AlbanAndrieu/nabla-site-alban/commit/c037c41171b99e96a5ed6e9da88bf88127c24636)), closes [#390](https://github.com/AlbanAndrieu/nabla-site-alban/issues/390)
+
+
+### Features
+
+* **A3:** CLI commune H13, préflight Nuclei et convergence CodeQL/SARIF ([#394](https://github.com/AlbanAndrieu/nabla-site-alban/issues/394)) ([02d253c](https://github.com/AlbanAndrieu/nabla-site-alban/commit/02d253c1628ca0c4b345044cc78a34e56598ca96))
+
 # [0.7.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.6.0...v0.7.0) (2026-12-12)
 
 
