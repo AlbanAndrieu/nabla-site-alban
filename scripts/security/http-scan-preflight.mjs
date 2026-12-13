@@ -7,11 +7,17 @@ import { pathToFileURL } from "node:url";
 const MAX_HEADERS = 16_384;
 const STATUS = /^HTTP\/(?:1\.[01]|2|3)(?:\.\d+)?[ \t]+([0-9]{3})(?:[ \t]|$)/i;
 const HEADER = /^([!#$%&'*+.^_`|~0-9A-Za-z-]+):[ \t]*(.*)$/;
-const CONTROL = /[\x00-\x08\x0a-\x1f\x7f]/;
+// Même ensemble que [\x00-\x08\x0a-\x1f\x7f], sans regex : no-control-regex
+// interdit les caractères de contrôle littéraux et on ne désactive pas la règle.
+const hasControl = (text) =>
+	[...text].some((char) => {
+		const code = char.codePointAt(0);
+		return (code <= 0x1f && code !== 0x09) || code === 0x7f;
+	});
 
 function validHeader(line) {
 	const field = HEADER.exec(line);
-	return field && !CONTROL.test(field[2]);
+	return field && !hasControl(field[2]);
 }
 
 export function classifyPreflight(status, raw, mode = "exact200") {
@@ -33,7 +39,7 @@ export function classifyPreflight(status, raw, mode = "exact200") {
 		const code = STATUS.exec(line)?.[1];
 		if (
 			!code ||
-			CONTROL.test(line) ||
+			hasControl(line) ||
 			!fields.every(validHeader) ||
 			(!/^1[0-9]{2}$/.test(code) &&
 				!(code === "200" && /connection established/i.test(line)))
@@ -46,7 +52,7 @@ export function classifyPreflight(status, raw, mode = "exact200") {
 	if (
 		!match ||
 		match[1] !== status ||
-		CONTROL.test(lines[0]) ||
+		hasControl(lines[0]) ||
 		/connection established/i.test(lines[0])
 	) {
 		return "INVALID_HEADERS";

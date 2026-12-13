@@ -171,7 +171,14 @@ test("Preview and production DAST share a reviewed passive ZAP policy", async ()
 	assert.match(production, /ZAP_AUTH_HEADER:\s*x-vercel-protection-bypass/);
 	assert.match(production, /ZAP_AUTH_HEADER_VALUE/);
 	assert.match(production, /ZAP_AUTH_HEADER_SITE:\s*www\.albanandrieu\.com/);
-	assert.match(production, /HTTP \$status, x-vercel-mitigated/);
+	// Préflight partagé (H13) : la sortie est un code constant, jamais les en-têtes.
+	assert.match(
+		production,
+		/http-scan-preflight\.mjs "\$status" "\$response_headers" exact200/,
+	);
+	assert.match(production, /ZAP_WAF_PREFLIGHT_BLOCK: incomplete coverage/);
+	assert.match(production, /ZAP_PREFLIGHT_REJECTED/);
+	assert.doesNotMatch(production, /HTTP \$status, x-vercel-mitigated/);
 	assert.match(production, /Clean ZAP production workspace/);
 	assert.match(production, /zap-production-report/);
 	assert.match(smoke, /Production Post-deploy Smoke/);

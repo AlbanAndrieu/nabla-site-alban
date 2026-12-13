@@ -24,5 +24,5 @@ test("remediation installs lockfile tools before auto-fix in read-only job", () 
 		prepare,
 		/\bnpx\b|(?:contents|actions|issues|pull-requests): write/,
 	);
-	assert.match(workflow, /permissions:\n  contents: read/);
+	assert.match(workflow, /permissions:\n {2}contents: read/);
 });
