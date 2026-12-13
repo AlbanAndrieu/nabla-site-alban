@@ -53,9 +53,16 @@ jobs:
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: ".nvmrc"
+          package-manager-cache: false
 
       - name: Install deterministic quality tooling
         run: python -m pip install --disable-pip-version-check --quiet pre-commit==4.6.2
+
+      - name: Install locked JavaScript dependencies before remediation
+        run: |
+          npm ci --no-audit --no-fund
+          test -x ./node_modules/.bin/eslint
+          test -x ./node_modules/.bin/stylelint
 
       - name: Attempt bounded deterministic auto-remediation
         id: remediate

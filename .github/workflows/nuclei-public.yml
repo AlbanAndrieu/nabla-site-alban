@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   public-dast:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     # ~4,800 requests at 2 req/s take ~40 min: 45 min cancelled the 30/11 run.
     timeout-minutes: 75
@@ -74,6 +75,7 @@ jobs:
       # Vercel bot protection answers 429 to unauthenticated scanners: without the
       # bypass header the scan only ever sees the challenge page (23/11, 30/11).
       - name: Verify Nuclei can reach the application
+        id: preflight
         env:
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         shell: bash
@@ -83,19 +85,22 @@ jobs:
             echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET is required for the Nuclei scan."
             exit 1
           fi
-          response_headers="$(mktemp)"
-          trap 'rm -f "$response_headers"' EXIT
-          status="$(curl --silent --show-error --output /dev/null --dump-header "$response_headers" --write-out '%{http_code}' --header "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" \
+          umask 077
+          [[ "$GITHUB_RUN_ID" =~ ^[0-9]{1,20}$ ]] || exit 1
+          response_headers="$(mktemp "${RUNNER_TEMP}/nuclei-preflight.XXXXXX")"
+          trap 'rm -f -- "$response_headers"' EXIT
+          status="$(curl --disable --silent --connect-timeout 7 --max-time 25 \
+            --max-redirs 0 --proto '=https' --retry 0 \
+            --output /dev/null --dump-header "$response_headers" --write-out '%{http_code}' \
+            --header "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" \
             --header "User-Agent: Nabla-Security-Scan/1.0 (nabla-site-alban; nuclei)" \
             --header "X-Nabla-Scan: nabla-site-alban/nuclei/${GITHUB_RUN_ID}" \
-            "$BASE_URL/")"
-          mitigated="$(awk 'BEGIN { IGNORECASE=1 } /^x-vercel-mitigated:/ { sub(/^[^:]+:[[:space:]]*/, ""); sub(/\r$/, ""); print; exit }' "$response_headers")"
-          if [[ "$status" == "429" || -n "${mitigated:-}" ]]; then
-            echo "::error::NUCLEI_WAF_PREFLIGHT_BLOCK: Vercel rate limit/challenge; no scan started (INCOMPLETE / NOT_RUN)."
+            -- "$BASE_URL/")" || {
+            echo "::error::NUCLEI_PREFLIGHT_UNREACHABLE: scan NOT_RUN"
             exit 1
-          fi
-          if [[ "$status" != "200" ]]; then
-            echo "::error::Nuclei preflight did not reach the application (HTTP $status); no scan started."
+          }
+          if ! node scripts/security/http-scan-preflight.mjs "$status" "$response_headers" exact200; then
+            echo "::error::NUCLEI_WAF_PREFLIGHT_BLOCK: incomplete coverage; scanner NOT_RUN"
             exit 1
           fi
 
@@ -108,7 +113,14 @@ jobs:
           NUCLEI_NO_COLOR: "true"
         run: |
           set -euo pipefail
-          mkdir -p nuclei-results
+          umask 077
+          # Never reuse stale or checked-in scan evidence.
+          [[ "$GITHUB_RUN_ID" =~ ^[0-9]{1,20}$ ]] || exit 1
+          mkdir -m 700 nuclei-results
+          scan_dir="$(mktemp -d "${RUNNER_TEMP}/nuclei-alban.XXXXXX")"
+          echo "NUCLEI_SCAN_DIR=$scan_dir" >> "$GITHUB_ENV"
+          scan_log="$scan_dir/scan.log"
+          trap 'rm -f -- "$scan_log"' EXIT
           # No credentials, fuzzing, OAST, headless browser or network discovery.
           # Cost/load budget: narrow the weekly profile to actionable medium+ findings.
           # Full-template scans must be an explicitly approved separate workflow.
@@ -127,7 +139,10 @@ jobs:
             joined="$(IFS=,; echo "${excludes[*]}")"
             exclusion_args=(-eid "$joined")
           fi
-          "${RUNNER_TEMP}/nuclei" \
+          scan_started_at="$(date +%s)"
+          set +e
+          timeout --signal=TERM --kill-after=15s 3300s \
+            "${RUNNER_TEMP}/nuclei" \
             -u "$BASE_URL" \
             -H "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" \
             -H "User-Agent: Nabla-Security-Scan/1.0 (nabla-site-alban; nuclei)" \
@@ -138,23 +153,57 @@ jobs:
             -severity medium,high,critical \
             -etags dos,fuzz,bruteforce,intrusive \
             -rl 2 -c 1 -timeout 5 -retries 0 \
-            -duc -jsonl -o nuclei-results/nuclei.raw.jsonl \
-            "${exclusion_args[@]}"
-          test -f nuclei-results/nuclei.raw.jsonl || : > nuclei-results/nuclei.raw.jsonl
-          node scripts/security/minimize-nuclei-report.mjs nuclei-results/nuclei.raw.jsonl nuclei-results/nuclei.jsonl
+            -duc -jsonl -o "$scan_dir/nuclei.raw.jsonl" \
+            "${exclusion_args[@]}" > "$scan_log" 2>&1
+          scan_exit=$?
+          set -e
+          echo "NUCLEI_SCAN_ELAPSED_SECONDS=$(( $(date +%s) - scan_started_at ))" >> "$GITHUB_ENV"
+          if (( scan_exit == 124 || scan_exit == 137 )); then
+            echo "NUCLEI_SCAN_TIMEOUT=true" >> "$GITHUB_ENV"
+            echo "::error::NUCLEI_SCAN_TIMEOUT: incomplete coverage after 55 minutes"
+            exit 1
+          fi
+          if grep -Eiq 'no templates provided for scan|no templates found|no templates loaded|no templates to run' "$scan_log"; then
+            echo "::error::NUCLEI_TEMPLATES_UNAVAILABLE: no templates loaded"
+            exit 1
+          fi
+          if grep -Eiq 'too many requests|security checkpoint|x-vercel-mitigated|HTTP[ /]+429|HTTP[ /]+402|response[^[:cntrl:]]{0,30}429' "$scan_log"; then
+            echo "::error::NUCLEI_COVERAGE_BLOCKED: private log withheld"
+            exit 1
+          fi
+          if (( scan_exit != 0 )); then
+            echo "::error::NUCLEI_SCAN_INCOMPLETE: private log withheld"
+            exit 1
+          fi
+          loaded="$(grep -Eo 'Templates loaded for current scan: [0-9]+' "$scan_log" | tail -n 1 | awk '{print $NF}' || true)"
+          if [[ ! "$loaded" =~ ^[0-9]+$ ]] || (( loaded == 0 )); then
+            echo "::error::NUCLEI_COVERAGE_UNVERIFIED: missing positive template-load evidence"
+            exit 1
+          fi
+          echo "NUCLEI_TEMPLATES_LOADED=$loaded" >> "$GITHUB_ENV"
+          test -f "$scan_dir/nuclei.raw.jsonl" && test ! -L "$scan_dir/nuclei.raw.jsonl" || { echo "::error::NUCLEI_REPORT_MISSING: scanner did not produce a regular report"; exit 1; }
+          node scripts/security/minimize-nuclei-report.mjs "$scan_dir/nuclei.raw.jsonl" nuclei-results/nuclei.jsonl
           node scripts/nuclei-to-sarif.mjs nuclei-results/nuclei.jsonl nuclei-results/nuclei.sarif
+          node scripts/security/sarif-scan-evidence.mjs nuclei-results/nuclei.sarif
 
       - name: Summarize Nuclei findings and reviewed exclusions
         if: always()
         shell: bash
         env:
           SCAN_OUTCOME: ${{ steps.nuclei.outcome }}
+          PREFLIGHT_OUTCOME: ${{ steps.preflight.outcome }}
         run: |
+          {
+            echo "Preflight outcome: ${PREFLIGHT_OUTCOME:-unknown}"
+            echo "Elapsed seconds: ${NUCLEI_SCAN_ELAPSED_SECONDS:-unknown}"
+            echo "Templates loaded: ${NUCLEI_TEMPLATES_LOADED:-unknown}"
+            echo "Scanner timeout: ${NUCLEI_SCAN_TIMEOUT:-false}"
+          } >> "$GITHUB_STEP_SUMMARY"
           if [[ "$SCAN_OUTCOME" != "success" ]]; then
             echo "## Nuclei public DAST — INCOMPLETE / NOT_RUN" >> "$GITHUB_STEP_SUMMARY"
             echo "Scan did not complete successfully (failed, canceled or not started); partial or empty results are not zero findings." >> "$GITHUB_STEP_SUMMARY"
           else
-            node scripts/nuclei-summary.mjs nuclei-results/nuclei.raw.jsonl .nuclei/ignore-templates.txt >> "$GITHUB_STEP_SUMMARY"
+            node scripts/nuclei-summary.mjs "${NUCLEI_SCAN_DIR:?}/nuclei.raw.jsonl" .nuclei/ignore-templates.txt >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Record non-secret Nuclei scan run receipt
@@ -165,12 +214,20 @@ jobs:
         run: node scripts/security/scan-run-receipt.mjs nuclei "$SCAN_STEP_OUTCOME"
 
       - name: Delete raw Nuclei HTTP evidence before uploading artifacts
+        id: cleanup
         if: always()
         shell: bash
-        run: rm -f nuclei-results/nuclei.raw.jsonl
+        run: |
+          set -euo pipefail
+          if [[ -z "${NUCLEI_SCAN_DIR:-}" ]]; then exit 0; fi
+          if [[ "${NUCLEI_SCAN_DIR%/*}" != "$RUNNER_TEMP" || ! "${NUCLEI_SCAN_DIR##*/}" =~ ^nuclei-alban\.[A-Za-z0-9]{6}$ || -L "$NUCLEI_SCAN_DIR" ]]; then
+            echo "::error::NUCLEI_RAW_CLEANUP_UNSAFE"
+            exit 1
+          fi
+          rm -rf -- "$NUCLEI_SCAN_DIR"
 
       - name: Upload scan report (restricted artifact lifetime)
-        if: steps.nuclei.outcome == 'success' && hashFiles('nuclei-results/nuclei.jsonl') != ''
+        if: steps.nuclei.outcome == 'success' && steps.cleanup.outcome == 'success' && hashFiles('nuclei-results/nuclei.jsonl') != ''
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: nuclei-public-${{ github.run_id }}
