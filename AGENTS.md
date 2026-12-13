@@ -53,3 +53,7 @@ Report only changed paths, PR and exact HEAD, L0/L1/L2/L3 actually executed, `NO
 ## Pass-triage integration
 
 Agent passes: see `docs/agent-policy-details.md` (Pass-triage integration); local repo policy stays authoritative.
+
+## CI sur les branches de PR
+
+Le Pre-commit canonique s'exécute en Draft et Ready, sans filtre de chemins, sur le HEAD exact. Les workflows de build, Preview et DAST conservent leurs conditions et leurs contrôles existants. Interdiction de toute directive globale de skip CI dans les commits de PR, y compris les messages de synchronisation hérités de Semantic Release. Utiliser un message de merge explicite et neutre. Ne pas modifier les rulesets ou utiliser `pull_request_target` pour exécuter le code de la PR ; vérifier les contrôles requis du HEAD exact avant fusion. Les commits du bot release sur master restent une exception distincte. La gate Pre-commit indépendante est ajoutée sans retirer la gate existante Ready ; leur recouvrement reste temporaire jusqu'à preuve de parité.
