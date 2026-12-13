@@ -35,3 +35,8 @@ in vulnerability, misconfiguration and license results. Native explicit
 UNKNOWN remains valid; CRITICAL findings block and HIGH/license review
 remain non-blocking as before. Empty lists for identified targets are allowed;
 structure validation alone does not establish full scanner coverage.
+
+The shared SARIF gate requires each reported finding to carry a nonempty
+message (text, markdown or message ID). An empty results array is still valid;
+a placeholder finding is incomplete evidence, not a clean scan. This check is
+not full OASIS schema validation or proof of coverage.

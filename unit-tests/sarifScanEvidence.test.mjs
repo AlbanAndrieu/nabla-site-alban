@@ -7,7 +7,9 @@ const report = (r) => ({ version: "2.1.0", runs: r });
 test("explicit empty and nonempty results can be complete", () => {
 	assert.equal(validScanEvidence(report([run])), true);
 	assert.equal(
-		validScanEvidence(report([{ ...run, results: [{ ruleId: "x" }] }])),
+		validScanEvidence(
+			report([{ ...run, results: [{ message: { text: "finding" } }] }]),
+		),
 		true,
 	);
 });
@@ -40,4 +42,30 @@ test("explicit invocation evidence must be successful and nonempty", () => {
 		),
 		true,
 	);
+});
+
+test("findings require a nonempty SARIF message", () => {
+	for (const result of [
+		{},
+		{ ruleId: "x" },
+		{ message: null },
+		{ message: [] },
+		{ message: { text: " " } },
+		{ message: { text: false } },
+	]) {
+		assert.equal(
+			validScanEvidence(report([{ ...run, results: [result] }])),
+			false,
+		);
+	}
+	for (const message of [
+		{ text: "finding" },
+		{ markdown: "finding" },
+		{ id: "x" },
+	]) {
+		assert.equal(
+			validScanEvidence(report([{ ...run, results: [{ message }] }])),
+			true,
+		);
+	}
 });

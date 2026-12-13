@@ -15,7 +15,10 @@ test("Vercel 402 blocks DAST before ZAP and keeps the security gate failed", () 
 		workflow,
 		/if \[\[ "\$DAST_BLOCKER" == "vercel-http-402" \]\]; then\s+STATE=failure/,
 	);
-	assert.match(workflow, /DESCRIPTION='Production DAST blocked: Vercel HTTP 402'/);
+	assert.match(
+		workflow,
+		/DESCRIPTION='Production DAST blocked: Vercel HTTP 402'/,
+	);
 	assert.match(workflow, /echo "::error::VERCEL_DAST_HTTP_402/);
 	assert.match(workflow, /exit 1/);
 	assert.match(workflow, /zap-baseline\.py/);

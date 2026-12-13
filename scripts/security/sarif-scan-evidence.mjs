@@ -4,6 +4,21 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+function validResult(result) {
+	const message = result?.message;
+	return (
+		!!result &&
+		typeof result === "object" &&
+		!Array.isArray(result) &&
+		!!message &&
+		typeof message === "object" &&
+		!Array.isArray(message) &&
+		[message.text, message.markdown, message.id].some(
+			(value) => typeof value === "string" && !!value.trim(),
+		)
+	);
+}
+
 export function validScanEvidence(report) {
 	return (
 		report?.version === "2.1.0" &&
@@ -15,10 +30,7 @@ export function validScanEvidence(report) {
 				typeof run.tool?.driver?.name === "string" &&
 				!!run.tool.driver.name.trim() &&
 				Array.isArray(run.results) &&
-				run.results.every(
-					(result) =>
-						!!result && typeof result === "object" && !Array.isArray(result),
-				) &&
+				run.results.every(validResult) &&
 				(run.invocations === undefined ||
 					(Array.isArray(run.invocations) &&
 						run.invocations.length > 0 &&
