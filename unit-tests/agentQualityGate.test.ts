@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import test from "node:test";
+import { promisify } from "node:util";
+
+const execFileAsync = promisify(execFile);
 
 async function source(path: string) {
 	return readFile(new URL("../" + path, import.meta.url), "utf8");
@@ -129,6 +135,42 @@ test("local fix phase converges formatter and npm lint fixes before publication"
 	assert.match(gate, /npm run lint:css:fix/);
 	assert.match(gate, /QG_FIX_DID_NOT_CONVERGE/);
 	assert.match(gate, /QG_PRECOMMIT_FAILED/);
+});
+
+test("auto-fix uses locally pinned linters and never downloads them with npx", async () => {
+	const gate = await source("scripts/agent-quality-gate.sh");
+
+	assert.doesNotMatch(gate, /\bnpx\s+(--\S+\s+)*(eslint|stylelint)\b/);
+	assert.match(gate, /\.\/node_modules\/\.bin\/eslint --fix/);
+	assert.match(gate, /\.\/node_modules\/\.bin\/stylelint --fix/);
+});
+
+test("compact failure report keeps failing test names that the dot reporter prints before later output", async () => {
+	const dir = await mkdtemp(path.join(tmpdir(), "compact-failure-"));
+	try {
+		const log = path.join(dir, "unit.log");
+		const dots = `${".".repeat(20)}\n`.repeat(30);
+		await writeFile(
+			log,
+			[
+				"✖ failing tests:",
+				"",
+				"test at unit-tests/example.test.ts:1:1",
+				"✖ budget stays compact (1ms)",
+				"  AssertionError [ERR_ASSERTION]: budget exceeded",
+				dots,
+			].join("\n"),
+		);
+		const { stderr } = await execFileAsync("bash", [
+			"-c",
+			`source scripts/lib/agent-quality-support.sh; LOG_TAIL=20 report_compact_failure "${log}"`,
+		]);
+		assert.match(stderr, /✖ budget stays compact/);
+		assert.match(stderr, /test at unit-tests\/example\.test\.ts:1:1/);
+		assert.match(stderr, /budget exceeded/);
+	} finally {
+		await rm(dir, { recursive: true, force: true });
+	}
 });
 
 test("canonical quality gate distinguishes auto-fix mutations from semantic failures", async () => {

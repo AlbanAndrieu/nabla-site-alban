@@ -42,9 +42,16 @@ resolve_base_ref() {
 
 report_compact_failure() {
     local log="$1"
+    local failures
     if [[ "${QUALITY_VERBOSE:-0}" == "1" ]]; then
         cat "${log}" >&2
     else
+        # Le reporter dot imprime le résumé des échecs avant la sortie du runner suivant :
+        # le tail seul le perd. On en extrait donc les noms, emplacements et assertions.
+        failures="$(grep -E '^(✖ |test at |  [A-Za-z]*Error)' "${log}" | grep -v '^✖ failing tests:' | head -n "${LOG_TAIL:-20}" || true)"
+        if [[ -n "${failures}" ]]; then
+            printf '   Failing tests (extracted from the full output):\n%s\n' "${failures}" >&2
+        fi
         tail -n "${LOG_TAIL:-20}" "${log}" >&2 || true
         printf '   Output truncated; use QUALITY_VERBOSE=1 to print full command output.\n' >&2
     fi

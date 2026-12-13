@@ -143,14 +143,15 @@ if [[ "${MODE}" == "fix" ]]; then
             if [[ "${javascript_lint_all}" == true ]]; then
                 run_compact "ESLint local auto-fix" npm run lint:fix
             elif (("${#JAVASCRIPT_LINT_FILES[@]}" > 0)); then
+                # Binaire local épinglé par le lockfile : npx pourrait télécharger un ESLint plus récent.
                 run_compact "ESLint changed-file auto-fix" \
-                    npx eslint --fix --format ./scripts/eslint-github-formatter.mjs "${JAVASCRIPT_LINT_FILES[@]}"
+                    ./node_modules/.bin/eslint --fix --format ./scripts/eslint-github-formatter.mjs "${JAVASCRIPT_LINT_FILES[@]}"
             fi
             if [[ "${stylelint_all}" == true ]]; then
                 run_compact "Stylelint local auto-fix" npm run lint:css:fix
             elif (("${#STYLELINT_FILES[@]}" > 0)); then
                 run_compact "Stylelint changed-file auto-fix" \
-                    npx stylelint --fix "${STYLELINT_FILES[@]}"
+                    ./node_modules/.bin/stylelint --fix "${STYLELINT_FILES[@]}"
             fi
             # npm lint auto-fixes may change files covered by Biome/other hooks.
             precommit_fix_until_stable
