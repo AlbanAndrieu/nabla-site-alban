@@ -7,7 +7,10 @@ import { classifyPreflight } from "../scripts/security/http-scan-preflight.mjs";
 // Immutable byte-for-byte fixture from Compose #583; the .txt suffix
 // preserves upstream formatting without excluding a file from Biome.
 const raw = readFileSync(
-	new URL("../tests/fixtures/security/http-preflight-v1.json.txt", import.meta.url),
+	new URL(
+		"../tests/fixtures/security/http-preflight-v1.json.txt",
+		import.meta.url,
+	),
 );
 const vectors = JSON.parse(raw.toString("utf8"));
 

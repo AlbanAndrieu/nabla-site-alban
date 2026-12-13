@@ -31,14 +31,24 @@ export function classifyPreflight(status, raw, mode = "exact200") {
 	for (const block of blocks.slice(0, -1)) {
 		const [line, ...fields] = block.split("\n");
 		const code = STATUS.exec(line)?.[1];
-		if (!code || CONTROL.test(line) || !fields.every(validHeader) || (!/^1[0-9]{2}$/.test(code) &&
-			!(code === "200" && /connection established/i.test(line)))) {
+		if (
+			!code ||
+			CONTROL.test(line) ||
+			!fields.every(validHeader) ||
+			(!/^1[0-9]{2}$/.test(code) &&
+				!(code === "200" && /connection established/i.test(line)))
+		) {
 			return "INVALID_HEADERS";
 		}
 	}
 	const lines = blocks.at(-1)?.split("\n") ?? [];
 	const match = STATUS.exec(lines[0] ?? "");
-	if (!match || match[1] !== status || CONTROL.test(lines[0]) || /connection established/i.test(lines[0])) {
+	if (
+		!match ||
+		match[1] !== status ||
+		CONTROL.test(lines[0]) ||
+		/connection established/i.test(lines[0])
+	) {
 		return "INVALID_HEADERS";
 	}
 	let auth = false;
@@ -58,31 +68,42 @@ export function classifyPreflight(status, raw, mode = "exact200") {
 			mitigationNames.add(name);
 			if (value.toLowerCase() !== "none") blocked = true;
 		}
-		if (name === "x-vercel-challenge-token" || name === "cf-chl-out") blocked = true;
+		if (name === "x-vercel-challenge-token" || name === "cf-chl-out")
+			blocked = true;
 		if (name === "proxy-authenticate") proxyAuth = true;
 		if (name === "retry-after") blocked = true;
 		if (name === "www-authenticate") auth = true;
 		if (name === "location") {
 			if (++locations > 1) return "INVALID_HEADERS";
-			login = /^https:\/\/vercel\.com\/(?:login|sso-api)(?:[/?#]|$)/i.test(value);
+			login = /^https:\/\/vercel\.com\/(?:login|sso-api)(?:[/?#]|$)/i.test(
+				value,
+			);
 		}
 	}
 	if (status === "402") return "QUOTA_BLOCKED";
 	if (blocked || status === "429") return "WAF_BLOCKED";
 	if (duplicateMitigation) return "INVALID_HEADERS";
 	if (proxyAuth) return "HTTP_BLOCKED";
-	if (mode === "preview" && (["401", "403"].includes(status) ||
-		(login && /^3[0-9]{2}$/.test(status)))) return "AUTH_REJECTED";
+	if (
+		mode === "preview" &&
+		(["401", "403"].includes(status) || (login && /^3[0-9]{2}$/.test(status)))
+	)
+		return "AUTH_REJECTED";
 	if (auth || login) return "HTTP_BLOCKED";
-	if (mode === "exact200" ? status !== "200" : !/^2[0-9]{2}$/.test(status)) return "HTTP_BLOCKED";
+	if (mode === "exact200" ? status !== "200" : !/^2[0-9]{2}$/.test(status))
+		return "HTTP_BLOCKED";
 	return "OK";
 }
 
 export function readHeaders(path) {
-	const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+	const fd = openSync(
+		path,
+		constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
+	);
 	try {
 		const info = fstatSync(fd);
-		if (!info.isFile() || info.size > MAX_HEADERS) throw new Error("INVALID_INPUT");
+		if (!info.isFile() || info.size > MAX_HEADERS)
+			throw new Error("INVALID_INPUT");
 		const buffer = Buffer.alloc(MAX_HEADERS + 1);
 		let size = 0;
 		while (size < buffer.length) {
@@ -91,13 +112,18 @@ export function readHeaders(path) {
 			size += count;
 		}
 		if (size > MAX_HEADERS) throw new Error("INVALID_INPUT");
-		return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(buffer.subarray(0, size));
+		return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+			buffer.subarray(0, size),
+		);
 	} finally {
 		closeSync(fd);
 	}
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+if (
+	process.argv[1] &&
+	pathToFileURL(resolve(process.argv[1])).href === import.meta.url
+) {
 	let verdict = "INVALID_INPUT";
 	try {
 		const [status, path, mode] = process.argv.slice(2);

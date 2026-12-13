@@ -24,5 +24,14 @@ alone attests coverage or security. No changes to WAF, targets or cadence.
 Offline verification: `node --test unit-tests/httpPreflightVectors.test.mjs
 unit-tests/httpScanPreflight.test.mjs unit-tests/sarifScanEvidence.test.mjs`.
 Live scanner execution, GitHub artifact retrieval, DefectDojo import, L3 and
-runtime acceptance require separate proof. Extend production and Preview ZAP
-only after the Nuclei increment is received; do not broaden OIDC fallback.
+runtime acceptance require separate proof. Production ZAP now uses the same bounded HTTP preflight and SARIF structure
+check on its existing deployed-policy checkout. A historical deployed SHA
+without the shared helper is rejected, not scanned using mismatched policy.
+HTTP 402 remains an account/quota blocker, not a finding. Preview/OIDC is
+unchanged until its separate acceptance; no broadened authentication fallback.
+
+Trivy filesystem now rejects unidentified targets and malformed severities
+in vulnerability, misconfiguration and license results. Native explicit
+UNKNOWN remains valid; CRITICAL findings block and HIGH/license review
+remain non-blocking as before. Empty lists for identified targets are allowed;
+structure validation alone does not establish full scanner coverage.
