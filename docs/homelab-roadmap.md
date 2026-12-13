@@ -1,12 +1,12 @@
 # Roadmap d'ingénierie — interfaces homelab Site Alban
 
-> Réconciliation mise à jour le 2026-12-05 (base master 6528c5c)
+> Réconciliation le 2026-12-13 (base master `79165eaf12b6`), lot A2 au rang 4 de la roadmap générale validée.
 
 Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architecture, FR/EN, cartes, états, graphes, accès et cache. Gates transverses, FinOps et sécurité applicative : [roadmap générale](quality-roadmap.md).
 
 [Historique au 02/12 avant consolidation](https://github.com/AlbanAndrieu/nabla-site-alban/blob/87657ab95712aba8e7a39d795060084fb374e5cc/docs/homelab-roadmap.md) · [Archive au 14/11](archive/homelab-roadmap-before-v2-reconciliation-2026-11-14.txt) · [Contrat V2 vivant](homelab-services-catalog.md) · [Runbook frontend](frontend-runtime-scripts-runbook.md) · [Contrat de santé](homelab-dependency-health-ui.md).
 
-## État réel au 5 décembre
+## Jalons historiques et état de réception au 13 décembre
 
 | Chantier | Réalisé dans Git | Limite de preuve |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architect
 | **S8** | P2 | Afficher CPU/RAM/GPU/ZFS uniquement si les producteurs fournissent des mesures horodatées autorisées ; valider couverture et unités, sinon inconnu. Dimensionnement infrastructure dans Compose Factory OpenHands : H17 catalogue Compose + H05 FastAPI uniquement, futur GPU si preuve autorisée ; pas de lien interne, nom de nœud, secret ou état privé dans la vue publique, pas de nouvelle sonde Site. |
 | **S9** | P1 | Vérifier `scheduled` de jour et état observé dans la fenêtre 01:00–07:00 pour les apps réellement étiquetées ; filtre commun cartes/Architecture, pas d'inférence de disponibilité |
 
-**Ordre retenu : G7 (S1–S4/S9) → G6 (S5–S6) → G8 (S7).** S2 et la qualité A1 sont des gates, non des tâches implicitement validées. Le chantier S8 conserve exclusivement les ressources homelab. La sélection FreshRSS IA (ancien doublon S8) relève de [SEC-06](quality-roadmap.md#portail-cyber--lot-validé-le-28-novembre-2026) et de FastAPI. Le suivi d'inventaire de scripts est désormais centralisé sur S7/A8 avec la commande unique `npm run audit:homelab:inventory`.
+**Ordre interne conservé : G7 (S1–S4/S9) → G6 (S5–S6) → G8 (S7).** La priorité globale Site est [A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6](quality-roadmap.md#priorités-validées-le-13-décembre-2026). H17/H05 demeurent les prérequis des recettes opérationnelles H13 ; aucune priorité ne permet de contourner S2. S2 et la qualité A1 sont des gates, non des tâches implicitement validées. Le chantier S8 conserve exclusivement les ressources homelab. La sélection FreshRSS IA (ancien doublon S8) relève de [SEC-06](quality-roadmap.md#portail-cyber--lot-validé-le-28-novembre-2026) et de FastAPI. Le suivi d'inventaire de scripts est désormais centralisé sur S7/A8 avec la commande unique `npm run audit:homelab:inventory`.
 
 ## Critères de clôture
 
@@ -89,5 +89,6 @@ Construction, gate L2/L3 et parcours LAN/WAN du HEAD final ne sont pas déclaré
 Les historiques détaillés, décisions et résultats datés restent dans [Git au 02/12](https://github.com/AlbanAndrieu/nabla-site-alban/blob/87657ab95712aba8e7a39d795060084fb374e5cc/docs/homelab-roadmap.md) et les archives de l'index. Le backlog actif ne les répète pas.
 
 ## CRYPTO-01 / H13
+- Compose [#583](https://github.com/AlbanAndrieu/nabla-compose/pull/583) et [#591](https://github.com/AlbanAndrieu/nabla-compose/pull/591) fusionnées : corpus HTTP et contrat TLS/PQC producteurs, sans preuve runtime déduite. La distribution du corpus Site et la réception CTEM relèvent d'A3 ; la vue OWNER agrégée dépend du contrat FastAPI V2.
 - Inventaire edge public par scan TLS [Compose](https://github.com/AlbanAndrieu/nabla-compose/pull/542) ; smoke de production refuse NODE_TLS_REJECT_UNAUTHORIZED=0 et minimum TLS inférieur à 1.2. Pour l'ingress Talos, options nommées après recette, pas de WAF assimilé à un filtre TLS.
 - Projection V2 sur données désensibilisées seulement : état classical, PQ transport/signature et fraîcheur du reçu OWNER, jamais inférer conformité à partir de TLS trusted ou publier clés/empreintes. Intégration UI, scan et recette runtime NOT_RUN.
