@@ -104,6 +104,7 @@ export const SITE_PAGES = {
 	cancel: { category: "technicalFlow" },
 	checkout: { category: "technicalFlow" },
 	"checkout-tjm": { category: "technicalFlow" },
+	account: { category: "technicalFlow" },
 	login: { category: "technicalFlow" },
 	support: { category: "technicalFlow" },
 	test: { category: "technicalFlow" },
