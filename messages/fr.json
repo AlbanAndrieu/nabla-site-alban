@@ -1333,5 +1333,22 @@
 			"ratingRecorded": "Merci pour votre avis.",
 			"ratingFailed": "Impossible de transmettre votre avis. Réessayez."
 		}
+	},
+	"account": {
+		"meta": { "title": "Compte" },
+		"heading": "Compte",
+		"intro": "Connectez-vous avec votre compte Nabla.",
+		"emailLabel": "Adresse e-mail",
+		"passwordLabel": "Mot de passe",
+		"submit": "Se connecter",
+		"submitting": "Connexion…",
+		"loading": "Vérification de votre session…",
+		"disabled": "La connexion n'est pas encore activée sur ce site.",
+		"signedInAs": "Connecté en tant que {email}.",
+		"signOut": "Se déconnecter",
+		"error": {
+			"invalid": "Adresse e-mail ou mot de passe incorrect.",
+			"unavailable": "La connexion est momentanément indisponible. Réessayez plus tard."
+		}
 	}
 }

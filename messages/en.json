@@ -1333,5 +1333,22 @@
 			"ratingRecorded": "Thank you for your feedback.",
 			"ratingFailed": "Could not save your rating. Please retry."
 		}
+	},
+	"account": {
+		"meta": { "title": "Account" },
+		"heading": "Account",
+		"intro": "Sign in with your Nabla account.",
+		"emailLabel": "Email",
+		"passwordLabel": "Password",
+		"submit": "Sign in",
+		"submitting": "Signing in…",
+		"loading": "Checking your session…",
+		"disabled": "Sign-in is not enabled on this site yet.",
+		"signedInAs": "Signed in as {email}.",
+		"signOut": "Sign out",
+		"error": {
+			"invalid": "Incorrect email or password.",
+			"unavailable": "Sign-in is temporarily unavailable. Please try again later."
+		}
 	}
 }

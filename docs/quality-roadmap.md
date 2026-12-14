@@ -38,6 +38,7 @@ L'ordre de développement Site ne modifie pas les dépendances de réception pro
 | **SEC** | P1 | Rang 6 : réception CTID/FreshRSS des 91 flux déclarés et 12 catégories ; sélection IA opt-in, KEV/EPSS/MSRC, pertinence ; CTEM/CISO/conformité sur preuves, pas de LLM par visite | SEC-01–07 ci-dessous ; Compose/FastAPI producteurs |
 | **A9** | P1 | Rang 7 : réception support FR/EN, budget LiteLLM, quota IP, kill switch, contact humain, citations, rétention, score et trace Langfuse | [Étude et exploitation](support-chatbot-study.md), propriétaire + [Compose #455](https://github.com/AlbanAndrieu/nabla-compose/pull/455) |
 | **A6** | P2 | Rang 8 : recette navigateur FR/EN, WCAG 2.2 AA, clavier, thèmes, 320/390 px, canonical/hreflang/sitemap, YubiKey, parcours Security et découvrabilité ChatGPT | [Vérification production](runbooks/site-production-verification.md), [Business Hub](chatgpt-business-hub.md) ; association/DNS NOT_RUN |
+| **AUTH** | P1 | Demande propriétaire du 14/12, rang à arbitrer (ordre validé inchangé) : activer la connexion du site via FastAPI Sample ; poser `SITE_AUTH_API_URL`, vérifier limitation de débit et expiration côté FastAPI, recette connexion/déconnexion FR/EN au SHA déployé | [Contrat et limites](site-authentication.md) ; CODED/TESTED local, DEPLOYED/ACCEPTED NOT_RUN |
 
 ### A5 — différé par décision opérateur (PARKED / OPERATOR)
 
