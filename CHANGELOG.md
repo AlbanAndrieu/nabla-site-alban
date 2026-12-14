@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.9.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.8.1...v0.9.0) (2026-12-14)
+
+
+### Features
+
+* **auth:** site sign-in through FastAPI Sample (disabled until configured) ([#398](https://github.com/AlbanAndrieu/nabla-site-alban/issues/398)) ([79e9043](https://github.com/AlbanAndrieu/nabla-site-alban/commit/79e9043df92ffc3f6d28d319b603bf6ee0a5c5dc))
+
 ## [0.8.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.8.0...v0.8.1) (2026-12-13)
 
 
