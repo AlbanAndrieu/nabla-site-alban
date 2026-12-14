@@ -29,7 +29,7 @@ L'ordre de développement Site ne modifie pas les dépendances de réception pro
 
 | ID | P | Reste à réaliser / critère de clôture | Dépendance ou preuve |
 | --- | --- | --- | --- |
-| **A1** | P0 | Rang 1 : rétablir Quality master ; identifier la première erreur réelle, corriger la base de comparaison et le bootstrap de remédiation ; L3 au HEAD, deux runs master réussis avant tri des incidents ; parité Bababou avant retrait des contrôles redondants | [#387](https://github.com/AlbanAndrieu/nabla-site-alban/pull/387) fusionnée, Pre-commit PASS ; [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) ouvert |
+| **A1** | P0 | Rang 1 : **corrigé le 13/12** (lint de `http-scan-preflight` et assertions périmées, [#395](https://github.com/AlbanAndrieu/nabla-site-alban/pull/395)) ; reste : clôture de [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) par le propriétaire, puis parité Bababou avant retrait des contrôles redondants | CI Quality master vert sur 3 pushes consécutifs : [c037c41](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49144425426), [728850c](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49146416311), [79e9043](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49404745639) ; L3 local au HEAD de chaque PR |
 | **A3** | P0 | Rang 2 : intégrer le corpus HTTP de 38 scénarios à révision épinglée ; harmoniser Nuclei, ZAP, Trivy, Semgrep/OpenGrep et BetterLeaks, sans dupliquer les scanners ; couverture, SARIF, ACK DefectDojo et CTEM agrégé | Site [#383](https://github.com/AlbanAndrieu/nabla-site-alban/pull/383), Compose [#583](https://github.com/AlbanAndrieu/nabla-compose/pull/583) et [#591](https://github.com/AlbanAndrieu/nabla-compose/pull/591) fusionnées ; [ruleset](github-master-ruleset.md), [Nuclei](nuclei-security-scan.md) |
 | **A4** | P0 | Rang 3 avec A7 : comparer Vercel avant/après #385, Fluid Active CPU, mémoire, invocations et requêtes par projet/routes, pas de polling supplémentaire | [FinOps](vercel-finops-runbook.md), export Usage réel NOT_MEASURED |
 | **A7** | P0 | Rang 3 avec A4 : mesurer LCP/INP/CLS, routes dynamiques et hydratations ; réduire CSS/Bootstrap hérité sur mesure, sans cache OWNER partagé | [#385](https://github.com/AlbanAndrieu/nabla-site-alban/pull/385) proxy supprimé/routage statique fusionné ; [baseline](performance-baseline.md) |
@@ -49,12 +49,11 @@ serveur, événement sandbox et rejeu idempotent, fulfillment défini puis webho
 
 **Ordre interne homelab : G7 → G6 → G8.** La réception S1–S4/S9 précède les travaux G6/S5–S6 ; les inventaires A8/S7 sont mutualisés, sans imposer une nouvelle priorité globale.
 
-### A1 — incident actif, preuves du 13/12
+### A1 — corrigé le 13/12, clôture en attente
 
-- [Pre-commit du HEAD #387](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49108806966) PASS ; [Quality PR](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49125355406) FAIL (base devenue obsolète).
-- [Quality master](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49125362891) FAIL : la séquence de maintenance a échoué ; le reporter dot et la sortie tronquée masquent le test précis. Ce n'est pas une preuve d'échec SAST ou runtime.
-- [Remédiation](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49125706276) : issue #388 ; auto-fix ESLint avec téléchargement implicite de 10.17 malgré la version épinglée 9.39.5. Corriger le bootstrap depuis le lockfile, interdire le téléchargement implicite et afficher les identités de tests en échec.
-- Demander au poste local la reproduction avec Node 24/npm 12, `npm run test:unit:verbose`, logs privés bornés, et preuve de publication L3. Aucun changement de code de gate ni PASS déduit de cette réconciliation.
+- Cause réelle : la règle ESLint `no-control-regex` sur le préflight HTTP et deux assertions de test périmées, masquées par la sortie tronquée du reporter dot ; corrigées par [#395](https://github.com/AlbanAndrieu/nabla-site-alban/pull/395) sans désactiver de contrôle.
+- Preuve : trois runs `CI (Quality and Security)` verts sur master (liens dans le tableau). Le L3 local reste la preuve de publication ; le CI GitHub ne la remplace pas.
+- Reste : [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) est ouverte, à clore par le propriétaire. Le téléchargement implicite d'ESLint par l'auto-fix de remédiation (10.17 au lieu de 9.39.5 épinglé) n'est pas reproduit ici : `NOT_RUN`, à surveiller au prochain échec réel.
 
 ## Livrables ouverts et garde-fous
 
