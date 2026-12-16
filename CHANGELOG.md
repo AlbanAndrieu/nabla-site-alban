@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.10.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.9.0...v0.10.0) (2026-12-16)
+
+
+### Features
+
+* **agent:** add the local roadmap-pass triage engine ([#401](https://github.com/AlbanAndrieu/nabla-site-alban/issues/401)) ([c0cd0c9](https://github.com/AlbanAndrieu/nabla-site-alban/commit/c0cd0c91f338500ba3f93cbf8a73b41bceb56308)), closes [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388)
+
 # [0.9.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.8.1...v0.9.0) (2026-12-14)
 
 
