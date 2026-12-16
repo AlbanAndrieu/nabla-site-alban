@@ -37,7 +37,14 @@ Sans elle, les trois routes répondent 404 et `/account` indique que la connexio
 - **Pas de révocation** : le JWT FastAPI est sans état ; la déconnexion efface le cookie, un jeton
   volé reste valable jusqu'à 1 h.
 - **Pas de limitation de débit ni de MFA côté site** : le bourrage d'identifiants dépend de
-  FastAPI/Cloudflare, à vérifier avant d'activer en production.
+  FastAPI/Cloudflare. Vérifié le 16/12 dans le code de FastAPI Sample (`master`, lecture seule,
+  pas l'image déployée) : `nabla/app_factory.py` monte `/auth/jwt/login`, `/auth/register`,
+  `/auth/forgot-password` et `/auth/verify` avec la seule dépendance `require_database`, et
+  SlowAPI (`nabla/rate_limit.py`) ne protège que des routes décorées explicitement, limites par
+  défaut désactivées. **Aucune limite applicative sur la connexion ni l'inscription** ;
+  l'inscription reste ouverte. Une règle Cloudflare/WAF éventuelle n'est pas observée (`NOT_RUN`).
+  Le jeton expire bien à 3600 s (`get_jwt_strategy`). À corriger côté FastAPI (limite par IP de
+  confiance) ou WAF avant la recette de production.
 - **Keycloak owner** (`/api/ui/session/keycloak/login`) est un autre flux : cookie propre à l'hôte
   FastAPI, réservé au réseau et aux sujets owner ; il ne donne aucune session au site.
 - La connexion ne donne **aucun droit OWNER/SERVICE** : ces rôles restent décidés côté serveur
