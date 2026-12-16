@@ -15,6 +15,10 @@
 - Pour l'API GitHub / agent distant : passer `--pr N --expected-head SHA` **si** `gh` est disponible ; sinon consulter les PR ouvertes et leurs fichiers via le connecteur. Aucune exécution locale ou preuve L3 n'est présumée.
 - `REUSE` ou `CONFLICT` : sortie 4, changement de branche ou arbitrage requis. Erreur GitHub, SHA différent, base obsolète et dépassement de budget : sortie 3, **BLOCKED**. Ne jamais convertir une erreur réseau en « aucune PR ouverte ».
 
+## Triage de passe agent
+
+- `python3 scripts/agent-pass-triage.py start|check|report --repo-root "$PWD" --run-id "$ID"` : depuis un clone propre hors branche par défaut, enchaîne la porte L3, l'état des PR, le CI de master et les priorités de roadmap, puis renvoie un seul `ITEM`. Cache sous le git-dir, aucune écriture hors de lui, ni push, ni fusion. Test : `just agent-pass-triage-test`.
+
 ## Smoke de production — découpage G8
 
 - Entrée unique : `scripts/post-deploy-smoke.mjs`. Le flux reste borné au domaine canonique, vérifie le SHA déployé, la visibilité SEO, les images sociales et le refus des diagnostics privés.

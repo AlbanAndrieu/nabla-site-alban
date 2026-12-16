@@ -1,0 +1,237 @@
+"""Tests hermétiques du triage de passe : dépôts Git temporaires, ni `gh`, ni réseau, ni npm."""
+
+from __future__ import annotations
+
+import contextlib
+import importlib.util
+import io
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+SOURCE = Path(__file__).resolve().parents[1] / "scripts/agent-pass-triage.py"
+SPEC = importlib.util.spec_from_file_location("alban_agent_pass_triage", SOURCE)
+assert SPEC and SPEC.loader
+T = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(T)
+
+ROADMAP = "| **A1** | P0 | corrigé ; reste : OWNER_WAIT |\n| **A3** | P0 | à faire |\n| **A2** | P1 | à faire |\n"
+
+
+def sh(root: Path, *args: str) -> str:
+    return subprocess.run(
+        args,
+        cwd=root,
+        check=True,
+        text=True,
+        capture_output=True,
+    ).stdout.strip()
+
+
+def make_repo(
+    tmp: str,
+    roadmap: str = ROADMAP,
+    origin: str = "git@github.com:AlbanAndrieu/nabla-site-alban.git",
+) -> Path:
+    root = Path(tmp) / "clone-temporaire"  # nom volontairement différent du dépôt
+    (root / "docs").mkdir(parents=True)
+    (root / "AGENTS.md").write_text("x\n")
+    (root / T.ROADMAPS[0]).write_text(roadmap)
+    sh(root, "git", "init", "-q", "-b", "feat/x")
+    sh(root, "git", "config", "user.email", "t@example.invalid")
+    sh(root, "git", "config", "user.name", "t")
+    sh(root, "git", "remote", "add", "origin", origin)
+    sh(root, "git", "add", "-A")
+    sh(root, "git", "commit", "-q", "-m", "init")
+    return root
+
+
+def gate(status: str = "PASS") -> dict:
+    return {"status": status, "summary": ""}
+
+
+class Selection(unittest.TestCase):
+    def pick(self, roadmap: str, gate_=None, prs=(), runs=()) -> str:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp, roadmap)
+            return T.select(
+                root,
+                root / "state",
+                "feat/x",
+                gate_ or gate(),
+                list(prs),
+                list(runs),
+            )[0]
+
+    def test_owner_wait_row_is_skipped(self):
+        self.assertEqual(self.pick(ROADMAP), "ROADMAP_A3")
+
+    def test_priority_order_beats_file_order(self):
+        self.assertEqual(self.pick("| A2 | P1 | x |\n| A3 | P0 | x |\n"), "ROADMAP_A3")
+
+    def test_sub_rows_never_match_an_item(self):
+        self.assertEqual(
+            self.pick("| SEC-01 | x |\n| **A1** | CLOSED |\n"),
+            "ROADMAP_REVIEW",
+        )
+
+    def test_failed_gate_wins_over_everything(self):
+        red = {
+            "number": 7,
+            "headRefName": "feat/x",
+            "statusCheckRollup": [{"conclusion": "FAILURE"}],
+        }
+        self.assertEqual(self.pick(ROADMAP, gate("FAIL"), prs=[red]), "GATE_FAIL")
+
+    def test_red_pr_comes_before_the_roadmap(self):
+        red = {
+            "number": 7,
+            "headRefName": "feat/x",
+            "statusCheckRollup": [{"conclusion": "FAILURE"}],
+        }
+        self.assertEqual(self.pick(ROADMAP, prs=[red]), "PR_RED_#7")
+
+    def test_only_the_latest_run_of_a_workflow_counts(self):
+        recent_ok = {"workflowName": "CI", "conclusion": "success", "databaseId": 2}
+        old_red = {"workflowName": "CI", "conclusion": "failure", "databaseId": 1}
+        self.assertEqual(self.pick(ROADMAP, runs=[recent_ok, old_red]), "ROADMAP_A3")
+        self.assertEqual(self.pick(ROADMAP, runs=[old_red]), "MASTER_CI_RED")
+
+    def test_open_roadmap_pr_is_reused(self):
+        pr = {
+            "number": 400,
+            "title": "docs(roadmap): x",
+            "headRefName": "docs/roadmap-x",
+            "mergeable": "MERGEABLE",
+        }
+        self.assertEqual(self.pick(ROADMAP, prs=[pr]), "REUSE_PR_#400")
+
+    def test_incomplete_observation_is_not_an_empty_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            self.assertEqual(
+                T.select(root, root, "feat/x", gate(), None, [])[0],
+                "OBSERVATION_INCOMPLETE",
+            )
+
+
+class Metadata(unittest.TestCase):
+    def test_repo_is_identified_by_origin_not_by_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(T.metadata(make_repo(tmp))[0], "feat/x")
+
+    def test_foreign_repository_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(
+                tmp,
+                origin="https://github.com/AlbanAndrieu/autre-depot.git",
+            )
+            with self.assertRaisesRegex(RuntimeError, "dépôt inconnu"):
+                T.metadata(root)
+
+    def test_start_refuses_protected_branch_and_dirty_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            (root / "new.txt").write_text("x")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(T.main(["start", "--repo-root", str(root)]), 2)
+            self.assertIn("ARBRE_NON_COMMITÉ", out.getvalue())
+            sh(root, "git", "add", "-A")
+            sh(root, "git", "commit", "-q", "-m", "x")
+            sh(root, "git", "branch", "-m", "master")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(T.main(["start", "--repo-root", str(root)]), 2)
+            self.assertIn("PROTECTED_BRANCH", out.getvalue())
+
+
+class Gate(unittest.TestCase):
+    def run_gate(self, steps) -> dict:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            sha = sh(root, "git", "rev-parse", "HEAD")
+            state = (
+                Path(sh(root, "git", "rev-parse", "--absolute-git-dir"))
+                / "agent-pass"
+                / sha
+            )
+            state.mkdir(parents=True)
+            with patch.object(T, "GATE", steps):
+                T.gate_worker(root, state, sha)
+            return json.loads((state / "result.json").read_text())
+
+    def test_pass_requires_the_proof_marker(self):
+        self.assertEqual(self.run_gate((("true",),))["status"], "NOT_RUN")
+        self.assertEqual(
+            self.run_gate((("sh", "-c", f"echo {T.PROOF_MARKER}"),))["status"],
+            "PASS",
+        )
+
+    def test_failing_step_is_a_fail_and_stops_the_gate(self):
+        result = self.run_gate((("false",), ("sh", "-c", f"echo {T.PROOF_MARKER}")))
+        self.assertEqual(result["status"], "FAIL")
+        self.assertEqual(len(result["steps"]), 1)
+
+    def test_branch_identical_to_master_has_nothing_to_validate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            sh(root, "git", "update-ref", "refs/remotes/origin/master", "HEAD")
+            sha = sh(root, "git", "rev-parse", "HEAD")
+            state = Path(tmp) / "state"
+            state.mkdir()
+            with patch.object(T, "GATE", (("false",),)):
+                T.gate_worker(root, state, sha)
+            self.assertEqual(
+                json.loads((state / "result.json").read_text())["status"],
+                "NO_CHANGES",
+            )
+
+
+class Report(unittest.TestCase):
+    def test_documentation_only_pass_with_green_proof_is_a_success(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            sh(root, "git", "update-ref", "refs/remotes/origin/master", "HEAD")
+            (root / "docs/x.md").write_text("x\n")
+            sh(root, "git", "add", "-A")
+            sh(root, "git", "commit", "-q", "-m", "docs")
+            sha = sh(root, "git", "rev-parse", "HEAD")
+            state = Path(tmp) / "state"
+            state.mkdir()
+            (state / "result.json").write_text(
+                json.dumps({"sha": sha, "status": "PASS", "summary": "ok"}),
+            )
+            pr = {
+                "headRefName": "feat/x",
+                "mergeable": "MERGEABLE",
+                "statusCheckRollup": [{"conclusion": "SUCCESS"}],
+            }
+            runs = [{"workflowName": "CI", "conclusion": "success"}]
+            with patch.object(T, "observe", return_value=([pr], runs)):
+                text = T.report(root, state, "feat/x", sha, "")
+            self.assertIn("ICONE : ✅", text)
+            self.assertIn("CODED : non ; TESTED : oui", text)
+            self.assertIn("DEPLOYED : NOT_RUN ; ACCEPTED : NOT_RUN", text)
+            self.assertIn("NO_REPLY : interdit", text)
+
+    def test_result_of_another_sha_is_not_a_proof(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            sha = sh(root, "git", "rev-parse", "HEAD")
+            state = Path(tmp) / "state"
+            state.mkdir()
+            (state / "result.json").write_text(
+                json.dumps({"sha": "0" * 40, "status": "PASS"}),
+            )
+            with patch.object(T, "observe", return_value=([], [])):
+                text = T.report(root, state, "feat/x", sha, "")
+            self.assertIn("Porte : NOT_RUN", text)
+            self.assertNotIn("✅", text)
+
+
+if __name__ == "__main__":
+    unittest.main()
