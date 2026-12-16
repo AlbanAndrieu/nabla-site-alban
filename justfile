@@ -79,6 +79,7 @@ source-check:
     node --experimental-strip-types --test unit-tests/truenasOwnerNavigation.test.mjs
     node --experimental-strip-types --test unit-tests/homelabProbeEvidencePresentation.test.mjs
     python3 -m unittest discover -s unit-tests -p "test_github_actions_usage.py"
+    python3 -m unittest discover -s unit-tests -p "test_agent_pass_triage.py"
     @echo "QG_SOURCE_CHECK_OK: targeted offline smoke only; publication gate NOT_RUN"
 
 # Fast, deterministic Backstage v2 consumer contracts: no API, deploy or CI.
@@ -143,6 +144,10 @@ hooks:
 # GitHub Actions budget: read-only local tests and bounded real usage inventory.
 actions-usage-test:
     python3 -m unittest discover -s unit-tests -p "test_github_actions_usage.py" -v
+
+# Triage de passe agent : tests hermétiques (dépôts Git temporaires, sans réseau ni gh).
+agent-pass-triage-test:
+    python3 -m unittest discover -s unit-tests -p "test_agent_pass_triage.py" -v
 
 actions-usage days="30" max_runs="40":
     python3 scripts/github-actions-usage.py --days "{{days}}" --max-runs "{{max_runs}}"
