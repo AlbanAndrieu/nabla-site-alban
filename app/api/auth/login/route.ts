@@ -1,36 +1,31 @@
 import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import {
 	authJson,
-	parseCredentials,
-	readBoundedJson,
-	SITE_SESSION_COOKIE,
-	sameOriginRequest,
+	authLocale,
+	OIDC_FLOW_COOKIE,
+	OIDC_FLOW_SECONDS,
+	oidcConfig,
+	seal,
 	sessionCookieOptions,
-	siteAuthBaseUrl,
-	upstreamLogin,
 } from "@/lib/siteAuth";
+import { authorizationUrl, newFlow } from "@/lib/siteOidc";
 
 export const runtime = "nodejs";
 
-export async function POST(req: NextRequest) {
-	const base = siteAuthBaseUrl();
-	if (!base) return authJson({ error: "disabled" }, 404);
-	if (!sameOriginRequest(req)) return authJson({ error: "forbidden" }, 403);
-	const credentials = parseCredentials(await readBoundedJson(req));
-	if (!credentials) return authJson({ error: "bad_request" }, 400);
-
-	const result = await upstreamLogin(base, credentials);
-	if (!result.ok)
-		return authJson(
-			{ error: result.reason },
-			result.reason === "invalid" ? 401 : 503,
-		);
-
-	const response = authJson({ authenticated: true });
+// Départ du flux : state, nonce et verifier PKCE sont tirés ici et gardés dans un
+// cookie signé ; seul le « challenge » part chez Keycloak.
+export async function GET(req: NextRequest) {
+	const cfg = oidcConfig();
+	if (!cfg) return authJson({ error: "disabled" }, 404);
+	const flow = newFlow();
+	const locale = authLocale(req.nextUrl.searchParams.get("locale"));
+	const response = NextResponse.redirect(authorizationUrl(cfg, flow), 302);
+	response.headers.set("Cache-Control", "no-store");
 	response.cookies.set(
-		SITE_SESSION_COOKIE,
-		result.token,
-		sessionCookieOptions(),
+		OIDC_FLOW_COOKIE,
+		seal("flow", { ...flow, locale }, cfg.secret, OIDC_FLOW_SECONDS),
+		sessionCookieOptions(OIDC_FLOW_SECONDS),
 	);
 	return response;
 }

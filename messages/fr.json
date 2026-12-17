@@ -1337,17 +1337,16 @@
 	"account": {
 		"meta": { "title": "Compte" },
 		"heading": "Compte",
-		"intro": "Connectez-vous avec votre compte Nabla.",
-		"emailLabel": "Adresse e-mail",
-		"passwordLabel": "Mot de passe",
-		"submit": "Se connecter",
-		"submitting": "Connexion…",
+		"intro": "Connectez-vous avec votre compte Nabla via Keycloak.",
+		"submit": "Se connecter avec Keycloak",
 		"loading": "Vérification de votre session…",
 		"disabled": "La connexion n'est pas encore activée sur ce site.",
 		"signedInAs": "Connecté en tant que {email}.",
 		"signOut": "Se déconnecter",
 		"error": {
-			"invalid": "Adresse e-mail ou mot de passe incorrect.",
+			"failed": "La connexion a échoué. Réessayez.",
+			"denied": "La connexion a été annulée ou refusée.",
+			"email_not_verified": "Votre adresse e-mail n'est pas vérifiée. Vérifiez-la dans Keycloak, puis réessayez.",
 			"unavailable": "La connexion est momentanément indisponible. Réessayez plus tard."
 		}
 	}
