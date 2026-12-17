@@ -166,13 +166,22 @@ class Gate(unittest.TestCase):
 
     def test_pass_requires_the_proof_marker(self):
         self.assertEqual(self.run_gate((("true",),))["status"], "NOT_RUN")
+        for marker in T.PROOF_MARKERS:  # écrite ou réutilisée : même preuve
+            self.assertEqual(
+                self.run_gate((("sh", "-c", f"echo {marker}"),))["status"],
+                "PASS",
+                marker,
+            )
+        # Un marqueur voisin ou périmé ne prouve rien.
         self.assertEqual(
-            self.run_gate((("sh", "-c", f"echo {T.PROOF_MARKER}"),))["status"],
-            "PASS",
+            self.run_gate((("sh", "-c", "echo QG_PUBLISH_PROOF_STALE"),))["status"],
+            "NOT_RUN",
         )
 
     def test_failing_step_is_a_fail_and_stops_the_gate(self):
-        result = self.run_gate((("false",), ("sh", "-c", f"echo {T.PROOF_MARKER}")))
+        result = self.run_gate(
+            (("false",), ("sh", "-c", f"echo {T.PROOF_MARKERS[0]}")),
+        )
         self.assertEqual(result["status"], "FAIL")
         self.assertEqual(len(result["steps"]), 1)
 

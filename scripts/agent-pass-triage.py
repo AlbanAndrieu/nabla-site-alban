@@ -30,7 +30,9 @@ GATE = (
     ("npm", "ci", "--no-fund", "--no-audit"),
     ("npm", "run", "quality:agent:publish"),
 )
-PROOF_MARKER = "QG_PUBLISH_PROOF_WRITTEN"
+# WRITTEN : preuve écrite par cette exécution ; REUSED : preuve déjà écrite pour le même
+# HEAD, la même base et la même chaîne d'outils (la porte du dépôt ne la refait pas).
+PROOF_MARKERS = ("QG_PUBLISH_PROOF_WRITTEN", "QG_PUBLISH_PROOF_REUSED")
 ROADMAPS = ("docs/quality-roadmap.md", "docs/homelab-roadmap.md")
 # Ordre validé le 13/12 ; A5 différé, AUTH au rang arbitré par le propriétaire : hors liste.
 PRIORITIES = ("A1", "A3", "A4", "A7", "A2", "A8", "SEC", "A9", "A6")
@@ -175,12 +177,12 @@ def gate_worker(root: Path, state: Path, sha: str) -> None:
                     log.flush()
                     if git(root, "rev-parse", "HEAD") != sha or dirty(root):
                         result["summary"] = "HEAD ou arbre modifié pendant la porte"
-                    elif PROOF_MARKER not in logpath.read_text(
-                        encoding="utf-8",
-                        errors="replace",
+                    elif not any(
+                        marker in logpath.read_text(encoding="utf-8", errors="replace")
+                        for marker in PROOF_MARKERS
                     ):
                         # Une porte qui n'écrit pas sa preuve n'a rien prouvé.
-                        result["summary"] = f"{PROOF_MARKER} absent du journal"
+                        result["summary"] = "marqueur de preuve absent du journal"
                     else:
                         result["status"] = "PASS"
                         result["summary"] = (
