@@ -47,7 +47,7 @@ Date : 2026-10-19. Cette documentation ne déploie ni DefectDojo ni un collecteu
 | SBOM CycloneDX | Aucun build doublon pour docs/PR | Depuis master de confiance | Génération invalide = FAIL sur workflow master | Artefact CycloneDX |
 | CodeQL (Default Setup existant) | Pas de second workflow Advanced | Vérifier suite et cadence dans GitHub | Alertes à classifier dans code scanning/ruleset, sans supposer blocage PR | Code Scanning |
 | ZAP Preview | Seulement PR déployables | Baseline prod hebdomadaire | Règles FAIL existantes | Rapport ZAP |
-| Nuclei | Jamais sur PR | Master hebdo et manuel, 2 req/s, 1 worker | Échec technique = INCOMPLETE; High/Critical à confirmer | JSONL/SARIF |
+| Nuclei | Jamais sur PR | Master hebdo et manuel, 3 req/s, 1 worker | Échec technique = INCOMPLETE; High/Critical à confirmer | JSONL/SARIF |
 
 **Ne pas doubler** un contrôle pre-commit sur chaque push avec une campagne DAST complète.
 Nuclei et ZAP doivent rester séparés : ZAP passive baseline courte sur les routes publiques,

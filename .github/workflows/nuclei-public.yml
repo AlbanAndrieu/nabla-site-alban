@@ -16,8 +16,9 @@ jobs:
   public-dast:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
-    # ~4,800 requests at 2 req/s take ~40 min: 45 min cancelled the 30/11 run.
-    timeout-minutes: 75
+    # Measured: 4,146 s (69 min) on 07/12 at 2 req/s; the 45 min job cap cancelled 30/11
+    # and the 55 min scanner cap timed out 14/12. 80 min scanner cap inside a 90 min job.
+    timeout-minutes: 90
     env:
       BASE_URL: "https://www.albanandrieu.com"
     steps:
@@ -157,7 +158,7 @@ jobs:
           fi
           scan_started_at="$(date +%s)"
           set +e
-          timeout --signal=TERM --kill-after=15s 3300s \
+          timeout --signal=TERM --kill-after=15s 4800s \
             "${RUNNER_TEMP}/nuclei" \
             -u "$BASE_URL" \
             -H "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" \
@@ -168,7 +169,7 @@ jobs:
             -tags cve,misconfig,exposure \
             -severity medium,high,critical \
             -etags dos,fuzz,bruteforce,intrusive \
-            -rl 2 -c 1 -timeout 5 -retries 0 \
+            -rl 3 -c 1 -timeout 5 -retries 0 \
             -duc -jsonl -o "$scan_dir/nuclei.raw.jsonl" \
             "${exclusion_args[@]}" > "$scan_log" 2>&1
           scan_exit=$?
@@ -176,7 +177,7 @@ jobs:
           echo "NUCLEI_SCAN_ELAPSED_SECONDS=$(( $(date +%s) - scan_started_at ))" >> "$GITHUB_ENV"
           if (( scan_exit == 124 || scan_exit == 137 )); then
             echo "NUCLEI_SCAN_TIMEOUT=true" >> "$GITHUB_ENV"
-            echo "::error::NUCLEI_SCAN_TIMEOUT: incomplete coverage after 55 minutes"
+            echo "::error::NUCLEI_SCAN_TIMEOUT: incomplete coverage after 80 minutes"
             exit 1
           fi
           if grep -Eiq 'no templates provided for scan|no templates found|no templates loaded|no templates to run' "$scan_log"; then

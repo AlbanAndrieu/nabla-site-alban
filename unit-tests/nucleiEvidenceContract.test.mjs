@@ -8,7 +8,7 @@ const workflow = readFileSync(
 );
 
 test("Nuclei requires a real scanner report before conversion and upload", () => {
-	assert.match(workflow, /timeout --signal=TERM --kill-after=15s 3300s/);
+	assert.match(workflow, /timeout --signal=TERM --kill-after=15s 4800s/);
 	assert.match(workflow, /NUCLEI_COVERAGE_UNVERIFIED/);
 	assert.match(workflow, /NUCLEI_REPORT_MISSING/);
 	assert.match(
@@ -20,5 +20,5 @@ test("Nuclei requires a real scanner report before conversion and upload", () =>
 		workflow,
 		/steps\.nuclei\.outcome == 'success' && steps\.cleanup\.outcome == 'success'/,
 	);
-	assert.match(workflow, /-rl 2 -c 1 -timeout 5 -retries 0/);
+	assert.match(workflow, /-rl 3 -c 1 -timeout 5 -retries 0/);
 });

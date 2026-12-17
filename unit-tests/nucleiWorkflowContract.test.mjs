@@ -19,8 +19,8 @@ test("Nuclei production scan is scheduled or manually dispatched, never on push/
 		triggers,
 		/^ {2}(?:push|pull_request|pull_request_target):$/m,
 	);
-	assert.match(workflow, /timeout-minutes: 75/);
-	assert.match(workflow, /-rl 2 -c 1 -timeout 5 -retries 0/);
+	assert.match(workflow, /timeout-minutes: 90/);
+	assert.match(workflow, /-rl 3 -c 1 -timeout 5 -retries 0/);
 	assert.match(workflow, /-tags cve,misconfig,exposure/);
 	assert.match(workflow, /-severity medium,high,critical/);
 	assert.match(workflow, /-etags dos,fuzz,bruteforce,intrusive/);
@@ -53,8 +53,9 @@ test("Nuclei template corpus is SHA-pinned, validated before production scanning
 	assert.ok(workflow.includes('-t "$NUCLEI_TEMPLATE_DIR"'));
 	assert.ok(!workflow.includes(" -ut"));
 	assert.ok(!workflow.includes("GITHUB_TOKEN:"));
-	assert.match(workflow, /-rl 2 -c 1 -timeout 5 -retries 0/);
-	assert.doesNotMatch(workflow, /-rl [3-9]|-c [2-9]/);
+	assert.match(workflow, /-rl 3 -c 1 -timeout 5 -retries 0/);
+	// Plafond de charge production : 3 req/s et une concurrence, décision propriétaire du 17/12.
+	assert.doesNotMatch(workflow, /-rl (?:[4-9]|\d{2,})|-c [2-9]/);
 });
 
 test("Nuclei goes through the Vercel bypass and stops on a challenge before scanning", () => {
@@ -80,4 +81,15 @@ test("Nuclei delegates HTTP validation to the immutable shared Compose CLI", () 
 		workflow,
 		/node scripts\/security\/http-scan-preflight\.mjs/,
 	);
+});
+
+test("The scanner cap leaves room for setup and cleanup inside the job timeout", () => {
+	const jobMinutes = Number(workflow.match(/timeout-minutes: (\d+)/)?.[1]);
+	const scanSeconds = Number(workflow.match(/kill-after=15s (\d+)s/)?.[1]);
+	assert.ok(
+		scanSeconds / 60 + 5 <= jobMinutes,
+		"scan cap must end 5 min before the job cap",
+	);
+	// Le run du 07/12 a duré 4 146 s au débit de 2 req/s : le plafond ne doit pas repasser dessous.
+	assert.ok(scanSeconds >= 4146, "scan cap below the measured 07/12 duration");
 });
