@@ -241,6 +241,26 @@ class Report(unittest.TestCase):
             self.assertIn("Porte : NOT_RUN", text)
             self.assertNotIn("✅", text)
 
+    def test_help_links_follow_the_requested_style(self):
+        url = f"{T.GLOSSARY}#porte-qualite"
+        self.assertEqual(T.help_link("porte-qualite", "markdown"), f" [?]({url})")
+        self.assertEqual(T.help_link("porte-qualite", "slack"), f" <{url}|?>")
+        self.assertEqual(T.help_link("porte-qualite", "none"), "")
+        self.assertEqual(T.help_link("", "markdown"), f" [?]({T.GLOSSARY})")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            sha = sh(root, "git", "rev-parse", "HEAD")
+            state = Path(tmp) / "state"
+            state.mkdir()
+            with patch.object(T, "observe", return_value=([], [])):
+                for style, expected in (("slack", "|?>"), ("none", "")):
+                    text = T.report(root, state, "feat/x", sha, "", style)
+                    self.assertEqual("|?>" in text, bool(expected), style)
+                    self.assertNotIn("[?](", text)
+                text = T.report(root, state, "feat/x", sha, "")
+            for anchor in ("porte-qualite", "statuts"):
+                self.assertIn(f"[?]({T.GLOSSARY}#{anchor})", text)
+
 
 if __name__ == "__main__":
     unittest.main()

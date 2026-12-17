@@ -33,6 +33,9 @@ GATE = (
 # WRITTEN : preuve écrite par cette exécution ; REUSED : preuve déjà écrite pour le même
 # HEAD, la même base et la même chaîne d'outils (la porte du dépôt ne la refait pas).
 PROOF_MARKERS = ("QG_PUBLISH_PROOF_WRITTEN", "QG_PUBLISH_PROOF_REUSED")
+# Page de définitions (app/[locale]/quality-glossary) : chaque « ? » d'un rapport y mène.
+GLOSSARY = "https://www.albanandrieu.com/fr/quality-glossary"
+LINK_STYLES = ("markdown", "slack", "none")
 ROADMAPS = ("docs/quality-roadmap.md", "docs/homelab-roadmap.md")
 # Ordre validé le 13/12 ; A5 différé, AUTH au rang arbitré par le propriétaire : hors liste.
 PRIORITIES = ("A1", "A3", "A4", "A7", "A2", "A8", "SEC", "A9", "A6")
@@ -348,7 +351,20 @@ def select(
     return "ROADMAP_REVIEW", f"sed -n '1,60p' {shlex.quote(str(root / ROADMAPS[0]))}"
 
 
-def report(root: Path, state: Path, branch: str, sha: str, run_id: str) -> str:
+def help_link(anchor: str = "", style: str = "markdown") -> str:
+    """Lien « ? » vers une définition : Markdown (PR, agents), mrkdwn (Slack) ou rien."""
+    url = f"{GLOSSARY}#{anchor}" if anchor else GLOSSARY
+    return {"markdown": f" [?]({url})", "slack": f" <{url}|?>", "none": ""}[style]
+
+
+def report(
+    root: Path,
+    state: Path,
+    branch: str,
+    sha: str,
+    run_id: str,
+    links: str = "markdown",
+) -> str:
     result = read(state / "result.json")
     started = read(state / ("run-" + safe_id(run_id) + ".json")) if run_id else {}
     prs, runs = observe(root)
@@ -417,11 +433,14 @@ def report(root: Path, state: Path, branch: str, sha: str, run_id: str) -> str:
     )
     return (
         f"ICONE : {icon}\nNO_REPLY : {'permis' if silence else 'interdit'}\n"
-        f"SHA : {sha}\nBranche : {branch}\nPorte : {gate_status} ({result.get('summary', 'non exécutée')})\n"
+        f"SHA : {sha}\nBranche : {branch}\nPorte : {gate_status} ({result.get('summary', 'non exécutée')})"
+        f"{help_link('porte-qualite', links)}\n"
         f"CI master : {ci}\nPR : {pr}\n"
-        f"CODED : {'oui' if code_changed else 'non'} ; TESTED : {'oui' if gate_status == 'PASS' else 'NOT_RUN'}\n"
+        f"CODED : {'oui' if code_changed else 'non'} ; TESTED : {'oui' if gate_status == 'PASS' else 'NOT_RUN'}"
+        f"{help_link('statuts', links)}\n"
         "DEPLOYED : NOT_RUN ; ACCEPTED : NOT_RUN\n"
         "Compte rendu : <modifications effectives>, <test et SHA>, <blocage ou prochaine action>."
+        f"\nVocabulaire (passe, porte, preuve L3){help_link('', links)}"
     )
 
 
@@ -431,6 +450,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo-root", type=Path, required=True)
     parser.add_argument("--sha", default="")
     parser.add_argument("--run-id", default="")
+    parser.add_argument("--links", choices=LINK_STYLES, default="markdown")
     a = parser.parse_args(argv)
     root = a.repo_root.resolve()
     try:
@@ -452,7 +472,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 2
         if a.action == "report":
-            print(report(root, state, branch, sha, a.run_id))
+            print(report(root, state, branch, sha, a.run_id, a.links))
             return 0
         if a.run_id and a.action == "start":
             state.mkdir(parents=True, mode=0o700, exist_ok=True)
@@ -465,7 +485,8 @@ def main(argv: list[str] | None = None) -> int:
         item, action = select(root, state, branch, gate, prs, runs)
         follow = f"python3 {shlex.quote(str(root / 'scripts/agent-pass-triage.py'))} check --repo-root {shlex.quote(str(root))}"
         print(
-            f"SHA : {sha}\nBranche : {branch}\nPorte : {gate['status']}\n"
+            f"SHA : {sha}\nBranche : {branch}\nPorte : {gate['status']}"
+            f"{help_link('porte-qualite', a.links)}\n"
             f"ITEM : {item}\nCOMMAND : cd {shlex.quote(str(root))} && {action}\nFOLLOW_UP : {follow}\n"
             f"SOURCES : {', '.join(ROADMAPS)}",
         )
