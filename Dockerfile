@@ -30,7 +30,7 @@ ENV NODE_ENV=production \
 # packages reported by Trivy (PR #359). Fail the build rather than keep a
 # vulnerable revision if the release repository cannot satisfy these minima.
 RUN apk add --no-cache --upgrade \
-    'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
+    'busybox>=1.37.0-r35' 'busybox-binsh>=1.37.0-r35' 'ssl_client>=1.37.0-r35' \
     'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0'
 # The standalone server invokes node directly. Global npm/npx are not
 # runtime requirements and contain vulnerable transitive packages (Trivy SARIF).
