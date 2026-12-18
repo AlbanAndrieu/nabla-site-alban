@@ -1298,6 +1298,108 @@
 			}
 		}
 	},
+	"qualityGlossary": {
+		"meta": {
+			"title": "Preuves, passes et portes",
+			"description": "Définitions des niveaux de preuve L0 à L3, de la passe de roadmap, des verdicts PASS, FAIL et NOT_RUN, et des portes de qualité et de fusion."
+		},
+		"title": "Preuves, passes et portes",
+		"intro": "Les rapports des agents, les descriptions de PR et les messages Slack emploient quelques mots précis. Cette page les définit ; chaque « ? » d'un message mène à l'une de ces définitions.",
+		"tocLabel": "Sur cette page",
+		"linkLabel": "Lien vers la définition de {term}",
+		"groups": {
+			"levels": {
+				"title": "Niveaux de preuve",
+				"intro": "Plus le niveau est haut, plus la preuve est forte et plus elle coûte. Un niveau qui n'a pas tourné est annoncé NOT_RUN, jamais PASS."
+			},
+			"pass": {
+				"title": "Passe et verdicts",
+				"intro": "Une passe produit des faits calculés ; les verdicts et les statuts disent exactement ce qui a été prouvé."
+			},
+			"doors": {
+				"title": "Les deux portes",
+				"intro": "Le mot « porte » désigne deux choses distinctes : un contrôle avant publication et le risque de revenir en arrière après la fusion."
+			}
+		},
+		"terms": {
+			"l0": {
+				"title": "L0 — Inspection",
+				"text": "Lecture du code, de la PR ou du SHA exact, sans rien exécuter."
+			},
+			"l1": {
+				"title": "L1 — Tests ciblés",
+				"text": "Un test ou un petit groupe de tests proches du changement, par exemple le fichier de test du module modifié."
+			},
+			"l2": {
+				"title": "L2 — Convergence locale",
+				"text": "`npm run quality:agent:fix` : formatage, lint et corrections automatiques répétés jusqu'à stabilité."
+			},
+			"l3": {
+				"title": "L3 — Porte de publication",
+				"text": "`npm run quality:agent:publish` sur un clone propre, au HEAD déjà commité (Node 24, npm 12). Seul niveau qui autorise la publication d'une PR."
+			},
+			"preuve-l3": {
+				"title": "Preuve L3",
+				"text": "Le résultat de la porte L3, enregistré pour un HEAD, une base (`origin/master`) et une chaîne d'outils précis. `QG_PUBLISH_PROOF_WRITTEN` : écrite par cette exécution. `QG_PUBLISH_PROOF_REUSED` : déjà écrite pour le même triplet. `QG_PUBLISH_PROOF_OK` (option `--status`) : toujours valable. Un autre SHA, un arbre modifié ou un outil manquant ne prouve rien."
+			},
+			"passe": {
+				"title": "Passe (pass)",
+				"text": "Une itération de la boucle de roadmap. Le moteur `scripts/agent-pass-triage.py` fait le triage sans jugement du modèle : `start` renvoie un seul ITEM, dans l'ordre porte, PR rouge ou en retard, CI de master rouge, PR à reprendre, ligne de roadmap. Le modèle traite cet ITEM, puis `check` et `report` rendent les faits calculés."
+			},
+			"verdict": {
+				"title": "PASS, FAIL, NOT_RUN",
+				"text": "Verdict d'une porte, toujours en majuscules : à ne pas confondre avec la passe. PASS : la porte a tourné et réussi sur ce SHA. FAIL : elle a tourné et échoué. NOT_RUN : elle n'a pas pu tourner (outil, réseau ou accès absent). NO_CHANGES : branche identique à master, rien à valider."
+			},
+			"statuts": {
+				"title": "CODED, TESTED, DEPLOYED, ACCEPTED",
+				"text": "Quatre états distincts d'un changement. CODED : écrit. TESTED : tests exécutés sur le SHA. DEPLOYED : en service. ACCEPTED : recette faite par le propriétaire. L'un n'implique jamais le suivant ; ce qui n'a pas eu lieu est NOT_RUN."
+			},
+			"porte-qualite": {
+				"title": "Porte de qualité",
+				"text": "Un contrôle automatique bloquant avant publication ; son résultat est un verdict. La porte L3 est la principale. Aucun hook, scan de sécurité ou contrôle n'est contourné pour la faire passer."
+			},
+			"porte-fusion": {
+				"title": "Porte de fusion : réversible ou irréversible",
+				"text": "Dans la description d'une PR, « Porte » dit si l'on peut revenir en arrière. Réversible (two-way door) : un revert suffit. Irréversible (one-way door) : on ne défait pas, par exemple une migration de données, une rotation de secret ou une suppression. Le propriétaire relit et fusionne toujours."
+			},
+			"rayon-impact": {
+				"title": "Rayon d'impact",
+				"text": "Ce qui casse si le changement tourne mal : pages, utilisateurs, services ou mise en page concernés."
+			}
+		},
+		"diagrams": {
+			"levels": {
+				"label": "Les quatre niveaux de preuve, de L0 à L3",
+				"caption": "Chaque marche suppose la précédente ; seule L3 autorise la publication.",
+				"steps": {
+					"l0": "Inspection",
+					"l1": "Tests ciblés",
+					"l2": "Convergence locale",
+					"l3": "Porte de publication"
+				}
+			},
+			"loop": {
+				"label": "Les étapes d'une passe",
+				"caption": "La passe suivante repart de start sur le nouvel état.",
+				"steps": {
+					"start": "Triage déterministe",
+					"item": "Une seule tâche",
+					"fix": "Correction et test",
+					"check": "Porte L3 sur le SHA",
+					"report": "Faits calculés"
+				}
+			},
+			"doors": {
+				"label": "La porte de qualité et la porte de fusion",
+				"caption": "La première produit un verdict avant publication ; la seconde décrit le retour en arrière après fusion.",
+				"gateTitle": "Porte de qualité",
+				"gateInput": "HEAD propre et commité",
+				"mergeTitle": "Porte de fusion",
+				"twoWay": "Réversible : un revert suffit",
+				"oneWay": "Irréversible : données, secret, suppression"
+			}
+		}
+	},
 	"supportPage": {
 		"meta": {
 			"title": "Assistant de support du site | Alban Andrieu",
@@ -1337,17 +1439,16 @@
 	"account": {
 		"meta": { "title": "Compte" },
 		"heading": "Compte",
-		"intro": "Connectez-vous avec votre compte Nabla.",
-		"emailLabel": "Adresse e-mail",
-		"passwordLabel": "Mot de passe",
-		"submit": "Se connecter",
-		"submitting": "Connexion…",
+		"intro": "Connectez-vous avec votre compte Nabla via Keycloak.",
+		"submit": "Se connecter avec Keycloak",
 		"loading": "Vérification de votre session…",
 		"disabled": "La connexion n'est pas encore activée sur ce site.",
 		"signedInAs": "Connecté en tant que {email}.",
 		"signOut": "Se déconnecter",
 		"error": {
-			"invalid": "Adresse e-mail ou mot de passe incorrect.",
+			"failed": "La connexion a échoué. Réessayez.",
+			"denied": "La connexion a été annulée ou refusée.",
+			"email_not_verified": "Votre adresse e-mail n'est pas vérifiée. Vérifiez-la dans Keycloak, puis réessayez.",
 			"unavailable": "La connexion est momentanément indisponible. Réessayez plus tard."
 		}
 	}

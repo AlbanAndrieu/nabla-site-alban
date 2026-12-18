@@ -1,5 +1,13 @@
 # Changelog
 
+# [0.11.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.10.0...v0.11.0) (2026-12-18)
+
+
+### Features
+
+* **auth:** sign in through Keycloak (OIDC code flow with PKCE) ([#402](https://github.com/AlbanAndrieu/nabla-site-alban/issues/402)) ([851cc1d](https://github.com/AlbanAndrieu/nabla-site-alban/commit/851cc1db8cef3959e8ebb5fef652be069d7e92b3))
+* **docs:** glossaire des preuves, passes et portes avec liens « ? » ([#403](https://github.com/AlbanAndrieu/nabla-site-alban/issues/403)) ([b825748](https://github.com/AlbanAndrieu/nabla-site-alban/commit/b82574848473e07c6b49cb5de687e4084d7407b8))
+
 # [0.10.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.9.0...v0.10.0) (2026-12-16)
 
 

@@ -1,0 +1,78 @@
+.header {
+	padding-block: var(--ui-space-xl) var(--ui-space-md);
+}
+
+.header h1 {
+	margin: 0;
+	font-size: clamp(2rem, 6vw, 3.4rem);
+	line-height: 1.05;
+}
+
+.lead {
+	max-width: 70ch;
+	margin: var(--ui-space-md) 0 0;
+	color: var(--ui-text-secondary);
+	font-size: 1.1rem;
+	line-height: 1.7;
+}
+
+.toc ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-sm) var(--ui-space-lg);
+	margin: 0 0 var(--ui-space-lg);
+	padding: 0;
+	list-style: none;
+}
+
+.toc a {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--ui-control-min-height);
+	color: var(--ui-link);
+	font-weight: 600;
+}
+
+.toc a:focus-visible {
+	outline: 3px solid var(--ui-focus-ring);
+	outline-offset: 3px;
+	border-radius: var(--ui-radius-sm);
+}
+
+.group {
+	margin-block: var(--ui-space-xl);
+}
+
+.terms {
+	display: grid;
+	gap: var(--ui-space-md);
+}
+
+/* Les liens « ? » arrivent ici : la définition ciblée reste repérable à l'arrivée. */
+.term {
+	padding: var(--ui-space-lg);
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius-card);
+	background: var(--ui-surface-card);
+	color: var(--ui-text-primary);
+	line-height: 1.6;
+	scroll-margin-top: var(--ui-space-xl);
+}
+
+.term:has(:target) {
+	border-color: var(--ui-link);
+	box-shadow: 0 0 0 2px var(--ui-link);
+}
+
+.term h3 {
+	margin: 0 0 var(--ui-space-sm);
+	font-size: 1.25rem;
+}
+
+.term p {
+	margin: 0;
+}
+
+.term code {
+	overflow-wrap: anywhere;
+}

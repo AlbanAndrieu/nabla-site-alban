@@ -2,6 +2,14 @@
 
 <!-- Explique brièvement la fonctionnalité/correction. -->
 
+## Preuves
+
+<!-- **Avant** / **Après** : contrôles réellement exécutés, `NOT_RUN` sinon, et le SHA. Niveaux L0–L3 : [?](https://www.albanandrieu.com/fr/quality-glossary#preuve-l3) -->
+
+## Risque de fusion
+
+<!-- **Porte** réversible ou irréversible [?](https://www.albanandrieu.com/fr/quality-glossary#porte-fusion) ; **Rayon d'impact** [?](https://www.albanandrieu.com/fr/quality-glossary#rayon-impact) -->
+
 ## Checklist
 
 - [ ] Ce PR passe `npm run check` localement (lint, typecheck, unit tests, build)

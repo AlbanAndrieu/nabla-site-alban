@@ -20,6 +20,7 @@ const localizedRoutePairs = [
 	["/security/yubikey", "/fr/security/yubikey"],
 	["/cv", "/fr/cv"],
 	["/jm", "/fr/jm"],
+	["/quality-glossary", "/fr/quality-glossary"],
 ] as const;
 
 function formatViolations(
