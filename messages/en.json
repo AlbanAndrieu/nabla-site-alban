@@ -1298,6 +1298,108 @@
 			}
 		}
 	},
+	"qualityGlossary": {
+		"meta": {
+			"title": "Proofs, passes and doors",
+			"description": "Definitions of the L0 to L3 proof levels, the roadmap pass, the PASS, FAIL and NOT_RUN verdicts, and the quality and merge doors."
+		},
+		"title": "Proofs, passes and doors",
+		"intro": "Agent reports, pull request descriptions and Slack messages use a few precise words. This page defines them; every “?” in a message leads to one of these definitions.",
+		"tocLabel": "On this page",
+		"linkLabel": "Link to the definition of {term}",
+		"groups": {
+			"levels": {
+				"title": "Proof levels",
+				"intro": "The higher the level, the stronger and costlier the proof. A level that did not run is reported NOT_RUN, never PASS."
+			},
+			"pass": {
+				"title": "Pass and verdicts",
+				"intro": "A pass produces computed facts; verdicts and statuses state exactly what was proven."
+			},
+			"doors": {
+				"title": "The two doors",
+				"intro": "The word “door” covers two distinct things: a check before publication, and how hard it is to roll back after merge."
+			}
+		},
+		"terms": {
+			"l0": {
+				"title": "L0 — Inspection",
+				"text": "Reading the code, the pull request or the exact SHA, without running anything."
+			},
+			"l1": {
+				"title": "L1 — Focused tests",
+				"text": "One test or a small group of tests close to the change, for example the test file of the module you edited."
+			},
+			"l2": {
+				"title": "L2 — Local convergence",
+				"text": "`npm run quality:agent:fix`: formatting, lint and automatic fixes repeated until stable."
+			},
+			"l3": {
+				"title": "L3 — Publication gate",
+				"text": "`npm run quality:agent:publish` on a clean clone, at the already committed HEAD (Node 24, npm 12). The only level that allows a pull request to be published."
+			},
+			"preuve-l3": {
+				"title": "L3 proof",
+				"text": "The result of the L3 gate, recorded for one HEAD, one base (`origin/master`) and one toolchain. `QG_PUBLISH_PROOF_WRITTEN`: written by this run. `QG_PUBLISH_PROOF_REUSED`: already written for the same triple. `QG_PUBLISH_PROOF_OK` (`--status` option): still valid. Another SHA, a modified tree or a missing tool proves nothing."
+			},
+			"passe": {
+				"title": "Pass",
+				"text": "One iteration of the roadmap loop. The `scripts/agent-pass-triage.py` engine does the triage without any model judgement: `start` returns a single ITEM, in the order gate, red or stale PR, red master CI, PR to resume, roadmap row. The model handles that ITEM, then `check` and `report` return the computed facts."
+			},
+			"verdict": {
+				"title": "PASS, FAIL, NOT_RUN",
+				"text": "The verdict of a gate, always in capitals: not to be confused with a pass. PASS: the gate ran and succeeded on this SHA. FAIL: it ran and failed. NOT_RUN: it could not run (tool, network or access missing). NO_CHANGES: branch identical to master, nothing to validate."
+			},
+			"statuts": {
+				"title": "CODED, TESTED, DEPLOYED, ACCEPTED",
+				"text": "Four distinct states of a change. CODED: written. TESTED: tests run on the SHA. DEPLOYED: in service. ACCEPTED: acceptance done by the owner. One never implies the next; whatever did not happen is NOT_RUN."
+			},
+			"porte-qualite": {
+				"title": "Quality gate",
+				"text": "A blocking automatic check before publication; its result is a verdict. The L3 gate is the main one. No hook, security scan or check is bypassed to make it pass."
+			},
+			"porte-fusion": {
+				"title": "Merge door: reversible or irreversible",
+				"text": "In a pull request description, “Door” says whether the change can be undone. Reversible (two-way door): a revert is enough. Irreversible (one-way door): it cannot be undone, for example a data migration, a secret rotation or a deletion. The owner always reviews and merges."
+			},
+			"rayon-impact": {
+				"title": "Blast radius",
+				"text": "What breaks if the change goes wrong: the pages, users, services or layout affected."
+			}
+		},
+		"diagrams": {
+			"levels": {
+				"label": "The four proof levels, from L0 to L3",
+				"caption": "Each step assumes the previous one; only L3 allows publication.",
+				"steps": {
+					"l0": "Inspection",
+					"l1": "Focused tests",
+					"l2": "Local convergence",
+					"l3": "Publication gate"
+				}
+			},
+			"loop": {
+				"label": "The steps of a pass",
+				"caption": "The next pass starts again from start on the new state.",
+				"steps": {
+					"start": "Deterministic triage",
+					"item": "A single task",
+					"fix": "Fix and test",
+					"check": "L3 gate on the SHA",
+					"report": "Computed facts"
+				}
+			},
+			"doors": {
+				"label": "The quality gate and the merge door",
+				"caption": "The first produces a verdict before publication; the second describes how to roll back after merge.",
+				"gateTitle": "Quality gate",
+				"gateInput": "Clean, committed HEAD",
+				"mergeTitle": "Merge door",
+				"twoWay": "Reversible: a revert is enough",
+				"oneWay": "Irreversible: data, secret, deletion"
+			}
+		}
+	},
 	"supportPage": {
 		"meta": {
 			"title": "Site support assistant | Alban Andrieu",

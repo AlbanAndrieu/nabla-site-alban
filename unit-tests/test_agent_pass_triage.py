@@ -166,13 +166,22 @@ class Gate(unittest.TestCase):
 
     def test_pass_requires_the_proof_marker(self):
         self.assertEqual(self.run_gate((("true",),))["status"], "NOT_RUN")
+        for marker in T.PROOF_MARKERS:  # écrite ou réutilisée : même preuve
+            self.assertEqual(
+                self.run_gate((("sh", "-c", f"echo {marker}"),))["status"],
+                "PASS",
+                marker,
+            )
+        # Un marqueur voisin ou périmé ne prouve rien.
         self.assertEqual(
-            self.run_gate((("sh", "-c", f"echo {T.PROOF_MARKER}"),))["status"],
-            "PASS",
+            self.run_gate((("sh", "-c", "echo QG_PUBLISH_PROOF_STALE"),))["status"],
+            "NOT_RUN",
         )
 
     def test_failing_step_is_a_fail_and_stops_the_gate(self):
-        result = self.run_gate((("false",), ("sh", "-c", f"echo {T.PROOF_MARKER}")))
+        result = self.run_gate(
+            (("false",), ("sh", "-c", f"echo {T.PROOF_MARKERS[0]}")),
+        )
         self.assertEqual(result["status"], "FAIL")
         self.assertEqual(len(result["steps"]), 1)
 
@@ -231,6 +240,26 @@ class Report(unittest.TestCase):
                 text = T.report(root, state, "feat/x", sha, "")
             self.assertIn("Porte : NOT_RUN", text)
             self.assertNotIn("✅", text)
+
+    def test_help_links_follow_the_requested_style(self):
+        url = f"{T.GLOSSARY}#porte-qualite"
+        self.assertEqual(T.help_link("porte-qualite", "markdown"), f" [?]({url})")
+        self.assertEqual(T.help_link("porte-qualite", "slack"), f" <{url}|?>")
+        self.assertEqual(T.help_link("porte-qualite", "none"), "")
+        self.assertEqual(T.help_link("", "markdown"), f" [?]({T.GLOSSARY})")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            sha = sh(root, "git", "rev-parse", "HEAD")
+            state = Path(tmp) / "state"
+            state.mkdir()
+            with patch.object(T, "observe", return_value=([], [])):
+                for style, expected in (("slack", "|?>"), ("none", "")):
+                    text = T.report(root, state, "feat/x", sha, "", style)
+                    self.assertEqual("|?>" in text, bool(expected), style)
+                    self.assertNotIn("[?](", text)
+                text = T.report(root, state, "feat/x", sha, "")
+            for anchor in ("porte-qualite", "statuts"):
+                self.assertIn(f"[?]({T.GLOSSARY}#{anchor})", text)
 
 
 if __name__ == "__main__":

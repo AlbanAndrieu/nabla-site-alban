@@ -1,0 +1,146 @@
+.figure {
+	margin: var(--ui-space-lg) 0;
+}
+
+.caption {
+	margin-top: var(--ui-space-sm);
+	color: var(--ui-text-secondary);
+	font-size: 0.95rem;
+}
+
+/* Étapes : ligne qui se replie en colonne ; la flèche suit l'orientation. */
+.flow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-md);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.step {
+	position: relative;
+	display: flex;
+	flex: 1 1 9rem;
+	flex-direction: column;
+	gap: var(--ui-space-2xs);
+	padding: var(--ui-space-md);
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius-card);
+	background: var(--ui-surface-card);
+	color: var(--ui-text-primary);
+}
+
+.step[data-emphasis] {
+	border-color: var(--ui-link);
+	box-shadow: 0 0 0 2px var(--ui-link);
+}
+
+.step + .step::before {
+	position: absolute;
+	top: 50%;
+	left: calc(var(--ui-space-md) * -0.85);
+	transform: translateY(-50%);
+	color: var(--ui-text-muted);
+	content: "\2192";
+	font-weight: 700;
+}
+
+@media (max-width: 40rem) {
+	.flow {
+		flex-direction: column;
+	}
+
+	/* En colonne, flex-basis fixerait la hauteur : on laisse le contenu décider. */
+	.step {
+		flex: 0 0 auto;
+	}
+
+	.step + .step::before {
+		top: calc(var(--ui-space-md) * -0.95);
+		left: 50%;
+		transform: translateX(-50%);
+		content: "\2193";
+	}
+}
+
+.doors {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: var(--ui-space-md);
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-sm);
+	padding: var(--ui-space-md);
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius-card);
+	background: var(--ui-surface-card);
+}
+
+.panelTitle {
+	margin: 0;
+	font-size: 1.05rem;
+}
+
+.node {
+	margin: 0;
+	padding: var(--ui-space-sm) var(--ui-space-md);
+	border: 1px solid var(--ui-success-border);
+	border-radius: var(--ui-radius-control);
+	background: var(--ui-success-surface);
+	color: var(--ui-success-text);
+}
+
+.node[data-danger] {
+	border-color: var(--ui-danger-border);
+	background: var(--ui-danger-surface);
+	color: var(--ui-danger-text);
+}
+
+.arrow {
+	margin: 0;
+	color: var(--ui-text-muted);
+	text-align: center;
+}
+
+.arrow::before {
+	content: "\2193";
+}
+
+.badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-xs);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.badges li {
+	padding: var(--ui-space-2xs) var(--ui-space-sm);
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius-sm);
+	font-family: var(--bs-font-monospace, monospace);
+	font-size: 0.9rem;
+}
+
+.badges li[data-verdict="PASS"] {
+	border-color: var(--ui-success-border);
+	background: var(--ui-success-surface);
+	color: var(--ui-success-text);
+}
+
+.badges li[data-verdict="FAIL"] {
+	border-color: var(--ui-danger-border);
+	background: var(--ui-danger-surface);
+	color: var(--ui-danger-text);
+}
+
+.badges li[data-verdict="NOT_RUN"] {
+	border-color: var(--ui-warning-border);
+	background: var(--ui-warning-surface);
+	color: var(--ui-warning-text);
+}
