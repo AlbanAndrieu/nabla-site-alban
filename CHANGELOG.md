@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.11.0...v0.11.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **security:** relever le plafond du scan Nuclei à 80 min et passer à 3 req/s ([#404](https://github.com/AlbanAndrieu/nabla-site-alban/issues/404)) ([0ec2e21](https://github.com/AlbanAndrieu/nabla-site-alban/commit/0ec2e21c23d6f48ba238f209dcf27e19dd51c473)), closes [#390](https://github.com/AlbanAndrieu/nabla-site-alban/issues/390)
+
 # [0.11.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.10.0...v0.11.0) (2026-12-18)
 
 
