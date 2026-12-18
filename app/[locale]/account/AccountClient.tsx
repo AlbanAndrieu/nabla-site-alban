@@ -1,17 +1,23 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { type FormEvent, useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+
+const ERROR_KEYS = [
+	"failed",
+	"denied",
+	"unavailable",
+	"email_not_verified",
+] as const;
+type ErrorKey = (typeof ERROR_KEYS)[number];
 
 type State =
 	| { kind: "loading" }
 	| { kind: "disabled" }
-	| { kind: "signedOut"; error?: "invalid" | "unavailable" }
+	| { kind: "signedOut"; error?: ErrorKey }
 	| { kind: "signedIn"; email: string };
 
-const JSON_HEADERS = { "content-type": "application/json" };
-
-// Le jeton reste dans un cookie HttpOnly : seul l'état de session est lu ici.
+// Le jeton ne quitte jamais le serveur : seul l'état de session est lu ici.
 async function fetchSession(signal?: AbortSignal): Promise<State> {
 	try {
 		const res = await fetch("/api/auth/session", { cache: "no-store", signal });
@@ -28,51 +34,59 @@ async function fetchSession(signal?: AbortSignal): Promise<State> {
 	}
 }
 
+// Code posé par /api/auth/callback : lu une fois, retiré de l'URL, jamais affiché tel quel.
+function takeAuthError(): ErrorKey | undefined {
+	const params = new URLSearchParams(window.location.search);
+	const code = params.get("auth_error");
+	if (code === null) return undefined;
+	params.delete("auth_error");
+	const query = params.toString();
+	window.history.replaceState(
+		null,
+		"",
+		`${window.location.pathname}${query ? `?${query}` : ""}`,
+	);
+	return ERROR_KEYS.find((key) => key === code) ?? "failed";
+}
+
 export default function AccountClient() {
 	const t = useTranslations("account");
+	const locale = useLocale();
 	const [state, setState] = useState<State>({ kind: "loading" });
 	const [busy, setBusy] = useState(false);
+	// Le double montage de React en dev ne doit pas perdre l'erreur déjà retirée de l'URL.
+	const authError = useRef<ErrorKey | undefined>(undefined);
 
 	useEffect(() => {
+		authError.current ??= takeAuthError();
 		const controller = new AbortController();
 		fetchSession(controller.signal).then((next) => {
-			if (!controller.signal.aborted) setState(next);
+			if (controller.signal.aborted) return;
+			setState(
+				next.kind === "signedOut" && authError.current
+					? { kind: "signedOut", error: authError.current }
+					: next,
+			);
 		});
 		return () => controller.abort();
 	}, []);
 
-	async function signIn(event: FormEvent<HTMLFormElement>) {
-		event.preventDefault();
-		const form = event.currentTarget;
-		const data = new FormData(form);
-		setBusy(true);
-		try {
-			const res = await fetch("/api/auth/login", {
-				method: "POST",
-				headers: JSON_HEADERS,
-				body: JSON.stringify({
-					email: data.get("email"),
-					password: data.get("password"),
-				}),
-			});
-			form.reset();
-			if (res.ok) return setState(await fetchSession());
-			setState({
-				kind: "signedOut",
-				error: res.status === 401 ? "invalid" : "unavailable",
-			});
-		} catch {
-			setState({ kind: "signedOut", error: "unavailable" });
-		} finally {
-			setBusy(false);
-		}
-	}
-
+	// Le serveur efface le cookie du site puis renvoie la fin de session Keycloak,
+	// sans quoi la session SSO survivrait et la connexion suivante serait silencieuse.
 	async function signOut() {
 		setBusy(true);
-		await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
+		try {
+			const res = await fetch(`/api/auth/logout?locale=${locale}`, {
+				method: "POST",
+			});
+			const data = (await res.json()) as { logoutUrl?: unknown };
+			if (res.ok && typeof data.logoutUrl === "string")
+				return window.location.assign(data.logoutUrl);
+		} catch {
+			// L'état réel est relu ci-dessous.
+		}
+		setState(await fetchSession());
 		setBusy(false);
-		setState({ kind: "signedOut" });
 	}
 
 	return (
@@ -98,41 +112,17 @@ export default function AccountClient() {
 				)}
 			</div>
 			{state.kind === "signedOut" && (
-				<form onSubmit={signIn} aria-describedby="account-intro">
+				<div>
 					<p id="account-intro">{t("intro")}</p>
 					{state.error && <p role="alert">{t(`error.${state.error}`)}</p>}
-					<div className="form-floating">
-						<input
-							type="email"
-							id="account-email"
-							name="email"
-							className="form-control"
-							autoComplete="username"
-							maxLength={254}
-							required
-						/>
-						<label htmlFor="account-email">{t("emailLabel")}</label>
-					</div>
-					<div className="form-floating">
-						<input
-							type="password"
-							id="account-password"
-							name="password"
-							className="form-control"
-							autoComplete="current-password"
-							maxLength={256}
-							required
-						/>
-						<label htmlFor="account-password">{t("passwordLabel")}</label>
-					</div>
-					<button
-						type="submit"
+					<a
 						className="w-100 btn btn-lg btn-primary"
-						disabled={busy}
+						href={`/api/auth/login?locale=${locale}`}
+						aria-describedby="account-intro"
 					>
-						{busy ? t("submitting") : t("submit")}
-					</button>
-				</form>
+						{t("submit")}
+					</a>
+				</div>
 			)}
 		</section>
 	);
