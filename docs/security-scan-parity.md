@@ -10,9 +10,9 @@ from quality checks. The Node parser can subsequently be reused by ZAP and
 Bababou, preserving protocol-specific authentication policies.
 
 Weekly Nuclei schedule, master-only scope, pinned scanner/templates, target,
-severity and rate (2 req/s, one concurrency) remain bounded. HTTP preflight
+severity and rate (3 req/s, one concurrency) remain bounded. HTTP preflight
 uses one request, no redirect, 7 s connect/25 s total. Inner scanner timeout:
-55 min within the existing 75 min job. Require positive template-load evidence,
+80 min within the 90 min job. Require positive template-load evidence,
 scanner exit success and a regular scanner-produced report. No artificial
 empty file: if the pinned binary omits its output when there are no matches,
 classify the run incomplete until native evidence semantics are verified.

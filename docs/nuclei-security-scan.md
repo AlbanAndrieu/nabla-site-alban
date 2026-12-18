@@ -3,7 +3,7 @@
 ## Coordination CI/DAST au 19 octobre 2026
 
 - **Nuclei** : filtre HIGH/CRITICAL à la source déjà prévu et inchangé ;
-  cadence hebdomadaire/manuelle, 2 req/s, une concurrence. **NOT_RUN**
+  cadence hebdomadaire/manuelle, 3 req/s, une concurrence. **NOT_RUN**
   pour tout nouveau scan `master` non prouvé ; pas de nouveau DAST sur PR.
 - **ZAP Site Alban** : modification source-only dans la PR #236 :
   production publie un JSON minimal compatible avec le collecteur privé
@@ -17,16 +17,16 @@
 
 ## Portée et exécution
 
-Le workflow [Nuclei public DAST](../.github/workflows/nuclei-public.yml) cible exclusivement `https://www.albanandrieu.com` depuis GitHub Actions chaque lundi à 04:19 UTC, ou manuellement via `workflow_dispatch`. **Ce n'est pas un scan de l'homelab**. Il ne suit pas une URL fournie par l'utilisateur, n'injecte pas de Service Token et ne sonde aucune adresse privée. Le trafic de production est limité à 2 requêtes/s et une seule concurrence ; les modèles DoS, fuzzing, brute force et les tests OAST (`-ni`) sont exclus. Le rapport JSONL reste un artefact GitHub à conservation de trois jours.
+Le workflow [Nuclei public DAST](../.github/workflows/nuclei-public.yml) cible exclusivement `https://www.albanandrieu.com` depuis GitHub Actions chaque lundi à 04:19 UTC, ou manuellement via `workflow_dispatch`. **Ce n'est pas un scan de l'homelab**. Il ne suit pas une URL fournie par l'utilisateur, n'injecte pas de Service Token et ne sonde aucune adresse privée. Le trafic de production est limité à 3 requêtes/s et une seule concurrence ; les modèles DoS, fuzzing, brute force et les tests OAST (`-ni`) sont exclus. Le rapport JSONL reste un artefact GitHub à conservation de trois jours.
 
 Nuclei est épinglé à `v3.11.1`, archive Linux amd64 vérifiée par SHA-256 `ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6`. Le corpus upstream `projectdiscovery/nuclei-templates` est téléchargé via `actions/checkout` à la révision immuable `573b82acea30711be3ecfbbb472ec8ad7734c895` (GitHub, 25/11/2026). Le job vérifie le commit réellement extrait et la présence d'au moins 1 000 fichiers YAML avant toute requête HTTP de scan. Le binaire ne lance plus `nuclei -ut` : sa réussite apparente ne garantissait pas l'installation des templates. Épingler le corpus apporte la reproductibilité du contenu, mais un run GitHub Actions réel sur `master` reste indispensable pour confirmer l'exécution.
 
-Le workflow écrit un résumé par sévérité et ID de modèle. Un résultat Nuclei est un **signal à confirmer**, pas automatiquement une vulnérabilité avérée. Le job est plafonné à 75 minutes ; un scan interrompu, annulé ou échoué est **INCOMPLETE / NOT_RUN**, même si un fichier JSONL partiel existe. Aucun import DefectDojo ni lecture en retour n'est autorisé après un échec de scan. Une absence de rapport est une erreur de scan, jamais « zéro alerte ». Le workflow ne remplace pas ZAP Preview, Semgrep, BetterLeaks ni les validations de publication.
+Le workflow écrit un résumé par sévérité et ID de modèle. Un résultat Nuclei est un **signal à confirmer**, pas automatiquement une vulnérabilité avérée. Le job est plafonné à 90 minutes (scanner : 80 minutes) ; un scan interrompu, annulé ou échoué est **INCOMPLETE / NOT_RUN**, même si un fichier JSONL partiel existe. Aucun import DefectDojo ni lecture en retour n'est autorisé après un échec de scan. Une absence de rapport est une erreur de scan, jamais « zéro alerte ». Le workflow ne remplace pas ZAP Preview, Semgrep, BetterLeaks ni les validations de publication.
 
 ## DefectDojo : récupération privée, pas d'import par GitHub Actions
 
 Le workflow Nuclei de `master` conserve un profil de scan non intrusif,
-plafonné à **2 requêtes/s**, une concurrence et 75 minutes. Aucun scan DAST
+plafonné à **3 requêtes/s**, une concurrence et 90 minutes (scanner : 80). Aucun scan DAST
 supplémentaire n'est déclenché à chaque PR.
 
 En cas de succès complet, le job crée `nuclei-public-<run-id>` contenant
@@ -146,6 +146,20 @@ page de challenge. Le workflow vise désormais `www.albanandrieu.com` avec le
 même secret de contournement que le DAST ZAP, s'arrête avant le scan sur un 429
 ou un en-tête `x-vercel-mitigated` (`NUCLEI_WAF_PREFLIGHT_BLOCK`, INCOMPLETE /
 NOT_RUN), et dispose de 75 minutes. Dépôt public : minutes Actions gratuites.
+
+### Plafond relevé et débit à 3 req/s (17/12/2026)
+
+Le run [47856587362](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/47856587362)
+du 07/12 a réussi en **4 146 s (69 min)** à 2 req/s. #390 a ensuite plafonné le
+scanner à 3 300 s : le run [49392691696](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49392691696)
+du 14/12 a été coupé à 55 min (`NUCLEI_SCAN_TIMEOUT`), sans changement de profil.
+Décision du propriétaire le 17/12 : plafond scanner **4 800 s (80 min)** dans un
+job de **90 min**, et `-rl 3` (une concurrence, mêmes tags et sévérités). Un test
+de contrat interdit un plafond sous la durée mesurée et tout débit au-delà de
+3 req/s. Le gain de `-rl 3` n'est **pas mesuré** : avec `-c 1`, le débit réel peut
+rester sous le plafond de débit ; c'est le plafond de durée qui garantit la
+correction. Un 429 ou un `x-vercel-mitigated` reste bloquant
+(`NUCLEI_COVERAGE_BLOCKED`). Run réel après ce changement : **NOT_RUN**.
 
 ## Attribution dans les journaux HTTP — 08/12/2026
 
