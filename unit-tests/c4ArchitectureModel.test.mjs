@@ -102,7 +102,7 @@ test("C4 view reuses React Flow with keyboard switches and accessible text", () 
 	assert.doesNotMatch(component, /<iframe|dangerouslySetInnerHTML/);
 	assert.match(
 		page,
-		/<C4ArchitectureView locale=\{locale\} topology=\{topology\} readOnly=\{readOnly\}/,
+		/<C4ArchitectureView\s+locale=\{locale\}\s+topology=\{topology\}\s+readOnly=\{readOnly\}/,
 	);
 });
 

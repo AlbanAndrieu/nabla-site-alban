@@ -17,6 +17,7 @@ Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architect
 | S9 — Fenêtre nocturne | [#320](https://github.com/AlbanAndrieu/nabla-site-alban/pull/320) fusionnée ; état `scheduled` violet avec lune, pas un UP/DOWN | Recette jour/nuit après déploiement producteur |
 | Lot #363 — V2 pending et preuves | [#363](https://github.com/AlbanAndrieu/nabla-site-alban/pull/363) fusionnée ; TrueNAS et Architecture affichent zéro statut confirmé lorsque le tableau V2 est en attente | Parcours avec API simulée ; recette réelle OWNER/SERVICE sur déploiement à faire |
 | Lot #360 — Couverture des preuves et filtre | [#360](https://github.com/AlbanAndrieu/nabla-site-alban/pull/360) fusionnée. Résumé commun TrueNAS/Architecture, historique et filtre scheduled | 29/29 tests ciblés sur le snapshot `87657ab`. Recette du déploiement à faire |
+| Lot STALE/raisons Architecture | **CODED** (branche `fix/architecture-service-health-20261219`) : relais périmé affiché STALE avec dernier état et âge, raison explicite de chaque UNKNOWN (champ `reason` fastapi-sample optionnel), retirés/planifiés/désactivés masqués par défaut, synthèse fraîcheur ; clé de diagnostic sur `/api/homelab-status` OWNER (401 amont → 503) | Résiduel (propriétaire Site) : graphe ReactFlow et vue mobile gardent UNKNOWN pour un STALE. Recette : `/architecture` entre deux créneaux relais, puis après déploiement de `reason` amont |
 
 ### Invariants de réception
 

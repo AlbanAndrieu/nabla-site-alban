@@ -78,7 +78,7 @@ test("LAN navigation labels respect configured HTTP or HTTPS without a real prob
 	);
 	assert.match(card, /svc\.internalSecure \? "https" : "http"/);
 	assert.doesNotMatch(card, /lien HTTP proposé|HTTP link suggested/);
-	assert.match(card, /title=\{!internalProtocolObserved/);
+	assert.match(card, /title=\{\s*!internalProtocolObserved/);
 });
 
 test("a green OWNER HTTP metric requires a dated probe, not just an HTTP status", () => {

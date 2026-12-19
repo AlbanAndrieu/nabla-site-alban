@@ -261,6 +261,37 @@
 			},
 			"issueCount": "{count, plural, =0 {aucun en alerte} one {# en alerte} other {# en alerte}}",
 			"componentCount": "{count, plural, one {# composant} other {# composants}}"
+		},
+		"siteHealth": {
+			"staleLabel": "Périmé",
+			"chip": {
+				"stale": "périmés"
+			},
+			"lastKnown": "Dernier état connu : {state}",
+			"lastKnownAge": "Dernier état connu : {state}, il y a {age}",
+			"reasonLabel": "Raison : {reason}",
+			"reasons": {
+				"retired": "service retiré",
+				"planned": "service planifié, pas encore en service",
+				"disabled": "service désactivé",
+				"not_deployed": "non déployé",
+				"not_observed": "non observé par les sondes",
+				"stale_evidence": "preuve trop ancienne",
+				"ambiguous": "preuve ambiguë",
+				"no_evidence": "aucune preuve exploitable",
+				"no_observation": "aucune observation",
+				"public_only": "seule l’accessibilité HTTP publique est observée, sans verdict runtime",
+				"unpublished": "aucune raison publiée par la source"
+			},
+			"summary": {
+				"freshnessLabel": "Fraîcheur des preuves",
+				"fresh": "{count} récentes",
+				"stale": "{count} périmées",
+				"unavailable": "{count} sans preuve",
+				"latest": "Dernière observation : il y a {age} (au dernier rafraîchissement)",
+				"latestNone": "Aucune observation reçue"
+			},
+			"showInactive": "Afficher les services retirés, planifiés ou désactivés ({count})"
 		}
 	}
 }

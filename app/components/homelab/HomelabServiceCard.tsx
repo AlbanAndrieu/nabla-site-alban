@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import type { SiteHealthObservationV2 } from "@/lib/siteHealthV2";
+import { homelabServiceIconSrc } from "@/lib/homelabCatalogIcons";
 import type {
 	HomelabHealthSnapshot,
 	HomelabHealthState,
@@ -16,34 +16,40 @@ import {
 	hasFreshRuntimeInventoryConflict,
 	resolveEffectiveServiceState,
 } from "@/lib/homelabHealthResolver";
-import { homelabServiceDisplayName, type HomelabService } from "@/lib/homelabServices";
-import { homelabServiceIconSrc } from "@/lib/homelabCatalogIcons";
 import { homelabIconFallback } from "@/lib/homelabIconFallback";
-import HomelabCatalogMetadata from "./HomelabCatalogMetadata";
+import { describeServiceProbe } from "@/lib/homelabProbeEvidencePresentation";
+import type { ServiceResourceMeasurement } from "@/lib/homelabResourceEvidence";
+import {
+	type HomelabService,
+	homelabServiceDisplayName,
+} from "@/lib/homelabServices";
+import type { SiteHealthDisplay } from "@/lib/siteHealthPresentation";
+import type { SiteHealthObservationV2 } from "@/lib/siteHealthV2";
 import EndpointAction from "./EndpointAction";
+import HomelabCatalogMetadata from "./HomelabCatalogMetadata";
+import HomelabServiceResources from "./HomelabServiceResources";
 import styles from "./HomelabServicesBlock.module.css";
 import {
 	EFFECTIVE_HEALTH_ICON_CLASS,
 	EFFECTIVE_HEALTH_LABEL_KEY,
 	endpointUrlHostIsPrivateS3,
-	type ServiceEvidenceIndex,
 	INTERNAL_HEALTH_CLASS,
 	RUNTIME_ICON_CLASS,
 	reconciledHealth,
 	runtimePresentationState,
+	type ServiceEvidenceIndex,
 	serviceHealthEvidence,
 	serviceIconPath,
 } from "./homelabGridPresentation";
 import ServiceHealthReasons from "./ServiceHealthReasons";
 import SiteHealthObservations from "./SiteHealthObservations";
-import HomelabServiceResources from "./HomelabServiceResources";
-import type { ServiceResourceMeasurement } from "@/lib/homelabResourceEvidence";
-import { describeServiceProbe } from "@/lib/homelabProbeEvidencePresentation";
+import SiteHealthStatusNote from "./SiteHealthStatusNote";
 
 type Props = {
 	svc: HomelabService;
 	siteState?: HomelabHealthState;
 	siteObservations?: SiteHealthObservationV2[];
+	siteDisplay?: SiteHealthDisplay;
 	serviceId: string;
 	endpointUrl: string;
 	anchorId?: string;
@@ -54,8 +60,8 @@ type Props = {
 	truenasRuntimeUnavailable: boolean;
 	truenasRuntimeStale: boolean;
 	readOnly?: boolean;
-  resource?: ServiceResourceMeasurement;
-  resourceStale?: boolean;
+	resource?: ServiceResourceMeasurement;
+	resourceStale?: boolean;
 	externalUrlDerived?: boolean;
 	internalProtocolObserved?: boolean;
 	internalRouteMismatch?: boolean;
@@ -66,6 +72,7 @@ export default function HomelabServiceCard({
 	svc,
 	siteState,
 	siteObservations = [],
+	siteDisplay,
 	serviceId,
 	endpointUrl,
 	anchorId,
@@ -76,19 +83,23 @@ export default function HomelabServiceCard({
 	truenasRuntimeUnavailable,
 	truenasRuntimeStale,
 	readOnly = false,
-  resource,
-  resourceStale = false,
+	resource,
+	resourceStale = false,
 	externalUrlDerived = false,
 	internalProtocolObserved = false,
 	internalRouteMismatch = false,
 }: Props) {
 	const t = useTranslations("homelab");
 	const [failedIconSrc, setFailedIconSrc] = useState<string | null>(null);
-	const iconSrc = serviceIconPath(homelabServiceIconSrc(serviceId, svc.iconSrc));
+	const iconSrc = serviceIconPath(
+		homelabServiceIconSrc(serviceId, svc.iconSrc),
+	);
 	const iconFallback = homelabIconFallback(serviceId, svc.name);
-  const french = useLocale() === "fr";
+	const french = useLocale() === "fr";
 	const hasInternal =
-		!readOnly && typeof svc.internalHost === "string" && Boolean(svc.internalPort);
+		!readOnly &&
+		typeof svc.internalHost === "string" &&
+		Boolean(svc.internalPort);
 	const isExternal = svc.external === true;
 	const isPrivateEndpoint = !isExternal && hasInternal;
 	const privateExposureDebt =
@@ -96,31 +107,44 @@ export default function HomelabServiceCard({
 		endpointUrlHostIsPrivateS3(svc.tunnelUrl) &&
 		isExternal;
 	const endpointEnabled = !readOnly && svc.endpointEnabled !== false;
-	const initialHealth = !healthUnavailable ? reconciledHealth(
-		serviceHealthEvidence(serviceHealth, svc, endpointUrl, snapshot),
-		svc,
-		snapshot?.schema_version,
-	) : undefined;
+	const initialHealth = !healthUnavailable
+		? reconciledHealth(
+				serviceHealthEvidence(serviceHealth, svc, endpointUrl, snapshot),
+				svc,
+				snapshot?.schema_version,
+			)
+		: undefined;
 	const resolvedHealth = resolveEffectiveServiceState(initialHealth);
 	const runtimeInventoryConflict =
 		hasFreshRuntimeInventoryConflict(initialHealth);
 	const presentationState: HomelabHealthState =
-		initialHealth && !healthUnavailable && resolvedHealth.effectiveState !== "unknown"
+		initialHealth &&
+		!healthUnavailable &&
+		resolvedHealth.effectiveState !== "unknown"
 			? resolvedHealth.effectiveState
 			: (siteState ?? "unknown");
-	const effectiveHealthLabel = t(EFFECTIVE_HEALTH_LABEL_KEY[presentationState]);
+	// Preuve runtime périmée : libellé STALE, la couleur reste celle d'UNKNOWN.
+	const siteStale =
+		presentationState === "unknown" && siteDisplay?.state === "stale";
+	const effectiveHealthLabel = siteStale
+		? t("siteHealth.staleLabel")
+		: t(EFFECTIVE_HEALTH_LABEL_KEY[presentationState]);
 	const blockerLabels = blockedDependencyLabels(initialHealth);
 	const dependencyDegraded =
 		blockerLabels.length > 0 ||
 		resolvedHealth.localState !== resolvedHealth.effectiveState;
 	const dependsOnTrueNas = initialHealth?.runtime_app != null;
-  // Docker RUNNING is not proof of a successful TCP/LAN probe.
-  const lanProbe = snapshot ?
-    describeServiceProbe(initialHealth, snapshot, "internal") : null;
-  const internalState: HomelabHealthState = !lanProbe ||
-    ["disabled", "not-configured", "not-run", "stale"].includes(lanProbe.state) ? "unknown" :
-    lanProbe.state === "failed" ? "fail" :
-    initialHealth?.internal_state ?? "unknown";
+	// Docker RUNNING is not proof of a successful TCP/LAN probe.
+	const lanProbe = snapshot
+		? describeServiceProbe(initialHealth, snapshot, "internal")
+		: null;
+	const internalState: HomelabHealthState =
+		!lanProbe ||
+		["disabled", "not-configured", "not-run", "stale"].includes(lanProbe.state)
+			? "unknown"
+			: lanProbe.state === "failed"
+				? "fail"
+				: (initialHealth?.internal_state ?? "unknown");
 	const internalColor = homelabHealthTextColor(internalState);
 	const runtimeState = runtimePresentationState(
 		initialHealth,
@@ -150,9 +174,9 @@ export default function HomelabServiceCard({
 						})
 					: runtimeState === "unknown"
 						? t("runtime.unknown")
-					: runtimeState === "missing"
-						? t("runtime.missing")
-						: undefined;
+						: runtimeState === "missing"
+							? t("runtime.missing")
+							: undefined;
 
 	return (
 		<div className="col-md-4 p-3" id={anchorId}>
@@ -211,6 +235,7 @@ export default function HomelabServiceCard({
 						<span
 							className={styles.serviceHealthBadge}
 							data-health-state={presentationState}
+							data-site-health-display={siteStale ? "stale" : undefined}
 							aria-label={t("health.effectiveAria", {
 								state: effectiveHealthLabel,
 							})}
@@ -223,6 +248,9 @@ export default function HomelabServiceCard({
 						</span>
 					</div>
 					<SiteHealthObservations observations={siteObservations} />
+					{presentationState === "unknown" && (
+						<SiteHealthStatusNote display={siteDisplay} />
+					)}
 					{initialHealth?.observation_stale === true && (
 						<p className={styles.serviceFreshness} data-health-stale>
 							<i className="fas fa-clock-rotate-left" aria-hidden="true" />{" "}
@@ -231,11 +259,15 @@ export default function HomelabServiceCard({
 					)}
 					<p className="card-text text-muted small mb-0">{svc.description}</p>
 					<HomelabCatalogMetadata service={svc} />
-					{!initialHealth && (siteState === undefined || siteState === "unknown") && (
-						<p className={styles.serviceEvidenceNote} data-catalog-without-fresh-evidence>
-							{t("catalog.noFreshEvidence")}
-						</p>
-					)}
+					{!initialHealth &&
+						(siteState === undefined || siteState === "unknown") && (
+							<p
+								className={styles.serviceEvidenceNote}
+								data-catalog-without-fresh-evidence
+							>
+								{t("catalog.noFreshEvidence")}
+							</p>
+						)}
 
 					<ServiceHealthReasons
 						entry={initialHealth}
@@ -247,13 +279,13 @@ export default function HomelabServiceCard({
 						cloudflareConfigured={snapshot?.cloudflare_configured}
 						runtimeStale={truenasRuntimeStale}
 					/>
-          {!readOnly && resource && (
-            <HomelabServiceResources
-              resource={resource}
-              french={french}
-              stale={resourceStale}
-            />
-          )}
+					{!readOnly && resource && (
+						<HomelabServiceResources
+							resource={resource}
+							french={french}
+							stale={resourceStale}
+						/>
+					)}
 					{dependencyDegraded && (
 						<div
 							className="alert alert-warning py-2 px-2 small text-start mt-3 mb-0"
@@ -306,17 +338,25 @@ export default function HomelabServiceCard({
 							snapshotCheckedAt={snapshot?.checked_at}
 							truenasDown={truenasDown && dependsOnTrueNas}
 						/>
-            {!readOnly && endpointEnabled && endpointUrl && (
-              <small className="text-break text-start" data-owner-external-target>
-                {endpointUrl}
-                {externalUrlDerived ? ` · ${t("endpoint.derivedUrlCheck")}` : ""}
-              </small>
-            )}
-            {hasInternal && internalRouteMismatch && (
-              <small className="text-warning text-start" data-owner-lan-route-mismatch>
-                {t("endpoint.cloudflareRouteDrift")}
-              </small>
-            )}
+						{!readOnly && endpointEnabled && endpointUrl && (
+							<small
+								className="text-break text-start"
+								data-owner-external-target
+							>
+								{endpointUrl}
+								{externalUrlDerived
+									? ` · ${t("endpoint.derivedUrlCheck")}`
+									: ""}
+							</small>
+						)}
+						{hasInternal && internalRouteMismatch && (
+							<small
+								className="text-warning text-start"
+								data-owner-lan-route-mismatch
+							>
+								{t("endpoint.cloudflareRouteDrift")}
+							</small>
+						)}
 						{hasInternal && (
 							<a
 								href={`${svc.internalSecure ? "https" : "http"}://${svc.internalHost}:${svc.internalPort}`}
@@ -328,10 +368,12 @@ export default function HomelabServiceCard({
 									borderColor: internalColor,
 								}}
 								data-health-state={internalState}
-                data-lan-probe-state={lanProbe?.state ?? "not-run"}
-								title={!internalProtocolObserved
-									? t("endpoint.lanProtocolUnconfirmed")
-									: `FastAPI/TrueNAS: ${internalState}`}
+								data-lan-probe-state={lanProbe?.state ?? "not-run"}
+								title={
+									!internalProtocolObserved
+										? t("endpoint.lanProtocolUnconfirmed")
+										: `FastAPI/TrueNAS: ${internalState}`
+								}
 							>
 								{svc.internalSecure && (
 									<i

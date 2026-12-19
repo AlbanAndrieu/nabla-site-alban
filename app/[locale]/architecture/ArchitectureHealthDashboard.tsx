@@ -4,6 +4,10 @@ import { useTranslations } from "next-intl";
 import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
 import homelabStyles from "@/app/components/homelab/HomelabServicesBlock.module.css";
 import {
+	formatObservationAge,
+	type SiteHealthDisplaySummary,
+} from "@/lib/siteHealthPresentation";
+import {
 	GROUP_FILTERS,
 	type GroupFilter,
 	HEALTH_STATES,
@@ -20,6 +24,9 @@ type Props = {
 	healthSource?: "loading" | "fastapi" | "site-v2" | "unavailable";
 	checkedAt: string | undefined;
 	counts: HealthStateCounts;
+	summary: SiteHealthDisplaySummary;
+	showInactive: boolean;
+	setShowInactive: Dispatch<SetStateAction<boolean>>;
 	healthFilter: HealthFilter;
 	setHealthFilter: Dispatch<SetStateAction<HealthFilter>>;
 	groupFilter: GroupFilter;
@@ -38,6 +45,9 @@ export default function ArchitectureHealthDashboard({
 	healthSource,
 	checkedAt,
 	counts,
+	summary,
+	showInactive,
+	setShowInactive,
 	healthFilter,
 	setHealthFilter,
 	groupFilter,
@@ -148,16 +158,36 @@ export default function ArchitectureHealthDashboard({
 									? french
 										? "en échec"
 										: "failed"
-									: state === "scheduled"
-										? french
-											? "en fenêtre de nuit"
-											: "night window"
-										: french
-											? "inconnus"
-											: "unknown"}
+									: state === "stale"
+										? t("siteHealth.chip.stale")
+										: state === "scheduled"
+											? french
+												? "en fenêtre de nuit"
+												: "night window"
+											: french
+												? "inconnus"
+												: "unknown"}
 					</button>
 				))}
 			</div>
+
+			<p className="small mb-2" data-site-health-freshness>
+				<span>{t("siteHealth.summary.freshnessLabel")}</span>
+				{" · "}
+				{t("siteHealth.summary.fresh", { count: summary.freshness.fresh })}
+				{" · "}
+				{t("siteHealth.summary.stale", { count: summary.freshness.stale })}
+				{" · "}
+				{t("siteHealth.summary.unavailable", {
+					count: summary.freshness.unavailable,
+				})}
+				{" · "}
+				{summary.latestAgeSeconds === null
+					? t("siteHealth.summary.latestNone")
+					: t("siteHealth.summary.latest", {
+							age: formatObservationAge(summary.latestAgeSeconds),
+						})}
+			</p>
 
 			<div className={homelabStyles.controls}>
 				<label className={homelabStyles.filterField}>
@@ -177,7 +207,10 @@ export default function ArchitectureHealthDashboard({
 						<option value="ok">{french ? "Sain" : "Healthy"}</option>
 						<option value="warn">{french ? "Dégradé" : "Degraded"}</option>
 						<option value="fail">{french ? "En échec" : "Failed"}</option>
-						<option value="scheduled">{french ? "Planifié" : "Scheduled"}</option>
+						<option value="stale">{t("siteHealth.staleLabel")}</option>
+						<option value="scheduled">
+							{french ? "Planifié" : "Scheduled"}
+						</option>
 						<option value="unknown">{french ? "Inconnu" : "Unknown"}</option>
 					</select>
 				</label>
@@ -212,6 +245,17 @@ export default function ArchitectureHealthDashboard({
 							</option>
 						))}
 					</select>
+				</label>
+				<label className={homelabStyles.filterField}>
+					<input
+						type="checkbox"
+						checked={showInactive}
+						onChange={(event) => setShowInactive(event.currentTarget.checked)}
+						data-architecture-show-inactive
+					/>{" "}
+					<span className={homelabStyles.filterLabel}>
+						{t("siteHealth.showInactive", { count: summary.inactive })}
+					</span>
 				</label>
 				<div className={homelabStyles.controlButtons}>
 					<button

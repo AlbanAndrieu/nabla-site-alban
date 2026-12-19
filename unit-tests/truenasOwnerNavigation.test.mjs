@@ -215,7 +215,7 @@ test("public cards cannot show owner evidence or clickable private endpoints", (
 	assert.match(grid, /readOnly=\{readOnly\}/);
 	assert.match(block, /readOnly=\{readOnly\}/);
 	assert.match(card, /ownerView=\{!readOnly\}/);
-	assert.match(card, /!readOnly && typeof svc.internalHost/);
+	assert.match(card, /!readOnly &&\s+typeof svc.internalHost/);
 	assert.match(card, /!readOnly && svc.endpointEnabled/);
 });
 
