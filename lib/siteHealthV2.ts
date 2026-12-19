@@ -9,12 +9,33 @@ export type SiteHealthObservationV2 = {
 	ageSeconds?: number;
 };
 
+/** Raison amont d'un UNKNOWN (contrat fastapi-sample), énumération fermée. */
+export const SITE_HEALTH_UNKNOWN_REASONS = [
+	"retired",
+	"planned",
+	"disabled",
+	"not_deployed",
+	"not_observed",
+	"stale_evidence",
+	"ambiguous",
+	"no_evidence",
+] as const;
+export type SiteHealthUnknownReason =
+	(typeof SITE_HEALTH_UNKNOWN_REASONS)[number];
+const UNKNOWN_REASONS = new Set<string>(SITE_HEALTH_UNKNOWN_REASONS);
+
+export type SiteHealthServiceV2 = {
+	entityRef: string;
+	state: HomelabHealthState;
+	reason?: SiteHealthUnknownReason;
+};
+
 export type SiteHealthV2 = {
 	schemaVersion: 2;
 	model: "backstage-health";
 	catalogRevision: string;
 	boardState: "fresh" | "stale" | "pending";
-	services: { entityRef: string; state: HomelabHealthState }[];
+	services: SiteHealthServiceV2[];
 	observations?: SiteHealthObservationV2[];
 };
 
@@ -75,9 +96,17 @@ export function parseSiteHealthV2(value: unknown): SiteHealthV2 | null {
 		)
 			return null;
 		seen.add(entry.entityRef);
+		// Champ optionnel : une valeur hors énumération ou hors UNKNOWN est ignorée.
+		const reason =
+			entry.state === "unknown" &&
+			typeof entry.reason === "string" &&
+			UNKNOWN_REASONS.has(entry.reason)
+				? (entry.reason as SiteHealthUnknownReason)
+				: undefined;
 		services.push({
 			entityRef: entry.entityRef,
 			state: entry.state as HomelabHealthState,
+			...(reason ? { reason } : {}),
 		});
 	}
 	const observations: SiteHealthObservationV2[] = [];
@@ -153,9 +182,11 @@ export function markSiteHealthStale(health: SiteHealthV2): SiteHealthV2 {
 		model: "backstage-health",
 		catalogRevision: health.catalogRevision,
 		boardState: "stale",
-		services: health.services.map(({ entityRef }) => ({
+		// Le cycle de vie amont (retired, planned…) ne périme pas avec la preuve.
+		services: health.services.map(({ entityRef, reason }) => ({
 			entityRef,
 			state: "unknown",
+			...(reason ? { reason } : {}),
 		})),
 		// On client suspension the old age is no longer reliable. Do not
 		// keep it or represent earlier evidence as a fresh measurement.
@@ -172,8 +203,8 @@ export function hasCurrentSiteHealth(
 	if (health.boardState === "fresh") return true;
 	if (health.observations === undefined) return false;
 	const verified = freshVerdictKeys(health.observations);
-	return health.services.some(
-		(entry) => verified.has(`${entry.entityRef}:${entry.state}`),
+	return health.services.some((entry) =>
+		verified.has(`${entry.entityRef}:${entry.state}`),
 	);
 }
 
@@ -211,9 +242,10 @@ export function siteHealthIndex(
 			)
 			.map((entry) => `${entry.entityRef}:${entry.state}`),
 	);
-	const verified = health.observations === undefined
-		? null
-		: freshVerdictKeys(health.observations);
+	const verified =
+		health.observations === undefined
+			? null
+			: freshVerdictKeys(health.observations);
 	const nameCounts = new Map<string, number>();
 	for (const entry of health.services) {
 		const name = entry.entityRef.slice(entry.entityRef.lastIndexOf("/") + 1);
@@ -226,7 +258,8 @@ export function siteHealthIndex(
 				entry.entityRef,
 				((nameCounts.get(name) ?? 0) > 1 &&
 					!explicit.has(`${entry.entityRef}:${entry.state}`)) ||
-				(verified !== null && !verified.has(`${entry.entityRef}:${entry.state}`))
+				(verified !== null &&
+					!verified.has(`${entry.entityRef}:${entry.state}`))
 					? "unknown"
 					: entry.state,
 			] as const;

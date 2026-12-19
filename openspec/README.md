@@ -45,3 +45,16 @@ La [roadmap canonique](../docs/quality-roadmap.md) conserve l'ordre, les preuves
 | A9/H12 | [add-support-security-profiles](changes/add-support-security-profiles/tasks.md) |
 
 Ordre A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6 ; A5 PAIEMENT reste parqué et non actif. Les anciennes preuves H17/S1–S9 demeurent dans homelab-roadmap.md. A1 #388 attend OWNER ; pas de clôture automatique.
+
+## Règles pour les agents
+
+Pour tout item migré concernant ce dépôt (index dans openspec/README.md), la roadmap
+reste l'index de sélection et des preuves ; les tâches détaillées et leur
+critère de sortie sont dans le changement OpenSpec lié. Lire sa proposition,
+sa conception, sa spec et ses tâches avant tout code ; traiter la première
+tâche non cochée compatible avec la priorité et les dépendances. Ne pas
+réimplémenter une tâche déjà reçue. Exécuter la validation OpenSpec locale
+selon [le mode d'emploi](openspec/README.md), puis les gates natives ; si
+le CLI ou un contrôle manque, noter NOT_RUN. Archiver uniquement après
+réception revue et sans fusion automatique. Aucun skill externe ou apply
+implicite. Les items différés et reçus ne deviennent pas des tâches actives par cette migration.

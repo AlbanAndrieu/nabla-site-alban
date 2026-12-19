@@ -60,7 +60,7 @@ test("SERVICE mode cannot reuse a caller-provided OWNER snapshot or navigation i
 	);
 	assert.match(
 		grid,
-		/readOnly \|\| ownerBoundary \? \[\] : resources\?\.services/,
+		/readOnly \|\| ownerBoundary \? \[\] : \(?resources\?\.services/,
 	);
 	assert.match(grid, /snapshot=\{snapshot\}/);
 	assert.match(grid, /siteHealthIndex\(siteHealth, catalog\.catalogRevision\)/);

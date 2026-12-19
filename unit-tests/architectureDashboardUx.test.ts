@@ -81,7 +81,7 @@ test("architecture exposes stable anchors for every major section", async () => 
 test("architecture dashboard filters declared services by health and operator presentation", async () => {
 	const topology = await topologyViewSource();
 
-	assert.match(topology, /type HealthFilter = "all" \| HomelabHealthState/);
+	assert.match(topology, /type HealthFilter = "all" \| SiteHealthDisplayState/);
 	assert.match(
 		topology,
 		/type GroupFilter = "all" \| ServicePresentationGroup/,

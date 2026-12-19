@@ -16,9 +16,14 @@ import {
 	homelabServiceId,
 } from "@/lib/homelabServices";
 import type { ServicePresentationGroup } from "@/lib/servicePresentation";
+import {
+	type SiteHealthDisplay,
+	type SiteHealthDisplayState,
+	siteHealthDisplayIndex,
+} from "@/lib/siteHealthPresentation";
 import { type SiteHealthV2, siteHealthIndex } from "@/lib/siteHealthV2";
 
-export type HealthFilter = "all" | HomelabHealthState;
+export type HealthFilter = "all" | SiteHealthDisplayState;
 export type GroupFilter = "all" | ServicePresentationGroup;
 type PresentationGroupTitleKey =
 	| "presentation.groups.services"
@@ -30,14 +35,16 @@ type PresentationGroupTitleKey =
 export type HealthIndex = {
 	owner: UniqueHomelabEvidenceIndex<HomelabHealthEntry>;
 	byRef: Map<string, HomelabHealthState>;
+	display: Map<string, SiteHealthDisplay>;
 };
 
-export type HealthStateCounts = Record<HomelabHealthState, number>;
+export type HealthStateCounts = Record<SiteHealthDisplayState, number>;
 
-export const HEALTH_STATES: readonly HomelabHealthState[] = [
+export const HEALTH_STATES: readonly SiteHealthDisplayState[] = [
 	"ok",
 	"warn",
 	"fail",
+	"stale",
 	"unknown",
 	"scheduled",
 ];
@@ -69,6 +76,7 @@ export function indexHealth(
 	return {
 		owner: uniqueHomelabEvidenceIndex(snapshot?.services ?? []),
 		byRef: siteHealthIndex(siteHealth, catalogRevision),
+		display: siteHealthDisplayIndex(siteHealth, catalogRevision),
 	};
 }
 
@@ -83,6 +91,17 @@ export function effectiveState(
 		if (state !== "unknown") return state;
 	}
 	return index.byRef.get(serviceId) ?? "unknown";
+}
+
+/** UNKNOWN sans verdict mais avec une preuve runtime périmée : STALE, jamais ok. */
+export function displayState(
+	serviceId: string,
+	index: HealthIndex,
+): SiteHealthDisplayState {
+	const state = effectiveState(serviceId, index);
+	return state === "unknown" && index.display.get(serviceId)?.state === "stale"
+		? "stale"
+		: state;
 }
 
 export function snapshotAgeSeconds(
@@ -104,11 +123,12 @@ export function countHealthStates(
 		ok: 0,
 		warn: 0,
 		fail: 0,
+		stale: 0,
 		unknown: 0,
 		scheduled: 0,
 	};
 	for (const service of services) {
-		const state = effectiveState(homelabServiceId(service), healthIndex);
+		const state = displayState(homelabServiceId(service), healthIndex);
 		result[state] += 1;
 	}
 	return result;
@@ -120,6 +140,8 @@ export type ArchitectureCatalogFilters = {
 	healthFilter: HealthFilter;
 	groupFilter: GroupFilter;
 	searchQuery: string;
+	/** Services retirés/planifiés/désactivés masqués de la vue active. */
+	hiddenRefs?: ReadonlySet<string>;
 };
 
 /**
@@ -134,12 +156,14 @@ export function filterArchitectureCatalog(
 		healthFilter,
 		groupFilter,
 		searchQuery,
+		hiddenRefs,
 	}: ArchitectureCatalogFilters,
 ): HomelabServicesCatalog {
 	const query = searchQuery.trim().toLowerCase();
 	const services = catalog.services.filter((service) => {
 		const id = homelabServiceId(service);
-		const state = effectiveState(id, healthIndex);
+		if (hiddenRefs?.has(id)) return false;
+		const state = displayState(id, healthIndex);
 		const group = presentation.get(id)?.group ?? "support";
 		const matchesSearch = matchesCatalogServiceSearch(service, query);
 		return (
