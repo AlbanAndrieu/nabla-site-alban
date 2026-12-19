@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.3](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.11.2...v0.11.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **architecture:** STALE vs UNKNOWN, reasons, retired hidden by default ([#413](https://github.com/AlbanAndrieu/nabla-site-alban/issues/413)) ([47018b0](https://github.com/AlbanAndrieu/nabla-site-alban/commit/47018b01474b609bda0e44ed9a0eee7caa28b502))
+
 ## [0.11.2](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.11.1...v0.11.2) (2026-12-19)
 
 
