@@ -53,3 +53,16 @@ Report only changed paths, PR and exact HEAD, L0/L1/L2/L3 actually executed, `NO
 ## Pass-triage integration
 
 Agent passes, CI on PR branches: see `docs/agent-policy-details.md`; local repo policy stays authoritative.
+
+## OpenSpec — périmètre DECEPTION et AISEC
+
+Pour un item migré H04/H10/HP/TP/W15/AISEC/A9 concernant ce dépôt, la roadmap
+reste l'index de sélection et des preuves ; les tâches détaillées et leur
+critère de sortie sont dans le changement OpenSpec lié. Lire sa proposition,
+sa conception, sa spec et ses tâches avant tout code ; traiter la première
+tâche non cochée compatible avec la priorité et les dépendances. Ne pas
+réimplémenter une tâche déjà reçue. Exécuter la validation OpenSpec locale
+selon [le mode d'emploi](openspec/README.md), puis les gates natives ; si
+le CLI ou un contrôle manque, noter NOT_RUN. Archiver uniquement après
+réception revue et sans fusion automatique. Aucun skill externe ou apply
+implicite. Ce périmètre n'altère pas les autres roadmaps.
