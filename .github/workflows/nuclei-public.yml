@@ -251,7 +251,7 @@ jobs:
           path: |
             nuclei-results/nuclei.jsonl
             nuclei-results/nuclei.sarif
-          retention-days: 3
+          retention-days: 7
           if-no-files-found: error
 
       # DefectDojo is private-only. A GitHub-hosted runner must not upload

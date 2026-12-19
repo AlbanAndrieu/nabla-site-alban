@@ -17,7 +17,7 @@
 
 ## Portée et exécution
 
-Le workflow [Nuclei public DAST](../.github/workflows/nuclei-public.yml) cible exclusivement `https://www.albanandrieu.com` depuis GitHub Actions chaque lundi à 04:19 UTC, ou manuellement via `workflow_dispatch`. **Ce n'est pas un scan de l'homelab**. Il ne suit pas une URL fournie par l'utilisateur, n'injecte pas de Service Token et ne sonde aucune adresse privée. Le trafic de production est limité à 3 requêtes/s et une seule concurrence ; les modèles DoS, fuzzing, brute force et les tests OAST (`-ni`) sont exclus. Le rapport JSONL reste un artefact GitHub à conservation de trois jours.
+Le workflow [Nuclei public DAST](../.github/workflows/nuclei-public.yml) cible exclusivement `https://www.albanandrieu.com` depuis GitHub Actions chaque lundi à 04:19 UTC, ou manuellement via `workflow_dispatch`. **Ce n'est pas un scan de l'homelab**. Il ne suit pas une URL fournie par l'utilisateur, n'injecte pas de Service Token et ne sonde aucune adresse privée. Le trafic de production est limité à 3 requêtes/s et une seule concurrence ; les modèles DoS, fuzzing, brute force et les tests OAST (`-ni`) sont exclus. Le rapport JSONL reste un artefact GitHub à conservation de sept jours.
 
 Nuclei est épinglé à `v3.11.1`, archive Linux amd64 vérifiée par SHA-256 `ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6`. Le corpus upstream `projectdiscovery/nuclei-templates` est téléchargé via `actions/checkout` à la révision immuable `573b82acea30711be3ecfbbb472ec8ad7734c895` (GitHub, 25/11/2026). Le job vérifie le commit réellement extrait et la présence d'au moins 1 000 fichiers YAML avant toute requête HTTP de scan. Le binaire ne lance plus `nuclei -ut` : sa réussite apparente ne garantissait pas l'installation des templates. Épingler le corpus apporte la reproductibilité du contenu, mais un run GitHub Actions réel sur `master` reste indispensable pour confirmer l'exécution.
 
@@ -58,7 +58,7 @@ asynchrone restent indispensables.
 
 Un rapport absent, partiel, expiré ou sans attestation d'origine reste
 `NOT_RUN` / `INCOMPLETE`, jamais `PASS` ni zéro vulnérabilité.
-La rétention GitHub de trois jours suppose une collecte interne périodique
+La rétention GitHub de sept jours suppose une collecte interne périodique
 et une politique de purge côté TrueNAS.
 
 ## Exceptions : équivalent de `nosec`, `noqa` et `trivyignore`

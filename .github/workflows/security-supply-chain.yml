@@ -20,7 +20,7 @@ on:
       - ".github/workflows/security-supply-chain.yml"
       - "scripts/security/trivy-report-gate.mjs"
   schedule:
-    - cron: "17 5 * * 0"
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:

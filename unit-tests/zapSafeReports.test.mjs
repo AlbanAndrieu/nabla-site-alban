@@ -92,7 +92,7 @@ test("production workflow publishes only sanitized HTML, SARIF and JSON", async 
 		"report.html",
 		"report.sarif",
 		"summary.md",
-		"retention-days: 3",
+		"retention-days: 7",
 	]) {
 		assert.ok(workflow.includes(name), name);
 	}

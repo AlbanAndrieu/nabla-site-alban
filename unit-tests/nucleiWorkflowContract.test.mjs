@@ -32,7 +32,7 @@ test("DefectDojo is never pushed to the internal LAN from public GitHub runners"
 	assert.doesNotMatch(workflow, /reimport-scan|\/api\/v2\/findings/);
 	assert.match(workflow, /read-only TrueNAS collector pulls approved master/);
 	assert.match(workflow, /INCOMPLETE \/ NOT_RUN/);
-	assert.match(workflow, /retention-days: 3/);
+	assert.match(workflow, /retention-days: 7/);
 });
 
 test("Documentation describes actual scan cadence and incomplete result semantics", () => {

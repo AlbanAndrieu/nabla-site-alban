@@ -7,7 +7,7 @@
 `-I -T 5 -m 2 -a -s`) sans téléversement automatique. Le JSON complet,
 les instances, cookies et journaux HTTP restent dans `RUNNER_TEMP` et
 sont supprimés sur tous les chemins de sortie. La publication explicite
-`zap-production-report` (rétention 3 jours) contient **uniquement**
+`zap-production-report` (rétention 7 jours) contient **uniquement**
 `report_json.json` réduit à `site[].@name` (origine HTTPS publique
 allowlistée) et `site[].alerts[].{pluginid,riskcode,alert}` (règles HIGH,
 libellé calculé sur l'identifiant, aucune preuve). Si le scanner ou
@@ -42,7 +42,7 @@ Date : 2026-10-19. Cette documentation ne déploie ni DefectDojo ni un collecteu
 | --- | --- | --- | --- | --- |
 | BetterLeaks + GitGuardian / pre-commit | Diff, avant publication | Local et CI canonique | Secret détecté = FAIL | Gate local-first / CI |
 | Semgrep SAST | Fichiers touchés, règles existantes | Scan élargi à programmer hors PR | Findings bloquants des règles existantes | SARIF |
-| Trivy filesystem | `package-lock.json` / `package.json` ou Docker policy | Hebdo ou changement ; vuln, misconfig, license | Critical vuln/misconfig = FAIL ; licences à examiner | JSON validé |
+| Trivy filesystem | `package-lock.json` / `package.json` ou Docker policy | Quotidien (03:17 UTC) ou changement ; vuln, misconfig, license | Critical vuln/misconfig = FAIL ; licences à examiner | JSON validé |
 | Trivy image | Si Dockerfile change ; pas de re-scan statique seul | Build master et hebdo | Critique selon configuration existante | SARIF |
 | SBOM CycloneDX | Aucun build doublon pour docs/PR | Depuis master de confiance | Génération invalide = FAIL sur workflow master | Artefact CycloneDX |
 | CodeQL (Default Setup existant) | Pas de second workflow Advanced | Vérifier suite et cadence dans GitHub | Alertes à classifier dans code scanning/ruleset, sans supposer blocage PR | Code Scanning |
@@ -89,7 +89,7 @@ public, API token DefectDojo dans une PR ou upload de secret sur GitHub.
   minimum pour compte technique dédié, pas d'administration globale.
 - **Retour d'état** : `IMPORTED`, `REJECTED`, `INCOMPLETE`, `NOT_RUN`,
   jamais `PASS` pour un simple téléchargement d'artefact.
-- **Rétention** : artefacts GitHub limités à 3 jours ; synchronisation
+- **Rétention** : artefacts GitHub limités à 3 jours (Trivy) ou 7 jours (Nuclei, ZAP) ; synchronisation
   planifiée depuis le réseau interne sans que les pipelines attendent le
   résultat; purger les données refusées et journaux sensibles.
 

@@ -144,7 +144,7 @@ test("Preview and production DAST share a reviewed passive ZAP policy", async ()
 	}
 	assert.doesNotMatch(zapPreview, /actions\/upload-artifact/);
 	assert.match(production, /minimize-zap-report\.mjs/);
-	assert.match(production, /retention-days:\s*3/);
+	assert.match(production, /retention-days:\s*7/);
 
 	assert.doesNotMatch(playwright, /zaproxy\/action-baseline/);
 	assert.match(playwright, /context 'Playwright Preview E2E'/);
