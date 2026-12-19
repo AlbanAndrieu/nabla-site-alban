@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.2](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.11.1...v0.11.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **docker:** require busybox 1.37.0-r35 to rebuild the stale apk layer ([#405](https://github.com/AlbanAndrieu/nabla-site-alban/issues/405)) ([7086c6a](https://github.com/AlbanAndrieu/nabla-site-alban/commit/7086c6ae072e042b0d3348bbeeed0ebee5ac6483))
+
 ## [0.11.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.11.0...v0.11.1) (2026-12-18)
 
 
