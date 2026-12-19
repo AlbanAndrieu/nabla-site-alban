@@ -22,10 +22,7 @@ Next.js 16 / React 19 / next-intl. Toolchain: `package.json`. Procedures: `docs/
 
 Never push, delete, merge or write `master`; never merge without explicit approval. Never force-push, use `--no-verify`, `[skip ci]`, weaken security/quality gates or bypass pre-commit. Do not manually run paid GitHub Actions under quota constraints; Draft does not suppress push-triggered CI. API writes require the correct branch, fresh file SHA and PR HEAD; block overlapping open PRs, stale base, conflicting writer, dirty proof or scope creep. Never reuse merged PR branches.
 
-**Batch publication:** do not push minor follow-up changes individually; accumulate
-one validated patch set in the existing PR. Exception: an urgent production
-stability/security fix requiring deployment, or a completed migration with
-all affected services updated. No auto-merge or bypass of any required gate.
+**Batch publication:** accumulate one validated patch set in the existing PR, never minor pushes; exceptions: urgent production stability/security fix, or a completed migration. No auto-merge or gate bypass.
 
 Post-merge remediation is recovery only; it never substitutes for the publication quality gate. Never print secrets or OWNER payloads. A denied probe or missing evidence is not a healthy service.
 
@@ -46,23 +43,14 @@ Refactor at **300 lines** (warning/review) and **600 lines** (split required), e
 
 ## Claude and Codex
 
-Both use this file. `CLAUDE.md` remains exactly `@AGENTS.md` and `.claude/skills/*` are symlinks to `.agents/skills/*`; no copied policies. Use one `git worktree` per agent. Do not edit another agent's working tree or share writable build directories.
+Both use this file; `CLAUDE.md` stays exactly `@AGENTS.md` and `.claude/skills/*` are symlinks to `.agents/skills/*`; no copied policies. Use one `git worktree` per agent. Do not edit another agent's working tree or share writable build directories.
 
-Report only changed paths, PR and exact HEAD, L0/L1/L2/L3 actually executed, `NOT_RUN`/`BLOCKED`, risks and next action. Roadmap=open; runbook=procedure; incident=history; contract=invariant; Git=chronology.
+Report changed paths, PR, exact HEAD, L0/L1/L2/L3 actually executed, `NOT_RUN`/`BLOCKED`, risks and next action. Roadmap=open; runbook=procedure; incident=history; contract=invariant; Git=chronology.
 
 ## Pass-triage integration
 
 Agent passes, CI on PR branches: see `docs/agent-policy-details.md`; local repo policy stays authoritative.
 
-## OpenSpec — chantiers de la roadmap
+## OpenSpec
 
-Pour tout item migré concernant ce dépôt (index dans openspec/README.md), la roadmap
-reste l'index de sélection et des preuves ; les tâches détaillées et leur
-critère de sortie sont dans le changement OpenSpec lié. Lire sa proposition,
-sa conception, sa spec et ses tâches avant tout code ; traiter la première
-tâche non cochée compatible avec la priorité et les dépendances. Ne pas
-réimplémenter une tâche déjà reçue. Exécuter la validation OpenSpec locale
-selon [le mode d'emploi](openspec/README.md), puis les gates natives ; si
-le CLI ou un contrôle manque, noter NOT_RUN. Archiver uniquement après
-réception revue et sans fusion automatique. Aucun skill externe ou apply
-implicite. Les items différés et reçus ne deviennent pas des tâches actives par cette migration.
+Migrated items: follow the linked change and [its agent rules](openspec/README.md#règles-pour-les-agents).
