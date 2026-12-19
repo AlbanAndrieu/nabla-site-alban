@@ -261,6 +261,37 @@
 			},
 			"issueCount": "{count, plural, =0 {none need attention} one {# needs attention} other {# need attention}}",
 			"componentCount": "{count, plural, one {# component} other {# components}}"
+		},
+		"siteHealth": {
+			"staleLabel": "Stale",
+			"chip": {
+				"stale": "stale"
+			},
+			"lastKnown": "Last known state: {state}",
+			"lastKnownAge": "Last known state: {state}, {age} ago",
+			"reasonLabel": "Reason: {reason}",
+			"reasons": {
+				"retired": "retired service",
+				"planned": "planned service, not yet running",
+				"disabled": "disabled service",
+				"not_deployed": "not deployed",
+				"not_observed": "not observed by probes",
+				"stale_evidence": "evidence too old",
+				"ambiguous": "ambiguous evidence",
+				"no_evidence": "no usable evidence",
+				"no_observation": "no observation",
+				"public_only": "only public HTTP reachability observed, no runtime verdict",
+				"unpublished": "no reason published by the source"
+			},
+			"summary": {
+				"freshnessLabel": "Evidence freshness",
+				"fresh": "{count} fresh",
+				"stale": "{count} stale",
+				"unavailable": "{count} without evidence",
+				"latest": "Latest observation: {age} ago (at last refresh)",
+				"latestNone": "No observation received"
+			},
+			"showInactive": "Show retired, planned or disabled services ({count})"
 		}
 	}
 }

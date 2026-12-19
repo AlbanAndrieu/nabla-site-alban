@@ -100,6 +100,7 @@ test("countHealthStates counts every declared service once", () => {
 		ok: 1,
 		warn: 1,
 		fail: 1,
+		stale: 0,
 		unknown: 1,
 		scheduled: 0,
 	});
@@ -153,6 +154,7 @@ test("filter option constants keep their rendered order and i18n keys", () => {
 		"ok",
 		"warn",
 		"fail",
+		"stale",
 		"unknown",
 		"scheduled",
 	]);
@@ -204,6 +206,7 @@ test("external Backstage v2 health maps by entityRef only at matching fresh revi
 		ok: 1,
 		warn: 0,
 		fail: 0,
+		stale: 0,
 		unknown: 1,
 		scheduled: 0,
 	});
@@ -218,6 +221,7 @@ test("external Backstage v2 health maps by entityRef only at matching fresh revi
 			ok: 0,
 			warn: 0,
 			fail: 0,
+			stale: 0,
 			unknown: 2,
 			scheduled: 0,
 		},

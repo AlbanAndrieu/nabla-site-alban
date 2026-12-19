@@ -1,4 +1,5 @@
 import { isRecord } from "./guards";
+import { ownerDiagnosticHeaders } from "./homelabOwnerBoundary";
 
 export type HomelabReconciliationState =
 	| "in_sync"
@@ -129,10 +130,14 @@ export async function loadHomelabStatusSnapshot(): Promise<{
 		const response = await fetch(primaryUrl, {
 			headers: {
 				Accept: "application/json",
+				// FastAPI protège /api/homelab/status par la clé de diagnostic :
+				// sans elle, 401 amont et 503 côté site pour un OWNER déjà autorisé.
+				...ownerDiagnosticHeaders(process.env.DIAGNOSTICS_ACCESS_KEY),
 				"User-Agent": "nabla-site-homelab-status/1.0",
 			},
 			signal: controller.signal,
 			cache: "no-store",
+			redirect: "error",
 		});
 		if (!response.ok) throw new Error(`HTTP ${response.status}`);
 		const snapshot = parseHomelabStatusSnapshot(await response.json());
