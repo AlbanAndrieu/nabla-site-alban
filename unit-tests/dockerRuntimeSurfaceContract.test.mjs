@@ -34,9 +34,9 @@ test("runtime independently requires patched Alpine packages before switching UI
 	const user = runtime.indexOf("USER 10001:10001");
 	assert.ok(patch >= 0 && user > patch);
 	for (const requirement of [
-		"busybox>=1.37.0-r32",
-		"busybox-binsh>=1.37.0-r32",
-		"ssl_client>=1.37.0-r32",
+		"busybox>=1.37.0-r35",
+		"busybox-binsh>=1.37.0-r35",
+		"ssl_client>=1.37.0-r35",
 		"libcrypto3>=3.5.10-r0",
 		"libssl3>=3.5.10-r0",
 	]) {

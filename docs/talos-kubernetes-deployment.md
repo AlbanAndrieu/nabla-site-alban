@@ -13,6 +13,10 @@ Recette **privée** sur `alban-site.int.albandrieu.com` via le Traefik du cluste
 
 `Dockerfile` produit la **vraie application Next.js** SSR/API port 3000 : Node 24.22.1 LTS, npm 12.2, sortie `standalone` opt-in et UID/GID 10001. Le contexte Docker racine exclut `.git`, les secrets `.env*` et les clés. Pas de clé de diagnostic dans l'image.
 
+### Correctif Alpine — 18 décembre 2026
+
+Docker CI sur `master` (run [50354365828](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/50354365828), fusion de #403) échoue à Trivy : `busybox`, `busybox-binsh` et `ssl_client` sont en `1.37.0-r32`, corrigés en `r33` (CVE-2026-38754) et `r35` (CVE-2026-124747). Le Dockerfile ne modifie pas ces paquets ; la couche `apk add` était servie par le cache GitHub Actions (`cache-from: type=gha`) avec l'ancienne révision, alors que le dépôt Alpine 3.24 ne propose plus que `r35`. Les minima passent à `>=1.37.0-r35` : la ligne `RUN` change, donc la couche est reconstruite, et le build échoue si `r35` est indisponible. Un contrôle sur workstation ou en CI de l'image reconstruite reste à faire : **NOT_RUN** avant le run Docker CI de cette PR.
+
 ### Correctif Alpine — 2 décembre 2026
 
 Le rapport [Trivy de la PR #359](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/46854550428) identifie sept occurrences HIGH : CVE-2026-140044 (`busybox`, `busybox-binsh`, `ssl_client`) et CVE-2026-107494 / CVE-2026-124709 (`libcrypto3`, `libssl3`). Elles concernent l'image Alpine et non la mise à jour npm de Cross-spawn. Le runtime conserve le digest Node immuable et exige les versions corrigées minimales de ces cinq paquets via le dépôt officiel Alpine de l'image. Le build échoue si elles sont indisponibles ; aucun CVE ignoré, aucun changement de seuil Trivy. Les mises à jour apk sont résolues par le dépôt au build : le digest publié, pas le tag, identifie l'image finale.
