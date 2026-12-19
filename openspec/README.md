@@ -20,7 +20,7 @@ sont pas terminées. Une spec dans `changes/` est une cible, non l'état
 déployé. Les specs acceptées rejoignent `specs/` lors de l'archivage revu.
 
 Les roadmaps restent les index des priorités, identifiants historiques,
-responsabilités, blocages et reçus. Pour les lots DECEPTION/AISEC migrés,
+responsabilités, blocages et reçus. Pour tous les lots migrés,
 `changes/<id>/tasks.md` est le seul backlog détaillé ; conserver les IDs
 TP/HP/W15/AISEC/A9 et les preuves historiques sans recréer de tâches.
 Écrire les propositions, décisions et scénarios en français ; seuls les
@@ -29,3 +29,19 @@ structure, pas la sécurité ni la réalité du runtime.
 
 Aucune modification de service, d'identité, de réseau, d'OS ou activation
 issue de cette initialisation. Appliquer les gates locales et les PR Draft.
+
+## Correspondance des chantiers restants — 19 décembre 2026
+
+La [roadmap canonique](../docs/quality-roadmap.md) conserve l'ordre, les preuves historiques et les blocages. Les liens suivants sont le backlog détaillé, pas un nouveau plan de déploiement.
+
+| Chantiers | Changement OpenSpec |
+| --- | --- |
+| A1/A8/PT-01 | [receive-quality-agent-parity-a1-a8](changes/receive-quality-agent-parity-a1-a8/tasks.md) |
+| A3/H13 | [receive-security-scans-a3](changes/receive-security-scans-a3/tasks.md) |
+| A4/A7 | [receive-finops-web-performance-a4-a7](changes/receive-finops-web-performance-a4-a7/tasks.md) |
+| A2/S1–S9/H17/H05 | [receive-homelab-v2-a2](changes/receive-homelab-v2-a2/tasks.md) |
+| SEC-01–07 | [receive-cyber-portal-sec](changes/receive-cyber-portal-sec/tasks.md) |
+| A6/SEO-CHATGPT | [receive-ux-seo-a6](changes/receive-ux-seo-a6/tasks.md) |
+| A9/H12 | [add-support-security-profiles](changes/add-support-security-profiles/tasks.md) |
+
+Ordre A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6 ; A5 PAIEMENT reste parqué et non actif. Les anciennes preuves H17/S1–S9 demeurent dans homelab-roadmap.md. A1 #388 attend OWNER ; pas de clôture automatique.
