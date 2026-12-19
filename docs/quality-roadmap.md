@@ -1,5 +1,7 @@
 # Roadmap générale — produit et ingénierie Site Alban
 
+> **Migration OpenSpec 19/12 :** [index des chantiers et tâches restantes](../openspec/README.md#correspondance-des-chantiers-restants--19-décembre-2026). Les identifiants, priorités et preuves ci-dessous restent la référence de sélection et de réception ; le backlog détaillé des lots migrés est dans les changements OpenSpec liés. Les listes datées sont conservées comme historique de décision et ne doivent pas être rejouées. Aucun changement de priorité ni activation implicite.
+
 > Réconciliation et ordre validés par le propriétaire le 2026-12-13 (base master `79165eaf12b6`).
 
 Backlog transverse canonique : qualité, sécurité applicative, SEO, expérience, FinOps et livraison du site Next.js. Les travaux TrueNAS/Architecture sont détaillés uniquement dans la [roadmap homelab](homelab-roadmap.md). Les travaux producteurs FastAPI et infrastructure Compose sont suivis dans leurs dépôts.
