@@ -276,6 +276,10 @@ html body .btn-outline-secondary {
 	--ui-warning-surface: #422006;
 	--ui-warning-border: #f59e0b;
 	--ui-warning-text: #fde68a;
+	/* Alertes Bootstrap : palette sombre, voir la règle .alert-warning plus bas. */
+	--alert-warning-bg: var(--ui-warning-surface);
+	--alert-warning-border: var(--ui-warning-border);
+	--alert-warning-text: var(--ui-warning-text);
 	--ui-danger-surface: #450a0a;
 	--ui-danger-border: #ef4444;
 	--ui-danger-text: #fca5a5;
@@ -309,12 +313,6 @@ html body .btn-outline-secondary {
 /* Alertes : la page reste sombre quel que soit le thème. Sans cela, le fond
  * jaune clair du thème clair recevait le texte quasi blanc forcé ci-dessus
  * (1,06:1). Palette sombre : 11,7:1 (WCAG 2.2 AA ≥ 4,5:1). */
-.page-truenas {
-	--alert-warning-bg: var(--ui-warning-surface);
-	--alert-warning-border: var(--ui-warning-border);
-	--alert-warning-text: var(--ui-warning-text);
-}
-
 .page-truenas .alert-warning :is(p, li, dd, dt, small, strong) {
 	color: var(--alert-warning-text) !important;
 }
