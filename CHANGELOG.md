@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.12.0...v0.12.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **coverage:** services déclarés hors service mis à part des inconnus ([#419](https://github.com/AlbanAndrieu/nabla-site-alban/issues/419)) ([905369e](https://github.com/AlbanAndrieu/nabla-site-alban/commit/905369e916e89c57e978bf667b79b1023f88d9e0))
+
 # [0.12.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.11.3...v0.12.0) (2026-12-20)
 
 
