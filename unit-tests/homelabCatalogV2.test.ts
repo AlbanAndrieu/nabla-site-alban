@@ -85,4 +85,24 @@ describe("homelab catalog v2", () => {
 			operationalCriticality: "low",
 		});
 	});
+
+	it("keeps only an enumerated operational-state label", () => {
+		for (const [value, expected] of [
+			["disabled", "disabled"],
+			["planned", "planned"],
+			["DISABLED", undefined],
+			["https://x.int.example", undefined],
+		] as const) {
+			const payload = fixture();
+			payload.entities[1].metadata.labels = {
+				"albandrieu.com/operational-state": value,
+			};
+			const parsed = parseHomelabCatalogV2(payload);
+			assert.ok(parsed);
+			const view = catalogV2ServiceViews(parsed).find(
+				(item) => item.id === "cartography",
+			);
+			assert.equal(view?.operationalState, expected);
+		}
+	});
 });

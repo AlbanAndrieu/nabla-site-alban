@@ -47,6 +47,7 @@ export type CatalogV2ServiceView = {
 	entityKind: "Component" | "Resource" | "API";
 	type?: string;
 	lifecycle?: string;
+	operationalState?: "active" | "planned" | "disabled" | "retired";
 	category?: string;
 	securityFunctions: string[];
 	operationalCriticality?: ServiceCriticalityLevel;
@@ -103,6 +104,20 @@ function validEntity(value: unknown): value is CatalogV2Entity {
 		return false;
 	}
 	return true;
+}
+
+const OPERATIONAL_STATES = [
+	"active",
+	"planned",
+	"disabled",
+	"retired",
+] as const;
+
+/** Valeur énumérée seulement : toute autre chaîne est ignorée. */
+function operationalState(
+	value: string | undefined,
+): (typeof OPERATIONAL_STATES)[number] | undefined {
+	return OPERATIONAL_STATES.find((state) => state === value);
 }
 
 export function parseHomelabCatalogV2(value: unknown): HomelabCatalogV2 | null {
@@ -167,6 +182,9 @@ export function catalogV2ServiceViews(
 				entityKind: entity.kind,
 				type,
 				lifecycle,
+				operationalState: operationalState(
+					labels["albandrieu.com/operational-state"],
+				),
 				category,
 				securityFunctions,
 				operationalCriticality: criticality(
