@@ -880,8 +880,7 @@
 			"recent": "Signaux publiés sur les dernières 24 h (sources récupérées)",
 			"critical24h": "Critiques · 24 h",
 			"high24h": "Élevés · 24 h",
-			"api24h": "API / APIM · 24 h",
-			"identity24h": "Identité / Entra ID · 24 h",
+			"recentEmpty": "Aucun signal publié sur les dernières 24 h par les sources récupérées.",
 			"refresh": "Actualiser la veille"
 		}
 	},

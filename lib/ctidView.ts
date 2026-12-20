@@ -93,9 +93,6 @@ export function recentSummary(items: CtidItem[], now: number) {
 		total: recent.length,
 		critical: recent.filter((item) => item.severity === "critical").length,
 		high: recent.filter((item) => item.severity === "high").length,
-		api: recent.filter((item) => newsCategories(item).includes("api")).length,
-		identity: recent.filter((item) => newsCategories(item).includes("identity"))
-			.length,
 	};
 }
 

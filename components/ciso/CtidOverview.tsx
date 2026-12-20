@@ -9,12 +9,14 @@ export default function CtidOverview({
 	now,
 	locale,
 	copy,
+	active,
 	onSelect,
 }: {
 	items: CtidItem[];
 	now: number;
 	locale: AppLocale;
 	copy: CtidCopy;
+	active: NewsFilters;
 	onSelect: (filters: NewsFilters) => void;
 }) {
 	const counts = recentSummary(items, now);
@@ -36,28 +38,26 @@ export default function CtidOverview({
 			filters: { severity: "high" },
 			level: "high",
 		},
-		{
-			label: copy.api24h,
-			count: counts.api,
-			filters: { category: "api" },
-		},
-		{
-			label: copy.identity24h,
-			count: counts.identity,
-			filters: { category: "identity" },
-		},
 	];
 	return (
-		<section aria-label={copy.recent}>
-			<h3>
+		<section aria-labelledby="ctid-recent-heading">
+			<h3 id="ctid-recent-heading">
 				{copy.recent} ({new Intl.NumberFormat(locale).format(counts.total)})
 			</h3>
+			{counts.total === 0 && (
+				<p className={styles.notice}>{copy.recentEmpty}</p>
+			)}
 			<div className={styles.overview}>
 				{cards.map((card) => (
 					<button
 						key={card.label}
 						type="button"
 						data-level={card.level}
+						data-empty={card.count === 0 || undefined}
+						// Indique au lecteur d'écran le raccourci actuellement appliqué.
+						aria-pressed={
+							active.days === 1 && active.severity === card.filters.severity
+						}
 						onClick={() =>
 							onSelect({ ...initialFilters, days: 1, ...card.filters })
 						}

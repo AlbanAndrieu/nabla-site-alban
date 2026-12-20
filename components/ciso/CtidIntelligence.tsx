@@ -99,7 +99,8 @@ const titleLabels = {
 		evidence:
 			"Criticité indicative, basée sur le titre et le résumé. Aucun impact sur le homelab n'est confirmé sans inventaire, version affectée et validation technique.",
 		service: "Voir le service dans TrueNAS",
-		empty: "Aucun signal vérifiable dans les sources disponibles.",
+		empty: "Aucun signal ne correspond à ces filtres.",
+		error: "Flux de veille indisponible pour le moment.",
 		load: "Chargement des flux de veille…",
 		retry: "Réessayer",
 		date: "Date de publication",
@@ -112,7 +113,8 @@ const titleLabels = {
 		evidence:
 			"Editorial severity derived from title and summary only. No homelab impact is confirmed without version evidence and technical verification.",
 		service: "View service on TrueNAS page",
-		empty: "No usable articles from available sources.",
+		empty: "No signal matches these filters.",
+		error: "Security feeds are unavailable right now.",
 		load: "Loading security feeds…",
 		retry: "Retry",
 		date: "Published",
@@ -272,8 +274,8 @@ export default function CtidIntelligence({
 	if (status === "loading") return <p role="status">{t.load}</p>;
 	if (status === "error")
 		return (
-			<div role="alert">
-				<p>{t.empty}</p>
+			<div role="alert" className={styles.alert}>
+				<p>{t.error}</p>
 				<button type="button" onClick={refresh}>
 					{t.retry}
 				</button>
@@ -293,6 +295,7 @@ export default function CtidIntelligence({
 				now={fetchedAt}
 				locale={locale}
 				copy={copy}
+				active={filters}
 				onSelect={setFilters}
 			/>
 			<p className={styles.notice}>{copy.taxonomyNote}</p>
@@ -310,7 +313,14 @@ export default function CtidIntelligence({
 			<p role="status">
 				{visible.length} {copy.results}
 			</p>
-			{visible.length === 0 && <p>{t.empty}</p>}
+			{visible.length === 0 && (
+				<div className={styles.alert}>
+					<p>{t.empty}</p>
+					<button type="button" onClick={() => setFilters(initialFilters)}>
+						{copy.reset}
+					</button>
+				</div>
+			)}
 			<div className={styles.grid}>
 				{visible.map((item, index) => (
 					<CtidCard
