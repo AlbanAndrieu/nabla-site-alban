@@ -46,6 +46,21 @@ const REF =
 	/^(component|resource|api):[a-z0-9][a-z0-9._-]{0,62}\/[a-z0-9][a-z0-9._-]{0,62}$/;
 const STATES = new Set(["ok", "warn", "fail", "unknown", "scheduled"]);
 
+/**
+ * Fenêtre de fraîcheur d'une preuve truenas-relay : le relais pousse une fois
+ * par heure (créneaux horaires, décision du 20/12), plus 15 min de marge pour
+ * le retry du créneau. Au-delà, un créneau a été manqué : la preuve est STALE.
+ * Avec l'ancien seuil de 900 s, chaque preuve devenait STALE 15 min après le
+ * créneau et tout le tableau tombait en UNKNOWN 45 min par heure.
+ */
+export const TRUENAS_RELAY_FRESH_SECONDS = 4500;
+
+const relayAgeIsCurrent = (age: unknown): age is number =>
+	typeof age === "number" &&
+	Number.isSafeInteger(age) &&
+	age >= 0 &&
+	age < TRUENAS_RELAY_FRESH_SECONDS;
+
 /** A current verdict needs actual non-HTTP evidence on the same ref/state. */
 function freshVerdictKeys(
 	observations: readonly SiteHealthObservationV2[],
@@ -58,10 +73,7 @@ function freshVerdictKeys(
 					entry.state !== "unknown" &&
 					(entry.source === "fastapi-board" ||
 						(entry.source === "truenas-relay" &&
-							typeof entry.ageSeconds === "number" &&
-							Number.isSafeInteger(entry.ageSeconds) &&
-							entry.ageSeconds >= 0 &&
-							entry.ageSeconds < 900)),
+							relayAgeIsCurrent(entry.ageSeconds))),
 			)
 			.map((entry) => `${entry.entityRef}:${entry.state}`),
 	);
@@ -136,17 +148,22 @@ export function parseSiteHealthV2(value: unknown): SiteHealthV2 | null {
 						entry.ageSeconds < 0)) ||
 				(entry.source === "truenas-relay" &&
 					(typeof entry.ageSeconds !== "number" ||
-						(entry.freshness === "fresh" && entry.ageSeconds >= 900)))
+						(entry.freshness === "fresh" &&
+							entry.ageSeconds >= TRUENAS_RELAY_FRESH_SECONDS)))
 			)
 				return null;
 			const key = `${entry.entityRef}:${entry.source}`;
 			if (observed.has(key)) return null;
 			observed.add(key);
+			// La fenêtre relais est un contrat du Site (l'amont la fixe encore à
+			// 900 s) : seul l'âge mesuré décide, jamais un libellé plus strict.
+			const relayCurrent =
+				entry.source === "truenas-relay" && relayAgeIsCurrent(entry.ageSeconds);
 			observations.push({
 				entityRef: entry.entityRef,
 				state: entry.state as HomelabHealthState,
 				source: entry.source as SiteHealthObservationV2["source"],
-				freshness: entry.freshness,
+				freshness: relayCurrent ? "fresh" : entry.freshness,
 				...(typeof entry.ageSeconds === "number"
 					? { ageSeconds: entry.ageSeconds }
 					: {}),
@@ -154,6 +171,22 @@ export function parseSiteHealthV2(value: unknown): SiteHealthV2 | null {
 		}
 	}
 	const verified = freshVerdictKeys(observations);
+	// UNKNOWN amont + verdict relais du dernier créneau : reprendre ce verdict
+	// observé, comme le fait FastAPI dans sa fenêtre (l'observé prime sur le
+	// cycle de vie déclaré). Une ambiguïté de nom reste UNKNOWN ; sans verdict
+	// relais courant, rien n'est inventé.
+	const relayVerdict = new Map(
+		observations
+			.filter((o) => o.source === "truenas-relay" && o.freshness === "fresh")
+			.map((o) => [o.entityRef, o.state] as const),
+	);
+	for (const entry of services) {
+		const state = relayVerdict.get(entry.entityRef);
+		if (entry.state === "unknown" && entry.reason !== "ambiguous" && state) {
+			entry.state = state;
+			delete entry.reason;
+		}
+	}
 	// Legacy fresh DTOs are supported. A new DTO must vouch for every verdict
 	// individually; a stale aggregate can still have unexpired probe rows.
 	for (const entry of services) {

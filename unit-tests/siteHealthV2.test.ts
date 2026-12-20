@@ -3,9 +3,10 @@ import test from "node:test";
 import {
 	hasCurrentSiteHealth,
 	markSiteHealthStale,
-	siteHealthObservationIndex,
 	parseSiteHealthV2,
 	siteHealthIndex,
+	siteHealthObservationIndex,
+	TRUENAS_RELAY_FRESH_SECONDS,
 } from "../lib/siteHealthV2";
 
 const REVISION = "sha256:" + "a".repeat(64);
@@ -162,23 +163,49 @@ test("stale SERVICE health preserves IDs, not previous statuses", () => {
 	assert.equal(JSON.stringify(current), before);
 });
 
-
 test("fresh per-ref evidence survives a stale aggregate but history never drives health", () => {
 	const parsed = parseSiteHealthV2({
 		...DTO,
 		boardState: "stale",
 		services: [DTO.services[0], { ...DTO.services[1], state: "fail" }],
 		observations: [
-			{ ...DTO.services[0], source: "fastapi-board", freshness: "fresh", ageSeconds: 60 },
-			{ ...DTO.services[1], state: "fail", source: "truenas-relay", freshness: "stale", ageSeconds: 900 },
-			{ ...DTO.services[1], state: "ok", source: "public-http", freshness: "fresh", token: "SECRET" },
+			{
+				...DTO.services[0],
+				source: "fastapi-board",
+				freshness: "fresh",
+				ageSeconds: 60,
+			},
+			{
+				...DTO.services[1],
+				state: "fail",
+				source: "truenas-relay",
+				freshness: "stale",
+				ageSeconds: 4500,
+			},
+			{
+				...DTO.services[1],
+				state: "ok",
+				source: "public-http",
+				freshness: "fresh",
+				token: "SECRET",
+			},
 		],
 	});
 	assert.ok(parsed);
 	assert.equal(hasCurrentSiteHealth(parsed), true);
-	assert.equal(siteHealthIndex(parsed, REVISION).get(DTO.services[0].entityRef), "ok");
-	assert.equal(siteHealthIndex(parsed, REVISION).get(DTO.services[1].entityRef), "unknown");
-	assert.equal(siteHealthObservationIndex(parsed, REVISION).get(DTO.services[1].entityRef)?.length, 2);
+	assert.equal(
+		siteHealthIndex(parsed, REVISION).get(DTO.services[0].entityRef),
+		"ok",
+	);
+	assert.equal(
+		siteHealthIndex(parsed, REVISION).get(DTO.services[1].entityRef),
+		"unknown",
+	);
+	assert.equal(
+		siteHealthObservationIndex(parsed, REVISION).get(DTO.services[1].entityRef)
+			?.length,
+		2,
+	);
 	assert.equal(siteHealthObservationIndex(parsed, "other").size, 0);
 	assert.doesNotMatch(JSON.stringify(parsed), /SECRET/);
 	const expired = markSiteHealthStale(parsed);
@@ -187,33 +214,109 @@ test("fresh per-ref evidence survives a stale aggregate but history never drives
 });
 
 test("new evidence is bounded, unique by source and never associates an undeclared ref", () => {
-	const row = { ...DTO.services[0], source: "truenas-relay", freshness: "fresh", ageSeconds: 1 };
+	const row = {
+		...DTO.services[0],
+		source: "truenas-relay",
+		freshness: "fresh",
+		ageSeconds: 1,
+	};
 	for (const observations of [
 		[row, row],
 		[{ ...row, entityRef: "component:default/not-declared" }],
 		[{ ...row, source: "private-probe-url" }],
 		[{ ...row, ageSeconds: -1 }],
-	]) assert.equal(parseSiteHealthV2({ ...DTO, observations }), null);
+	])
+		assert.equal(parseSiteHealthV2({ ...DTO, observations }), null);
 	const publicOnly = parseSiteHealthV2({
 		...DTO,
 		observations: [{ ...row, source: "public-http" }],
 	});
 	assert.ok(publicOnly);
-	assert.equal(siteHealthIndex(publicOnly, REVISION).get(row.entityRef), "unknown");
+	assert.equal(
+		siteHealthIndex(publicOnly, REVISION).get(row.entityRef),
+		"unknown",
+	);
 });
 
 test("typed direct callers cannot promote stale or unsupported verdicts", () => {
 	const legacy = parseSiteHealthV2(DTO);
 	assert.ok(legacy);
-	const unsupported = { ...legacy, boardState: "stale" as const, observations: [] };
+	const unsupported = {
+		...legacy,
+		boardState: "stale" as const,
+		observations: [],
+	};
 	assert.equal(hasCurrentSiteHealth(unsupported), false);
 	assert.equal(siteHealthIndex(unsupported, REVISION).size, 0);
 	const unsupportedFresh = { ...unsupported, boardState: "fresh" as const };
-	assert.equal(siteHealthIndex(unsupportedFresh, REVISION).get(DTO.services[0].entityRef), "unknown");
-	const relay = { ...DTO.services[0], source: "truenas-relay" as const, freshness: "fresh" as const, ageSeconds: 900 };
+	assert.equal(
+		siteHealthIndex(unsupportedFresh, REVISION).get(DTO.services[0].entityRef),
+		"unknown",
+	);
+	const relay = {
+		...DTO.services[0],
+		source: "truenas-relay" as const,
+		freshness: "fresh" as const,
+		ageSeconds: 4500,
+	};
 	const expired = { ...unsupported, observations: [relay] };
 	assert.equal(hasCurrentSiteHealth(expired), false);
-	const valid = { ...unsupported, observations: [{ ...relay, ageSeconds: 899 }] };
+	const valid = {
+		...unsupported,
+		observations: [{ ...relay, ageSeconds: 4499 }],
+	};
 	assert.equal(hasCurrentSiteHealth(valid), true);
 	assert.equal(siteHealthIndex(valid, REVISION).get(relay.entityRef), "ok");
+});
+
+test("relais horaire : le verdict du dernier créneau reste courant, pas au-delà", () => {
+	// Cas live du 20/12 17:15 UTC : relais âgé de 1224 s, amont « stale ».
+	const ref = (name: string) => `component:default/${name}`;
+	const dto = (age: number) => ({
+		...DTO,
+		boardState: "stale",
+		services: [
+			{ entityRef: ref("grafana"), state: "unknown", reason: "stale_evidence" },
+			{ entityRef: ref("emby"), state: "unknown", reason: "disabled" },
+			{ entityRef: ref("twin"), state: "unknown", reason: "ambiguous" },
+			{ entityRef: ref("lonely"), state: "unknown", reason: "no_evidence" },
+		],
+		observations: ["grafana", "emby", "twin"].map((name) => ({
+			entityRef: ref(name),
+			state: name === "emby" ? "warn" : "ok",
+			source: "truenas-relay",
+			freshness: "stale",
+			ageSeconds: age,
+		})),
+	});
+	const current = parseSiteHealthV2(dto(1224));
+	assert.ok(current);
+	const index = siteHealthIndex(current, REVISION);
+	assert.equal(index.get(ref("grafana")), "ok");
+	assert.equal(index.get(ref("emby")), "warn");
+	assert.equal(index.get(ref("twin")), "unknown");
+	assert.equal(index.get(ref("lonely")), "unknown");
+	assert.equal(current.services[0].reason, undefined);
+	// Un créneau manqué : la preuve redevient historique, jamais saine.
+	const missed = parseSiteHealthV2(dto(TRUENAS_RELAY_FRESH_SECONDS));
+	assert.ok(missed);
+	assert.equal(
+		siteHealthIndex(missed, REVISION).get(ref("grafana")),
+		undefined,
+	);
+	assert.equal(missed.services[0].reason, "stale_evidence");
+	// Un libellé amont « fresh » hors fenêtre reste refusé.
+	assert.equal(
+		parseSiteHealthV2({
+			...dto(TRUENAS_RELAY_FRESH_SECONDS),
+			observations: [
+				{
+					...dto(0).observations[0],
+					freshness: "fresh",
+					ageSeconds: TRUENAS_RELAY_FRESH_SECONDS,
+				},
+			],
+		}),
+		null,
+	);
 });

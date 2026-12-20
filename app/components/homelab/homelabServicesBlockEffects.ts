@@ -7,55 +7,9 @@ import {
 	useState,
 } from "react";
 import { catalogEntitySlug } from "@/lib/homelabCatalogV2Names";
-import {
-	type ResourceSnapshot,
-	snapshotAgeState,
-} from "@/lib/homelabResourceEvidence";
 import { homelabServiceId } from "@/lib/homelabServices";
 import type { ServicePresentationGroup } from "@/lib/servicePresentation";
 import type { filterHierarchyGroups } from "./homelabServiceHierarchy";
-
-/**
- * A single clock feeds all service groups. Hidden tabs do not tick until
- * visible again, and stale/foreign-revision resources are never "fresh".
- * `active` is false in SERVICE mode or behind the OWNER boundary.
- */
-export function useResourceStale(
-	resourceSnapshot: ResourceSnapshot | null,
-	active: boolean,
-	catalogRevision: string | undefined,
-): boolean {
-	const [resourceClock, setResourceClock] = useState<number | null>(null);
-	useEffect(() => {
-		if (!resourceSnapshot || !active) return;
-		let interval: number | null = null;
-		const refresh = () => {
-			if (!document.hidden) setResourceClock(Date.now());
-		};
-		const syncVisibility = () => {
-			if (document.hidden) {
-				if (interval !== null) window.clearInterval(interval);
-				interval = null;
-				return;
-			}
-			refresh();
-			if (interval === null) interval = window.setInterval(refresh, 60_000);
-		};
-		const initial = window.setTimeout(syncVisibility, 0);
-		document.addEventListener("visibilitychange", syncVisibility);
-		return () => {
-			window.clearTimeout(initial);
-			if (interval !== null) window.clearInterval(interval);
-			document.removeEventListener("visibilitychange", syncVisibility);
-		};
-	}, [resourceSnapshot, active]);
-	return Boolean(
-		resourceSnapshot &&
-			(resourceClock === null ||
-				snapshotAgeState(resourceSnapshot, resourceClock, catalogRevision) !==
-					"fresh"),
-	);
-}
 
 /** Service cards render first; the expensive ReactFlow bundle mounts near viewport. */
 export function useGraphNearViewport(

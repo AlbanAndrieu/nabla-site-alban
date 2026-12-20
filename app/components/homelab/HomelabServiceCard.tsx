@@ -18,7 +18,6 @@ import {
 } from "@/lib/homelabHealthResolver";
 import { homelabIconFallback } from "@/lib/homelabIconFallback";
 import { describeServiceProbe } from "@/lib/homelabProbeEvidencePresentation";
-import type { ServiceResourceMeasurement } from "@/lib/homelabResourceEvidence";
 import {
 	type HomelabService,
 	homelabServiceDisplayName,
@@ -27,7 +26,6 @@ import type { SiteHealthDisplay } from "@/lib/siteHealthPresentation";
 import type { SiteHealthObservationV2 } from "@/lib/siteHealthV2";
 import EndpointAction from "./EndpointAction";
 import HomelabCatalogMetadata from "./HomelabCatalogMetadata";
-import HomelabServiceResources from "./HomelabServiceResources";
 import styles from "./HomelabServicesBlock.module.css";
 import {
 	EFFECTIVE_HEALTH_ICON_CLASS,
@@ -60,8 +58,6 @@ type Props = {
 	truenasRuntimeUnavailable: boolean;
 	truenasRuntimeStale: boolean;
 	readOnly?: boolean;
-	resource?: ServiceResourceMeasurement;
-	resourceStale?: boolean;
 	externalUrlDerived?: boolean;
 	internalProtocolObserved?: boolean;
 	internalRouteMismatch?: boolean;
@@ -83,8 +79,6 @@ export default function HomelabServiceCard({
 	truenasRuntimeUnavailable,
 	truenasRuntimeStale,
 	readOnly = false,
-	resource,
-	resourceStale = false,
 	externalUrlDerived = false,
 	internalProtocolObserved = false,
 	internalRouteMismatch = false,
@@ -279,13 +273,6 @@ export default function HomelabServiceCard({
 						cloudflareConfigured={snapshot?.cloudflare_configured}
 						runtimeStale={truenasRuntimeStale}
 					/>
-					{!readOnly && resource && (
-						<HomelabServiceResources
-							resource={resource}
-							french={french}
-							stale={resourceStale}
-						/>
-					)}
 					{dependencyDegraded && (
 						<div
 							className="alert alert-warning py-2 px-2 small text-start mt-3 mb-0"

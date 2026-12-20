@@ -5,10 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { HomelabEnvironmentFilter } from "@/lib/homelabEnvironments";
 import { indexOwnerNavigation } from "@/lib/homelabOwnerServiceNavigation";
-import {
-	RESOURCE_SNAPSHOT_KEY,
-	type ResourceSnapshot,
-} from "@/lib/homelabResourceEvidence";
 import type { ServicePresentationGroup } from "@/lib/servicePresentation";
 import type { ServiceTopology } from "@/lib/serviceTopology";
 import CriticalDependencyHierarchy, {
@@ -18,7 +14,6 @@ import { buildDeclaredServiceTopology } from "./declaredServiceTopology";
 import HomelabCatalogUnavailable from "./HomelabCatalogUnavailable";
 import HomelabObservationCoverage from "./HomelabObservationCoverage";
 import HomelabProbeDiagnostics from "./HomelabProbeDiagnostics";
-import HomelabResourceSnapshotImport from "./HomelabResourceSnapshotImport";
 import HomelabServiceFilters, {
 	type GroupFilter,
 	type HealthFilter,
@@ -34,7 +29,6 @@ import {
 } from "./homelabServiceHierarchy";
 import {
 	useGraphNearViewport,
-	useResourceStale,
 	useServiceDeepLink,
 } from "./homelabServicesBlockEffects";
 import SiteHealthCoverage from "./SiteHealthCoverage";
@@ -69,31 +63,16 @@ export default function HomelabServicesBlock({
 		Set<ServicePresentationGroup>
 	>(() => new Set(["services", "core-critical", "security-controls"]));
 	const [criticalityOpen, setCriticalityOpen] = useState(false);
-	const [resourceSnapshot, setResourceSnapshot] =
-		useState<ResourceSnapshot | null>(null);
-	const resourceStale = useResourceStale(
-		resourceSnapshot,
-		!readOnly && !state.ownerBoundary,
-		state.catalog?.catalogRevision,
-	);
 
-	// SERVICE admission must not preserve an earlier OWNER resource snapshot
-	// in this browser. Clear only the OWNER resource key, not the public cache.
+	// L'import de ressources OWNER a été retiré (doublon du catalogue) : purger
+	// l'ancien inventaire local pour ne laisser aucune donnée OWNER orpheline.
 	useEffect(() => {
-		if (!readOnly) return;
 		try {
-			window.localStorage.removeItem(RESOURCE_SNAPSHOT_KEY);
+			window.localStorage.removeItem("nabla:owner:service-resources:v1");
 		} catch {
-			/* disabled */
+			/* stockage désactivé */
 		}
-		let cancelled = false;
-		queueMicrotask(() => {
-			if (!cancelled) setResourceSnapshot(null);
-		});
-		return () => {
-			cancelled = true;
-		};
-	}, [readOnly]);
+	}, []);
 
 	// If FastAPI provides cards but no matching relation graph, still show the
 	// declared services. Never invent relations or assert dependency health.
@@ -299,15 +278,6 @@ export default function HomelabServicesBlock({
 				</>
 			)}
 
-			{!readOnly && (
-				<HomelabResourceSnapshotImport
-					french={french}
-					ownerAllowed={!state.ownerBoundary}
-					catalogRevision={state.catalog.catalogRevision}
-					onSnapshot={setResourceSnapshot}
-				/>
-			)}
-
 			<SiteHealthCoverage
 				catalog={state.catalog}
 				health={state.siteHealth}
@@ -386,8 +356,6 @@ export default function HomelabServicesBlock({
 									healthUnavailable={readOnly ? false : state.healthUnavailable}
 									ownerBoundary={state.ownerBoundary === true}
 									readOnly={readOnly}
-									resources={resourceSnapshot}
-									resourceStale={resourceStale}
 								/>
 							</div>
 						</details>
