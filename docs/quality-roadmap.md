@@ -4,6 +4,8 @@
 
 > Réconciliation et ordre validés par le propriétaire le 2026-12-13 (base master `79165eaf12b6`).
 
+[Recettes Workstation restant à exécuter](roadmap-recettage.md).
+
 Backlog transverse canonique : qualité, sécurité applicative, SEO, expérience, FinOps et livraison du site Next.js. Les travaux TrueNAS/Architecture sont détaillés uniquement dans la [roadmap homelab](homelab-roadmap.md). Les travaux producteurs FastAPI et infrastructure Compose sont suivis dans leurs dépôts.
 
 [Historique au 02/12 avant consolidation](https://github.com/AlbanAndrieu/nabla-site-alban/blob/87657ab95712aba8e7a39d795060084fb374e5cc/docs/quality-roadmap.md) · [Archive au 14/11](archive/quality-roadmap-before-v2-reconciliation-2026-11-14.txt) · [Index documentaire](README.md) · [Scripts opérateur](../scripts/README.md).
@@ -31,7 +33,7 @@ L'ordre de développement Site ne modifie pas les dépendances de réception pro
 
 | ID | P | Reste à réaliser / critère de clôture | Dépendance ou preuve |
 | --- | --- | --- | --- |
-| **A1** | P0 | Rang 1 : **corrigé le 13/12** (lint de `http-scan-preflight` et assertions périmées, [#395](https://github.com/AlbanAndrieu/nabla-site-alban/pull/395)) ; reste (`OWNER_WAIT`) : clôture de [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) par le propriétaire, puis parité Bababou avant retrait des contrôles redondants | CI Quality master vert sur 3 pushes consécutifs : [c037c41](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49144425426), [728850c](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49146416311), [79e9043](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49404745639) ; L3 local au HEAD de chaque PR |
+| **A1** | P0 | Rang 1 : **corrigé le 13/12** (lint de `http-scan-preflight` et assertions périmées, [#395](https://github.com/AlbanAndrieu/nabla-site-alban/pull/395)) ; [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) **close le 15/12** (relecture GitHub le 21/12) ; reste (`OWNER_WAIT`) : [recette de parité Bababou](recettes/a1.md) avant tout retrait des contrôles redondants | CI Quality master vert sur 3 pushes consécutifs : [c037c41](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49144425426), [728850c](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49146416311), [79e9043](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49404745639) ; L3 local au HEAD de chaque PR |
 | **A3** | P0 | Rang 2 : corpus HTTP de 38 scénarios **intégré** (fixture à octets identiques, SHA-256 `4659fb6d…`, révision Compose `ee6ffb34` ancêtre de master, contenu identique à Compose master le 16/12) ; cadence **harmonisée** le 20/12 (Trivy quotidien, rétention 3 j ; Nuclei/ZAP hebdomadaires, rétention 7 j ; Nuclei externe sur tous les domaines possédés ; ZAP FastAPI Cloud et TrueNAS ; OpenGrep SAST quotidien sur les quatre dépôts par cron TrueNAS ; BetterLeaks inchangé, bloquant en pre-commit) et rafraîchissement CTEM privé **vert** sur TrueNAS (`CTEM_PRIVATE_REFRESH_COMPLETE`, Compose #689) ; reste : premiers runs planifiés et premier import DefectDojo avec constats (NOT_RUN), déploiement des indices OpenGrep du security-audit bloqué par `legacy-guard` (décision propriétaire) | Site [#383](https://github.com/AlbanAndrieu/nabla-site-alban/pull/383), Compose [#583](https://github.com/AlbanAndrieu/nabla-compose/pull/583) et [#591](https://github.com/AlbanAndrieu/nabla-compose/pull/591) fusionnées, [#681](https://github.com/AlbanAndrieu/nabla-compose/pull/681), [#683](https://github.com/AlbanAndrieu/nabla-compose/pull/683), [#689](https://github.com/AlbanAndrieu/nabla-compose/pull/689) ; Site [#414](https://github.com/AlbanAndrieu/nabla-site-alban/pull/414), FastAPI [#590](https://github.com/AlbanAndrieu/fastapi-sample/pull/590), Bababou [#344](https://github.com/AlbanAndrieu/nabla-site-bababou/pull/344), OpenClaw [#98](https://github.com/AlbanAndrieu/nabla-openclaw/pull/98) fusionnées ; [ruleset](github-master-ruleset.md), [Nuclei](nuclei-security-scan.md) |
 | **A4** | P0 | Rang 3 avec A7 : comparer Vercel avant/après #385, Fluid Active CPU, mémoire, invocations et requêtes par projet/routes, pas de polling supplémentaire | [FinOps](vercel-finops-runbook.md), export Usage réel NOT_MEASURED |
 | **A7** | P0 | Rang 3 avec A4 : mesurer LCP/INP/CLS, routes dynamiques et hydratations ; réduire CSS/Bootstrap hérité sur mesure, sans cache OWNER partagé | [#385](https://github.com/AlbanAndrieu/nabla-site-alban/pull/385) proxy supprimé/routage statique fusionné ; [baseline](performance-baseline.md) |
@@ -51,11 +53,11 @@ serveur, événement sandbox et rejeu idempotent, fulfillment défini puis webho
 
 **Ordre interne homelab : G7 → G6 → G8.** La réception S1–S4/S9 précède les travaux G6/S5–S6 ; les inventaires A8/S7 sont mutualisés, sans imposer une nouvelle priorité globale.
 
-### A1 — corrigé le 13/12, clôture en attente
+### A1 — corrigé le 13/12, parité restant à réceptionner
 
 - Cause réelle : la règle ESLint `no-control-regex` sur le préflight HTTP et deux assertions de test périmées, masquées par la sortie tronquée du reporter dot ; corrigées par [#395](https://github.com/AlbanAndrieu/nabla-site-alban/pull/395) sans désactiver de contrôle.
 - Preuve : trois runs `CI (Quality and Security)` verts sur master (liens dans le tableau). Le L3 local reste la preuve de publication ; le CI GitHub ne la remplace pas.
-- Reste : [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) est ouverte, à clore par le propriétaire. Le téléchargement implicite d'ESLint par l'auto-fix de remédiation (10.17 au lieu de 9.39.5 épinglé) n'est pas reproduit ici : `NOT_RUN`, à surveiller au prochain échec réel.
+- Réconciliation du 21/12 : [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) est close depuis le 15/12 à 07:51 UTC ; aucune action de clôture restante. Les 59 tests ciblés HTTP passent sur `497c809`, sans nouvelle modification du correctif historique. Reste : [parité Bababou sur Workstation](recettes/a1.md), non exécutée ici ; aucun contrôle retiré. Le téléchargement implicite d'ESLint par l'auto-fix de remédiation (10.17 au lieu de 9.39.5 épinglé) n'est pas reproduit ici : `NOT_RUN`, à surveiller au prochain échec réel.
 
 ## Livrables ouverts et garde-fous
 
