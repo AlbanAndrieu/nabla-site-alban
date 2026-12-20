@@ -12,7 +12,7 @@ pas duplication des jobs).
 | --- | --- | --- | --- |
 | BetterLeaks v1.9.0 + détecteur de clés privées | **Bloquant** dans la quality gate pre-commit sur fichiers modifiés, y compris `public/**` | Contrôle à chaque changement; scan historique manuel | Le scanner de secrets n'est pas dupliqué dans Trivy. Une fuite avérée doit être révoquée/rotatée |
 | Semgrep SAST | **Bloquant** `p/ci` + `p/owasp-top-ten` sur fichiers JS/TS/Python/workflows **modifiés** | CI sur code modifié, revue élargie à planifier | Pas de full-repo expensive scan sur chaque PR |
-| Trivy filesystem / lockfile npm | **Bloquant** sur `CRITICAL` vulnérabilités et misconfigurations, lorsque `package.json`, `package-lock.json` ou Dockerfile changent | Push `master` sur chemins ciblés, plus scan hebdomadaire (dimanche) | `package-lock.json` est validé avant scan; `HIGH` et licences à revoir signalés sans blocage initial |
+| Trivy filesystem / lockfile npm | **Bloquant** sur `CRITICAL` vulnérabilités et misconfigurations, lorsque `package.json`, `package-lock.json` ou Dockerfile changent | Push `master` sur chemins ciblés, plus scan quotidien (03:17 UTC) | `package-lock.json` est validé avant scan; `HIGH` et licences à revoir signalés sans blocage initial |
 | Trivy licences | Même passe filesystem | Même passe; baseline revue avant politique de blocage | `--license-full` réservé à un audit manuel car coûteux ; revue Forbidden/Restricted/Unknown |
 | Trivy SBOM CycloneDX | **Non généré** sur PR | `master` / manuel ; artefact à rétention courte | Inventaire de composants, **pas** preuve d'absence de vulnérabilités |
 | CodeQL JS/TS | **Default Setup GitHub existant**; le workflow Advanced a été retiré après rejet SARIF | Configuration GitHub actuelle | **Ne pas exécuter Advanced + Default simultanément**. Si besoin `security-extended`, modifier la suite dans Default Setup ou planifier une migration autorisée |
@@ -88,3 +88,11 @@ Ne pas activer l'import automatique de dumps DAST bruts publics.
 - SCA : `npm audit --omit=dev --audit-level=high` est bloquant pour la production sur chaque exécution Quality. L'audit complet des dépendances de développement est résumé sans exposer d'artefact JSON brut ; toute vulnérabilité CRITICAL ou réponse invalide bloque également.
 - Trivy lockfile/SBOM et ZAP production existaient déjà dans Alban et ne sont pas dupliqués. Les URLs et règles de confidentialité propres à chaque site restent séparées.
 - État : contrôles implémentés avec tests de contrat, **exécution GitHub et npm audit réels à attester sur le HEAD de cette PR**. Aucun gate contourné ni fusion automatique.
+
+## Cadence et rétention des scans planifiés (20/12/2026)
+
+Contrat commun aux quatre dépôts, décidé par le propriétaire :
+
+- **Trivy SCA** : planifié tous les jours à 03:17 UTC (`17 3 * * *`), avant le collecteur DefectDojo TrueNAS de 05:50 UTC ; artefact `trivy-master-<sha>` conservé 3 jours.
+- **Nuclei** (lundi 04:19 UTC) et **ZAP production** (dimanche 03:23 UTC) : un seul cron hebdomadaire chacun ; artefacts `nuclei-public-<run_id>`, `zap-production-report` et `zap-production-visual-report` conservés 7 jours, noms et contenu inchangés.
+- Recette runtime (premier run planifié et collecte TrueNAS) : **NOT_RUN** tant que la PR n'est pas fusionnée.
