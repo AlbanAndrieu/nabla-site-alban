@@ -16,6 +16,10 @@ la source de l'historique d'implémentation ; les documents maintenus doivent ai
 - [Contrat d’évaluation DSOMM portable](dsomm-assessment-contract.md)
 - [Modèle de menaces du site](security-threat-model.md)
 
+- [Matrice de contrôle AppSec et transfert privé DefectDojo](security-scan-matrix.md)
+- [A3 / H13 — Preflight parity and Nuclei evidence](security-scan-parity.md)
+- [Security scans & DefectDojo — contrat de collecte privé](security-scans-defectdojo-handoff.md)
+
 ## Roadmaps actives
 
 Les priorités A1–A8 (transverses) et S1–S8 (ingénierie homelab) sont distinctes. Le cutover du catalogue V2 a déjà été fusionné (#301), la réception runtime reste ouverte.
