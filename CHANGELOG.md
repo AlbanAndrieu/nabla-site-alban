@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.13.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.12.1...v0.13.0) (2026-12-20)
+
+
+### Features
+
+* **footer:** badge de confiance « Secured by Strix » ([#421](https://github.com/AlbanAndrieu/nabla-site-alban/issues/421)) ([423380d](https://github.com/AlbanAndrieu/nabla-site-alban/commit/423380db895f8f88cc10585add61588b3ee95172))
+
 ## [0.12.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.12.0...v0.12.1) (2026-12-20)
 
 
