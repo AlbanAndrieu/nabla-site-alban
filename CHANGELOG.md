@@ -1,5 +1,17 @@
 # Changelog
 
+# [0.12.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.11.3...v0.12.0) (2026-12-20)
+
+
+### Bug Fixes
+
+* **truenas:** compteurs de santé alignés sur la cadence horaire du relais, anti-clignotement, contraste et accès OWNER ([#417](https://github.com/AlbanAndrieu/nabla-site-alban/issues/417)) ([a01b29b](https://github.com/AlbanAndrieu/nabla-site-alban/commit/a01b29b5f84e2991e0dd20a63dd90b20da307bfb))
+
+
+### Features
+
+* **ctid:** retirer les compteurs API/Identité et clarifier les états de la veille ([#416](https://github.com/AlbanAndrieu/nabla-site-alban/issues/416)) ([e2709eb](https://github.com/AlbanAndrieu/nabla-site-alban/commit/e2709eb23c2508660b99bd7eb99bb3cd01d171bc))
+
 ## [0.11.3](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.11.2...v0.11.3) (2026-12-19)
 
 
