@@ -142,3 +142,25 @@ test("Cloudflare and Vercel access signals agree with the Compose policy", () =>
 		"HTTP_BLOCKED",
 	);
 });
+
+test("A1 : rejeter tous les contrôles C0 interdits et DEL sans désactiver ESLint", () => {
+	for (const code of [...Array(32).keys(), 127]) {
+		if (code === 9) continue;
+		const char = String.fromCharCode(code);
+		for (const raw of [
+			response("200", `X-Test: avant${char}après\r\n`),
+			`HTTP/2 200 avant${char}après\r\n\r\n`,
+			response("103", `X-Test: avant${char}après\r\n`) + response("200"),
+		]) {
+			assert.equal(
+				classifyPreflight("200", raw),
+				"INVALID_HEADERS",
+				`code=${code}`,
+			);
+		}
+	}
+	assert.equal(
+		classifyPreflight("200", response("200", "X-Test: avant\taprès\r\n")),
+		"OK",
+	);
+});
