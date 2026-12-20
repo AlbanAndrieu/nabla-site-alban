@@ -33,8 +33,7 @@ export type CtidCopy = {
 	recent: string;
 	critical24h: string;
 	high24h: string;
-	api24h: string;
-	identity24h: string;
+	recentEmpty: string;
 	refresh: string;
 	category: string;
 	severity: string;
@@ -88,7 +87,7 @@ export default function CtidFilters({
 					onChange={(event) =>
 						setFilters({ ...filters, query: event.target.value })
 					}
-					placeholder="APIM, Entra ID, CVE…"
+					placeholder="CVE, Kubernetes…"
 				/>
 			</label>
 			<label>

@@ -880,8 +880,7 @@
 			"recent": "Signals published in the past 24 hours (retrieved sources)",
 			"critical24h": "Critical · 24 h",
 			"high24h": "High · 24 h",
-			"api24h": "API / APIM · 24 h",
-			"identity24h": "Identity / Entra ID · 24 h",
+			"recentEmpty": "No signal published in the past 24 hours by the retrieved sources.",
 			"refresh": "Refresh intelligence"
 		}
 	},

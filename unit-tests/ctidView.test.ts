@@ -1,11 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { selectCtidDigest } from "../lib/ctidDigest";
-import {
-	filterNews,
-	type NewsFilters,
-	recentSummary,
-} from "../lib/ctidView";
+import { filterNews, type NewsFilters, recentSummary } from "../lib/ctidView";
 import { newsCategories } from "../lib/securityTaxonomy";
 
 const now = Date.parse("2026-11-28T12:00:00Z");
@@ -53,7 +49,11 @@ test("CTID sorts critical recent APIM and Entra ID before informational news", (
 	const visible = filterNews(all, filters, now);
 	assert.deepEqual(
 		visible.map((item) => newsCategories(item)),
-		[["infrastructure", "network", "security", "api", "vulnerability"], ["security", "identity", "vulnerability"], ["infrastructure"]],
+		[
+			["infrastructure", "network", "security", "api", "vulnerability"],
+			["security", "identity", "vulnerability"],
+			["infrastructure"],
+		],
 	);
 	assert.deepEqual(
 		visible.slice(0, 2).map((item) => item.severity),
@@ -97,8 +97,6 @@ test("24-hour counters and source filters count only the retrieved recent articl
 		total: 2,
 		critical: 1,
 		high: 1,
-		api: 1,
-		identity: 1,
 	});
 	assert.equal(
 		filterNews(all, { ...filters, source: "Microsoft" }, now).length,
