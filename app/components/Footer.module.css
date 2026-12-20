@@ -110,3 +110,21 @@ footer.root .links a:focus-visible {
 		align-items: stretch;
 	}
 }
+
+/* Badge de confiance Strix : centré, jamais plus large que l'écran (320 px). */
+a.trustBadge {
+	display: inline-block;
+	margin-bottom: var(--ui-space-md);
+	border-radius: 4px;
+}
+
+a.trustBadge img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+a.trustBadge:focus-visible {
+	outline: 3px solid var(--ui-focus-ring);
+	outline-offset: 3px;
+}
