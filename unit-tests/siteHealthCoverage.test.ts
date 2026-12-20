@@ -78,6 +78,7 @@ test("V2 coverage counts services and sources independently, not HTTP as health"
 			httpReachable: 1,
 			httpUnreachable: 1,
 			historical: 1,
+			notRunning: 0,
 		},
 	);
 	const mismatch = siteHealthCoverage(
@@ -142,6 +143,7 @@ test("pending coverage never presents source rows as current", () => {
 		httpReachable: 0,
 		httpUnreachable: 0,
 		historical: 0,
+		notRunning: 0,
 	});
 	assert.equal(
 		siteHealthCoverage(health, "sha256:" + "b".repeat(64), services).status,
@@ -170,4 +172,35 @@ test("both health surfaces share the same coverage component without polling", a
 		summary,
 		/fetch\(|setInterval|setTimeout|localStorage|sessionStorage/,
 	);
+});
+
+test("V2 coverage sets aside declared-off services without a verdict, never an observed one", () => {
+	const health = parseSiteHealthV2({
+		schemaVersion: 2,
+		model: "backstage-health",
+		catalogRevision: REVISION,
+		boardState: "fresh",
+		services: [
+			{ entityRef: REF_A, state: "ok" },
+			{ entityRef: REF_B, state: "unknown" },
+			{ entityRef: REF_C, state: "fail" },
+		],
+		observations: [REF_A, REF_C].map((entityRef) => ({
+			entityRef,
+			state: entityRef === REF_A ? "ok" : "fail",
+			source: "fastapi-board",
+			freshness: "fresh",
+		})),
+	});
+	const declared = [
+		{ entityRef: REF_A, operationalState: "disabled" }, // vu en marche : compté
+		{ entityRef: REF_B, operationalState: "planned" }, // jamais observé : mis à part
+		{ entityRef: REF_C, operationalState: "retired" }, // panne observée : comptée
+		{ entityRef: REF_D, operationalState: "active" }, // actif sans preuve : inconnu
+	];
+	const coverage = siteHealthCoverage(health, REVISION, declared);
+	assert.equal(coverage.declared, 4);
+	assert.equal(coverage.notRunning, 1);
+	assert.equal(coverage.confirmed, 2);
+	assert.equal(coverage.unknown, 1);
 });

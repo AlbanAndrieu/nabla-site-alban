@@ -31,6 +31,8 @@ export type HomelabService = {
 	/** Reviewed, non-operational Backstage v2 metadata for card presentation. */
 	catalogEntityKind?: "Component" | "Resource" | "API";
 	lifecycle?: string;
+	/** Label albandrieu.com/operational-state du catalogue V2 (déclaration, pas observation). */
+	operationalState?: "active" | "planned" | "disabled" | "retired";
 	businessCriticality?: ServiceCriticalityLevel;
 	description?: string;
 	healthNote?: string;

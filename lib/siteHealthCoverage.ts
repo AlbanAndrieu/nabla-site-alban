@@ -20,13 +20,15 @@ export type SiteHealthCoverage = {
 	httpReachable: number;
 	httpUnreachable: number;
 	historical: number;
+	/** Déclarés planned/disabled/retired et non observés : ni comptés ni « inconnus ». */
+	notRunning: number;
 };
 
 /** Count distinct declared services, never count a probe as a distinct service. */
 export function siteHealthCoverage(
 	health: SiteHealthV2 | null | undefined,
 	catalogRevision: string | undefined,
-	services: readonly { entityRef?: string }[],
+	services: readonly { entityRef?: string; operationalState?: string }[],
 ): SiteHealthCoverage {
 	const refs = new Set(
 		services.flatMap((service) =>
@@ -54,12 +56,29 @@ export function siteHealthCoverage(
 		httpReachable: 0,
 		httpUnreachable: 0,
 		historical: 0,
+		notRunning: 0,
 	};
 	if (result.status !== "matching" && result.status !== "legacy") return result;
 	const states = siteHealthIndex(health, catalogRevision);
 	const observations = siteHealthObservationIndex(health, catalogRevision);
+	const declaredOff = new Set(
+		services.flatMap((service) =>
+			service.entityRef &&
+			["planned", "disabled", "retired"].includes(
+				service.operationalState ?? "",
+			)
+				? [service.entityRef]
+				: [],
+		),
+	);
 	for (const ref of refs) {
 		const state = states.get(ref);
+		// Hors service par déclaration et sans verdict : attendu, pas une inconnue.
+		// Un verdict observé (ok, fail…) reste compté : la dérive reste visible.
+		if (declaredOff.has(ref) && (state === undefined || state === "unknown")) {
+			result.notRunning += 1;
+			continue;
+		}
 		if (state !== undefined && state !== "unknown") result.confirmed += 1;
 		const rows = observations.get(ref) ?? [];
 		if (rows.some((row) => row.freshness === "stale")) result.historical += 1;
@@ -99,6 +118,6 @@ export function siteHealthCoverage(
 		)
 			result.httpUnreachable += 1;
 	}
-	result.unknown = declared - result.confirmed;
+	result.unknown = declared - result.notRunning - result.confirmed;
 	return result;
 }

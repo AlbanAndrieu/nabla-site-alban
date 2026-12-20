@@ -241,3 +241,16 @@ test("declared-only fallback is conservative for missing optional metadata", () 
 	});
 	assert.deepEqual(fallback.relations, []);
 });
+
+test("the declared operational state reaches the projected service, for coverage", () => {
+	const off = entity("Component", "default", "garage");
+	(off.metadata as Record<string, unknown>).labels = {
+		"albandrieu.com/operational-state": "disabled",
+	};
+	const output = project([off, entity("Component", "default", "nexus")]);
+	const state = new Map(
+		output.services.services.map((s) => [s.entityRef, s.operationalState]),
+	);
+	assert.equal(state.get("component:default/garage"), "disabled");
+	assert.equal(state.get("component:default/nexus"), undefined);
+});

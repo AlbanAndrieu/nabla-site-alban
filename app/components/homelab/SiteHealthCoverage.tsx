@@ -55,6 +55,10 @@ export default function SiteHealthCoverage({
 			coverage.httpUnreachable,
 		],
 		[french ? "Avec historique" : "With history", coverage.historical],
+		[
+			french ? "Déclarés hors service" : "Declared not running",
+			coverage.notRunning,
+		],
 	] as const;
 	return (
 		<details className="border rounded p-3 my-3" data-site-v2-coverage={status}>

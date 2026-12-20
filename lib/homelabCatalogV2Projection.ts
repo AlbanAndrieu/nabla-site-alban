@@ -36,6 +36,7 @@ export function projectHomelabCatalogV2(catalog: HomelabCatalogV2): {
 			criticality: view.operationalCriticality,
 			catalogEntityKind: view.entityKind,
 			lifecycle: view.lifecycle,
+			operationalState: view.operationalState,
 			businessCriticality: view.businessCriticality,
 			// No endpoint, tunnel, internal host or port exists in the safe v2 DTO.
 			endpointEnabled: false,
