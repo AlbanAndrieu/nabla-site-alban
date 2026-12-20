@@ -186,3 +186,20 @@
 	background: #334155;
 	color: #ffffff;
 }
+
+/* Barre d'accès OWNER : enroulée sur mobile (320/390 px), cible tactile ≥ 24 px. */
+.ownerAccessBar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	margin-bottom: 1rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--truenas-card-border, #334155);
+	border-radius: 0.5rem;
+	background: var(--truenas-card-bg, #0f172a);
+}
+
+.ownerAccessBar :global(.btn) {
+	min-height: 2.25rem;
+}

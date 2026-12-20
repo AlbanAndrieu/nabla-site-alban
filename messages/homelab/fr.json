@@ -292,6 +292,14 @@
 				"latestNone": "Aucune observation reçue"
 			},
 			"showInactive": "Afficher les services retirés, planifiés ou désactivés ({count})"
+		},
+		"access": {
+			"label": "Accès OWNER",
+			"trusted": "Accès OWNER vérifié : diagnostics détaillés disponibles.",
+			"public": "Vue publique en lecture seule.",
+			"login": "Se connecter",
+			"hint": "La connexion Keycloak ouvre votre compte sur le site. Les diagnostics OWNER exigent en plus le réseau de confiance ou Cloudflare Access ; vérifiez-le avec le diagnostic d’accès.",
+			"diagnostic": "Diagnostic d’accès"
 		}
 	}
 }

@@ -2,6 +2,7 @@ import {
 	type SiteHealthV2,
 	siteHealthIndex,
 	siteHealthObservationIndex,
+	TRUENAS_RELAY_FRESH_SECONDS,
 } from "./siteHealthV2";
 
 export type SiteHealthCoverage = {
@@ -75,7 +76,7 @@ export function siteHealthCoverage(
 					row.freshness === "fresh" &&
 					row.ageSeconds !== undefined &&
 					row.ageSeconds >= 0 &&
-					row.ageSeconds < 900,
+					row.ageSeconds < TRUENAS_RELAY_FRESH_SECONDS,
 			)
 		)
 			result.truenas += 1;

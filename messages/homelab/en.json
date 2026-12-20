@@ -292,6 +292,14 @@
 				"latestNone": "No observation received"
 			},
 			"showInactive": "Show retired, planned or disabled services ({count})"
+		},
+		"access": {
+			"label": "OWNER access",
+			"trusted": "OWNER access verified: detailed diagnostics available.",
+			"public": "Public read-only view.",
+			"login": "Sign in",
+			"hint": "Keycloak sign-in opens your site account. OWNER diagnostics also require the trusted network or Cloudflare Access; check it with the access diagnostics.",
+			"diagnostic": "Access diagnostics"
 		}
 	}
 }

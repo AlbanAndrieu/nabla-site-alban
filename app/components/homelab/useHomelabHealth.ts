@@ -38,7 +38,9 @@ import {
 
 export type { HealthFetchResult } from "./homelabHealthFetchers";
 
-export const HEALTH_REFRESH_MS = 30_000;
+// 60 s : les preuves relais sont horaires et les sondes OWNER cachées côté
+// serveur ; rafraîchir plus souvent n'apporte rien et coûte des appels Vercel.
+export const HEALTH_REFRESH_MS = 60_000;
 // SERVICE projection is not an operator console; reduce Vercel function calls.
 export const PUBLIC_HEALTH_REFRESH_MS = 120_000;
 const MIN_REFRESH_GAP_MS = 5_000;
@@ -105,7 +107,8 @@ export function applyProbeSnapshot(
 		snapshot: probes.snapshot,
 		healthUnavailable: false,
 		healthStatus: probes.status,
-		healthRefreshing: true,
+		// Un cycle d'arrière-plan ne repasse jamais en « chargement ».
+		healthRefreshing: current.healthRefreshing,
 		error: current.error,
 	};
 }
@@ -161,6 +164,7 @@ export function useHomelabHealth(readOnly = false): HomelabServicesState {
 		let lastCatalogAttemptAt = 0;
 		let ownerUpstreamBlocked = false;
 		let lastCycleStartedAt = 0;
+		let firstCycleDone = false;
 		let consecutiveHealthFailures = 0;
 		let nextHealthAttemptAt = 0;
 		// Only a publicly authorized projection may be written to persistent storage.
@@ -215,7 +219,12 @@ export function useHomelabHealth(readOnly = false): HomelabServicesState {
 					? 0
 					: Date.now() + homelabRetryDelayMs(consecutiveHealthFailures);
 			};
-			setState((current) => ({ ...current, healthRefreshing: true }));
+			// Seul le premier cycle affiche l'état transitoire : les suivants gardent
+			// les données précédentes à l'écran jusqu'à leur remplacement, sans
+			// démonter ni réafficher les alertes (anti-clignotement).
+			if (!firstCycleDone)
+				setState((current) => ({ ...current, healthRefreshing: true }));
+			firstCycleDone = true;
 			if (readOnly) {
 				// External views consume only the strict SERVICE v2 projection.
 				// Do not even request private OWNER aggregate/probe endpoints.

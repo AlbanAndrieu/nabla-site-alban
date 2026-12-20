@@ -43,7 +43,7 @@ test("V2 coverage counts services and sources independently, not HTTP as health"
 				state: "fail",
 				source: "truenas-relay",
 				freshness: "stale",
-				ageSeconds: 1000,
+				ageSeconds: 5000,
 			},
 			{
 				entityRef: REF_B,

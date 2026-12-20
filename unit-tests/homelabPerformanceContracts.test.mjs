@@ -34,22 +34,18 @@ test("service groups share indexed OWNER evidence instead of scanning per card",
 	}
 });
 
-test("only one visibility-aware resource clock exists for all TrueNAS groups", () => {
+test("the removed OWNER resource import leaves no clock nor resource prop", () => {
 	const block = `${source("app/components/homelab/HomelabServicesBlock.tsx")}\n${source("app/components/homelab/homelabServicesBlockEffects.ts")}`;
 	const grid = source("app/components/homelab/HomelabServiceGrid.tsx");
-	assert.match(block, /snapshotAgeState\(/);
-	assert.match(block, /resourceStale=\{resourceStale\}/);
-	assert.match(block, /document\.hidden/);
+	assert.doesNotMatch(
+		block,
+		/snapshotAgeState|resourceStale|HomelabResourceSnapshotImport/,
+	);
+	assert.doesNotMatch(grid, /setInterval|setTimeout|resources/);
 	assert.match(
 		block,
-		/if \(interval !== null\) window\.clearInterval\(interval\)/,
+		/localStorage\.removeItem\("nabla:owner:service-resources:v1"\)/,
 	);
-	assert.match(
-		block,
-		/document\.addEventListener\("visibilitychange", syncVisibility\)/,
-	);
-	assert.doesNotMatch(grid, /setInterval|setTimeout|snapshotAgeState\(/);
-	assert.match(grid, /resourceStale = true/);
 });
 
 test("SERVICE mode cannot reuse a caller-provided OWNER snapshot or navigation index", () => {
@@ -57,10 +53,6 @@ test("SERVICE mode cannot reuse a caller-provided OWNER snapshot or navigation i
 	assert.match(
 		grid,
 		/const snapshot = readOnly \|\| ownerBoundary \? null : rawSnapshot/,
-	);
-	assert.match(
-		grid,
-		/readOnly \|\| ownerBoundary \? \[\] : \(?resources\?\.services/,
 	);
 	assert.match(grid, /snapshot=\{snapshot\}/);
 	assert.match(grid, /siteHealthIndex\(siteHealth, catalog\.catalogRevision\)/);

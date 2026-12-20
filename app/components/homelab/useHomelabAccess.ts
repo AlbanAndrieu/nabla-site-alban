@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { clearPublicHomelabBrowserCache } from "@/lib/homelabPublicBrowserCache";
 import {
 	ACCESS_RECHECK_MS,
 	createHomelabAccessProbe,
-	parseHomelabAccessDecision,
 	type HomelabAccessDecision,
 	type HomelabAccessState,
+	parseHomelabAccessDecision,
 } from "@/lib/homelabBrowserAccess";
+import { clearPublicHomelabBrowserCache } from "@/lib/homelabPublicBrowserCache";
 
 export type { HomelabAccessState } from "@/lib/homelabBrowserAccess";
 
@@ -29,7 +29,8 @@ async function fetchHomelabAccess(): Promise<HomelabAccessDecision> {
 	});
 	if (!response.ok) {
 		// Do not destroy a public-only cache because of HTTP 429, 5xx or timeout.
-		if ([401, 403, 404].includes(response.status)) clearPublishedCacheOnExplicitDenial();
+		if ([401, 403, 404].includes(response.status))
+			clearPublishedCacheOnExplicitDenial();
 		throw new Error(`access HTTP ${response.status}`);
 	}
 	const access = parseHomelabAccessDecision(await response.json());
@@ -43,7 +44,8 @@ const accessProbe = createHomelabAccessProbe(fetchHomelabAccess);
 
 /**
  * UI gating only: every restricted endpoint still authorizes independently.
- * Recheck access on focus/visibility and every 30 seconds in visible tabs.
+ * Recheck access on focus/visibility and every 30 seconds in visible tabs;
+ * only the very first check renders the neutral "pending" placeholder.
  */
 export default function useHomelabAccess(): HomelabAccessState {
 	const [state, setState] = useState<HomelabAccessState>("pending");
@@ -52,8 +54,10 @@ export default function useHomelabAccess(): HomelabAccessState {
 		let active = true;
 		const refresh = (onFocus = false) => {
 			if (document.hidden) return;
-			// Unmount previously visible OWNER content while access is rechecked.
-			if (accessProbe.shouldRecheck(onFocus)) setState("pending");
+			// Le recontrôle périodique garde la décision précédente affichée jusqu'à
+			// la réponse (≤ 5 s) : repasser à « pending » démontait toute la vue et
+			// la faisait clignoter. Un refus ou une erreur démonte toujours à
+			// l'arrivée (fail closed) et chaque API privée réautorise côté serveur.
 			void accessProbe.check(onFocus).then((access) => {
 				if (!active) return;
 				setState(access);

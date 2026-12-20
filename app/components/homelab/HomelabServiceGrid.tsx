@@ -11,7 +11,6 @@ import {
 	type OwnerNavigationIndex,
 	observedOwnerServiceNavigation,
 } from "@/lib/homelabOwnerServiceNavigation";
-import type { ResourceSnapshot } from "@/lib/homelabResourceEvidence";
 import {
 	type HomelabService,
 	type HomelabServicesCatalog,
@@ -40,8 +39,6 @@ type Props = {
 	siteHealth?: SiteHealthV2 | null;
 	healthUnavailable?: boolean;
 	ownerBoundary?: boolean;
-	resources?: ResourceSnapshot | null;
-	resourceStale?: boolean;
 	readOnly?: boolean;
 };
 
@@ -54,8 +51,6 @@ export default function HomelabServiceGrid({
 	siteHealth = null,
 	healthUnavailable = false,
 	ownerBoundary = false,
-	resources = null,
-	resourceStale = true,
 	readOnly = false,
 }: Props) {
 	// Enforce the OWNER boundary even if an upstream caller accidentally passes
@@ -63,15 +58,6 @@ export default function HomelabServiceGrid({
 	const snapshot = readOnly || ownerBoundary ? null : rawSnapshot;
 	// Show UI and APIs separately; public hostname routing is audited independently.
 	const services: HomelabService[] = catalog.services;
-	const resourceIndex = useMemo(
-		() =>
-			new Map(
-				(readOnly || ownerBoundary ? [] : (resources?.services ?? [])).map(
-					(row) => [row.entityRef, row] as const,
-				),
-			),
-		[readOnly, ownerBoundary, resources],
-	);
 	// Keep React identity stable across health/URL refreshes. Changing the URL
 	// must not remount cards or reset their open diagnostics panels.
 	const serviceOccurrences = new Map<string, number>();
@@ -155,12 +141,6 @@ export default function HomelabServiceGrid({
 							serviceId={serviceId}
 							endpointUrl={endpointUrl}
 							readOnly={readOnly}
-							resource={
-								!readOnly && !ownerBoundary && svc.entityRef
-									? resourceIndex.get(svc.entityRef)
-									: undefined
-							}
-							resourceStale={resourceStale}
 							externalUrlDerived={observed.externalUrlDerived}
 							internalProtocolObserved={observed.internalProtocolObserved}
 							internalRouteMismatch={observed.internalRouteMismatch}
