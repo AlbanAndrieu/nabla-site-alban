@@ -2,7 +2,7 @@
 
 ## Why
 
-Corrections A1 intégrées et CI historique verte ; #388 attend le propriétaire et parité Bababou. Moteur natif triage codé, migration commune non reçue.
+Corrections A1 intégrées et CI historique verte ; #388 fermée le 15/12 à 07:51:13 UTC (lecture GitHub le 21/12), parité Bababou encore NOT_RUN. Moteur natif triage codé, migration commune non reçue.
 
 ## What Changes
 

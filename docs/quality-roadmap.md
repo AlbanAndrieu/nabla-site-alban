@@ -2,7 +2,9 @@
 
 > **Migration OpenSpec 19/12 :** [index des chantiers et tâches restantes](../openspec/README.md#correspondance-des-chantiers-restants--19-décembre-2026). Les identifiants, priorités et preuves ci-dessous restent la référence de sélection et de réception ; le backlog détaillé des lots migrés est dans les changements OpenSpec liés. Les listes datées sont conservées comme historique de décision et ne doivent pas être rejouées. Aucun changement de priorité ni activation implicite.
 
-> Réconciliation et ordre validés par le propriétaire le 2026-12-13 (base master `79165eaf12b6`).
+> Ordre validé par le propriétaire le 2026-12-13 ; réconciliation factuelle A1 le 2026-12-21 sur master `497c8095baaf1f6eb7da7ac7832e2c78b6c47cdc`.
+
+[Recettes restant à exécuter sur Workstation](roadmap-recettage.md).
 
 Backlog transverse canonique : qualité, sécurité applicative, SEO, expérience, FinOps et livraison du site Next.js. Les travaux TrueNAS/Architecture sont détaillés uniquement dans la [roadmap homelab](homelab-roadmap.md). Les travaux producteurs FastAPI et infrastructure Compose sont suivis dans leurs dépôts.
 
@@ -31,7 +33,7 @@ L'ordre de développement Site ne modifie pas les dépendances de réception pro
 
 | ID | P | Reste à réaliser / critère de clôture | Dépendance ou preuve |
 | --- | --- | --- | --- |
-| **A1** | P0 | Rang 1 : **corrigé le 13/12** (lint de `http-scan-preflight` et assertions périmées, [#395](https://github.com/AlbanAndrieu/nabla-site-alban/pull/395)) ; reste (`OWNER_WAIT`) : clôture de [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) par le propriétaire, puis parité Bababou avant retrait des contrôles redondants | CI Quality master vert sur 3 pushes consécutifs : [c037c41](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49144425426), [728850c](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49146416311), [79e9043](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49404745639) ; L3 local au HEAD de chaque PR |
+| **A1** | P0 | Rang 1 : **corrigé le 13/12** (lint de `http-scan-preflight` et assertions périmées, [#395](https://github.com/AlbanAndrieu/nabla-site-alban/pull/395)) ; [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) **fermée le 15/12 à 07:51:13 UTC** ; reste : parité Bababou avant tout retrait des contrôles redondants ([recette A1](recettes/a1.md), RUNTIME NOT_RUN) | CI Quality master vert sur 3 pushes consécutifs : [c037c41](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49144425426), [728850c](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49146416311), [79e9043](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/49404745639) ; L3 local au HEAD de chaque PR |
 | **A3** | P0 | Rang 2 : corpus HTTP de 38 scénarios **intégré** (fixture à octets identiques, SHA-256 `4659fb6d…`, révision Compose `ee6ffb34` ancêtre de master, contenu identique à Compose master le 16/12) ; cadence **harmonisée** le 20/12 (Trivy quotidien, rétention 3 j ; Nuclei/ZAP hebdomadaires, rétention 7 j ; Nuclei externe sur tous les domaines possédés ; ZAP FastAPI Cloud et TrueNAS ; OpenGrep SAST quotidien sur les quatre dépôts par cron TrueNAS ; BetterLeaks inchangé, bloquant en pre-commit) et rafraîchissement CTEM privé **vert** sur TrueNAS (`CTEM_PRIVATE_REFRESH_COMPLETE`, Compose #689) ; reste : premiers runs planifiés et premier import DefectDojo avec constats (NOT_RUN), déploiement des indices OpenGrep du security-audit bloqué par `legacy-guard` (décision propriétaire) | Site [#383](https://github.com/AlbanAndrieu/nabla-site-alban/pull/383), Compose [#583](https://github.com/AlbanAndrieu/nabla-compose/pull/583) et [#591](https://github.com/AlbanAndrieu/nabla-compose/pull/591) fusionnées, [#681](https://github.com/AlbanAndrieu/nabla-compose/pull/681), [#683](https://github.com/AlbanAndrieu/nabla-compose/pull/683), [#689](https://github.com/AlbanAndrieu/nabla-compose/pull/689) ; Site [#414](https://github.com/AlbanAndrieu/nabla-site-alban/pull/414), FastAPI [#590](https://github.com/AlbanAndrieu/fastapi-sample/pull/590), Bababou [#344](https://github.com/AlbanAndrieu/nabla-site-bababou/pull/344), OpenClaw [#98](https://github.com/AlbanAndrieu/nabla-openclaw/pull/98) fusionnées ; [ruleset](github-master-ruleset.md), [Nuclei](nuclei-security-scan.md) |
 | **A4** | P0 | Rang 3 avec A7 : comparer Vercel avant/après #385, Fluid Active CPU, mémoire, invocations et requêtes par projet/routes, pas de polling supplémentaire | [FinOps](vercel-finops-runbook.md), export Usage réel NOT_MEASURED |
 | **A7** | P0 | Rang 3 avec A4 : mesurer LCP/INP/CLS, routes dynamiques et hydratations ; réduire CSS/Bootstrap hérité sur mesure, sans cache OWNER partagé | [#385](https://github.com/AlbanAndrieu/nabla-site-alban/pull/385) proxy supprimé/routage statique fusionné ; [baseline](performance-baseline.md) |
@@ -51,11 +53,11 @@ serveur, événement sandbox et rejeu idempotent, fulfillment défini puis webho
 
 **Ordre interne homelab : G7 → G6 → G8.** La réception S1–S4/S9 précède les travaux G6/S5–S6 ; les inventaires A8/S7 sont mutualisés, sans imposer une nouvelle priorité globale.
 
-### A1 — corrigé le 13/12, clôture en attente
+### A1 — corrigé le 13/12, parité restant à réceptionner
 
 - Cause réelle : la règle ESLint `no-control-regex` sur le préflight HTTP et deux assertions de test périmées, masquées par la sortie tronquée du reporter dot ; corrigées par [#395](https://github.com/AlbanAndrieu/nabla-site-alban/pull/395) sans désactiver de contrôle.
 - Preuve : trois runs `CI (Quality and Security)` verts sur master (liens dans le tableau). Le L3 local reste la preuve de publication ; le CI GitHub ne la remplace pas.
-- Reste : [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388) est ouverte, à clore par le propriétaire. Le téléchargement implicite d'ESLint par l'auto-fix de remédiation (10.17 au lieu de 9.39.5 épinglé) n'est pas reproduit ici : `NOT_RUN`, à surveiller au prochain échec réel.
+- Réconciliation du 21/12 : `gh issue view 388 --json state,closedAt` confirme `CLOSED`, `2026-12-15T07:51:13Z`. Ne pas rejouer la clôture. Les 59 tests HTTP ciblés passent sur master `497c809` ; c’est la preuve du code existant, pas un nouveau correctif. Parité Bababou : [fiche A1](recettes/a1.md), NOT_RUN depuis cette devbox. Le téléchargement implicite d'ESLint par l'auto-fix de remédiation (10.17 au lieu de 9.39.5 épinglé) n'est pas reproduit ici : `NOT_RUN`, à surveiller au prochain échec réel.
 
 ## Livrables ouverts et garde-fous
 

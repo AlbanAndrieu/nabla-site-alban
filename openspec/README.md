@@ -44,7 +44,7 @@ La [roadmap canonique](../docs/quality-roadmap.md) conserve l'ordre, les preuves
 | A6/SEO-CHATGPT | [receive-ux-seo-a6](changes/receive-ux-seo-a6/tasks.md) |
 | A9/H12 | [add-support-security-profiles](changes/add-support-security-profiles/tasks.md) |
 
-Ordre A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6 ; A5 PAIEMENT reste parqué et non actif. Les anciennes preuves H17/S1–S9 demeurent dans homelab-roadmap.md. A1 #388 attend OWNER ; pas de clôture automatique.
+Ordre A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6 ; A5 PAIEMENT reste parqué et non actif. Les anciennes preuves H17/S1–S9 demeurent dans homelab-roadmap.md. A1 #388 fermée le 15/12 (état GitHub vérifié le 21/12) ; parité Bababou non réceptionnée, aucun retrait de contrôle.
 
 ## Règles pour les agents
 
