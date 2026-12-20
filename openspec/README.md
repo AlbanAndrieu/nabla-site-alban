@@ -58,3 +58,7 @@ selon [le mode d'emploi](openspec/README.md), puis les gates natives ; si
 le CLI ou un contrôle manque, noter NOT_RUN. Archiver uniquement après
 réception revue et sans fusion automatique. Aucun skill externe ou apply
 implicite. Les items différés et reçus ne deviennent pas des tâches actives par cette migration.
+
+## DAST agentique — décision du 20/12/2026
+
+DAST-07 : [tâches OpenSpec](changes/add-agentic-dast-dashboard/tasks.md). Préparation documentaire, runtime NOT_RUN. Extension H13/AISEC, PentAGI conditionné à H10/H04; ordre global inchangé. Ne pas rejouer les acquis ni dupliquer les tâches existantes. Strix prioritaire, ZAP/Nuclei conservés. Référence transverse : [portefeuille Compose](https://github.com/AlbanAndrieu/nabla-compose/blob/docs/agentic-dast-openspec/docs/roadmap-portfolio.md).
