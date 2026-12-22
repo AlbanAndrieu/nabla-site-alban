@@ -6,8 +6,11 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 import subprocess
+import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -51,6 +54,40 @@ def make_repo(
 
 def gate(status: str = "PASS") -> dict:
     return {"status": status, "summary": ""}
+
+
+class Waiting(unittest.TestCase):
+    def test_wait_is_configurable_and_bounded(self):
+        for value, expected in (("1500", 1500.0), ("99999", 1800.0), ("-1", 0.0)):
+            with self.subTest(value=value):
+                printed = subprocess.run(
+                    [
+                        sys.executable,
+                        "-c",
+                        "import runpy,sys;print(runpy.run_path(sys.argv[1])['WAIT'])",
+                        str(SOURCE),
+                    ],
+                    env={**os.environ, "AGENT_PASS_WAIT": value},
+                    check=True,
+                    text=True,
+                    capture_output=True,
+                ).stdout
+                self.assertEqual(float(printed), expected)
+
+    def test_dead_worker_does_not_consume_the_whole_wait(self):
+        popen = subprocess.Popen
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(T, "WAIT", 20.0),
+            patch.object(
+                T.subprocess,
+                "Popen",
+                lambda *_a, **_k: popen([sys.executable, "-c", ""]),
+            ),
+        ):
+            started = time.monotonic()
+            self.assertIsNone(T.resume(Path(tmp), Path(tmp) / "state", "a" * 40))
+            self.assertLess(time.monotonic() - started, 10)
 
 
 class Selection(unittest.TestCase):
