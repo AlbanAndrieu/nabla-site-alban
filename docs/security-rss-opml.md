@@ -1,9 +1,9 @@
 # Flux RSS sécurité — OPML source de référence
 
 - `data/security/security-feeds.opml` : liste portable OPML 2.0, versionnée.
-- `public/ciso-rss-feeds.json` : 91 URL (78 historiques et 13 flux de projets) et métadonnées par source ; le tableau `feeds` reste compatible avec les consommateurs existants.
+- `public/ciso-rss-feeds.json` : 92 URL (79 historiques et 13 flux de projets) et métadonnées par source ; le tableau `feeds` reste compatible avec les consommateurs existants.
 - `public/ciso-security-sources.json` : sélection de secours CTID de dix URL, avec catégories.
-- `public/security-sources.opml` : export portable des 91 URL, regroupées par domaine du catalogue.
+- `public/security-sources.opml` : export portable des 92 URL, regroupées par domaine du catalogue.
 - `node scripts/generate-security-rss.mjs` : régénérer les trois sorties après modification de l'OPML.
 - `node scripts/generate-security-rss.mjs --check` : vérifier l'absence de dérive sans modifier de fichier.
 - `node --test unit-tests/securityRssOpml.test.mjs` : tests hors ligne.
@@ -24,13 +24,13 @@ Le JSON initial ne figure pas dans le diff de la PR #221 car les 78 URL sont int
 
 La page `ThreatFeed` interroge d'abord `GET /api/ciso/threat-feed`, route Next.js **côté serveur** utilisant l'API Google Reader de FreshRSS. L'authentification `FRESHRSS_GREADER_AUTH` et les éventuels `FRESHRSS_CF_ACCESS_CLIENT_ID` / `FRESHRSS_CF_ACCESS_CLIENT_SECRET` ne sont transmis qu'à l'origine, jamais au navigateur. `FRESHRSS_PUBLICATION_ENABLED=true` reste un opt-in explicite, avec une identité de publication `securitypublic`.
 
-La liste d'autorisation des flux publics de la route FreshRSS provient désormais directement de `public/ciso-rss-feeds.json`, généré depuis l'OPML canonique (91 URL, dont 13 flux de projets). Elle ne dépend plus d'une ancienne sélection de dix sources. La route ne renvoie que les articles dont le `streamId` correspond à un abonnement autorisé ; des sources privées ajoutées accidentellement au compte FreshRSS ne sont jamais publiées.
+La liste d'autorisation des flux publics de la route FreshRSS provient désormais directement de `public/ciso-rss-feeds.json`, généré depuis l'OPML canonique (92 URL, dont 13 flux de projets). Elle ne dépend plus d'une ancienne sélection de dix sources. La route ne renvoie que les articles dont le `streamId` correspond à un abonnement autorisé ; des sources privées ajoutées accidentellement au compte FreshRSS ne sont jamais publiées.
 
 Tant que FreshRSS est non configuré (503), indisponible (502), renvoie une réponse invalide ou **ne contient aucun article autorisé** (503), le composant déclenche le repli historique : lire `/ciso-rss-feeds.json`, puis interroger les flux publics via `api.rss2json.com`. Ce mécanisme temporaire est volontairement borné à **16 sources et 4 requêtes concurrentes**, non à cause d'un abonnement payant, mais pour limiter les appels directs du navigateur et les quotas du convertisseur tiers. Ce repli n'est **pas une lecture d'articles depuis le JSON** : le JSON ne contient que des URL. Il doit être retiré après acceptation de FreshRSS et de la couverture de ses abonnements déclarés.
 
 La route continue à échouer en mode fermé lorsqu'aucun secret ou flag de publication n'est configuré ; les identifiants doivent être injectés en variables d'environnement Vercel côté serveur, sans fichier secret commité. Les erreurs de lecture ne révèlent ni réponse brute FreshRSS ni credentials.
 
-**Critères de bascule** : compte `securitypublic` provisionné et rempli, liste des 91 abonnements vérifiée par l'API GReader, disponibilité Vercel → Access → FreshRSS validée, tests d'exclusion de sources privées, métriques du taux de fallback et désactivation progressive de `rss2json` après observation.
+**Critères de bascule** : compte `securitypublic` provisionné et rempli, liste des 92 abonnements vérifiée par l'API GReader, disponibilité Vercel → Access → FreshRSS validée, tests d'exclusion de sources privées, métriques du taux de fallback et désactivation progressive de `rss2json` après observation.
 
 ## Taxonomie CTID / catalogue V2
 

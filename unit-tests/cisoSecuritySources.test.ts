@@ -21,7 +21,7 @@ test("public security feed list declares ten HTTPS sources with unique URLs", as
 		new URL("../public/security-sources.opml", import.meta.url),
 		"utf8",
 	);
-	assert.equal((opml.match(/<outline type="rss"/g) ?? []).length, 91);
+	assert.equal((opml.match(/<outline type="rss"/g) ?? []).length, 92);
 	for (const source of config.sources)
 		assert.ok(opml.includes(source.url.replaceAll("&", "&amp;")));
 });

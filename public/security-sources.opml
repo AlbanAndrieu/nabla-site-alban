@@ -116,6 +116,7 @@
       <outline type="rss" text="feeds.feedburner.com" title="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/FluProject" category="security" nablaKind="security" />
       <outline type="rss" text="feeds.feedburner.com" title="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/dragonjar/pKru" category="security" nablaKind="security" />
       <outline type="rss" text="thehackerway.es" title="thehackerway.es" xmlUrl="https://thehackerway.es/feed/" category="security" nablaKind="security" />
+      <outline type="rss" text="Atlas AI Security — nouveautés" title="Atlas AI Security — nouveautés" xmlUrl="https://security.edebost.com/fr/nouveautes/rss.xml" category="security" nablaKind="security" />
     </outline>
   </body>
 </opml>

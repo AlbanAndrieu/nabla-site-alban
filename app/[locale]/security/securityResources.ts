@@ -309,6 +309,7 @@ export const RESOURCE_SECTIONS: readonly ResourceSectionDefinition[] = [
 			{ href: "https://www.hackthebox.com/" },
 			{ href: "https://portswigger.net/web-security" },
 			{ href: "https://www.offensive-security.com/" },
+			{ href: "https://security.edebost.com/fr/", icon: "book" },
 		],
 	},
 ];
