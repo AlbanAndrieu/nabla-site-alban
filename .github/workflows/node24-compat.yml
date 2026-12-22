@@ -5,6 +5,8 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - ".npmrc"
+      - "mise.toml"
+      - "scripts/verify-mise-npm.sh"
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"
@@ -22,6 +24,8 @@ on:
       - master
     paths:
       - ".npmrc"
+      - "mise.toml"
+      - "scripts/verify-mise-npm.sh"
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"
