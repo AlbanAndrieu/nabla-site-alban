@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.14.0...v0.14.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **direnv:** mises à jour pip une fois par jour, délai court ([#427](https://github.com/AlbanAndrieu/nabla-site-alban/issues/427)) ([205d122](https://github.com/AlbanAndrieu/nabla-site-alban/commit/205d12214c4a13a3deff48a4b8e4431138e3a35f))
+
 # [0.14.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.13.0...v0.14.0) (2026-12-22)
 
 
