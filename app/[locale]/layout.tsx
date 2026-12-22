@@ -13,6 +13,7 @@ import Footer from "@/app/components/Footer";
 import RouteHeader from "@/components/RouteHeader";
 import SkipToMainContent from "@/components/SkipToMainContent";
 import ThemeBootstrap from "@/components/ThemeBootstrap";
+import WebMcpTools from "@/components/WebMcpTools";
 import { pickClientMessages } from "@/i18n/messages";
 import { routing } from "@/i18n/routing";
 import { buildPageMetadata, SITE_ORIGIN } from "@/lib/socialMetadata";
@@ -122,6 +123,7 @@ export default async function LocaleLayout({
 					messages={pickClientMessages(messages)}
 				>
 					<RouteHeader />
+					<WebMcpTools />
 					{children}
 					<Footer
 						backHome={site.backHome}
