@@ -1,5 +1,13 @@
 # Changelog
 
+# [0.14.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.13.0...v0.14.0) (2026-12-22)
+
+
+### Features
+
+* **security:** add Atlas AI Security knowledge base and news feed ([#422](https://github.com/AlbanAndrieu/nabla-site-alban/issues/422)) ([71c9bfa](https://github.com/AlbanAndrieu/nabla-site-alban/commit/71c9bfa69c50bd256b4d296ce117cd5731e92c42))
+* **webmcp:** expose public read-only tools to in-browser agents ([#423](https://github.com/AlbanAndrieu/nabla-site-alban/issues/423)) ([e8d4970](https://github.com/AlbanAndrieu/nabla-site-alban/commit/e8d4970d59b6b9bf992e28840f95cc3dda5d90da))
+
 # [0.13.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.12.1...v0.13.0) (2026-12-20)
 
 
