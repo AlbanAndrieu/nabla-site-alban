@@ -33,7 +33,7 @@ const EXPECTED_LINK_COUNTS = {
 	authentication: 1,
 	infrastructure: 1,
 	cloud: 4,
-	learning: 4,
+	learning: 5,
 } as const;
 
 test("security uses its dedicated next-intl catalog", async () => {

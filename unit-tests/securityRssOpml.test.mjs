@@ -49,11 +49,11 @@ test("rejects duplicate URLs and insecure sources", () => {
 	);
 });
 
-test("all 91 approved feeds and 12 domains share the canonical OPML", () => {
+test("all 92 approved feeds and 12 domains share the canonical OPML", () => {
 	const rows = opmlToSources(source);
-	assert.equal(rows.length, 91);
+	assert.equal(rows.length, 92);
 	assert.equal(rows.filter(({ kind }) => kind === "project").length, 13);
-	assert.equal(rows.filter(({ kind }) => kind === "security").length, 78);
+	assert.equal(rows.filter(({ kind }) => kind === "security").length, 79);
 	assert.equal(
 		generateCtidJson(source),
 		readFileSync(

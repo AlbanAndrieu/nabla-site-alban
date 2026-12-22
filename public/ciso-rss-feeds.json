@@ -78,6 +78,7 @@
 		"https://feeds.feedburner.com/FluProject",
 		"https://feeds.feedburner.com/dragonjar/pKru",
 		"https://thehackerway.es/feed/",
+		"https://security.edebost.com/fr/nouveautes/rss.xml",
 		"https://github.com/BerriAI/litellm/releases.atom",
 		"https://github.com/langfuse/langfuse/releases.atom",
 		"https://github.com/ollama/ollama/releases.atom",
@@ -558,6 +559,12 @@
 		{
 			"url": "https://thehackerway.es/feed/",
 			"title": "thehackerway.es",
+			"category": "security",
+			"kind": "security"
+		},
+		{
+			"url": "https://security.edebost.com/fr/nouveautes/rss.xml",
+			"title": "Atlas AI Security — nouveautés",
 			"category": "security",
 			"kind": "security"
 		},

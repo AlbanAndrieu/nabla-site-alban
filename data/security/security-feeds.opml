@@ -80,6 +80,7 @@
     <outline type="rss" text="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/FluProject" category="security" />
     <outline type="rss" text="feeds.feedburner.com" xmlUrl="https://feeds.feedburner.com/dragonjar/pKru" category="security" />
     <outline type="rss" text="thehackerway.es" xmlUrl="https://thehackerway.es/feed/" category="security" />
+    <outline type="rss" text="Atlas AI Security — nouveautés" xmlUrl="https://security.edebost.com/fr/nouveautes/rss.xml" category="security" />
     <outline type="rss" text="LiteLLM — releases" xmlUrl="https://github.com/BerriAI/litellm/releases.atom" category="ai" nablaKind="project" />
     <outline type="rss" text="Langfuse — releases" xmlUrl="https://github.com/langfuse/langfuse/releases.atom" category="ai" nablaKind="project" />
     <outline type="rss" text="Ollama — releases" xmlUrl="https://github.com/ollama/ollama/releases.atom" category="ai" nablaKind="project" />
