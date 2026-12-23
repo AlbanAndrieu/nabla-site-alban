@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.3](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.14.2...v0.14.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **security:** fiabiliser les reçus et consolider les réceptions roadmap ([#429](https://github.com/AlbanAndrieu/nabla-site-alban/issues/429)) ([0c18388](https://github.com/AlbanAndrieu/nabla-site-alban/commit/0c1838867381ed80aaee195d0da5abb115e815a6))
+
 ## [0.14.2](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.14.1...v0.14.2) (2026-12-23)
 
 
