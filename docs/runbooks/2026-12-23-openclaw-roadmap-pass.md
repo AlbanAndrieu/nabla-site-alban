@@ -4,8 +4,12 @@
 | --- | --- | --- | --- |
 | A1 | RUNTIME | Parité Workstation NOT_RUN : preuves aux SHAs des deux sites manquantes, mainteneur des sites | docs/recettes/a1.md |
 
+| A3 | RUNTIME | Import privé et réception des autres scanners NOT_RUN : accès privé absent ; Nuclei planifié success observé | docs/recettes/a3.md |
+
 ## Consolidation
 
 1. Statuts : #388 CLOSED observé ; code #395 historique, 59 tests HTTP PASS.
 2. Obsolètes : retirer la demande de clôture déjà réalisée, centraliser la réception A1.
 3. Priorité : conserver A1 → A3 ; ne retirer aucun contrôle avant parité reçue.
+
+4. A3 : rejet des identifiants non textuels du reçu, test rouge avant correction puis PASS ; aucun workflow, contrôle ou cadence modifié. Consolidation du run Nuclei réel, sans déduction sur les findings.

@@ -138,3 +138,40 @@ test("Nuclei and ZAP workflows keep source-only receipts separate from scan gate
 		assert.match(source, /DEPLOYED_SHA:/);
 	}
 });
+
+test("Le reçu refuse les identifiants terminés par un saut de ligne", () => {
+	for (const key of [
+		"GITHUB_RUN_ID",
+		"GITHUB_RUN_ATTEMPT",
+		"GITHUB_SHA",
+		"DEPLOYED_SHA",
+	]) {
+		for (const suffix of ["\n", "\r", "\r\n"]) {
+			assert.throws(
+				() =>
+					makeScanReceipt(
+						{ ...environment, [key]: environment[key] + suffix },
+						"zap",
+						"success",
+					),
+				/SCAN_RECEIPT_/,
+				key,
+			);
+		}
+	}
+});
+
+test("Le reçu refuse les identifiants numériques ou coercibles au lieu de chaînes", () => {
+	for (const [key, value] of [
+		["GITHUB_RUN_ID", 123456],
+		["GITHUB_RUN_ATTEMPT", 2],
+		["GITHUB_SHA", [environment.GITHUB_SHA]],
+		["DEPLOYED_SHA", [environment.DEPLOYED_SHA]],
+	]) {
+		assert.throws(
+			() => makeScanReceipt({ ...environment, [key]: value }, "zap", "success"),
+			/SCAN_RECEIPT_/,
+			key,
+		);
+	}
+});
