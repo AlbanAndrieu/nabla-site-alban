@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.6](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.5...v0.15.6) (2026-12-23)
+
+
+### Bug Fixes
+
+* **homelab:** conserver les états déclarés dans le cache SERVICE ([#445](https://github.com/AlbanAndrieu/nabla-site-alban/issues/445)) ([d30f8df](https://github.com/AlbanAndrieu/nabla-site-alban/commit/d30f8dfc3ed612305e5e256c508c89f6cdc78e81))
+
 ## [0.15.5](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.4...v0.15.5) (2026-12-23)
 
 
