@@ -120,7 +120,9 @@ function localCatalog(
 				: {}),
 		});
 	}
-	const servicesById = new Map(services.map((service) => [service.id, service]));
+	const servicesById = new Map(
+		services.map((service) => [service.id, service]),
+	);
 	let safeTopology: ServiceTopology | null = null;
 	if (
 		topology &&
