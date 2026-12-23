@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.15.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.14.4...v0.15.0) (2026-12-23)
+
+
+### Features
+
+* **agents:** passes qui livrent sans réception runtime ni réponse du propriétaire ([#432](https://github.com/AlbanAndrieu/nabla-site-alban/issues/432)) ([891369c](https://github.com/AlbanAndrieu/nabla-site-alban/commit/891369c3fd2ab2c950f761d6de22969620ffc14e))
+
 ## [0.14.4](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.14.3...v0.14.4) (2026-12-23)
 
 
