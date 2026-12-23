@@ -12,3 +12,4 @@ Les tests locaux ne prouvent ni déploiement ni réception métier.
 | SEC | [Portail et FreshRSS](recettes/sec.md) (`docs/recettes/sec.md`) | NOT_RUN : SHAs déployés, preuve H21 et import privé absents | Mainteneurs Site/FastAPI/Compose, candidats déployés et preuves reçues |
 | A9 | [Support FR/EN](recettes/a9.md) (`docs/recettes/a9.md`) | NOT_RUN : budget, SHA candidat et traces privées absents | Propriétaire et mainteneur support/Compose, budget et candidat reçus |
 | A6 | [Navigation et accessibilité](recettes/a6.md) (`docs/recettes/a6.md`) | NOT_RUN : navigateur, SHA déployé et matériel absents | Mainteneur Site et propriétaire, candidat et Workstation disponibles |
+| SEO-CHATGPT | [Business Hub](recettes/seo-chatgpt.md) (`docs/recettes/seo-chatgpt.md`) | NOT_RUN : SHA servi, profil privé et statistiques absents | Propriétaire, candidat et accès Business Hub reçus |

@@ -18,6 +18,8 @@
 
 | A6 | RUNTIME | Navigateur de réception, SHA déployé, matériel et Business Hub non reçus | docs/recettes/a6.md |
 
+| SEO-CHATGPT | RUNTIME | SHA servi, profil privé Business Hub et statistiques non reçus | docs/recettes/seo-chatgpt.md |
+
 ## Consolidation
 
 1. Statuts : #388 CLOSED observé ; code #395 historique, 59 tests HTTP PASS.
@@ -47,3 +49,7 @@ Statuts : 21 tests ciblés PASS ; inventaire corrigé à 92 flux selon le contra
 ## Consolidation A6
 
 Neuf contrats locaux PASS, recette visuelle non déduite. Réutiliser le runbook production, garder 404 statique et priorités ; matériel et association Business Hub au propriétaire.
+
+## Consolidation SEO-CHATGPT
+
+Deux contrats PASS ; association privée non déduite. Réutiliser Business Hub et A6 plutôt que dupliquer leurs procédures. Priorité inchangée ; aucune action DNS ou WAF.

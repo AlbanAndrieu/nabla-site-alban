@@ -69,7 +69,7 @@ serveur, événement sandbox et rejeu idempotent, fulfillment défini puis webho
 - [ ] **A6 — UX :** vérifier les navigations publique et Security, le cycle CTEM, les états CISO et le hub Nabla sur le SHA déployé. Garder le 404 statique protégé et les routes EN sans préfixe, FR sous `/fr`. Refaire la recette réelle et visuelle. Les tests locaux multi-navigateurs du 27/11 et la CI Preview #359 sont des preuves historiques consultables dans Git, pas une validation universelle.
 - **A9 — support :** prompt v8 appliqué et éval historique 20/20, p50 0,94 s (#345) ; 1/10 réponses factuelles avec citation. Repli humain FR/EN testé, quota cible 6/300 s par IP, kill switch applicatif/WAF et score signé CODED. Résidus et critères de réception dans [OpenSpec A9](../openspec/changes/add-support-security-profiles/tasks.md) ; aucun secret dans Git.
 
-- [ ] **SEO-CHATGPT — CODED / NOT_RUN** : préparer la découvrabilité ChatGPT Search, aligner le profil structuré sur le domaine canonique, puis vérifier le profil Business Hub, la preuve DNS si exigée et les statistiques agrégées. [Runbook Business Hub](chatgpt-business-hub.md). Pas de publication de données Insights ni d’exception WAF globale.
+- [ ] **SEO-CHATGPT — CODED / NOT_RUN** : préparer la découvrabilité ChatGPT Search, aligner le profil structuré sur le domaine canonique, puis vérifier le profil Business Hub, la preuve DNS si exigée et les statistiques agrégées. [Runbook Business Hub](chatgpt-business-hub.md) ; deux contrats locaux PASS le 23/12, [réception SEO-CHATGPT](recettes/seo-chatgpt.md) NOT_RUN. Pas de publication de données Insights ni d’exception WAF globale.
 
 ## Portail cyber — lot validé le 28 novembre 2026
 
