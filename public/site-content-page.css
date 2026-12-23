@@ -1,6 +1,6 @@
 /**
  * Shared layout for inner pages — same stack as index.html
- * (landing-sections, wireframe, theme, style, print, Bootstrap).
+ * (landing-sections, theme, style, print, Bootstrap).
  * Load after print.css, before or after Bootstrap (this file avoids !important).
  */
 

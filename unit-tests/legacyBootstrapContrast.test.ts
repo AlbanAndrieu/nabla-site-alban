@@ -113,19 +113,30 @@ test("outline buttons map Bootstrap button variables onto semantic tokens", asyn
 	assertAa(truenasSecondary, truenasCard, "TrueNAS outline-secondary");
 });
 
-test("legacy wireframe colors no longer ship the low-contrast greys", async () => {
-	const wireframe = await source("public/wireframe.css");
-	assert.match(
-		block(wireframe, ".btn-outline-primary"),
-		/color: var\(--ui-link, #0b5ed7\);/,
-	);
-	assert.match(
-		block(wireframe, ".btn-outline-secondary"),
-		/color: var\(--ui-text-secondary, #475569\);/,
-	);
-	assert.match(block(wireframe, "a"), /color: var\(--ui-link, #0b5ed7\);/);
-	assert.doesNotMatch(wireframe, /\.bg-info \{\s*background-color: #8e8e8e;/);
-	assert.doesNotMatch(wireframe, /\.bg-info \{\s*color: #fff;/);
-	assert.match(wireframe, /\.bg-info \{\s*color: #212529;/);
+test("pages ship Bootstrap 5 only, one version, no Bootstrap 4 wireframe", async () => {
+	// 23/12/2026 : wireframe.css (Bootstrap 4.1.3 Pingendo, 146 Ko, 6,5 % utilisé) retiré.
+	const { execFileSync } = await import("node:child_process");
+	const tracked = execFileSync(
+		"git",
+		["ls-files", "public/*.html", "app/*.tsx"],
+		{
+			encoding: "utf8",
+		},
+	)
+		.split("\n")
+		.filter(Boolean);
+	const versions = new Set<string>();
+	for (const file of tracked) {
+		const html = await source(file);
+		assert.doesNotMatch(
+			html,
+			/wireframe\.css|bootstrap\/4\.|jquery-3\.3/,
+			file,
+		);
+		for (const m of html.matchAll(/libs\/bootstrap\/(\d+\.\d+\.\d+)\//g)) {
+			versions.add(m[1]);
+		}
+	}
+	assert.deepEqual([...versions], ["5.3.9"]);
 	assertAa("#212529", "#0dcaf0", "bg-info text");
 });

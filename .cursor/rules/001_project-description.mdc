@@ -30,7 +30,7 @@ The repository layout looks like this (main items):
 ├── 📁 public/                        <- Static site root (served as web root)
 │   ├── 📄 index.html                 <- Homepage
 │   ├── 📄 contact.html, ai.html, security.html, ciso.html, login.html, ...
-│   ├── 📄 theme.css, landing-sections.css, wireframe.css, print.css
+│   ├── 📄 theme.css, landing-sections.css, print.css
 │   ├── 📄 theme-toggle.js, google-translate-config.js
 │   ├── 📁 assets/                    <- Fonts, images, icons (e.g. fontawesome, nabla)
 │   ├── 📁 cv/                        <- C.V. landing page + multi-language HTML/PDF

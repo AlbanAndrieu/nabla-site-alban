@@ -83,7 +83,12 @@ une requête CSS bloquante de moins par page (`/` : 16 → 15 liens
 `stylesheet`), sans changement de rendu puisque aucune règle ne
 s'appliquait. Les pages HTML héritées de `public/` la chargent toujours.
 
-Pistes suivantes, à arbitrer avec revue visuelle : `wireframe.css` duplique
-Bootstrap 4 sous Bootstrap 5, et les 70 règles `body.site-content-page…` de
-`page-layouts.css` sont mortes pour la même raison (les corriger changerait le
-rendu actuel).
+Suite du 23/12 : `wireframe.css` (Bootstrap 4 sous Bootstrap 5) est retiré du layout Next
+et des 65 pages héritées ; seule `.box-shadow` (8 cartes) en était encore utilisée, reportée dans
+`theme.css`. Bootstrap CDN passe de 5.2.1 à 5.3.9 : le SRI du bundle JS 5.2.1 ne correspondait
+pas au fichier servi et le navigateur le bloquait (`window.bootstrap` indéfini sur `security.html`).
+Comparaison des styles calculés (Playwright, 1280 px, `index`, `security`, `contact`,
+`expertise`) : 25 à 79 éléments sur 335 à 720 changent, uniquement par les défauts Bootstrap 5
+(pile de polices `system-ui`, boutons sans ombre interne, `small` en graisse 400 au lieu de 200).
+Les 79 règles `body.site-content-page` de `page-layouts.css` sont mortes pour Next mais vivantes
+sur 10 pages héritées qui portent cette classe sur `<body>` : elles restent.

@@ -156,7 +156,6 @@ repos:
             yarn.lock|
             sbom.json|
             pnpm-lock.yaml|
-            public/wireframe.css|
             cv/cv-aandrieu-XX-XX-.*|
             public/cv/fonts/segoeuib.ttf|
             vue-client/package-lock.json|
