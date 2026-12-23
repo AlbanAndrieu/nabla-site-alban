@@ -16,6 +16,8 @@
 
 | A9 | RUNTIME | Budget opérationnel, SHA déployé et traces privées non reçus ; V3 touche OWNER hors autorisation | docs/recettes/a9.md |
 
+| A6 | RUNTIME | Navigateur de réception, SHA déployé, matériel et Business Hub non reçus | docs/recettes/a6.md |
+
 ## Consolidation
 
 1. Statuts : #388 CLOSED observé ; code #395 historique, 59 tests HTTP PASS.
@@ -41,3 +43,7 @@ Statuts : 21 tests ciblés PASS ; inventaire corrigé à 92 flux selon le contra
 ## Consolidation A9
 
 25 tests support PASS hors ligne ; conserver V3 ouvert sans modifier OWNER, centraliser la recette A9 sans refaire le prompt historique. Priorité inchangée, réception par propriétaire/mainteneur après budget confirmé.
+
+## Consolidation A6
+
+Neuf contrats locaux PASS, recette visuelle non déduite. Réutiliser le runbook production, garder 404 statique et priorités ; matériel et association Business Hub au propriétaire.
