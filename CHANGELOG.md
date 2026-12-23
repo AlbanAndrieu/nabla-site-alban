@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.2](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.14.1...v0.14.2) (2026-12-23)
+
+
+### Performance Improvements
+
+* **agents:** attente de porte sans relance et contexte racine réduit ([#428](https://github.com/AlbanAndrieu/nabla-site-alban/issues/428)) ([867111d](https://github.com/AlbanAndrieu/nabla-site-alban/commit/867111d620e0f95883efa0c8d5cd6d6224b98e15))
+
 ## [0.14.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.14.0...v0.14.1) (2026-12-22)
 
 

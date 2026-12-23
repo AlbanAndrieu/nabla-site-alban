@@ -42,7 +42,9 @@ PRIORITIES = ("A1", "A3", "A4", "A7", "A2", "A8", "SEC", "A9", "A6")
 # Une ligne de roadmap portant l'un de ces mots est sautée : le reste revient au propriétaire.
 CLOSED = re.compile(r"\b(OWNER_WAIT|PARKED|CLOSED)\b")
 RED = {"failure", "timed_out", "startup_failure", "cancelled", "action_required"}
-WAIT = min(110.0, max(0.0, float(os.getenv("AGENT_PASS_WAIT", "110"))))
+# 110 s par défaut (yieldMs 120000) ; un appel en arrière-plan peut attendre toute la porte.
+MAX_WAIT = 1800.0
+WAIT = min(MAX_WAIT, max(0.0, float(os.getenv("AGENT_PASS_WAIT", "110"))))
 TIMEOUT = max(1.0, float(os.getenv("AGENT_PASS_GATE_TIMEOUT", "1200")))
 BRANCH_PREFIXES = ("codex/", "docs/", "feat/", "fix/", "chore/")
 
@@ -200,6 +202,17 @@ def gate_worker(root: Path, state: Path, sha: str) -> None:
     atomic(state / "result.json", result)
 
 
+def alive(pid: object) -> bool:
+    if not isinstance(pid, int) or pid <= 0:
+        return False
+    try:
+        os.kill(pid, 0)
+        stat = Path(f"/proc/{pid}/stat")
+        return not (stat.is_file() and stat.read_text().split()[2] == "Z")
+    except OSError:
+        return False  # processus disparu ou inaccessible : relance permise
+
+
 def resume(root: Path, state: Path, sha: str) -> dict | None:
     state.mkdir(parents=True, mode=0o700, exist_ok=True)
     with (state / "lock").open("a+") as lock:
@@ -208,15 +221,7 @@ def resume(root: Path, state: Path, sha: str) -> dict | None:
         if result.get("sha") == sha:
             return result
         pid = read(state / "worker.json").get("pid", 0)
-        live = False
-        if isinstance(pid, int) and pid > 0:
-            try:
-                os.kill(pid, 0)
-                stat = Path(f"/proc/{pid}/stat")
-                live = not (stat.is_file() and stat.read_text().split()[2] == "Z")
-            except OSError:
-                live = False  # processus disparu ou inaccessible : relance permise
-        if not live:
+        if not alive(pid):
             proc = subprocess.Popen(
                 [
                     sys.executable,
@@ -233,12 +238,17 @@ def resume(root: Path, state: Path, sha: str) -> dict | None:
                 stderr=subprocess.DEVNULL,
                 start_new_session=True,
             )
-            atomic(state / "worker.json", {"pid": proc.pid, "sha": sha})
+            pid = proc.pid
+            atomic(state / "worker.json", {"pid": pid, "sha": sha})
     until = time.monotonic() + WAIT
     while time.monotonic() < until:
+        # Vivacité lue avant le résultat : une écriture juste avant la fin est vue.
+        running = alive(pid)
         result = read(state / "result.json")
         if result.get("sha") == sha:
             return result
+        if not running:
+            return None  # worker tué sans résultat : ne pas attendre tout le délai
         time.sleep(min(0.15, max(0.0, until - time.monotonic())))
     return None
 
