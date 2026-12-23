@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.4](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.3...v0.15.4) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** axios 1.23.0 et tar 8.2.0, débloque les mises à jour de sécurité ([#443](https://github.com/AlbanAndrieu/nabla-site-alban/issues/443)) ([f9ebd7d](https://github.com/AlbanAndrieu/nabla-site-alban/commit/f9ebd7dbaed76829301e3a148b1d38ebcd3ae706)), closes [#331](https://github.com/AlbanAndrieu/nabla-site-alban/issues/331) [#333](https://github.com/AlbanAndrieu/nabla-site-alban/issues/333)
+
 ## [0.15.3](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.2...v0.15.3) (2026-12-23)
 
 
