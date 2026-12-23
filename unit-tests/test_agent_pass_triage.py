@@ -210,6 +210,23 @@ class Selection(unittest.TestCase):
         self.assertEqual(self.pick(ROADMAP, runs=[recent_ok, old_red]), "ROADMAP_A3")
         self.assertEqual(self.pick(ROADMAP, runs=[old_red]), "MASTER_CI_RED")
 
+    def test_dependabot_failure_counts_only_on_the_master_head(self):
+        bot = {
+            "workflowName": "Dependabot Updates",
+            "conclusion": "failure",
+            "databaseId": 1,
+            "headSha": "old",
+        }
+        push = {"workflowName": "Push", "conclusion": "success", "databaseId": 2}
+        self.assertEqual(
+            self.pick(ROADMAP, runs=[{**push, "headSha": "new"}, bot]),
+            "ROADMAP_A3",
+        )
+        self.assertEqual(
+            self.pick(ROADMAP, runs=[{**push, "headSha": "old"}, bot]),
+            "MASTER_CI_RED",
+        )
+
     def test_open_roadmap_pr_is_reused(self):
         pr = {
             "number": 400,
