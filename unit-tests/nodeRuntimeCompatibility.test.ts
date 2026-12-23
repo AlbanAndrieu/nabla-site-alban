@@ -78,6 +78,11 @@ test("Node 24.22.1 LTS is the single development and production runtime", async 
 	assert.doesNotMatch(workflow, /node-version:\s*"?\d/);
 	assert.doesNotMatch(workflow, /nvmrc-production/);
 	assert.match(workflow, /github\.event\.pull_request\.draft == false/);
+	assert.match(
+		workflow,
+		/fetch-depth: 0/,
+		"the full unit suite needs the reviewed Git history used by deletion contracts",
+	);
 	assert.match(workflow, /npm ci --no-audit --no-fund/);
 	assert.match(workflow, /npm run test:unit/);
 	assert.doesNotMatch(workflow, /npm run build|npm run check(?!:)/);
