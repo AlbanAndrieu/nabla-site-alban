@@ -136,7 +136,12 @@ test("pages ship Bootstrap 5 only, one version, no Bootstrap 4 wireframe", async
 		for (const m of html.matchAll(/libs\/bootstrap\/(\d+\.\d+\.\d+)\//g)) {
 			versions.add(m[1]);
 		}
+		// print.css ne doit pas bloquer le rendu écran (styles écran dans style.css).
+		for (const link of html.matchAll(/<link[^>]*print\.css[^>]*>/g)) {
+			assert.match(link[0], /media="print"/, file);
+		}
 	}
+	assert.doesNotMatch(await source("public/print.css"), /@media screen/);
 	assert.deepEqual([...versions], ["5.3.9"]);
 	assertAa("#212529", "#0dcaf0", "bg-info text");
 });

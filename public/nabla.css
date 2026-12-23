@@ -230,7 +230,7 @@ html[data-theme="dark"] .page-nabla-best-practices .ai-oss-logo--invert {
 	color: var(--text-secondary);
 }
 
-/* Beats print.css @media screen .print-button (later sheet, lower specificity) */
+/* Beats style.css @media screen .print-button (later sheet, lower specificity) */
 .page-nabla-best-practices .print-button {
 	position: fixed;
 	bottom: 5rem;

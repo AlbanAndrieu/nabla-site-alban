@@ -92,3 +92,9 @@ Comparaison des styles calculés (Playwright, 1280 px, `index`, `security`, `con
 (pile de polices `system-ui`, boutons sans ombre interne, `small` en graisse 400 au lieu de 200).
 Les 79 règles `body.site-content-page` de `page-layouts.css` sont mortes pour Next mais vivantes
 sur 10 pages héritées qui portent cette classe sur `<body>` : elles restent.
+
+`print.css` n'était utile qu'à l'impression mais se chargeait sans attribut `media` sur 67 pages,
+donc bloquait le premier rendu. Son seul bloc `@media screen` (bouton Imprimer injecté par
+`site-widgets.js`) passe en fin de `style.css`, chargée juste avant elle ; les liens portent
+`media="print"`. Styles calculés du bouton identiques avant/après (écran et impression) sur
+`ai`, `contact`, `cv/cv-full-fr` et `jm/yearly-review-2025-aandrieu`.
