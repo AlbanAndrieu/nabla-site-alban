@@ -83,7 +83,16 @@ test("only the exact wireframe retirement reviewed in PR #434 is acknowledged", 
 	const cwd = await mkdtemp(path.join(os.tmpdir(), "nabla-deletion-"));
 	t.after(() => rm(cwd, { recursive: true, force: true }));
 	// Use the reviewed Git objects, not a fabricated CSS blob or mocked Git.
-	await git(project, "clone", "--shared", "--no-checkout", project, cwd);
+	// Template vide : le dépôt jetable n'hérite pas des hooks d'un init.templatedir local.
+	await git(
+		project,
+		"clone",
+		"--shared",
+		"--no-checkout",
+		"--template=",
+		project,
+		cwd,
+	);
 	await git(cwd, "config", "user.name", "Deletion Test");
 	await git(cwd, "config", "user.email", "test@example.invalid");
 	await git(cwd, "checkout", "--detach", retirement);
