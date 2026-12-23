@@ -15,26 +15,34 @@ const metrics = fileURLToPath(
 );
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 
-test("bounded pre-commit excerpt retains first actionable failure without trailing noise", () => {
-	const input = [
-		"initial noise",
-		"hook........Failed",
-		...Array.from({ length: 1000 }, (_, i) => "diagnostic " + i),
-		"last failure",
-	].join("\n");
-	const result = spawnSync("awk", ["-v", "max=4", "-f", awk], {
-		input,
+function excerpt(max, lines) {
+	const result = spawnSync("awk", ["-v", `max=${max}`, "-f", awk], {
+		input: lines.join("\n"),
 		encoding: "utf8",
 	});
 	assert.equal(result.status, 0, result.stderr);
-	assert.deepEqual(result.stdout.trim().split("\n").slice(0, 2), [
-		"hook........Failed",
-		"diagnostic 0",
-	]);
-	assert.deepEqual(result.stdout.trim().split("\n").slice(-1), [
-		"diagnostic 3",
-	]);
-	assert.equal(result.stdout.trim().split("\n").length, 5);
+	return result.stdout.trimEnd().split("\n");
+}
+
+test("bounded pre-commit excerpt keeps both ends of the first failing hook", () => {
+	assert.deepEqual(
+		excerpt(4, [
+			"initial noise",
+			"hook........Failed",
+			...Array.from({ length: 1000 }, (_, i) => `diagnostic ${i}`),
+			"last failure",
+			"other....(no files to check)Skipped",
+			"secrets....Passed",
+		]),
+		[
+			"hook........Failed",
+			"diagnostic 0",
+			"diagnostic 1",
+			"... 997 lines omitted",
+			"diagnostic 999",
+			"last failure",
+		],
+	);
 	assert.equal(
 		spawnSync("awk", ["-v", "max=4", "-f", awk], {
 			input: "all passed",
@@ -42,6 +50,21 @@ test("bounded pre-commit excerpt retains first actionable failure without traili
 		}).status,
 		1,
 	);
+});
+
+test("pre-commit excerpt redacts credentials whatever their case", () => {
+	const text = excerpt(40, [
+		"hook........Failed",
+		"Authorization: Bearer abc",
+		"authorization: Basic abc",
+		"set-cookie: session=abc",
+		"GITHUB_TOKEN=abc",
+		"client-secret = abc",
+		"Password: abc",
+		"ERROR: kept",
+	]).join("\n");
+	assert.doesNotMatch(text, /abc/);
+	assert.match(text, /ERROR: kept/);
 });
 
 test("agent output metrics measures only lines and bytes", () => {
@@ -81,6 +104,10 @@ test("log tools are maintenance-only and never bypass security scanning", () => 
 	assert.match(gate, /QUALITY_ERROR_LINES must be a positive integer/);
 	assert.match(gate, /-f scripts\/lib\/quality-log-excerpt\.awk/);
 	assert.match(gate, /pre-commit/);
+	assert.match(
+		read("scripts/agent-quality-gate.sh"),
+		/-f scripts\/lib\/quality-log-excerpt\.awk/,
+	);
 });
 
 test("CI scope contains each diagnostic path once per policy and remains preview-safe", () => {
