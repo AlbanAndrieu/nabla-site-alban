@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.3](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.2...v0.15.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ci:** charger l’historique pour les tests Node 24 ([#441](https://github.com/AlbanAndrieu/nabla-site-alban/issues/441)) ([d22478c](https://github.com/AlbanAndrieu/nabla-site-alban/commit/d22478c181c67fd8158ca6b750f81dd120e424b4))
+* **quality:** masquer les secrets quelle que soit la casse dans l'extrait d'erreur ([#442](https://github.com/AlbanAndrieu/nabla-site-alban/issues/442)) ([b3aa685](https://github.com/AlbanAndrieu/nabla-site-alban/commit/b3aa685ef4deb9543f375c32ce00f530122aa90d))
+
 ## [0.15.2](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.1...v0.15.2) (2026-12-23)
 
 
