@@ -83,21 +83,36 @@ test("only the exact wireframe retirement reviewed in PR #434 is acknowledged", 
 	const cwd = await mkdtemp(path.join(os.tmpdir(), "nabla-deletion-"));
 	t.after(() => rm(cwd, { recursive: true, force: true }));
 	// Use the reviewed Git objects, not a fabricated CSS blob or mocked Git.
-	await git(project, "clone", "--shared", "--no-checkout", project, cwd);
+	// Template vide : le dépôt jetable n'hérite pas des hooks d'un init.templatedir local.
+	await git(
+		project,
+		"clone",
+		"--shared",
+		"--no-checkout",
+		"--template=",
+		project,
+		cwd,
+	);
 	await git(cwd, "config", "user.name", "Deletion Test");
 	await git(cwd, "config", "user.email", "test@example.invalid");
 	await git(cwd, "checkout", "--detach", retirement);
 
-	await t.test("reviewed historical diff passes without a global override", async () => {
-		const result = await guard(cwd, `${retirement}^`);
-		assert.equal(result.stderr, "");
-	});
+	await t.test(
+		"reviewed historical diff passes without a global override",
+		async () => {
+			const result = await guard(cwd, `${retirement}^`);
+			assert.equal(result.stderr, "");
+		},
+	);
 
-	await t.test("an unrelated deletion still fails beside the reviewed one", async () => {
-		await rm(path.join(cwd, "public/theme.css"));
-		await rejectsDeletion(cwd, `${retirement}^`, "public/theme.css");
-		await git(cwd, "restore", "public/theme.css");
-	});
+	await t.test(
+		"an unrelated deletion still fails beside the reviewed one",
+		async () => {
+			await rm(path.join(cwd, "public/theme.css"));
+			await rejectsDeletion(cwd, `${retirement}^`, "public/theme.css");
+			await git(cwd, "restore", "public/theme.css");
+		},
+	);
 
 	const original = await execute(
 		"git",
@@ -107,19 +122,25 @@ test("only the exact wireframe retirement reviewed in PR #434 is acknowledged", 
 	await writeFile(path.join(cwd, wireframe), original.stdout);
 	const restoredBase = await commit(cwd);
 
-	await t.test("a later deletion of the identical blob is not preapproved", async () => {
-		await rm(path.join(cwd, wireframe));
-		await commit(cwd);
-		await rejectsDeletion(cwd, restoredBase, wireframe);
-		await rejectsDeletion(cwd, `${retirement}^`, wireframe);
-	});
+	await t.test(
+		"a later deletion of the identical blob is not preapproved",
+		async () => {
+			await rm(path.join(cwd, wireframe));
+			await commit(cwd);
+			await rejectsDeletion(cwd, restoredBase, wireframe);
+			await rejectsDeletion(cwd, `${retirement}^`, wireframe);
+		},
+	);
 
-	await t.test("an unreviewed branch cannot reuse the historical approval", async () => {
-		await git(cwd, "checkout", "--detach", `${retirement}^`);
-		await rm(path.join(cwd, wireframe));
-		await commit(cwd);
-		await rejectsDeletion(cwd, `${retirement}^`, wireframe);
-	});
+	await t.test(
+		"an unreviewed branch cannot reuse the historical approval",
+		async () => {
+			await git(cwd, "checkout", "--detach", `${retirement}^`);
+			await rm(path.join(cwd, wireframe));
+			await commit(cwd);
+			await rejectsDeletion(cwd, `${retirement}^`, wireframe);
+		},
+	);
 
 	await t.test("truncation at the same path remains blocked", async () => {
 		await git(cwd, "checkout", "--detach", `${retirement}^`);
@@ -128,16 +149,22 @@ test("only the exact wireframe retirement reviewed in PR #434 is acknowledged", 
 		await git(cwd, "restore", wireframe);
 	});
 
-	await t.test("different content at the same path remains blocked", async () => {
-		await writeFile(
-			path.join(cwd, wireframe),
-			`${original.stdout}\n/* not reviewed */\n`,
-		);
-		const changedBase = await commit(cwd);
-		await assert.rejects(git(cwd, "merge", "--no-commit", retirement));
-		await git(cwd, "rm", "-f", wireframe);
-		await commit(cwd);
-		assert.equal(await git(cwd, "merge-base", retirement, "HEAD"), retirement);
-		await rejectsDeletion(cwd, changedBase, wireframe);
-	});
+	await t.test(
+		"different content at the same path remains blocked",
+		async () => {
+			await writeFile(
+				path.join(cwd, wireframe),
+				`${original.stdout}\n/* not reviewed */\n`,
+			);
+			const changedBase = await commit(cwd);
+			await assert.rejects(git(cwd, "merge", "--no-commit", retirement));
+			await git(cwd, "rm", "-f", wireframe);
+			await commit(cwd);
+			assert.equal(
+				await git(cwd, "merge-base", retirement, "HEAD"),
+				retirement,
+			);
+			await rejectsDeletion(cwd, changedBase, wireframe);
+		},
+	);
 });
