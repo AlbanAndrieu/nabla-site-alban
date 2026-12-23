@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 import re
@@ -41,6 +42,12 @@ ROADMAPS = ("docs/quality-roadmap.md", "docs/homelab-roadmap.md")
 PRIORITIES = ("A1", "A3", "A4", "A7", "A2", "A8", "SEC", "A9", "A6")
 # Une ligne de roadmap portant l'un de ces mots est sautée : le reste revient au propriétaire.
 CLOSED = re.compile(r"\b(OWNER_WAIT|PARKED|CLOSED)\b")
+# L'état d'une issue ou PR citée (`[#388](…) **CLOSED**`) n'est pas le statut de la ligne.
+LINK_STATE = re.compile(r"\]\([^)]*\)\s*\**(?:OPEN|CLOSED|MERGED)\b\**")
+# Ligne déjà proposée et inchangée : sautée par `start` pendant ce délai (même règle que Compose).
+UNCHANGED_HOURS = max(0.0, float(os.getenv("AGENT_PASS_UNCHANGED_HOURS", "24") or 24))
+# Seuls éléments sans travail possible pour le modèle : la porte shell ne l'appelle pas.
+IDLE_ITEMS = {"ROADMAP_UNCHANGED"}
 RED = {"failure", "timed_out", "startup_failure", "cancelled", "action_required"}
 # 110 s par défaut (yieldMs 120000) ; un appel en arrière-plan peut attendre toute la porte.
 MAX_WAIT = 1800.0
@@ -289,19 +296,27 @@ def latest_runs(runs: list[dict] | None) -> dict[str, dict]:
     return latest
 
 
-def roadmap_item(root: Path) -> str | None:
-    """Premier item prioritaire dont la ligne canonique n'est ni close, ni à l'attente du propriétaire."""
+def roadmap_rows(root: Path) -> dict[str, str]:
+    """Empreinte des lignes canoniques ouvertes, par item prioritaire."""
     lines = (
         (root / ROADMAPS[0]).read_text(encoding="utf-8", errors="replace").splitlines()
     )
+    rows = {}
     for item in PRIORITIES:
         row = re.compile(
             rf"^\|\s*\*{{0,2}}{item}\*{{0,2}}\s*\|",
         )  # `| **A1** |` ou `| A1 |`, jamais `| SEC-01 |`
         matches = [line for line in lines if row.match(line)]
-        if matches and not any(CLOSED.search(line) for line in matches):
-            return item
-    return None
+        if matches and not any(
+            CLOSED.search(LINK_STATE.sub("]", line)) for line in matches
+        ):
+            rows[item] = hashlib.sha256("\n".join(matches).encode()).hexdigest()
+    return rows
+
+
+def roadmap_item(root: Path, unchanged: frozenset[str] = frozenset()) -> str | None:
+    """Premier item prioritaire ouvert, hors lignes déjà proposées et inchangées."""
+    return next((i for i in roadmap_rows(root) if i not in unchanged), None)
 
 
 def select(
@@ -311,6 +326,7 @@ def select(
     gate: dict,
     prs: list[dict] | None,
     runs: list[dict] | None,
+    unchanged: frozenset[str] = frozenset(),
 ) -> tuple[str, str]:
     """Exactement une action : porte, PR en défaut, master rouge, PR à reprendre, roadmap."""
     if gate["status"] not in ("PASS", "NO_CHANGES"):
@@ -352,7 +368,11 @@ def select(
             )
     if not (root / ROADMAPS[0]).is_file():
         return "SOURCE_MISSING", "git status --short"
-    item = roadmap_item(root)
+    item = roadmap_item(root, unchanged)
+    if item is None and unchanged:
+        return "ROADMAP_UNCHANGED", "echo " + shlex.quote(
+            "déjà proposées, inchangées (< 24 h) : " + ", ".join(sorted(unchanged)),
+        )
     if item:
         return (
             f"ROADMAP_{item}",
@@ -492,12 +512,37 @@ def main(argv: list[str] | None = None) -> int:
             print("EN_COURS : relance exactement la même commande (yieldMs: 120000)")
             return 0
         prs, runs = observe(root)
-        item, action = select(root, state, branch, gate, prs, runs)
+        # Hors du dossier par SHA : l'historique des propositions survit aux commits.
+        seen_path = state.parent / "roadmap-seen.json"
+        seen, now, rows = read(seen_path), time.time(), roadmap_rows(root)
+        # `check` relit l'élément de la passe en cours : seul `start` saute les lignes vues.
+        unchanged = frozenset(
+            k
+            for k, h in rows.items()
+            if a.action == "start"
+            and isinstance(seen.get(k), dict)
+            and seen[k].get("row") == h
+            and now - float(seen[k].get("at", 0)) < UNCHANGED_HOURS * 3600
+        )
+        item, action = select(root, state, branch, gate, prs, runs, unchanged)
+        if a.action == "start" and item.removeprefix("ROADMAP_") in rows:
+            state.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
+            key = item.removeprefix("ROADMAP_")
+            atomic(
+                seen_path,
+                {
+                    **{k: v for k, v in seen.items() if k in rows},
+                    key: {"row": rows[key], "at": now},
+                },
+            )
         follow = f"python3 {shlex.quote(str(root / 'scripts/agent-pass-triage.py'))} check --repo-root {shlex.quote(str(root))}"
         print(
             f"SHA : {sha}\nBranche : {branch}\nPorte : {gate['status']}"
             f"{help_link('porte-qualite', a.links)}\n"
-            f"ITEM : {item}\nCOMMAND : cd {shlex.quote(str(root))} && {action}\nFOLLOW_UP : {follow}\n"
+            f"ITEM : {item}\nCOMMAND : cd {shlex.quote(str(root))} && {action}\n"
+            # File au format Compose : `agent-pass-gate.sh` y lit le type de travail (choix du modèle).
+            f"ITEMS (1/1) :\n1. {item} : cd {shlex.quote(str(root))} && {action}\n"
+            f"ACTIONABLE : {'non' if item in IDLE_ITEMS else 'oui'}\nFOLLOW_UP : {follow}\n"
             f"SOURCES : {', '.join(ROADMAPS)}",
         )
         return 0
