@@ -6,6 +6,8 @@
 
 | A3 | RUNTIME | Import privé et réception des autres scanners NOT_RUN : accès privé absent ; Nuclei planifié success observé | docs/recettes/a3.md |
 
+| A4 | RUNTIME | Exports Usage authentifiés indisponibles : CPU/mémoire/invocations NOT_MEASURED | docs/recettes/a4.md |
+
 ## Consolidation
 
 1. Statuts : #388 CLOSED observé ; code #395 historique, 59 tests HTTP PASS.
