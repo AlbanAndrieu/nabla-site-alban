@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.15.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.0...v0.15.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **agents:** agent pass — AUTH sans question, publication Codex par la porte ([#433](https://github.com/AlbanAndrieu/nabla-site-alban/issues/433)) ([e40236d](https://github.com/AlbanAndrieu/nabla-site-alban/commit/e40236d00b30dd45103af6d42e3f000322d1014e))
+* **ci:** formatage Biome du test de suppression revue (remédiation d94348ec) ([#439](https://github.com/AlbanAndrieu/nabla-site-alban/issues/439)) ([bbb0d1c](https://github.com/AlbanAndrieu/nabla-site-alban/commit/bbb0d1c660e906f92399895383466e26f948ac5f))
+* **ci:** mémoriser le retrait wireframe déjà revu ([#436](https://github.com/AlbanAndrieu/nabla-site-alban/issues/436)) ([d94348e](https://github.com/AlbanAndrieu/nabla-site-alban/commit/d94348ec47f3725ec1c0f452d33417b819c199e6)), closes [#434](https://github.com/AlbanAndrieu/nabla-site-alban/issues/434)
+
+
+### Performance Improvements
+
+* **css:** Bootstrap 5.3.9 seul, retrait de wireframe.css (Bootstrap 4) ; A3/A4/A7 contestés ([#434](https://github.com/AlbanAndrieu/nabla-site-alban/issues/434)) ([c3af22f](https://github.com/AlbanAndrieu/nabla-site-alban/commit/c3af22f59c3a5443e8e9630821e92ae959a48d42))
+
 # [0.15.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.14.4...v0.15.0) (2026-12-23)
 
 
