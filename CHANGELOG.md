@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.14.4](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.14.3...v0.14.4) (2026-12-23)
+
+
+### Performance Improvements
+
+* **agents:** passe sans modèle quand la roadmap n'a rien de neuf ([#430](https://github.com/AlbanAndrieu/nabla-site-alban/issues/430)) ([af019c7](https://github.com/AlbanAndrieu/nabla-site-alban/commit/af019c7b738dede9237891da84481e4e62a725db)), closes [#388](https://github.com/AlbanAndrieu/nabla-site-alban/issues/388)
+* **css:** A7 retire site-content-page.css mort des layouts Next ; A3 en OWNER_WAIT ([#431](https://github.com/AlbanAndrieu/nabla-site-alban/issues/431)) ([1c7d085](https://github.com/AlbanAndrieu/nabla-site-alban/commit/1c7d085be8367d9d533abe7bd3bb972efd63a477))
+
 ## [0.14.3](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.14.2...v0.14.3) (2026-12-23)
 
 
