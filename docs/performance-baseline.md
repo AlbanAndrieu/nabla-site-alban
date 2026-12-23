@@ -61,3 +61,29 @@ l'accueil : performance de 57 à 83, JavaScript tiers transféré d'environ
 591 Ko à 30 Ko et JavaScript inutilisé d'environ 372 Ko à 53 Ko. Les intégrations
 marketing lourdes restent disponibles en opt-in via
 `NEXT_PUBLIC_ANALYTICS_MODE`.
+
+## Couverture CSS du build de production (23 décembre 2026)
+
+Couverture Chromium (Playwright `page.coverage`) agrégée sur `/`, `/fr`,
+`/expertise.html`, `/contact.html`, `/jm` et `/truenas.html`, en 390 et
+1280 px, sur `next start` local.
+
+| Feuille | Taille | Octets utilisés | Couverture |
+| --- | ---: | ---: | ---: |
+| Bootstrap 5.2.1 (CDN) | 195 Ko | 16,3 Ko | 8,3 % |
+| `wireframe.css` (Bootstrap 4.1.3 Pingendo) | 146 Ko | 9,4 Ko | 6,5 % |
+| `fontawesome.css` | 84 Ko | 2,4 Ko | 2,8 % |
+| `page-layouts.css` | 24 Ko | 0,3 Ko | 1,3 % |
+| `site-content-page.css` | 1,9 Ko | 0 | 0 % |
+
+`site-content-page.css` ne cible que `body.site-content-page`, alors que le
+`<body>` Next.js ne porte jamais cette classe (elle est sur une `div`). La
+feuille a été retirée de `app/[locale]/layout.tsx` et du layout checkout :
+une requête CSS bloquante de moins par page (`/` : 16 → 15 liens
+`stylesheet`), sans changement de rendu puisque aucune règle ne
+s'appliquait. Les pages HTML héritées de `public/` la chargent toujours.
+
+Pistes suivantes, à arbitrer avec revue visuelle : `wireframe.css` duplique
+Bootstrap 4 sous Bootstrap 5, et les 70 règles `body.site-content-page…` de
+`page-layouts.css` sont mortes pour la même raison (les corriger changerait le
+rendu actuel).

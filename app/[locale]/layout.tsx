@@ -104,7 +104,6 @@ export default async function LocaleLayout({
 				<link rel="stylesheet" href="/theme.css" />
 				<link rel="stylesheet" href="/style.css" />
 				<link rel="stylesheet" href="/print.css" />
-				<link rel="stylesheet" href="/site-content-page.css" />
 				<link rel="stylesheet" href="/page-layouts.css" />
 				<link rel="stylesheet" href="/assets/fontawesome/css/fontawesome.css" />
 				<link rel="stylesheet" href="/assets/fontawesome/css/brands.css" />
