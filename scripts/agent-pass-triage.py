@@ -38,8 +38,9 @@ PROOF_MARKERS = ("QG_PUBLISH_PROOF_WRITTEN", "QG_PUBLISH_PROOF_REUSED")
 GLOSSARY = "https://www.albanandrieu.com/fr/quality-glossary"
 LINK_STYLES = ("markdown", "slack", "none")
 ROADMAPS = ("docs/quality-roadmap.md", "docs/homelab-roadmap.md")
-# Ordre validé le 13/12 ; A5 différé, AUTH au rang arbitré par le propriétaire : hors liste.
-PRIORITIES = ("A1", "A3", "A4", "A7", "A2", "A8", "SEC", "A9", "A6")
+# Ordre validé le 13/12 ; A5 différé (PARKED) : hors liste.
+# AUTH en dernier : rang par défaut du 23/12 (l'émetteur Keycloak est public, plus d'attente).
+PRIORITIES = ("A1", "A3", "A4", "A7", "A2", "A8", "SEC", "A9", "A6", "AUTH")
 # Ensuite les sous-lignes livrables : une passe ne s'arrête plus quand les rangs A n'attendent
 # qu'une réception (23/12). Homelab par priorité P0 → P2.
 CANDIDATES = (

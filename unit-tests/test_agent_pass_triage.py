@@ -161,6 +161,13 @@ class Selection(unittest.TestCase):
             self.assertIn("ACTIONABLE : non", idle)
             self.assertIn("ITEM : ROADMAP_A3\n", run("check"))
 
+    def test_auth_comes_after_the_validated_ranks(self):
+        self.assertEqual(T.PRIORITIES[-1], "AUTH")
+        both = self.pick("| **AUTH** | P1 | client |\n| **A6** | P2 | x |\n")
+        self.assertEqual(both, "ROADMAP_A6")
+        alone = self.pick("| **AUTH** | P1 | client |\n")
+        self.assertEqual(alone, "ROADMAP_AUTH")
+
     def test_runtime_wait_row_is_skipped(self):
         self.assertEqual(
             self.pick(
