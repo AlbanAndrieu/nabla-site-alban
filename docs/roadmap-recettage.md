@@ -7,3 +7,4 @@ Les tests locaux ne prouvent ni déploiement ni réception métier.
 | A1 | [Parité qualité](recettes/a1.md) | NOT_RUN : parité des deux sites au SHA livré | Mainteneur des sites, SHAs candidats disponibles sur Workstation |
 | A3 | [Scans et import](recettes/a3.md) | NOT_RUN : import privé et autres scanners ; Nuclei planifié observé success | Mainteneur infra, artefacts planifiés disponibles |
 | A4 | [Usage Vercel](recettes/a4.md) | NOT_MEASURED : exports authentifiés absents | Propriétaire Vercel, deux fenêtres comparables disponibles |
+| A2 | [Catalogue V2](recettes/a2.md) | NOT_RUN : SHAs déployés et accès OWNER/LAN à recevoir | Mainteneurs Site/FastAPI/Compose, versions candidates accessibles |

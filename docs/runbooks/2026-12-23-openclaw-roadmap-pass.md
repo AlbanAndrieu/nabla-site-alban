@@ -8,6 +8,8 @@
 
 | A4 | RUNTIME | Exports Usage authentifiés indisponibles : CPU/mémoire/invocations NOT_MEASURED | docs/recettes/a4.md |
 
+| A2 | RUNTIME | OWNER/LAN et SHAs déployés non reçus ; tests catalogue V2 hors ligne PASS | docs/recettes/a2.md |
+
 ## Consolidation
 
 1. Statuts : #388 CLOSED observé ; code #395 historique, 59 tests HTTP PASS.
