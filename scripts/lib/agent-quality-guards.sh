@@ -13,6 +13,7 @@ check_large_deletions() {
     local deleted_lines
     local deleted_percent
     local failed=0
+    local wireframe_retirement=c3af22f59c3a5443e8e9630821e92ae959a48d42
 
     if [[ "${QUALITY_ALLOW_LARGE_DELETION:-0}" == "1" || "${BASE_REF}" == "HEAD" ]]; then
         return 0
@@ -95,6 +96,17 @@ app/\[locale\]/architecture/page.tsx | \
         case "${file}" in
             package-lock.json | public/assets/fontawesome-free-7.1.0-web/* | public/assets/fontawesome/*)
                 continue
+                ;;
+            # PR #434 records the owner's explicit review of this exact removal.
+            # Bound the acknowledgement to its blob and historical range, not
+            # future deletions or truncations of a restored file at this path.
+            public/wireframe.css)
+                if [[ "$(git rev-parse "${BASE_REF}:${file}" 2>/dev/null)" == "933ad9df0b1e45b4408856bf92e694b47b9a3550" ]] && \
+                    git merge-base --is-ancestor "${BASE_REF}" "${wireframe_retirement}^" && \
+                    git merge-base --is-ancestor "${wireframe_retirement}" HEAD && \
+                    [[ "$(git log -1 --format=%H HEAD -- "${file}")" == "${wireframe_retirement}" ]]; then
+                    continue
+                fi
                 ;;
             # Reviewed dead-code retirements and temporary-module removals. These
             # paths are absent after this change, so they cannot mask future edits.
