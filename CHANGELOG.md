@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.15.6](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.5...v0.15.6) (2026-12-23)
+
+
+### Bug Fixes
+
+* **homelab:** conserver les états déclarés dans le cache SERVICE ([#445](https://github.com/AlbanAndrieu/nabla-site-alban/issues/445)) ([d30f8df](https://github.com/AlbanAndrieu/nabla-site-alban/commit/d30f8dfc3ed612305e5e256c508c89f6cdc78e81))
+
+## [0.15.5](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.4...v0.15.5) (2026-12-23)
+
+
+### Performance Improvements
+
+* **css:** sous-ensemble Font Awesome (A7) ; triage sans échec Dependabot périmé ([#444](https://github.com/AlbanAndrieu/nabla-site-alban/issues/444)) ([16e08e1](https://github.com/AlbanAndrieu/nabla-site-alban/commit/16e08e106c51c23cdb8caf87b6c2201129412561)), closes [#443](https://github.com/AlbanAndrieu/nabla-site-alban/issues/443)
+
 ## [0.15.4](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.3...v0.15.4) (2026-12-23)
 
 

@@ -430,7 +430,6 @@ test("public SERVICE rejects non-string identifiers before React or localStorage
 	}
 });
 
-
 test("public SERVICE retains only reviewed Backstage v2 presentation metadata", () => {
 	const storage = storageFixture();
 	const payload = catalogFixture();
@@ -473,7 +472,10 @@ test("SERVICE preserves declared operational states in live and cached catalogs"
 		const restored = readPublicCatalogCache(storage, 1001);
 		assert.deepEqual(restored.catalog, live.catalog);
 		assert.equal(restored.catalog.catalogRevision, REVISION);
-		assert.equal(restored.catalog.services[0].entityRef, catalog.services[0].id);
+		assert.equal(
+			restored.catalog.services[0].entityRef,
+			catalog.services[0].id,
+		);
 		assert.equal(restored.catalog.services[0].lifecycle, "production");
 		assert.equal("state" in restored.catalog.services[0], false);
 		assert.equal("token" in restored.catalog.services[0], false);

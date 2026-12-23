@@ -98,3 +98,10 @@ donc bloquait le premier rendu. Son seul bloc `@media screen` (bouton Imprimer i
 `site-widgets.js`) passe en fin de `style.css`, chargée juste avant elle ; les liens portent
 `media="print"`. Styles calculés du bouton identiques avant/après (écran et impression) sur
 `ai`, `contact`, `cv/cv-full-fr` et `jm/yearly-review-2025-aandrieu`.
+
+Le layout Next chargeait `fontawesome.css`, `brands.css` et `solid.css` (105 Ko, 21,9 Ko gzip,
+trois requêtes bloquantes). Il charge désormais `subset.css` (13,5 Ko, 3,3 Ko gzip), généré par
+`node scripts/build-fontawesome-subset.mjs` à partir des icônes citées dans le code et dans
+`public/**/*.html`. **Après l'ajout d'une icône, relancer ce script** ; un test unitaire échoue
+sinon. Comparaison sur le build de production : 3 877 icônes, aucune différence de glyphe, police,
+graisse ni largeur avec les feuilles complètes. Les pages héritées gardent ces dernières.

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import { relative, resolve } from "node:path";
 import test from "node:test";
@@ -22,6 +23,7 @@ const retainedCssVendorFiles = [
 	"css/brands.css",
 	"css/fontawesome.css",
 	"css/solid.css",
+	"css/subset.css",
 	"webfonts/fa-brands-400.woff2",
 	"webfonts/fa-solid-900.woff2",
 ] as const;
@@ -128,5 +130,22 @@ test("Next and legacy consumers only reference retained Font Awesome CSS", async
 		"css/brands.css",
 		"css/fontawesome.css",
 		"css/solid.css",
+		"css/subset.css",
 	]);
+});
+
+test("Next layout loads an up-to-date Font Awesome subset", async () => {
+	const layout = await readFile(
+		resolve(projectRoot, "app/[locale]/layout.tsx"),
+		"utf8",
+	);
+	assert.deepEqual(layout.match(/fontawesome\/css\/[a-z]+\.css/g), [
+		"fontawesome/css/subset.css",
+	]);
+	// Une icône ajoutée au code sans régénérer le sous-ensemble serait invisible.
+	execFileSync(
+		process.execPath,
+		["scripts/build-fontawesome-subset.mjs", "--check"],
+		{ cwd: projectRoot },
+	);
 });
