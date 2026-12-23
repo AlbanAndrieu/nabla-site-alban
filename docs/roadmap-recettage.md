@@ -8,3 +8,4 @@ Les tests locaux ne prouvent ni déploiement ni réception métier.
 | A3 | [Scans et import](recettes/a3.md) | NOT_RUN : import privé et autres scanners ; Nuclei planifié observé success | Mainteneur infra, artefacts planifiés disponibles |
 | A4 | [Usage Vercel](recettes/a4.md) | NOT_MEASURED : exports authentifiés absents | Propriétaire Vercel, deux fenêtres comparables disponibles |
 | A2 | [Catalogue V2](recettes/a2.md) | NOT_RUN : SHAs déployés et accès OWNER/LAN à recevoir | Mainteneurs Site/FastAPI/Compose, versions candidates accessibles |
+| A8 | [Parité PT-01](recettes/a8.md) | NOT_RUN : environnement commun non reçu, évolution #428 en cours | Mainteneurs Site/OpenClaw, versions compatibles après revue |

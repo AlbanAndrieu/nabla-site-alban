@@ -10,6 +10,8 @@
 
 | A2 | RUNTIME | OWNER/LAN et SHAs déployés non reçus ; tests catalogue V2 hors ligne PASS | docs/recettes/a2.md |
 
+| A8 | RUNTIME | PT-01 NOT_RUN : environnement commun indisponible ; moteur local sous PR #428, aucun changement concurrent | docs/recettes/a8.md |
+
 ## Consolidation
 
 1. Statuts : #388 CLOSED observé ; code #395 historique, 59 tests HTTP PASS.
@@ -17,3 +19,5 @@
 3. Priorité : conserver A1 → A3 ; ne retirer aucun contrôle avant parité reçue.
 
 4. A3 : rejet des identifiants non textuels du reçu, test rouge avant correction puis PASS ; aucun workflow, contrôle ou cadence modifié. Consolidation du run Nuclei réel, sans déduction sur les findings.
+
+5. A2/A4/A8 : preuves locales reconfirmées ; réceptions centralisées, sans refaire le code historique ni retirer des wrappers sur le seul inventaire npm. Optimisation mesurée différée : environnement comparable absent, mainteneurs A4/A8 à réception.
