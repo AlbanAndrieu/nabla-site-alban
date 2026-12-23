@@ -1,95 +1,91 @@
 ---
 name: nabla-roadmap-loop
 description: >-
-  Advance the Site Alban roadmaps in owner-approved sprint mode. Implement as
-  many items as possible without per-item approval, one Draft PR, questions only
-  after five full passes, and a reconciliation cycle every third pass.
+  Run one unattended Site Alban roadmap pass: deliver code for the triaged item,
+  publish it as a Draft PR, never wait for runtime reception or an owner answer.
 ---
-# Nabla roadmap loop — Site Alban
+# Nabla roadmap pass — Site Alban
 
-Adapted from the nabla-compose skill of the same name (owner decision of
-21/11/2026, renewed on 27/11/2026: "implement as much of the roadmap as
-possible without asking me"). The homelab side (TrueNAS, OpenTofu, App
-restarts) stays in nabla-compose; this repository only ships the site.
+`AGENTS.md` stays canonical. The CPU chooses the work:
+`scripts/agent-pass-triage.py` picks one item, and the scheduled shell gate
+(`agent-pass-gate.sh`, Codex engine) calls a model only when there is
+something to do. Nobody answers during a pass (owner decision of 23/12/2026),
+so never ask a question and never stop on one.
 
 ## Authority
 
-Do without asking: implement items with their tests, refactor, update
-roadmaps/runbooks/skills, commit on the PR branch, run the strict local gate
-and push the PR.
+Do without asking: implement items with their tests, refactor, update the
+roadmap rows, commit on the pass branch, run the strict local gate, push the
+branch and open or update one Draft PR.
 
-Still never: print or commit a secret; bypass a hook, gate or scanner; write
-to `master` or force-push; merge a PR or mark it Ready; manually dispatch paid
-GitHub Actions; open a public exposure, weaken auth or the OWNER/SERVICE
-boundary; change the payment flow, legal texts or the protected
-`public/404.html` without an owner decision. Such a step becomes a parked
-question; keep going with the rest.
+Never: print or commit a secret; bypass a hook, gate or scanner; write to
+`master` or force-push; merge or mark Ready; manually dispatch paid GitHub
+Actions.
 
-## One PR
+## The pass
 
-Inspect all open PRs with a single bounded `gh pr list --state open`. Reuse
-the compatible PR after verifying its base, HEAD and changed paths. If no PR
-matches, use `codex/roadmap-<YYYYMMDD>` from the fetched `origin/master`.
-Use an isolated worktree. Batch related changes, publish once after verification
-and keep the PR Draft.
+1. The gate gives `ITEM` and `COMMAND`. Read only that row and the files it
+   names. If an open roadmap PR exists, the triage returns `REUSE_PR_#n`:
+   switch to it and add your batch there.
+2. Deliver the smallest complete change plus its focused test (L1/L2): code,
+   contract test, fixture, script or doc that a later reception will use.
+3. Record the new state in the row in one sentence, with the evidence.
+4. Commit, then run `FOLLOW_UP` (`check`). On PASS, push with
+   `git-agent-push -u origin <branch>` and create the Draft PR
+   (`gh pr create --draft`), or update the reused one. Body in French:
+   `## Résumé`, `## Preuves`, `## Risque de fusion`.
+5. Time left: run `start` again for the next item, at most three items per
+   pass, same branch and PR.
 
-## The loop
+## Runtime reception never blocks delivery
 
-A pass walks `docs/quality-roadmap.md`, `docs/homelab-roadmap.md` and the
-roadmaps they link (`docs/stripe-hardening-roadmap.md`, ...). For each item:
+The pass has no SSH, LAN, OWNER browser or deployed SHA. When the code part of
+an item is done and only that reception remains:
 
-1. Run `node scripts/agent-task-context.mjs --task roadmap` and fetch once
-   before selecting the batch. Compare against `origin/master` and open PRs
-   with `node scripts/agent-pr-guard.mjs --paths FILE ...`. Synchronize the
-   isolated branch before editing. Refresh the base and recheck the pinned PR
-   HEAD before publication.
-2. Smallest complete change plus its test; run the focused L1/L2 test.
-3. Record the state and remaining acceptance criterion in the roadmap line.
-   Record the exact SHA of the committed evidence in the PR after validation.
-   Merge and Vercel deploy belong to the owner.
-4. Blocked by a credential, LAN access, a paid plan or an owner decision: park
-   it in the state runbook and move on. Owner-deprioritized items (FinOps A4
-   since 27/11) are skipped, not parked.
+- write `RUNTIME_WAIT` and the link to its `docs/recettes/<id>.md` in the row;
+  the triage then skips the row until it changes, without a model call;
+- keep the reception steps in that recette, runnable later on the workstation;
+- report it as `NOT_RUN`, never as PASS, and publish the code anyway.
 
-Ask the parked questions once, in plain text, after five full passes or when
-only blocked items remain.
+## Owner decisions: challenge, default, defer
 
-Every third pass, reconcile in this order: roadmaps (one line per ID, close
-done items, no duplicated narrative), skills and `AGENTS.md` (fold lessons,
-delete what proved wrong), stale runbooks/READMEs, then dead code and
-duplication with tests.
+Only these need the owner: merge or Ready; a new public or WAN exposure;
+rotating a secret or choosing a secret value; PIN or hardware key; deleting
+data; spending money or a paid plan; payment flow, legal text, weakening auth,
+a gate or the OWNER/SERVICE boundary; changing the protected `public/404.html`.
+
+Anything else is not an owner decision. Pick the safest reversible default,
+apply it, and write `Défaut appliqué : … (contestable : …)` in the row.
+
+For a true owner decision:
+
+- add or update one entry in `docs/owner-questions.md`, deduplicated by ID,
+  with the question, the default kept meanwhile, and what it unblocks;
+- mark only that part `OWNER_WAIT`, then continue with the rest of the item or
+  the next item.
 
 ## Proof per push
 
 `npm run quality:agent:fix`, commit, then on the clean tree
-`npm run quality:agent:publish` and `-- --status`. Report L0–L3 executed and
-`NOT_RUN` honestly (browser OWNER/SERVICE, real backends).
+`npm run quality:agent:publish` and `-- --status` (the `check` command runs
+the same gate). Report L0–L3 executed, and `NOT_RUN` for every runtime check.
+
+## Cost rules
+
+- No per-pass runbook file and no narrative history in rows: the PR body and
+  Git hold the chronology.
+- Long output goes through `~/bin/ops-run <name> -- <cmd>`; read the first
+  error, not the whole log.
+- Do not reread files you just edited; read rows with `grep -n`, not whole
+  roadmaps.
 
 ## Pitfalls
 
-- Check `node --version` and `npm --version` in the same shell that runs
-  the gate. If needed, put verified toolchain directories first in `PATH`.
-  Without `just`, use `bash scripts/agent-offline-context.sh context` then
-  `bash scripts/agent-offline-context.sh preflight`.
+- Check `node --version` and `npm --version` in the shell that runs the gate.
 - The Playwright dev server rewrites `next-env.d.ts`: restore it before commit.
-- Leave an owner's dirty checkout intact. Create a dedicated worktree with
-  independent dependencies and build outputs. If delegation is unavailable,
-  continue the focused checks in that worktree.
 - Source-contract tests read component files by path: when extracting a
   module, point them at the new file without dropping assertions.
-- Playwright on WebKit: a `fill` before hydration never reaches React state,
-  and refilling the same value fires no change; clear, then retry with
-  `expect(...).toPass()`.
-- One `next dev` per checkout: a second Playwright run fails to start its
-  web server. Parallel cold compiles also fail `request.get` checks (seen on
-  Firefox SEO); rerun with `--workers=1` before calling it a site defect.
 - Unit contracts also read Playwright specs (`accessibilityKeyboardContract`):
-  run `npm run test:unit` after editing a spec, before the publish gate.
-- Run the a11y suite on the mobile projects too: Chromium desktop was green
-  while mobile Axe found scroll-region and contrast defects.
-
-## State outside the context
-
-Track pass counter, current item and parked questions in
-`docs/runbooks/<date>-roadmap-loop-state.md` on the PR branch; update it after
-each item.
+  run `npm run test:unit` after editing a spec.
+- One `next dev` per checkout. Rerun flaky Playwright with `--workers=1`
+  before calling it a site defect. Run a11y on the mobile projects too.

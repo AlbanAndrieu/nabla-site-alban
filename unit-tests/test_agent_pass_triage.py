@@ -110,10 +110,8 @@ class Selection(unittest.TestCase):
         self.assertEqual(self.pick("| A2 | P1 | x |\n| A3 | P0 | x |\n"), "ROADMAP_A3")
 
     def test_sub_rows_never_match_an_item(self):
-        self.assertEqual(
-            self.pick("| SEC-01 | x |\n| **A1** | CLOSED |\n"),
-            "ROADMAP_REVIEW",
-        )
+        self.assertEqual(T._row("SEC", ["| SEC-01 | x |"]), {})
+        self.assertEqual(self.pick("| **A1** | CLOSED |\n"), "ROADMAP_REVIEW")
 
     def test_cited_issue_state_is_not_the_row_status(self):
         self.assertEqual(
@@ -162,6 +160,26 @@ class Selection(unittest.TestCase):
             self.assertIn("ITEM : ROADMAP_UNCHANGED\n", idle)
             self.assertIn("ACTIONABLE : non", idle)
             self.assertIn("ITEM : ROADMAP_A3\n", run("check"))
+
+    def test_runtime_wait_row_is_skipped(self):
+        self.assertEqual(
+            self.pick(
+                "| **A3** | P0 | reste (`RUNTIME_WAIT`) : recette |\n| **A2** | P1 | x |\n",
+            ),
+            "ROADMAP_A2",
+        )
+
+    def test_sub_rows_then_homelab_rows_keep_the_pass_busy(self):
+        # 23/12 : tous les rangs A n'attendaient qu'une réception, la passe restait vide.
+        waiting = "| **A3** | P0 | RUNTIME_WAIT |\n| SEC-02 | x | redirections |\n"
+        self.assertEqual(self.pick(waiting), "ROADMAP_SEC-02")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp, "| **A3** | P0 | RUNTIME_WAIT |\n")
+            (root / T.ROADMAPS[1]).write_text(
+                "| **S2** | P0 | OWNER_WAIT |\n| **S5** | P1 | a11y |\n",
+            )
+            picked = T.select(root, root / "s", "feat/x", gate(), [], [])[0]
+            self.assertEqual(picked, "ROADMAP_S5")
 
     def test_failed_gate_wins_over_everything(self):
         red = {

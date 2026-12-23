@@ -40,8 +40,16 @@ LINK_STYLES = ("markdown", "slack", "none")
 ROADMAPS = ("docs/quality-roadmap.md", "docs/homelab-roadmap.md")
 # Ordre validé le 13/12 ; A5 différé, AUTH au rang arbitré par le propriétaire : hors liste.
 PRIORITIES = ("A1", "A3", "A4", "A7", "A2", "A8", "SEC", "A9", "A6")
+# Ensuite les sous-lignes livrables : une passe ne s'arrête plus quand les rangs A n'attendent
+# qu'une réception (23/12). Homelab par priorité P0 → P2.
+CANDIDATES = (
+    (ROADMAPS[0], PRIORITIES + tuple(f"SEC-0{n}" for n in range(1, 8))),
+    (ROADMAPS[1], ("S1", "S2", "S3", "S4", "S5", "S6", "S9", "S7", "S8")),
+)
 # Une ligne de roadmap portant l'un de ces mots est sautée : le reste revient au propriétaire.
-CLOSED = re.compile(r"\b(OWNER_WAIT|PARKED|CLOSED)\b")
+# RUNTIME_WAIT : ne reste qu'une réception Workstation/LAN (docs/recettes) ; la passe la pose
+# elle-même et la ligne n'est reproposée qu'une fois modifiée.
+CLOSED = re.compile(r"\b(OWNER_WAIT|RUNTIME_WAIT|PARKED|CLOSED)\b")
 # L'état d'une issue ou PR citée (`[#388](…) **CLOSED**`) n'est pas le statut de la ligne.
 LINK_STATE = re.compile(r"\]\([^)]*\)\s*\**(?:OPEN|CLOSED|MERGED)\b\**")
 # Ligne déjà proposée et inchangée : sautée par `start` pendant ce délai (même règle que Compose).
@@ -297,21 +305,28 @@ def latest_runs(runs: list[dict] | None) -> dict[str, dict]:
 
 
 def roadmap_rows(root: Path) -> dict[str, str]:
-    """Empreinte des lignes canoniques ouvertes, par item prioritaire."""
-    lines = (
-        (root / ROADMAPS[0]).read_text(encoding="utf-8", errors="replace").splitlines()
-    )
+    """Empreinte des lignes canoniques ouvertes, par item candidat, dans l'ordre de priorité."""
     rows = {}
-    for item in PRIORITIES:
-        row = re.compile(
-            rf"^\|\s*\*{{0,2}}{item}\*{{0,2}}\s*\|",
-        )  # `| **A1** |` ou `| A1 |`, jamais `| SEC-01 |`
-        matches = [line for line in lines if row.match(line)]
-        if matches and not any(
-            CLOSED.search(LINK_STATE.sub("]", line)) for line in matches
-        ):
-            rows[item] = hashlib.sha256("\n".join(matches).encode()).hexdigest()
+    for source, items in CANDIDATES:
+        path = root / source
+        lines = (
+            path.read_text(encoding="utf-8", errors="replace").splitlines()
+            if path.is_file()
+            else []
+        )
+        for item in items:
+            rows.update(_row(item, lines))
     return rows
+
+
+def _row(item: str, lines: list[str]) -> dict[str, str]:
+    row = re.compile(
+        rf"^\|\s*\*{{0,2}}{re.escape(item)}\*{{0,2}}\s*\|",
+    )  # `| **A1** |` ou `| A1 |` ; `SEC` ne prend jamais `| SEC-01 |`
+    matches = [line for line in lines if row.match(line)]
+    if not matches or any(CLOSED.search(LINK_STATE.sub("]", line)) for line in matches):
+        return {}
+    return {item: hashlib.sha256("\n".join(matches).encode()).hexdigest()}
 
 
 def roadmap_item(root: Path, unchanged: frozenset[str] = frozenset()) -> str | None:
