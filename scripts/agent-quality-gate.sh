@@ -104,7 +104,8 @@ precommit_fix_until_stable() {
         if [[ "${QUALITY_VERBOSE:-0}" == "1" ]]; then
             cat "${log}" >&2
         else
-            tail -n "${LOG_TAIL}" "${log}" >&2 || true
+            awk -v max="${LOG_TAIL}" -f scripts/lib/quality-log-excerpt.awk "${log}" >&2 ||
+                tail -n "${LOG_TAIL}" "${log}" >&2 || true
         fi
         rm -f "${log}"
         return "${rc}"
