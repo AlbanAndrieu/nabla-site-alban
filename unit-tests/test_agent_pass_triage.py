@@ -115,6 +115,54 @@ class Selection(unittest.TestCase):
             "ROADMAP_REVIEW",
         )
 
+    def test_cited_issue_state_is_not_the_row_status(self):
+        self.assertEqual(
+            self.pick(
+                "| **A1** | P0 | [#388](https://x/388) **CLOSED** ; reste à faire |\n",
+            ),
+            "ROADMAP_A1",
+        )
+
+    def test_unchanged_rows_are_skipped_then_idle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            pick = lambda u: T.select(
+                root,
+                root / "s",
+                "feat/x",
+                gate(),
+                [],
+                [],
+                frozenset(u),
+            )[0]
+            self.assertEqual(pick({"A3"}), "ROADMAP_A2")
+            self.assertEqual(pick({"A3", "A2"}), "ROADMAP_UNCHANGED")
+
+    def test_start_remembers_proposals_and_check_does_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+
+            def run(action: str) -> str:
+                out = io.StringIO()
+                with (
+                    patch.object(T, "resume", return_value=gate("NO_CHANGES")),
+                    patch.object(T, "observe", return_value=([], [])),
+                    contextlib.redirect_stdout(out),
+                ):
+                    self.assertEqual(T.main([action, "--repo-root", str(root)]), 0)
+                return out.getvalue()
+
+            self.assertIn("ITEM : ROADMAP_A3\n", run("check"))
+            first = run("start")
+            self.assertIn("ITEM : ROADMAP_A3\n", first)
+            self.assertIn("ACTIONABLE : oui", first)
+            self.assertIn("\n1. ROADMAP_A3 : cd ", first)
+            self.assertIn("ITEM : ROADMAP_A2\n", run("start"))
+            idle = run("start")
+            self.assertIn("ITEM : ROADMAP_UNCHANGED\n", idle)
+            self.assertIn("ACTIONABLE : non", idle)
+            self.assertIn("ITEM : ROADMAP_A3\n", run("check"))
+
     def test_failed_gate_wins_over_everything(self):
         red = {
             "number": 7,
