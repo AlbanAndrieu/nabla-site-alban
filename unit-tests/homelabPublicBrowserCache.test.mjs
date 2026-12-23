@@ -460,3 +460,56 @@ test("public SERVICE retains only reviewed Backstage v2 presentation metadata", 
 	assert.equal("lifecycle" in sanitized.catalog.services[0], false);
 	assert.equal("businessCriticality" in sanitized.catalog.services[0], false);
 });
+
+test("SERVICE preserves declared operational states in live and cached catalogs", () => {
+	for (const operationalState of ["active", "planned", "disabled", "retired"]) {
+		const storage = storageFixture();
+		const catalog = catalogFixture();
+		catalog.services[0].operationalState = operationalState;
+		catalog.services[0].lifecycle = "production";
+		const live = parsePublicHomelabCatalogPayload(catalog);
+		assert.equal(live.catalog.services[0].operationalState, operationalState);
+		assert.equal(writePublicCatalogCache(storage, catalog, null, 1000), true);
+		const restored = readPublicCatalogCache(storage, 1001);
+		assert.deepEqual(restored.catalog, live.catalog);
+		assert.equal(restored.catalog.catalogRevision, REVISION);
+		assert.equal(restored.catalog.services[0].entityRef, catalog.services[0].id);
+		assert.equal(restored.catalog.services[0].lifecycle, "production");
+		assert.equal("state" in restored.catalog.services[0], false);
+		assert.equal("token" in restored.catalog.services[0], false);
+		assert.equal("internalHost" in restored.catalog.services[0], false);
+	}
+});
+
+test("SERVICE omits absent or unreviewed operational states, including on cache reads", () => {
+	for (const operationalState of [
+		undefined,
+		null,
+		false,
+		42,
+		[],
+		{},
+		"",
+		"ACTIVE",
+		"ok",
+		"unknown",
+		"token=must-not-store",
+		"http://172.17.0.24:3000",
+	]) {
+		const storage = storageFixture();
+		const catalog = catalogFixture();
+		catalog.services[0].operationalState = operationalState;
+		const live = parsePublicHomelabCatalogPayload(catalog);
+		assert.ok(live);
+		assert.equal("operationalState" in live.catalog.services[0], false);
+		assert.equal(writePublicCatalogCache(storage, catalog, null, 1000), true);
+		const [key, serialized] = [...storage.values][0];
+		assert.equal(serialized.includes("operationalState"), false);
+		const envelope = JSON.parse(serialized);
+		envelope.data.catalog.services[0].operationalState = operationalState;
+		storage.values.set(key, JSON.stringify(envelope));
+		const restored = readPublicCatalogCache(storage, 1001);
+		assert.ok(restored);
+		assert.equal("operationalState" in restored.catalog.services[0], false);
+	}
+});

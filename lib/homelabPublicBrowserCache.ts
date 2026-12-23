@@ -96,6 +96,11 @@ function localCatalog(
 			/^[a-z0-9][a-z0-9-]{0,63}$/.test(service.lifecycle)
 				? { lifecycle: service.lifecycle }
 				: {}),
+			...(["active", "planned", "disabled", "retired"].includes(
+				service.operationalState ?? "",
+			)
+				? { operationalState: service.operationalState }
+				: {}),
 			...(["critical", "high", "medium", "low"].includes(
 				service.businessCriticality ?? "",
 			)

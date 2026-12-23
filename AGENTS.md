@@ -49,6 +49,10 @@ Both use this file; `CLAUDE.md` stays exactly `@AGENTS.md` and `.claude/skills/*
 
 Report changed paths, PR, exact HEAD, L0/L1/L2/L3 actually executed, `NOT_RUN`/`BLOCKED`, risks and next action.
 
+## SERVICE catalog sanitization
+
+`homelabPublicBrowserCache.ts` sanitizes both live SERVICE responses and browser cache reads/writes. Preserve reviewed declarative enums there as well as in the V2 projection; `operationalState` is not observed health. Its `.test.mjs` runs directly with Node 24, without npm dependencies.
+
 ## Pass-triage integration
 
 Agent passes, CI on PR branches: see `docs/agent-policy-details.md`; local repo policy stays authoritative.
