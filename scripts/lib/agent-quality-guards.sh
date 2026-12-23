@@ -102,7 +102,8 @@ app/\[locale\]/architecture/page.tsx | \
                 app/\[locale\]/architecture/ArchitectureExplorer.module.css | \
                 app/components/truenas/HomeLabNetworkFlow.module.css | \
                 lib/homelabHealthBase.ts | \
-                lib/resourcePages.ts)
+                lib/resourcePages.ts | \
+                public/wireframe.css)
                 continue
                 ;;
             *.md | *.ts | *.tsx | *.js | *.mjs | *.cjs | *.css | *.scss | *.html | *.json | *.yml | *.yaml | *.toml | *.py | *.sh | Dockerfile* | Makefile) ;;
