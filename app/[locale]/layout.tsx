@@ -100,7 +100,6 @@ export default async function LocaleLayout({
 				{/* Opt in to the OS/browser preferred text scale (CSS Fonts 5). */}
 				<meta name="text-scale" content="scale" />
 				<link rel="stylesheet" href="/landing-sections.css" />
-				<link rel="stylesheet" href="/wireframe.css" />
 				<link rel="stylesheet" href="/theme.css" />
 				<link rel="stylesheet" href="/style.css" />
 				<link rel="stylesheet" href="/print.css" />
@@ -110,7 +109,7 @@ export default async function LocaleLayout({
 				<link rel="stylesheet" href="/assets/fontawesome/css/solid.css" />
 				<link
 					rel="stylesheet"
-					href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.2.1/css/bootstrap.min.css"
+					href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css"
 					crossOrigin="anonymous"
 					referrerPolicy="no-referrer"
 				/>

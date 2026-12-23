@@ -29,7 +29,6 @@ module.exports = {
 		"public/education.css",
 		"public/jm/**/*.css",
 		"public/theme.css",
-		"public/wireframe.css",
 		".next/**/*",
 		"dist/**/*",
 	],
