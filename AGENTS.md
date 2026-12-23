@@ -18,6 +18,8 @@ Next.js 16 / React 19 / next-intl. Toolchain: `package.json`. Procedures: `docs/
 6. **PROVE:** after commit on clean Node 24/npm 12 checkout run `npm run quality:agent:publish` then `npm run quality:agent:publish -- --status`; source-only L0/L1 is not L3.
 7. **PUBLISH:** one Draft PR on a non-default branch with exact-SHA evidence. If L3 unavailable, explicitly report `NOT_RUN` and keep Draft.
 
+**Token cost:** each call rereads context; batch reads, chain edit+test+diff, never poll.
+
 ## Security and publication invariants
 
 Never push, delete, merge or write `master`; never merge without explicit approval. Never force-push, use `--no-verify`, `[skip ci]`, weaken security/quality gates or bypass pre-commit. Do not manually run paid GitHub Actions under quota constraints; Draft does not suppress push-triggered CI. API writes require the correct branch, fresh file SHA and PR HEAD; block overlapping open PRs, stale base, conflicting writer, dirty proof or scope creep. Never reuse merged PR branches.
@@ -45,7 +47,7 @@ Refactor at **300 lines** (warning/review) and **600 lines** (split required), e
 
 Both use this file; `CLAUDE.md` stays exactly `@AGENTS.md` and `.claude/skills/*` are symlinks to `.agents/skills/*`; no copied policies. Use one `git worktree` per agent. Do not edit another agent's working tree or share writable build directories.
 
-Report changed paths, PR, exact HEAD, L0/L1/L2/L3 actually executed, `NOT_RUN`/`BLOCKED`, risks and next action. Roadmap=open; runbook=procedure; incident=history; contract=invariant; Git=chronology.
+Report changed paths, PR, exact HEAD, L0/L1/L2/L3 actually executed, `NOT_RUN`/`BLOCKED`, risks and next action.
 
 ## Pass-triage integration
 
