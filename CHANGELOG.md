@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.2](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.1...v0.15.2) (2026-12-23)
+
+
+### Performance Improvements
+
+* **css:** print.css en media="print" (A7) ; A4 mesuré et clos ([#440](https://github.com/AlbanAndrieu/nabla-site-alban/issues/440)) ([3a6379d](https://github.com/AlbanAndrieu/nabla-site-alban/commit/3a6379deb9567e29e8940fc7533da5f75a3e1478)), closes [#385](https://github.com/AlbanAndrieu/nabla-site-alban/issues/385) [#385](https://github.com/AlbanAndrieu/nabla-site-alban/issues/385)
+
 ## [0.15.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.0...v0.15.1) (2026-12-23)
 
 
