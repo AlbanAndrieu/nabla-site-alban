@@ -51,6 +51,7 @@ CANDIDATES = (
 # RUNTIME_WAIT : ne reste qu'une réception Workstation/LAN (docs/recettes) ; la passe la pose
 # elle-même et la ligne n'est reproposée qu'une fois modifiée.
 CLOSED = re.compile(r"\b(OWNER_WAIT|RUNTIME_WAIT|PARKED|CLOSED)\b")
+DEPENDABOT = "Dependabot Updates"
 # L'état d'une issue ou PR citée (`[#388](…) **CLOSED**`) n'est pas le statut de la ligne.
 LINK_STATE = re.compile(r"\]\([^)]*\)\s*\**(?:OPEN|CLOSED|MERGED)\b\**")
 # Ligne déjà proposée et inchangée : sautée par `start` pendant ce délai (même règle que Compose).
@@ -300,8 +301,14 @@ def observe(root: Path) -> tuple[list[dict] | None, list[dict] | None]:
 
 def latest_runs(runs: list[dict] | None) -> dict[str, dict]:
     latest: dict[str, dict] = {}
+    head = (runs or [{}])[0].get("headSha")
     for r in runs or []:  # `gh` liste du plus récent au plus ancien
-        latest.setdefault(r.get("workflowName", "?"), r)
+        name = r.get("workflowName", "?")
+        # Dependabot ne repasse pas après le correctif d'une alerte : son dernier
+        # échec ne compte que sur le dernier SHA de master, sinon il est périmé.
+        if name == DEPENDABOT and r.get("headSha") != head:
+            continue
+        latest.setdefault(name, r)
     return latest
 
 

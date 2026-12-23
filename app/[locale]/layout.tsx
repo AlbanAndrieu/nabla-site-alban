@@ -104,9 +104,8 @@ export default async function LocaleLayout({
 				<link rel="stylesheet" href="/style.css" />
 				<link rel="stylesheet" href="/print.css" media="print" />
 				<link rel="stylesheet" href="/page-layouts.css" />
-				<link rel="stylesheet" href="/assets/fontawesome/css/fontawesome.css" />
-				<link rel="stylesheet" href="/assets/fontawesome/css/brands.css" />
-				<link rel="stylesheet" href="/assets/fontawesome/css/solid.css" />
+				{/* Icônes utilisées seulement : scripts/build-fontawesome-subset.mjs. */}
+				<link rel="stylesheet" href="/assets/fontawesome/css/subset.css" />
 				<link
 					rel="stylesheet"
 					href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css"
