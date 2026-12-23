@@ -30,10 +30,14 @@ Actions.
 2. Deliver the smallest complete change plus its focused test (L1/L2): code,
    contract test, fixture, script or doc that a later reception will use.
 3. Record the new state in the row in one sentence, with the evidence.
-4. Commit, then run `FOLLOW_UP` (`check`). On PASS, push with
-   `git-agent-push -u origin <branch>` and create the Draft PR
-   (`gh pr create --draft`), or update the reused one. Body in French:
-   `## Résumé`, `## Preuves`, `## Risque de fusion`.
+4. Under the scheduled gate with Codex (sandbox: `.git` read-only, no L3
+   build), do not commit, push or run the publish gate: write the commit
+   message to the path the prompt gives and stop. The gate commits, runs
+   `check` (L3) outside the sandbox, pushes and opens the Draft PR; a red gate
+   comes back as `GATE_*` on the next pass. In an interactive session: commit,
+   run `FOLLOW_UP` (`check`), then on PASS `git-agent-push -u origin <branch>`
+   and `gh pr create --draft`. Body in French: `## Résumé`, `## Preuves`,
+   `## Risque de fusion`.
 5. Time left: run `start` again for the next item, at most three items per
    pass, same branch and PR.
 
@@ -54,8 +58,10 @@ rotating a secret or choosing a secret value; PIN or hardware key; deleting
 data; spending money or a paid plan; payment flow, legal text, weakening auth,
 a gate or the OWNER/SERVICE boundary; changing the protected `public/404.html`.
 
-Anything else is not an owner decision. Pick the safest reversible default,
-apply it, and write `Défaut appliqué : … (contestable : …)` in the row.
+Anything else is not an owner decision. Check the premise first (a probe, a
+grep in nabla-compose): on 23/12 the "WAN exposure" of the Keycloak issuer was
+already public. Then pick the safest reversible default, apply it, and write
+`Défaut appliqué : … (contestable : …)` in the row.
 
 For a true owner decision:
 
