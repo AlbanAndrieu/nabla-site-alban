@@ -14,6 +14,8 @@
 
 | SEC | RUNTIME | Réception NOT_RUN : SHAs déployés, preuve H21 et import privé FreshRSS non reçus | docs/recettes/sec.md |
 
+| A9 | RUNTIME | Budget opérationnel, SHA déployé et traces privées non reçus ; V3 touche OWNER hors autorisation | docs/recettes/a9.md |
+
 ## Consolidation
 
 1. Statuts : #388 CLOSED observé ; code #395 historique, 59 tests HTTP PASS.
@@ -35,3 +37,7 @@
 ## Consolidation SEC
 
 Statuts : 21 tests ciblés PASS ; inventaire corrigé à 92 flux selon le contrat et #422 historique. Doublon retiré : ancienne mention de 91 flux remplacée, sans nouvelle checklist OpenSpec. Priorité inchangée ; recette privée à la charge des mainteneurs Site/FastAPI/Compose.
+
+## Consolidation A9
+
+25 tests support PASS hors ligne ; conserver V3 ouvert sans modifier OWNER, centraliser la recette A9 sans refaire le prompt historique. Priorité inchangée, réception par propriétaire/mainteneur après budget confirmé.

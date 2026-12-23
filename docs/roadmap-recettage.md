@@ -10,3 +10,4 @@ Les tests locaux ne prouvent ni déploiement ni réception métier.
 | A2 | [Catalogue V2](recettes/a2.md) (`docs/recettes/a2.md`) | NOT_RUN : SHAs déployés et accès OWNER/LAN à recevoir | Mainteneurs Site/FastAPI/Compose, versions candidates accessibles |
 | A8 | [Parité PT-01](recettes/a8.md) (`docs/recettes/a8.md`) | NOT_RUN : environnement commun non reçu, évolution #428 en cours | Mainteneurs Site/OpenClaw, versions compatibles après revue |
 | SEC | [Portail et FreshRSS](recettes/sec.md) (`docs/recettes/sec.md`) | NOT_RUN : SHAs déployés, preuve H21 et import privé absents | Mainteneurs Site/FastAPI/Compose, candidats déployés et preuves reçues |
+| A9 | [Support FR/EN](recettes/a9.md) (`docs/recettes/a9.md`) | NOT_RUN : budget, SHA candidat et traces privées absents | Propriétaire et mainteneur support/Compose, budget et candidat reçus |
