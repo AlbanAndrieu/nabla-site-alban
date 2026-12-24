@@ -6,6 +6,7 @@ import SectionHeading from "@/components/SectionHeading";
 import SiteWidgetsScript from "@/components/SiteWidgetsScript";
 import TopAnchor from "@/components/TopAnchor";
 import ActionLink from "@/components/ui/ActionLink";
+import { architectureMetadata } from "@/lib/architectureMetadata";
 import { routing } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/socialMetadata";
 import ArchitecturePrivateViews from "./ArchitecturePrivateViews";
@@ -17,14 +18,8 @@ export async function generateMetadata({
 }: ArchitecturePageProps): Promise<Metadata> {
 	const { locale } = await params;
 	if (!hasLocale(routing.locales, locale)) return {};
-	const french = locale === "fr";
 	return buildPageMetadata({
-		title: french
-			? "Architecture de la plateforme Nabla"
-			: "Nabla platform architecture",
-		description: french
-			? "Principes de la plateforme : infrastructure, sécurité et observabilité. Les topologies opérationnelles restent privées."
-			: "Platform principles: infrastructure, security, and observability. Operational topologies are private.",
+		...architectureMetadata(locale),
 		slug: "architecture",
 		locale,
 	});
