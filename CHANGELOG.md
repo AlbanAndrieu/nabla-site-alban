@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.19.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.18.0...v0.19.0) (2026-12-24)
+
+
+### Features
+
+* **ci:** partager scans et scripts avec Bababou, déployer le Markdown public (BB-10) ([#455](https://github.com/AlbanAndrieu/nabla-site-alban/issues/455)) ([50d82ce](https://github.com/AlbanAndrieu/nabla-site-alban/commit/50d82ce812322b7d1d08dd20189c72f01948d7f0))
+
 # [0.18.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.17.0...v0.18.0) (2026-12-24)
 
 
