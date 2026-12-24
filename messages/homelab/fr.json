@@ -1,5 +1,14 @@
 {
 	"homelab": {
+		"reactFlow": {
+			"nodeDescription": "Appuyez sur Entrée ou Espace pour sélectionner un nœud, puis sur Échap pour annuler la sélection.",
+			"edgeDescription": "Appuyez sur Entrée ou Espace pour sélectionner une relation, puis sur Échap pour annuler la sélection.",
+			"controls": "Commandes du diagramme",
+			"zoomIn": "Zoom avant",
+			"zoomOut": "Zoom arrière",
+			"fitView": "Ajuster le diagramme à la vue",
+			"miniMap": "Vue d’ensemble du diagramme"
+		},
 		"catalog": {
 			"noFreshEvidence": "Service déclaré dans le catalogue ; aucune preuve de disponibilité récente.",
 			"serviceType": "Type technique",

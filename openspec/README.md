@@ -43,6 +43,7 @@ La [roadmap canonique](../docs/quality-roadmap.md) conserve l'ordre, les preuves
 | SEC-01–07 | [receive-cyber-portal-sec](changes/receive-cyber-portal-sec/tasks.md) |
 | A6/SEO-CHATGPT | [receive-ux-seo-a6](changes/receive-ux-seo-a6/tasks.md) |
 | A9/H12 | [add-support-security-profiles](changes/add-support-security-profiles/tasks.md) |
+| UX-01 | [add-site-search](changes/add-site-search/tasks.md) |
 
 Ordre A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6 ; A5 PAIEMENT reste parqué et non actif. Les anciennes preuves H17/S1–S9 demeurent dans homelab-roadmap.md. A1 #388 attend OWNER ; pas de clôture automatique.
 
