@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { siteHealthCoverage } from "../lib/siteHealthCoverage";
-import { markSiteHealthStale, parseSiteHealthV2 } from "../lib/siteHealthV2";
+import { siteHealthCoverage } from "../lib/siteHealthCoverage.ts";
+import {
+	markSiteHealthStale,
+	parseSiteHealthV2,
+	TRUENAS_RELAY_FRESH_SECONDS,
+} from "../lib/siteHealthV2.ts";
 
 const REVISION = "sha256:" + "a".repeat(64);
 const REF_A = "component:default/a";
@@ -204,3 +208,80 @@ test("V2 coverage sets aside declared-off services without a verdict, never an o
 	assert.equal(coverage.confirmed, 2);
 	assert.equal(coverage.unknown, 1);
 });
+
+for (const operationalState of ["active", "planned", "disabled", "retired"]) {
+	for (const httpState of ["ok", "fail"]) {
+		test(`coverage retains ${httpState} HTTP and relay history for ${operationalState} services after expiry`, () => {
+			for (const ageSeconds of [
+				TRUENAS_RELAY_FRESH_SECONDS - 1,
+				TRUENAS_RELAY_FRESH_SECONDS,
+				TRUENAS_RELAY_FRESH_SECONDS + 1,
+			]) {
+				const health = parseSiteHealthV2({
+					schemaVersion: 2,
+					model: "backstage-health",
+					catalogRevision: REVISION,
+					boardState: "stale",
+					services: [
+						{ entityRef: REF_A, state: "unknown" },
+						{ entityRef: REF_B, state: "ok" },
+					],
+					observations: [
+						{
+							entityRef: REF_A,
+							state: "ok",
+							source: "truenas-relay",
+							freshness: "stale",
+							ageSeconds,
+						},
+						{
+							entityRef: REF_A,
+							state: httpState,
+							source: "public-http",
+							freshness: "fresh",
+						},
+						{
+							entityRef: REF_B,
+							state: "ok",
+							source: "fastapi-board",
+							freshness: "fresh",
+						},
+					],
+				});
+				assert.ok(health);
+				const declared = [
+					...services.map((service) => ({ ...service, operationalState })),
+					{ entityRef: REF_A, operationalState },
+				];
+				const current = ageSeconds < TRUENAS_RELAY_FRESH_SECONDS;
+				const confirmed = current ? 2 : 1;
+				const notRunning =
+					operationalState === "active" ? 0 : 2 + Number(!current);
+				assert.deepEqual(siteHealthCoverage(health, REVISION, declared), {
+					status: "matching",
+					declared: 4,
+					confirmed,
+					unknown: 4 - confirmed - notRunning,
+					fastapi: 1,
+					truenas: Number(current),
+					httpReachable: Number(httpState === "ok"),
+					httpUnreachable: Number(httpState === "fail"),
+					historical: Number(!current),
+					notRunning,
+				});
+				const absent = siteHealthCoverage(health, REVISION, [
+					{ entityRef: "component:other/a" },
+				]);
+				assert.equal(absent.confirmed, 0);
+				assert.equal(absent.unknown, 1);
+				assert.equal(
+					absent.truenas +
+						absent.httpReachable +
+						absent.httpUnreachable +
+						absent.historical,
+					0,
+				);
+			}
+		});
+	}
+}
