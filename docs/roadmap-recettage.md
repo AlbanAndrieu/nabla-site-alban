@@ -1,6 +1,6 @@
 # File de réception Workstation
 
-Les tests locaux ne prouvent ni déploiement ni réception métier.
+Les tests locaux ne prouvent ni déploiement ni réception métier. Cette file décrit les preuves à recevoir si l'accès autorisé devient disponible : elle ne demande aucune action au propriétaire. Une réception impossible reste NOT_RUN, hors file des passes de code ; reprendre seulement sur preuve nouvelle, jamais via SSH supposé, en-têtes LAN simulés ou relance payante.
 
 | Item | Fiche | État | Responsable / déclencheur |
 | --- | --- | --- | --- |

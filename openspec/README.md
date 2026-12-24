@@ -55,7 +55,7 @@ reste l'index de sélection et des preuves ; les tâches détaillées et leur
 critère de sortie sont dans le changement OpenSpec lié. Lire sa proposition,
 sa conception, sa spec et ses tâches avant tout code ; traiter la première
 tâche non cochée compatible avec la priorité et les dépendances. Ne pas
-réimplémenter une tâche déjà reçue. Exécuter la validation OpenSpec locale
+réimplémenter une tâche déjà reçue. Utiliser l'état explicite CODE_READY de la roadmap ; si un prérequis privé, un reçu runtime ou une décision réservée manque, conserver NOT_RUN et passer au prochain lot exécutable sans demander d'action à l'opérateur. Aucun test simulé ne valide OWNER/LAN. Exécuter la validation OpenSpec locale
 selon [le mode d'emploi](openspec/README.md), puis les gates natives ; si
 le CLI ou un contrôle manque, noter NOT_RUN. Archiver uniquement après
 réception revue et sans fusion automatique. Aucun skill externe ou apply

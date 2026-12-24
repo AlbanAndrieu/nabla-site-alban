@@ -67,6 +67,17 @@ test("offline mode remains conservative even with a checkout and dependencies", 
 	);
 });
 
+test("remote context parks inaccessible receipts without requesting operator action", () => {
+	const out = formatContext("roadmap", {
+		...snapshot,
+		profile: "REMOTE_SOURCE",
+	});
+	assert.match(out, /park inaccessible receipts/);
+	assert.match(out, /No operator action requests/);
+	assert.match(out, /L3: NOT_RUN/);
+	assert.doesNotMatch(out, /install deps|gh auth login|ssh /);
+});
+
 test("roadmap routing points to the sprint skill and a command without just", () => {
 	const out = formatContext("roadmap", { ...snapshot, profile: "LOCAL_READY" });
 	assert.match(

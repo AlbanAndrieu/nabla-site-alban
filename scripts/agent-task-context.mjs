@@ -26,7 +26,7 @@ export const TASKS = Object.freeze({
 	homelab: Object.freeze({
 		guide: "docs/homelab-roadmap.md",
 		first: "just node22-fast",
-		next: "verify OWNER/SERVICE/WAN evidence; unknown is not healthy",
+		next: "use authorized evidence only; park missing OWNER/LAN receipts; unknown is not healthy",
 	}),
 	ci: Object.freeze({
 		guide: ".agents/skills/nabla-ci-debug/SKILL.md",
@@ -122,9 +122,9 @@ export function formatContext(task, snapshot) {
 		`Worktree ${snapshot.worktree} | base ${snapshot.base} | profile ${snapshot.profile ?? "UNVERIFIED"} | LAN UNVERIFIED`,
 		`Read only: ${plan.guide}`,
 		`First check: ${remote ? "inspect exact-SHA code and PR metadata (L0)" : plan.first}`,
-		`Then: ${remote ? "review source contracts; no local/LAN claim" : limited ? "dependency-free L1; install deps only on an authorized workstation" : plan.next}`,
+		`Then: ${remote ? "inspect contracts; run available hermetic L1; park inaccessible receipts" : limited ? "dependency-free L1; park unavailable gates without requesting operator action" : plan.next}`,
 		"Evidence: NOT_RUN | L3: NOT_RUN (npm run quality:agent:publish)",
-		"Do not publish from source-only checks, or bypass CI/security hooks.",
+		"No operator action requests or inferred LAN; no Ready/merge or gate bypass from source-only proof.",
 	].join("\n");
 }
 

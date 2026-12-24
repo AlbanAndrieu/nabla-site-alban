@@ -1,7 +1,7 @@
 # Questions au propriétaire
 
-Les passes planifiées ne posent aucune question et ne s'arrêtent jamais sur une décision
-(règles : `.agents/skills/nabla-roadmap-loop/SKILL.md`). Seules les décisions de la liste
+Les passes planifiées et distantes ne demandent aucune action au propriétaire et ne s'arrêtent pas sur une décision
+(règles : `.agents/skills/nabla-roadmap-loop/SKILL.md`). Les reçus impossibles restent NOT_RUN, sans demande de commande ni de validation. Seules les décisions de la liste
 « owner » du skill arrivent ici. Une entrée par ID ; la passe applique le défaut en attendant.
 
 ## Ouvertes

@@ -1,6 +1,7 @@
 // tests/ciso.spec.ts
 
 import { expect, test } from "@playwright/test";
+import approvedSources from "../public/ciso-rss-feeds.json";
 
 test.describe("CISO Dashboard", () => {
 	const cases = [
@@ -126,9 +127,13 @@ test("CTID displays a filtered priority digest and service links", async ({
 	await expect(page.locator("article")).toHaveCount(6);
 	await page.getByRole("button", { name: "Réinitialiser" }).click();
 	await expect(page.locator("article")).toHaveCount(12);
-	await page.getByRole("combobox", { name: "Source" }).selectOption("CERT");
+	await page
+		.getByRole("combobox", { name: "Source", exact: true })
+		.selectOption("CERT");
 	await expect(page.locator("article")).toHaveCount(6);
-	await page.getByRole("combobox", { name: "Source" }).selectOption("");
+	await page
+		.getByRole("combobox", { name: "Source", exact: true })
+		.selectOption("");
 	await expect(page.locator("article")).toHaveCount(12);
 	await expect(
 		page.getByRole("link", { name: /S'abonner au RSS sécurité/ }),
@@ -182,7 +187,10 @@ test("CTID exposes declared source coverage separately from retrieved news", asy
 	);
 	await page.goto("/fr/security/ctid");
 	await page
-		.getByText("Sources déclarées par domaine (91)", { exact: true })
+		.getByText(
+			`Sources déclarées par domaine (${approvedSources.sources.length})`,
+			{ exact: true },
+		)
 		.click();
 	await expect(
 		page.getByText("IA, LLM et GPU (3)", { exact: true }),

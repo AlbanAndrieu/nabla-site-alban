@@ -7,7 +7,7 @@ enchaîne et calcule l'unique tâche à traiter. Bibliothèque standard seulemen
 
 Depuis la racine d'un clone propre :
   python3 scripts/agent-pass-triage.py start --repo-root "$PWD" --run-id "$RUN_ID"
-Relancer exactement la même commande tant que la sortie est EN_COURS (porte en arrière-plan).
+Attendre la porte en arrière-plan ; ne relancer EN_COURS que si le délai l'exige.
 Le cache et les journaux vivent sous le git-dir, jamais dans l'arbre de travail.
 """
 
@@ -31,35 +31,41 @@ GATE = (
     ("npm", "ci", "--no-fund", "--no-audit"),
     ("npm", "run", "quality:agent:publish"),
 )
-# WRITTEN : preuve écrite par cette exécution ; REUSED : preuve déjà écrite pour le même
-# HEAD, la même base et la même chaîne d'outils (la porte du dépôt ne la refait pas).
 PROOF_MARKERS = ("QG_PUBLISH_PROOF_WRITTEN", "QG_PUBLISH_PROOF_REUSED")
-# Page de définitions (app/[locale]/quality-glossary) : chaque « ? » d'un rapport y mène.
 GLOSSARY = "https://www.albanandrieu.com/fr/quality-glossary"
 LINK_STYLES = ("markdown", "slack", "none")
 ROADMAPS = ("docs/quality-roadmap.md", "docs/homelab-roadmap.md")
-# Ordre validé le 13/12 ; A5 différé (PARKED) : hors liste.
-# AUTH en dernier : rang par défaut du 23/12 (l'émetteur Keycloak est public, plus d'attente).
-PRIORITIES = ("A1", "A3", "A4", "A7", "A2", "A8", "SEC", "A9", "A6", "AUTH")
-# Ensuite les sous-lignes livrables : une passe ne s'arrête plus quand les rangs A n'attendent
-# qu'une réception (23/12). Homelab par priorité P0 → P2.
+# Priorités validées ; A5 différé, UX après A6 et AUTH en dernier.
+PRIORITIES = (
+    "A1",
+    "A3",
+    "A4",
+    "A7",
+    "A2",
+    "A8",
+    "SEC",
+    "A9",
+    "A6",
+    "UX-01",
+    "UX-02",
+    "AUTH",
+)
 CANDIDATES = (
     (ROADMAPS[0], PRIORITIES + tuple(f"SEC-0{n}" for n in range(1, 8))),
     (ROADMAPS[1], ("S1", "S2", "S3", "S4", "S5", "S6", "S9", "S7", "S8")),
 )
-# Une ligne de roadmap portant l'un de ces mots est sautée : le reste revient au propriétaire.
-# RUNTIME_WAIT : ne reste qu'une réception Workstation/LAN (docs/recettes) ; la passe la pose
-# elle-même et la ligne n'est reproposée qu'une fois modifiée.
-CLOSED = re.compile(r"\b(OWNER_WAIT|RUNTIME_WAIT|PARKED|CLOSED)\b")
+# État explicite en tête d'une colonne de sélection ; l'historique ne pilote pas le triage.
+CLOSED = re.compile(r"\b(OWNER_WAIT|RUNTIME_WAIT|DEPENDENCY_WAIT|PARKED|CLOSED)\b")
+ROW_STATUS = re.compile(
+    r"^\s*\*\*(CODE_READY|OWNER_WAIT|RUNTIME_WAIT|DEPENDENCY_WAIT|PARKED|CLOSED)"
+    r"\*\*(?:\s|$|:)",
+)
 DEPENDABOT = "Dependabot Updates"
 # L'état d'une issue ou PR citée (`[#388](…) **CLOSED**`) n'est pas le statut de la ligne.
 LINK_STATE = re.compile(r"\]\([^)]*\)\s*\**(?:OPEN|CLOSED|MERGED)\b\**")
-# Ligne déjà proposée et inchangée : sautée par `start` pendant ce délai (même règle que Compose).
 UNCHANGED_HOURS = max(0.0, float(os.getenv("AGENT_PASS_UNCHANGED_HOURS", "24") or 24))
-# Seuls éléments sans travail possible pour le modèle : la porte shell ne l'appelle pas.
-IDLE_ITEMS = {"ROADMAP_UNCHANGED"}
+IDLE_ITEMS = {"ROADMAP_UNCHANGED", "ROADMAP_IDLE", "OBSERVATION_INCOMPLETE"}
 RED = {"failure", "timed_out", "startup_failure", "cancelled", "action_required"}
-# 110 s par défaut (yieldMs 120000) ; un appel en arrière-plan peut attendre toute la porte.
 MAX_WAIT = 1800.0
 WAIT = min(MAX_WAIT, max(0.0, float(os.getenv("AGENT_PASS_WAIT", "110"))))
 TIMEOUT = max(1.0, float(os.getenv("AGENT_PASS_GATE_TIMEOUT", "1200")))
@@ -332,7 +338,18 @@ def _row(item: str, lines: list[str]) -> dict[str, str]:
         rf"^\|\s*\*{{0,2}}{re.escape(item)}\*{{0,2}}\s*\|",
     )  # `| **A1** |` ou `| A1 |` ; `SEC` ne prend jamais `| SEC-01 |`
     matches = [line for line in lines if row.match(line)]
-    if not matches or any(CLOSED.search(LINK_STATE.sub("]", line)) for line in matches):
+    tagged = [
+        (line, status.group(1))
+        for line in matches
+        for field in line.split("|")[2:4]
+        if (status := ROW_STATUS.match(field))
+    ]
+    if tagged:
+        # Un seul état canonique ; des états contradictoires ne sont pas actionnables.
+        if len(tagged) != 1 or tagged[0][1] != "CODE_READY":
+            return {}
+        matches = [tagged[0][0]]
+    elif not matches or any(CLOSED.search(LINK_STATE.sub("]", line)) for line in matches):
         return {}
     return {item: hashlib.sha256("\n".join(matches).encode()).hexdigest()}
 
@@ -389,7 +406,7 @@ def select(
                 f"REUSE_PR_#{p.get('number')}",
                 f"git fetch origin {shlex.quote(name)} && git switch {shlex.quote(name)}",
             )
-    if not (root / ROADMAPS[0]).is_file():
+    if not all((root / source).is_file() for source in ROADMAPS):
         return "SOURCE_MISSING", "git status --short"
     item = roadmap_item(root, unchanged)
     if item is None and unchanged:
@@ -397,11 +414,12 @@ def select(
             "déjà proposées, inchangées (< 24 h) : " + ", ".join(sorted(unchanged)),
         )
     if item:
+        source = next(path for path, items in CANDIDATES if item in items)
         return (
             f"ROADMAP_{item}",
-            f"grep -nE {shlex.quote(f'^[|] *[*]*{item}[*]* [|]')} {shlex.quote(str(root / ROADMAPS[0]))}",
+            f"grep -nE {shlex.quote(f'^[|] *[*]*{item}[*]* [|]')} {shlex.quote(str(root / source))}",
         )
-    return "ROADMAP_REVIEW", f"sed -n '1,60p' {shlex.quote(str(root / ROADMAPS[0]))}"
+    return "ROADMAP_IDLE", "echo 'aucune tâche autonome disponible ; reçus en attente conservés'"
 
 
 def help_link(anchor: str = "", style: str = "markdown") -> str:
