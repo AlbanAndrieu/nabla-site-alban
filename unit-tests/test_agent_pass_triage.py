@@ -208,14 +208,14 @@ class Selection(unittest.TestCase):
         waiting = rows.replace("CODE_READY", "RUNTIME_WAIT")
         self.assertEqual(self.pick(waiting), "ROADMAP_IDLE")
         self.assertEqual(
-            self.pick(waiting.replace("DEPENDENCY_WAIT", "CODE_READY")), "ROADMAP_UX-02"
+            self.pick(waiting.replace("DEPENDENCY_WAIT", "CODE_READY")), "ROADMAP_UX-02",
         )
 
     def test_homelab_action_uses_homelab_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = make_repo(tmp, "| **A2** | P1 | **RUNTIME_WAIT** déployé |\n")
             (root / T.ROADMAPS[1]).write_text(
-                "| **S7** | P2 | **CODE_READY** inventaire |\n"
+                "| **S7** | P2 | **CODE_READY** inventaire |\n",
             )
             item, action = T.select(root, root / "s", "feat/x", gate(), [], [])
             self.assertEqual(item, "ROADMAP_S7")
