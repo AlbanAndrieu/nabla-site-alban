@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.18.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.17.0...v0.18.0) (2026-12-24)
+
+
+### Features
+
+* **recherche:** index statique FR/EN du site (UX-01) ([#454](https://github.com/AlbanAndrieu/nabla-site-alban/issues/454)) ([cceb5a4](https://github.com/AlbanAndrieu/nabla-site-alban/commit/cceb5a495b5b91505271306234e28b6d4094dd40))
+
 # [0.17.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.16.1...v0.17.0) (2026-12-24)
 
 
