@@ -4,6 +4,20 @@ Recette navigateur réelle, sans simulation d'IP ni de droits. Utiliser
 un checkout avec Node 24/npm 12, `npm ci`, Chromium Playwright :
 `npx playwright install chromium`.
 
+Avant chaque recette, sélectionner le SHA Git complet (40 caractères hexadécimaux)
+validé pour le déploiement, depuis le checkout correspondant :
+```bash
+export HOMELAB_AUDIT_SHA="$(git rev-parse HEAD)"
+```
+Ne pas le déduire automatiquement de `/api/deployment` : ce serait valider
+la cible avec sa propre réponse. L'audit exige cette valeur, puis compare
+`/api/deployment` avant les contrôles d'accès et après l'inspection du stockage.
+Identité absente, réponse non-200 ou SHA divergent : recette bloquée (sortie 4),
+jamais PASS. Valeur attendue absente/invalide : sortie 2, avant le navigateur.
+Le verdict final inclut le SHA vérifié. Ces deux lectures ne prouvent pas
+l'absence de bascule transitoire ni l'homogénéité de toutes les instances :
+recetter dans une fenêtre stable, sans déploiement concurrent.
+
 ## Depuis le LAN
 
 ```bash
