@@ -24,8 +24,8 @@ if [[ -z "${base_sha}" ]] || ! git cat-file -e "${base_sha}^{commit}" 2>/dev/nul
     # A previous build may have been skipped: HEAD^ then describes only a
     # documentation commit, not the application delta waiting for its first
     # Preview. Prefer the real branch merge base when Git provides it.
-    if [[ -n "${git_ref}" && "${git_ref}" != "master" && "${git_ref}" != "main" ]] &&
-        git rev-parse --verify refs/remotes/origin/master^{commit} >/dev/null 2>&1; then
+    master_sha="$(git rev-parse --verify --quiet "refs/remotes/origin/master^{commit}" || true)"
+    if [[ -n "${master_sha}" && -n "${git_ref}" && "${git_ref}" != "master" && "${git_ref}" != "main" ]]; then
         base_sha="$(git merge-base HEAD refs/remotes/origin/master || true)"
         if [[ -n "${base_sha}" && "${base_sha}" != "$(git rev-parse HEAD)" ]]; then
             echo "No prior deployed SHA; checking entire branch against master merge-base ${base_sha}."
@@ -41,7 +41,7 @@ if [[ -z "${base_sha}" ]] || ! git cat-file -e "${base_sha}^{commit}" 2>/dev/nul
     fi
 fi
 
-if ! changed_files="$(git diff --name-only "${base_sha}" HEAD)"; then
+if ! changed_files="$(git diff --no-renames --name-only "${base_sha}" HEAD)"; then
     echo "Cannot compare HEAD with ${base_sha}; build deployment."
     exit 1
 fi
@@ -56,6 +56,11 @@ printf '%s\n' "${changed_files}"
 
 while IFS= read -r file; do
     case "${file}" in
+    # Markdown servi ou compilé ; un déplacement vers docs/ le supprime du site.
+    public/* | app/*)
+        echo "Deploy-relevant change detected: ${file}"
+        exit 1
+        ;;
     docs/* | unit-tests/* | .github/**/* | .vscode/* | .idea/* | *.md)
         ;;
     *)

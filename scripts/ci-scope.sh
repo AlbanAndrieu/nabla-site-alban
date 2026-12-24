@@ -33,6 +33,8 @@ if ! git rev-parse --verify "${HEAD_REF}^{commit}" >/dev/null 2>&1; then
 fi
 
 is_maintenance_only_path() {
+    # Le Markdown de public/ et app/ est servi ou compilé : jamais de la maintenance.
+    [[ "$1" == public/* || "$1" == app/* ]] && return 1
     case "$1" in
         docs/* | \
             unit-tests/* | \
@@ -63,6 +65,8 @@ is_maintenance_only_path() {
 }
 
 is_preview_safe_path() {
+    # Le Markdown de public/ et app/ est servi ou compilé : jamais de la maintenance.
+    [[ "$1" == public/* || "$1" == app/* ]] && return 1
     case "$1" in
         docs/* | \
             unit-tests/* | \
@@ -110,7 +114,7 @@ is_preview_safe_path() {
 }
 
 mapfile -t CHANGED_FILES < <(
-    git diff --name-only --diff-filter=ACMRD "${BASE_REF}" "${HEAD_REF}" |
+    git diff --no-renames --name-only --diff-filter=ACMRD "${BASE_REF}" "${HEAD_REF}" |
         awk 'NF' |
         sort -u
 )

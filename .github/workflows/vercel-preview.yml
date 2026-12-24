@@ -103,7 +103,8 @@ jobs:
 
             const safeOnly = (filename) =>
               filename.startsWith('docs/') ||
-              filename.endsWith('.md') ||
+              // Le Markdown de public/ et app/ fait partie du site.
+              (filename.endsWith('.md') && !/^(public|app)\//.test(filename)) ||
               filename.startsWith('unit-tests/') ||
               filename.startsWith('.github/') ||
               filename.startsWith('.zap/') ||
@@ -136,7 +137,12 @@ jobs:
               filename === 'scripts/eslint-github-formatter.mjs';
 
             const deployRelevant = files
-              .map((file) => file.filename)
+              // Un renommage supprime aussi l'ancien chemin.
+              .flatMap((file) =>
+                file.status === 'renamed'
+                  ? [file.filename, file.previous_filename ?? '']
+                  : [file.filename],
+              )
               .filter((filename) => !safeOnly(filename));
 
             core.setOutput('sha', sha);
@@ -166,12 +172,11 @@ jobs:
             echo "No deploy-relevant files: no Vercel checkpoint is published."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # Credentials stay persisted: publish-vercel-preview-checkpoint.sh pushes
-      # the dedicated checkpoint branch; no artifact uploads this workspace.
-      - name: Checkout exact PR revision # zizmor: ignore[artipacked]
+      - name: Checkout exact PR revision
         if: steps.preview.outputs.deploy_relevant == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ steps.preview.outputs.sha }}
           fetch-depth: 0
 
@@ -181,10 +186,14 @@ jobs:
           CHECKPOINT_BRANCH: ${{ steps.preview.outputs.branch }}
           PR_BASE_SHA: ${{ steps.preview.outputs.base_sha }}
           PR_HEAD_SHA: ${{ steps.preview.outputs.sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
-        run: >-
-          bash scripts/publish-vercel-preview-checkpoint.sh
-          "${CHECKPOINT_BRANCH}" "${PR_BASE_SHA}" "${PR_HEAD_SHA}"
+        run: |
+          set -euo pipefail
+          # Le checkout ne garde pas le jeton : seule cette étape s'authentifie.
+          gh auth setup-git
+          bash scripts/publish-vercel-preview-checkpoint.sh \
+            "${CHECKPOINT_BRANCH}" "${PR_BASE_SHA}" "${PR_HEAD_SHA}"
 
   cleanup:
     name: Remove closed PR Preview checkpoint

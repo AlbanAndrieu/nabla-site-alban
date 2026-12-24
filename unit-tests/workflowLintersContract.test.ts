@@ -42,8 +42,6 @@ test("intentional zizmor exceptions carry an adjacent justification", async () =
 		"ci-policy.yml",
 		"post-merge-quality-remediation.yml",
 		"release.yml",
-		"ci.yml",
-		"vercel-preview.yml",
 	]) {
 		const source = await read(`.github/workflows/${workflow}`);
 		const lines = source.split("\n");

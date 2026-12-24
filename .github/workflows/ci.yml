@@ -679,11 +679,10 @@ jobs:
               `Canonical Quality scope requires automatic Preview for PR #${prNumber}.`,
             );
 
-      # Credentials stay persisted: publish-vercel-preview-checkpoint.sh pushes
-      # the dedicated checkpoint branch; no artifact uploads this workspace.
-      - name: Checkout exact PR revision for Preview # zizmor: ignore[artipacked]
+      - name: Checkout exact PR revision for Preview
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ steps.preview.outputs.sha }}
           fetch-depth: 0
 
@@ -691,10 +690,14 @@ jobs:
         env:
           CHECKPOINT_BRANCH: ${{ steps.preview.outputs.branch }}
           PR_BASE_SHA: ${{ needs.quality.outputs.current-base-sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
-        run: >-
-          bash scripts/publish-vercel-preview-checkpoint.sh
-          "${CHECKPOINT_BRANCH}" "${PR_BASE_SHA}" HEAD
+        run: |
+          set -euo pipefail
+          # Le checkout ne garde pas le jeton : seule cette étape s'authentifie.
+          gh auth setup-git
+          bash scripts/publish-vercel-preview-checkpoint.sh \
+            "${CHECKPOINT_BRANCH}" "${PR_BASE_SHA}" HEAD
 
       - name: Wait for Vercel, Playwright and ZAP Preview statuses
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
