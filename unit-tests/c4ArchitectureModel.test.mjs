@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { projectC4Topology } from "../app/[locale]/architecture/c4ArchitectureModel.ts";
+import {
+	c4NodeRelations,
+	projectC4Topology,
+} from "../app/[locale]/architecture/c4ArchitectureModel.ts";
 
 const sample = {
 	catalogRevision: "sha:test",
@@ -57,6 +60,65 @@ test("C4 L2 uses only validated canonical topology identities and real relations
 		view.links.map((x) => [x.source, x.target]),
 		[["component:default/fastapi", "resource:default/truenas"]],
 	);
+});
+
+for (const [variant, name] of [
+	["identical", "FastAPI"],
+	["conflicting", "Other API"],
+	["unsafe", "http://172.17.0.24"],
+]) {
+	for (const reversed of [false, true]) {
+		test(`C4 L2 rejects ${variant} duplicate identities (${reversed ? "reversed" : "original"} order)`, () => {
+			const duplicate = { ...sample.nodes[0], name };
+			const nodes = [...sample.nodes, sample.nodes[0], duplicate];
+			const topology = {
+				...sample,
+				nodes: reversed ? nodes.toReversed() : nodes,
+				relations: [
+					...sample.relations,
+					{
+						source: "resource:default/truenas",
+						target: "component:default/fastapi",
+						type: "dependsOn",
+					},
+				],
+			};
+			const before = structuredClone(topology);
+			const view = projectC4Topology(topology, "containers");
+			assert.deepEqual(
+				view.nodes.map((node) => node.id),
+				["resource:default/truenas"],
+			);
+			assert.deepEqual(view.links, []);
+			assert.deepEqual(c4NodeRelations(view, duplicate.id), []);
+			assert.equal(view.omitted, 0);
+			assert.equal(view.revision, sample.catalogRevision);
+			assert.deepEqual(topology, before);
+		});
+	}
+}
+
+test("C4 L2 keeps same-name services with distinct full entity refs", () => {
+	const other = { ...sample.nodes[0], id: "component:other/fastapi" };
+	const view = projectC4Topology(
+		{
+			...sample,
+			nodes: [...sample.nodes, other],
+			relations: [
+				...sample.relations,
+				{
+					source: other.id,
+					target: "resource:default/truenas",
+					type: "dependsOn",
+				},
+			],
+		},
+		"containers",
+	);
+	assert.equal(view.nodes.length, 3);
+	assert.equal(view.links.length, 2);
+	assert.equal(c4NodeRelations(view, other.id).length, 1);
+	assert.equal(c4NodeRelations(view, sample.nodes[0].id).length, 1);
 });
 
 test("C4 cannot copy private origins or arbitrary evidence into its diagram", () => {
