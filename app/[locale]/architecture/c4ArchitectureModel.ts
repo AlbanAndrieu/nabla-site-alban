@@ -48,8 +48,15 @@ export function projectC4Topology(topology: C4TopologyInput, level: C4Level): C4
   }
   // No URLs, hostnames, LAN IPs, probe evidence or arbitrary descriptions in this projection.
   const unique = new Map<string, C4Item>();
+  const seen = new Set<string>();
   for (const node of topology.nodes) {
-    if (!isSafePublicServiceId(node.id) || !isSafePublicText(node.name, 150) || unique.has(node.id)) continue;
+    // An unsafe duplicate still makes the identity ambiguous.
+    if (seen.has(node.id)) {
+      unique.delete(node.id);
+      continue;
+    }
+    seen.add(node.id);
+    if (!isSafePublicServiceId(node.id) || !isSafePublicText(node.name, 150)) continue;
     const description = isSafePublicText(node.kind, 80) ? node.kind :
       isSafePublicText(node.category, 80) ? node.category : "Service";
     unique.set(node.id, {
