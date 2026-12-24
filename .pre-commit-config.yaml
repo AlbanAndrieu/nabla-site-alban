@@ -202,12 +202,12 @@ repos:
 
     ### Python Tools ###
 -   repo: https://github.com/asottile/pyupgrade
-    rev: v3.21.2
+    rev: v3.22.0
     hooks:
     -   id: pyupgrade
         name: "🐍 python · Py Upgrade"
 -   repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.4
+    rev: v0.17.8
     hooks:
     -   id: ruff-check
         name: "🐍 python · Lint and perform auto-fixes with Ruff"
@@ -222,7 +222,7 @@ repos:
     #       name: "🐍 python · Check types"
 
 -   repo: https://github.com/abravalheri/validate-pyproject
-    rev: '0.26'
+    rev: v0.27
     hooks:
     -   id: validate-pyproject
         name: "🐍 python · Validate pyproject.toml"
@@ -230,7 +230,7 @@ repos:
 
     ### Shell ###
 -   repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.13.1-1
+    rev: v3.15.0-1
     hooks:
       -   id: shfmt
           name: "🐚 shell · Format shell scripts locally (Go)"
@@ -320,7 +320,7 @@ repos:
 
     ### Javascript & Web Tools ###
 -   repo: https://github.com/biomejs/pre-commit
-    rev: "v2.5.10"
+    rev: "v2.6.12"
     hooks:
     -   id: biome-check
         name: "🟨 javascript · Lint, format, and safe fixes with Biome"
@@ -407,7 +407,7 @@ repos:
 
     ### Data & Config Validation ###
 -   repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.38.0
+    rev: 0.40.0
     hooks:
     -   id: check-github-workflows
         name: "🧩 github-actions · Validate gh workflow files"
@@ -435,7 +435,7 @@ repos:
 
     # ----------------------------- 🔒 Deployment Tools ---------------------------- #
 -   repo: https://github.com/hadolint/hadolint
-    rev: v2.15.1
+    rev: v2.17.0
     hooks:
     -   id: hadolint-docker
         name: "🐳 hadolint · Validate Dockerfile"
@@ -549,7 +549,7 @@ repos:
   #         - conventional-changelog-conventionalcommits
 
 -   repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.17.0
+    rev: v4.21.1
     hooks:
     -   id: commitizen
         name: "🌳 git · Validate commit message"
