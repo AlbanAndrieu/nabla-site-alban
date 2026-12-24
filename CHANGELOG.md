@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.16.0...v0.16.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **homelab:** masquer les observations du tableau en attente ([#449](https://github.com/AlbanAndrieu/nabla-site-alban/issues/449)) ([67e7d08](https://github.com/AlbanAndrieu/nabla-site-alban/commit/67e7d08d4dc4b2ef986b880efd4fde5fe65b6a0d))
+
 # [0.16.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.6...v0.16.0) (2026-12-24)
 
 
