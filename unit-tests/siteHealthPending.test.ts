@@ -29,8 +29,7 @@ for (const source of sources) {
 						state: "ok",
 						source,
 						freshness,
-						ageSeconds:
-							freshness === "fresh" ? 1 : TRUENAS_RELAY_FRESH_SECONDS,
+						ageSeconds: freshness === "fresh" ? 1 : TRUENAS_RELAY_FRESH_SECONDS,
 					},
 				],
 			});
