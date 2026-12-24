@@ -28,6 +28,12 @@ test("Betterleaks is the pinned canonical pre-commit secrets detector", async ()
 	);
 	assert.match(config, /betterleaksMinVersion = "v1\.9\.0"/);
 	assert.match(config, /useDefault = true/);
+	// Un point non échappé vaut n'importe quel caractère : `.terraform` excluait
+	// aussi `infra-terraform/`, dont les secrets n'étaient plus signalés.
+	assert.doesNotMatch(
+		config,
+		/^\s*'''\.(?:mypy_cache|venv|direnv|tox|terraform)/m,
+	);
 	assert.match(megaLinter, /- REPOSITORY_GITLEAKS/);
 	assert.match(megaLinter, /REPOSITORY_SECRETLINT_DISABLE_ERRORS: false/);
 });
