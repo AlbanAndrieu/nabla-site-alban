@@ -2,7 +2,7 @@
 
 ## Why
 
-Routage statique/proxy supprimé ; mesures Vercel avant/après et web vitals encore non reçues.
+Routage statique/proxy supprimé ; mesures Vercel agrégées avant/après reçues par #440 (A4 CLOSED) ; mesures par route et web vitals restent ouvertes (A7).
 
 ## What Changes
 

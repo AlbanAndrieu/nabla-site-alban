@@ -1,6 +1,6 @@
 # Roadmap d'ingénierie — interfaces homelab Site Alban
 
-> Réconciliation le 2026-12-13 (base master `79165eaf12b6`), lot A2 au rang 4 de la roadmap générale validée.
+> Réconciliation le 2026-12-24 (base master `6c3dd62`), lot A2 au rang 4 de la roadmap générale validée.
 
 Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architecture, FR/EN, cartes, états, graphes, accès et cache. Gates transverses, FinOps et sécurité applicative : [roadmap générale](quality-roadmap.md).
 
@@ -24,21 +24,23 @@ Backlog du **consommateur Next.js/React** de Backstage V2 : TrueNAS et Architect
 
 - Joindre uniquement par `entityRef` et `catalogRevision` identiques. Une entité déclarée n'est ni une observation ni une attestation de disponibilité.
 - Sources non exclusives : tableau FastAPI, relais TrueNAS, HTTP public joignable/injoignable, historique. Ne pas additionner ces compteurs comme s'il s'agissait de services distincts.
-- Un verdict du DTO avec observations exige une preuve individuelle non-HTTP correspondante et fraîche ; un DTO legacy, une révision divergente, une absence de preuve ou un relais périmé restent explicitement distingués. Le relais TrueNAS frais a un âge strictement inférieur à 900 s.
+- Un verdict du DTO avec observations exige une preuve individuelle non-HTTP correspondante et fraîche ; un DTO legacy, une révision divergente, une absence de preuve ou un relais périmé restent explicitement distingués. Le code Site actuel (`TRUENAS_RELAY_FRESH_SECONDS` dans `lib/siteHealthV2.ts`) exige un âge strictement inférieur à 4500 s (relais horaire + 15 min ; ancien seuil 900 s). Réception de la cadence producteur et du SHA déployé à faire ; aucun seuil modifié par cette réconciliation.
 - HTTP seul n'est pas la santé ; une sonde refusée, absente, périmée ou non exécutée n'est pas un DOWN. `scheduled` n'est pas Healthy ; un badge coloré ne vaut pas preuve.
 - OWNER seulement après autorisation serveur, révocation = retrait immédiat des données privées ; SERVICE expurgé, aucun lien privé, secret ou état OWNER dans le cache. Aucun polling supplémentaire, aucune arête inventée.
 
 ## Backlog restant — options de priorité
 
+Les tranches S1–S7 ci-dessous sont fusionnées (PR #445–#450, #452–#453) ; preuves ciblées dans [OpenSpec A2](../openspec/changes/receive-homelab-v2-a2/tasks.md) et S7 ci-dessous. Les portes locales non exécutées sur certaines branches, les recettes navigateur et l'acceptation métier ne sont pas déduites des fusions. S1 à S9 restent ouverts pour leurs résidus.
+
 | ID | P | Action vérifiable / critère de clôture |
 | --- | --- | --- |
-| **S1** | P0 | Valider la parité cartes/graphe, les identités, types, criticités, cycles de vie, le cache SERVICE expurgé, les filtres et libellés FR/EN |
-| **S2** | P0 | Recette OWNER/LAN et SERVICE/WAN sur SHA réellement déployé. Vérifier `/api/homelab-access?diagnose=1`, refus attendus, retrait des vues privées à révocation et inspection du stockage navigateur |
-| **S3** | P1 | Comparer les observations Cloud/TrueNAS, Gatus/Prometheus et sondes OWNER effectivement disponibles, par ref/révision/fraîcheur. Réconcilier totaux avec DTO avant/après expiration du relais ; toute métrique absente = inconnu |
-| **S4** | P1 | **CODED** : #363 distingue le tableau en attente. #365 aligne TrueNAS sur Architecture quand les révisions divergent, avec zéro statut confirmé et sans mise en cache des observations incompatibles. Recetter ces cas sur le déploiement, ainsi que format ancien, déclaré sans sonde, historique et indisponibilité |
-| **S5** | P1 | Mesurer ReactFlow/taille catalogue et tester navigation clavier, lecteur d'écran, thèmes, badges, axe WCAG et 320/390 px sur vrais parcours FR/EN |
-| **S6** | P1 | Vérifier icônes pour chaque service déclaré par Compose ; C4/topologie avec arêtes canoniques uniquement, liens OWNER sur preuve autorisée. Contrôler retrait pfSense et navigation profonde |
-| **S7** | P2 | **CODED/TESTED (tranche hors ligne)** : inventaire `7730103`, puis filtre `--only-unreferenced` des scripts sans référence npm directe. [Preuves et recette S7](#s7--tranche-hors-ligne-du-24-décembre-2026). Reste à mesurer les temps de préparation, vérifier tous les consommateurs et retirer progressivement les wrappers avec tests | `scripts/homelab-script-inventory.mjs`, `unit-tests/homelabScriptInventory.test.mjs`, `npm run audit:homelab:inventory` |
+| **S1** | P0 | **CODED/TESTED** #445/#446 : état déclaré allowlisté dans SERVICE/cache, graphe divergent rejeté sans arête inventée. Reste : valider la parité cartes/graphe, les identités, types, criticités, cycles de vie, le cache SERVICE expurgé, les filtres et libellés FR/EN |
+| **S2** | P0 | **CODED/TESTED** #447 : audit exige `HOMELAB_AUDIT_SHA` complet et vérifie `/api/deployment` au début et à la fin. Reste : recette OWNER/LAN et SERVICE/WAN sur SHA réellement déployé. Vérifier `/api/homelab-access?diagnose=1`, refus attendus, retrait des vues privées à révocation et inspection du stockage navigateur |
+| **S3** | P1 | **CODED/TESTED** #448 : conserver HTTP/historique des déclarés hors service après expiration, sans confirmer la santé. Reste : comparer les observations Cloud/TrueNAS, Gatus/Prometheus et sondes OWNER effectivement disponibles, par ref/révision/fraîcheur. Réconcilier totaux avec DTO avant/après expiration du relais ; toute métrique absente = inconnu |
+| **S4** | P1 | **CODED** : #363 distingue le tableau en attente. #365 aligne TrueNAS sur Architecture quand les révisions divergent, avec zéro statut confirmé et sans mise en cache des observations incompatibles. #449 masque aussi les observations du tableau pending (59 tests ciblés rapportés). Recetter ces cas sur le déploiement, ainsi que format ancien, déclaré sans sonde, historique et indisponibilité |
+| **S5** | P1 | **CODED/TESTED** #453 : annonces ReactFlow FR/EN, instructions lecture seule. Reste : mesurer ReactFlow/taille catalogue et tester navigation clavier, lecteur d'écran, thèmes, badges, axe WCAG et 320/390 px sur vrais parcours FR/EN |
+| **S6** | P1 | **CODED/TESTED** #450 : exclure identités C4 ambiguës et leurs arêtes. Reste : vérifier icônes pour chaque service déclaré par Compose ; C4/topologie avec arêtes canoniques uniquement, liens OWNER sur preuve autorisée. Contrôler retrait pfSense et navigation profonde |
+| **S7** | P2 | **CODED/TESTED (tranche hors ligne)** : inventaire `7730103`, puis filtre `--only-unreferenced` des scripts sans référence npm directe. [Preuves et recette S7](#s7--tranche-hors-ligne-du-24-décembre-2026). Reste à mesurer les temps de préparation, vérifier tous les consommateurs et retirer progressivement les wrappers avec tests ; `scripts/homelab-script-inventory.mjs`, `unit-tests/homelabScriptInventory.test.mjs`, `npm run audit:homelab:inventory` |
 | **S8** | P2 | Afficher CPU/RAM/GPU/ZFS uniquement si les producteurs fournissent des mesures horodatées autorisées ; valider couverture et unités, sinon inconnu. Dimensionnement infrastructure dans Compose Factory OpenHands : H17 catalogue Compose + H05 FastAPI uniquement, futur GPU si preuve autorisée ; pas de lien interne, nom de nœud, secret ou état privé dans la vue publique, pas de nouvelle sonde Site. |
 | **S9** | P1 | Vérifier `scheduled` de jour et état observé dans la fenêtre 01:00–07:00 pour les apps réellement étiquetées ; filtre commun cartes/Architecture, pas d'inférence de disponibilité |
 

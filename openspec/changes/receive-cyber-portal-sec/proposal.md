@@ -2,7 +2,7 @@
 
 ## Why
 
-Grilles, redirections, 91 flux déclarés, filtres et sélection IA opt-in codés ; expérience réelle, parité avec API/RSS et mesures restantes.
+Grilles, redirections, 92 flux déclarés, filtres et sélection IA opt-in codés ; expérience réelle, parité avec API/RSS et mesures restantes.
 
 ## What Changes
 
