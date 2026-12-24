@@ -58,11 +58,11 @@ test("post-merge remediation transports only the deterministic patch across the 
 	);
 	assert.match(
 		workflow,
-		/actions\/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f/,
+		/actions\/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9/,
 	);
 	assert.match(
 		workflow,
-		/actions\/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c/,
+		/actions\/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333/,
 	);
 });
 

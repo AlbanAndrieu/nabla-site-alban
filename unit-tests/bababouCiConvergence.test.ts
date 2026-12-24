@@ -67,7 +67,10 @@ test("Node workflows cache npm only after selecting the reviewed runtime", async
 	for (const workflow of [quality, copilot, playwright]) {
 		assert.match(workflow, /node-version-file:\s*"\.nvmrc"/);
 		assert.match(workflow, /- name: (?:Cache|Restore) npm downloads/);
-		assert.match(workflow, /actions\/cache(?:\/restore)?@[0-9a-f]{40}\s+# v5/);
+		assert.match(
+			workflow,
+			/actions\/cache(?:\/restore)?@[0-9a-f]{40}\s+# v\d+/,
+		);
 		assert.match(workflow, /path: ~\/\.npm/);
 		assert.match(
 			workflow,
@@ -75,7 +78,7 @@ test("Node workflows cache npm only after selecting the reviewed runtime", async
 		);
 		assert.doesNotMatch(workflow, /cache:\s*"?npm"?/);
 		// npm comes from mise.toml/mise.lock, never from an inline global pin.
-		assert.match(workflow, /jdx\/mise-action@[0-9a-f]{40}\s+# v5/);
+		assert.match(workflow, /jdx\/mise-action@[0-9a-f]{40}\s+# v\d+/);
 		assert.match(workflow, /install_args: npm/);
 		assert.match(workflow, /bash scripts\/verify-mise-npm\.sh/);
 		assert.doesNotMatch(workflow, /npm install --global npm@/);

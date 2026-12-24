@@ -13,7 +13,8 @@ function escapeProperty(value) {
 
 function relativeFile(filePath) {
 	const workspace = process.env.GITHUB_WORKSPACE || process.cwd();
-	const relative = path.relative(workspace, filePath) || path.basename(filePath);
+	const relative =
+		path.relative(workspace, filePath) || path.basename(filePath);
 	return relative.split(path.sep).join("/");
 }
 

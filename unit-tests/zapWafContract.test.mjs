@@ -8,7 +8,7 @@ test("ZAP hook uses one request/second and Site Alban hosts only", async () => {
 	const hook = await read("scripts/security/zap-rate-limit-hook.py");
 	for (const pattern of [
 		/MAX_RPS = "1"/,
-		/www\.albanandrieu\.com/,
+		/"AlbanAndrieu\/nabla-site-alban": "albanandrieu\.com"/,
 		/add_rate_limit_rule/,
 		/groupby="rule"/,
 		/ZAP_THROTTLE_NOT_ENABLED/,
@@ -16,7 +16,7 @@ test("ZAP hook uses one request/second and Site Alban hosts only", async () => {
 	]) {
 		assert.match(hook, pattern);
 	}
-	assert.doesNotMatch(hook, /bababou/);
+	// Le refus du domaine de l'autre site est vérifié par test_zap_rate_limit_hook.py.
 });
 
 test("production and Preview ZAP are bounded, redacted and fail closed on WAF challenge", async () => {

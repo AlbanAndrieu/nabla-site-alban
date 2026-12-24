@@ -44,7 +44,7 @@ jobs:
           fi
 
       - name: Checkout deployed ZAP policy
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.DEPLOYED_SHA }}
           persist-credentials: false
@@ -136,9 +136,9 @@ jobs:
             --group-add "$(id -g)" \
             --env PYTHONDONTWRITEBYTECODE=1 \
             --env ZAP_AUTH_HEADER --env ZAP_AUTH_HEADER_VALUE --env ZAP_AUTH_HEADER_SITE \
-            --env ZAP_SCAN_RUN_ID="${GITHUB_RUN_ID}" \
+            --env GITHUB_REPOSITORY --env ZAP_SCAN_RUN_ID="${GITHUB_RUN_ID}" \
             --volume "$scan_dir:/zap/wrk:rw" \
-            ghcr.io/zaproxy/zaproxy:2.17.0 \
+            ghcr.io/zaproxy/zaproxy:2.17.1 \
             zap-baseline.py --autooff -t "$BASE_URL" -c rules.tsv \
               -J report_json.json -I -T 5 -m 2 -a -s \
               --hook=/zap/wrk/rate-limit-hook.py \
@@ -175,7 +175,7 @@ jobs:
       - name: Upload collector-compatible sanitized ZAP JSON
         id: safe-zap-artifact
         if: steps.production-zap.outcome == 'success'
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: zap-production-report
           path: zap-production-safe/report_json.json
@@ -185,7 +185,7 @@ jobs:
       - name: Upload sanitized ZAP visual evidence (HTML / SARIF)
         id: visual-zap-artifact
         if: steps.production-zap.outcome == 'success'
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: zap-production-visual-report
           path: |

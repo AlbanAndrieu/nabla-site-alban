@@ -1,28 +1,29 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Fast local-first feedback, inspired by nabla-compose's agent loop.
-# NEVER a substitute for npm run quality:agent:publish.
+# Retour rapide sur les fichiers modifiés, identique dans les deux sites.
+# Ne remplace JAMAIS la porte de publication.
 ROOT="$(git rev-parse --show-toplevel)"
-cd "$ROOT"
+cd "${ROOT}"
+# shellcheck source=scripts/lib/agent-quality-support.sh
 source scripts/lib/agent-quality-support.sh
 BASE_REF="$(resolve_base_ref)"
 
-# Prevent a misleading empty run when the cached base cannot be located.
-if ! git rev-parse --verify "${BASE_REF}^{commit}" >/dev/null 2>&1; then
-    echo "QG_LOOP_BASE_MISSING: obtain a cached comparison ref before validation" >&2
-    exit 1
-fi
+# Sans base commune, la liste serait incomplète et le résultat trompeur.
 if ! git merge-base "${BASE_REF}" HEAD >/dev/null 2>&1; then
-    echo "QG_LOOP_BASE_UNRELATED: cannot compare HEAD to ${BASE_REF}" >&2
+    echo "❌ QG_LOOP_BASE_MISSING: cannot compare HEAD to ${BASE_REF}; fetch the base first" >&2
     exit 1
 fi
 command -v pre-commit >/dev/null 2>&1 || {
-    echo "QG_LOOP_PRECOMMIT_MISSING: install hooks with mise run hooks" >&2
+    echo "❌ QG_LOOP_PRECOMMIT_MISSING: install hooks with mise run hooks" >&2
     exit 1
 }
-mapfile -t changed < <(collect_changed_files)
-if (( ${#changed[@]} == 0 )); then
+
+scope_file="$(mktemp)"
+trap 'rm -f "${scope_file}"' EXIT
+collect_changed_files >"${scope_file}"
+mapfile -d '' -t changed <"${scope_file}"
+if ((${#changed[@]} == 0)); then
     echo "QG_LOOP_NO_CHANGES: no changed files; strict publication gate still required"
     exit 0
 fi

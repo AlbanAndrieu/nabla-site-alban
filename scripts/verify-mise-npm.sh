@@ -1,20 +1,31 @@
 #!/usr/bin/env bash
-# Fail when the active npm differs from the version pinned in mise.toml,
-# the single source of truth for local, CI and Dagger npm.
+# Validate the active npm against the single pinned version in mise.toml.
 set -euo pipefail
 
-MISE_TOML="${1:-mise.toml}"
-
-expected="$(sed -n 's/^npm = "\([^"]*\)"/\1/p' "${MISE_TOML}" | head -n1)"
-if [[ -z "${expected}" ]]; then
-    printf '❌ MISE_NPM_UNPINNED: %s does not pin npm\n' "${MISE_TOML}" >&2
+mise_config="${1:-mise.toml}"
+if [[ ! -r "${mise_config}" ]]; then
+    printf '❌ MISE_NPM_CONFIG_MISSING: %s is not readable\n' "${mise_config}" >&2
     exit 1
 fi
 
-actual="$(npm --version)"
+pin_count="$(grep -Ec '^[[:space:]]*npm[[:space:]]*=' "${mise_config}" || true)"
+expected="$(sed -nE 's/^[[:space:]]*npm[[:space:]]*=[[:space:]]*"([0-9]+\.[0-9]+\.[0-9]+)"[[:space:]]*$/\1/p' "${mise_config}")"
+if [[ "${pin_count}" != 1 || ! "${expected}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    printf '❌ MISE_NPM_UNPINNED: exactly one valid npm version is required in %s\n' "${mise_config}" >&2
+    exit 1
+fi
+
+if ! command -v npm >/dev/null 2>&1; then
+    echo '❌ MISE_NPM_MISSING: npm is not installed' >&2
+    exit 1
+fi
+if ! actual="$(npm --version 2>/dev/null)"; then
+    echo '❌ MISE_NPM_VERSION: unable to query active npm' >&2
+    exit 1
+fi
 if [[ "${actual}" != "${expected}" ]]; then
-    printf '❌ MISE_NPM_MISMATCH: expected=%s actual=%s (%s)\n' "${expected}" "${actual}" "$(command -v npm)" >&2
+    printf '❌ MISE_NPM_MISMATCH: expected=%s actual=%s\n' "${expected}" "${actual}" >&2
     exit 1
 fi
 
-printf '✅ MISE_NPM_OK npm=%s node=%s\n' "${actual}" "$(node --version)"
+printf '✅ MISE_NPM_OK npm=%s\n' "${actual}"

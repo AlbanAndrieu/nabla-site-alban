@@ -46,7 +46,7 @@ test("ZAP checks out the exact deployed policy before scanning", async () => {
 	assert.ok(scan > checkout);
 	assert.match(
 		workflow,
-		/actions\/checkout@d23441a48e516b6c34aea4fa41551a30e30af803/,
+		/actions\/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1/,
 	);
 	assert.match(workflow, /ref: \$\{\{ env\.DEPLOYED_SHA \}\}/);
 	assert.match(workflow, /persist-credentials: false/);
@@ -75,7 +75,7 @@ test("ZAP baseline enforces explicit policy and publishes actionable exact-SHA d
 
 	assert.doesNotMatch(workflow, /uses:\s*zaproxy\/action-baseline/);
 	assert.doesNotMatch(workflow, /actions\/upload-artifact|artifact_name:/);
-	assert.match(workflow, /ghcr\.io\/zaproxy\/zaproxy:2\.17\.0/);
+	assert.match(workflow, /ghcr\.io\/zaproxy\/zaproxy:2\.17\.1/);
 	assert.match(workflow, /zap-baseline\.py --autooff -t "\$PREVIEW_BASE_URL"/);
 	assert.match(workflow, /-c rules\.tsv/);
 	assert.match(workflow, /-J report_json\.json -I -T 5 -s/);
