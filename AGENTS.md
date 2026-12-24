@@ -4,9 +4,9 @@ Next.js 16 / React 19 / next-intl. Toolchain: `package.json`. Procedures: `docs/
 
 ## Execution profile
 
-- **Local checkout:** verify toolchain, dependencies and access before tests or publication. OWNER/LAN probes require authorized network/identity.
-- **API-only:** use `AGENT_EXECUTION_MODE=offline` (alias `remote`); inspect exact-SHA source and PR. Record unavailable checks as `NOT_RUN`.
-- `node scripts/agent-task-context.mjs --task roadmap` routes a sprint. Never infer LAN access.
+- **Local:** verify tools/deps/access; OWNER/LAN requires proven network/identity.
+- **API-only:** `AGENT_EXECUTION_MODE=offline` (alias `remote`); pin source/PR. No SSH, assumed LAN or operator action requests. Park unavailable receipts as `NOT_RUN`; continue safe code.
+- `node scripts/agent-task-context.mjs --task roadmap` routes a sprint.
 
 ## Efficient work loop
 

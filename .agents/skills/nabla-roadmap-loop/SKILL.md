@@ -15,10 +15,21 @@ stays canonical. This file keeps only what is specific to this repository.
 ## Triage
 
 `scripts/agent-pass-triage.py start|check|report --repo-root "$PWD"` picks one
-item: the A ranks, then `SEC-01`–`SEC-07`, then homelab `S1`–`S9`. Rows marked
-`OWNER_WAIT`, `RUNTIME_WAIT`, `PARKED` or `CLOSED` are skipped; an unchanged
-row already proposed is skipped for 24 h. Reception steps live in
-`docs/recettes/<id>.md`; true owner decisions in `docs/owner-questions.md`.
+item: the A ranks, then UX-01/UX-02 before AUTH, then SEC and homelab subrows.
+An explicit **CODE_READY** at the start of the status/action cell selects code
+without requiring a private runtime receipt. **RUNTIME_WAIT**, **OWNER_WAIT**,
+**DEPENDENCY_WAIT**, **PARKED**, **CLOSED** are skipped. History cannot override
+a tagged row. UX-02 stays DEPENDENCY_WAIT until UX-01 code is delivered.
+An unchanged row is skipped for 24 h; no eligible row → ROADMAP_IDLE,
+no model call. Missing GitHub observations → no publication, no model retry.
+
+No SSH, LAN/OWNER, secrets or operator availability may be inferred. No request
+for the owner to run commands, supply credentials, install tools or validate.
+Use exact-SHA source, dependency-free tests and public/synthetic fixtures; park
+unavailable receipts in `docs/recettes/<id>.md` as NOT_RUN and continue to the
+next CODE_READY item. Resume receipts only when authorized evidence appears.
+True decisions stay documented in `docs/owner-questions.md` without escalation
+or implicit permission. Runtime/state claims and L3 remain evidence-gated.
 
 ## L3 gate
 

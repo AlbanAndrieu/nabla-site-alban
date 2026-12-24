@@ -1,14 +1,14 @@
 # File de réception Workstation
 
-Les tests locaux ne prouvent ni déploiement ni réception métier.
+Les tests locaux ne prouvent ni déploiement ni réception métier. Cette file décrit les preuves à recevoir si l'accès autorisé devient disponible : elle ne demande aucune action au propriétaire. Une réception impossible reste NOT_RUN, hors file des passes de code ; reprendre seulement sur preuve nouvelle, jamais via SSH supposé, en-têtes LAN simulés ou relance payante.
 
 | Item | Fiche | État | Responsable / déclencheur |
 | --- | --- | --- | --- |
-| A1 | [Parité qualité](recettes/a1.md) (`docs/recettes/a1.md`) | NOT_RUN : parité des deux sites au SHA livré | Mainteneur des sites, SHAs candidats disponibles sur Workstation |
-| A3 | [Scans et import](recettes/a3.md) (`docs/recettes/a3.md`) | NOT_RUN : import privé et autres scanners ; Nuclei planifié observé success | Mainteneur infra, artefacts planifiés disponibles |
-| A4 | [Usage Vercel](recettes/a4.md) (`docs/recettes/a4.md`) | NOT_MEASURED : exports authentifiés absents | Propriétaire Vercel, deux fenêtres comparables disponibles |
-| A2 | [Catalogue V2](recettes/a2.md) (`docs/recettes/a2.md`) | NOT_RUN : SHAs déployés et accès OWNER/LAN à recevoir | Mainteneurs Site/FastAPI/Compose, versions candidates accessibles |
-| A8 | [Parité PT-01](recettes/a8.md) (`docs/recettes/a8.md`) | NOT_RUN : environnement commun non reçu, évolution #428 en cours | Mainteneurs Site/OpenClaw, versions compatibles après revue |
+| A1 | [Parité qualité](recettes/a1.md) (`docs/recettes/a1.md`) | Parité branches #455 rapportée 0 écart ; réception complète NOT_RUN, Preview Playwright rouge sur `2e33ba5` | Mainteneur des sites, SHAs candidats disponibles sur Workstation |
+| A3 | [Scans et import](recettes/a3.md) (`docs/recettes/a3.md`) | Nuclei 21/12 PASS ; import privé NOT_RUN ; ZAP Preview sans rapport sur `2e33ba5`, nouvelle version NOT_RUN | Mainteneur infra, artefacts planifiés disponibles |
+| A4 | [Usage Vercel](recettes/a4.md) (`docs/recettes/a4.md`) | CLOSED : mesures agrégées projet avant/après #385, reçues le 23/12 ; routes individuelles non mesurées (A7) | Mainteneur Site, surveillance FinOps habituelle |
+| A2 | [Catalogue V2](recettes/a2.md) (`docs/recettes/a2.md`) | S1–S7 tranches fusionnées ; NOT_RUN : versions déployées, audit SHA et accès OWNER/LAN | Mainteneurs Site/FastAPI/Compose, versions candidates accessibles |
+| A8 | [Parité PT-01](recettes/a8.md) (`docs/recettes/a8.md`) | NOT_RUN : parité/métriques PT-01 ; #428/#430/#432/#433/#444 fusionnées | Mainteneurs Site/OpenClaw, versions compatibles après revue |
 | SEC | [Portail et FreshRSS](recettes/sec.md) (`docs/recettes/sec.md`) | NOT_RUN : SHAs déployés, preuve H21 et import privé absents | Mainteneurs Site/FastAPI/Compose, candidats déployés et preuves reçues |
 | A9 | [Support FR/EN](recettes/a9.md) (`docs/recettes/a9.md`) | NOT_RUN : budget, SHA candidat et traces privées absents | Propriétaire et mainteneur support/Compose, budget et candidat reçus |
 | A6 | [Navigation et accessibilité](recettes/a6.md) (`docs/recettes/a6.md`) | NOT_RUN : navigateur, SHA déployé et matériel absents | Mainteneur Site et propriétaire, candidat et Workstation disponibles |

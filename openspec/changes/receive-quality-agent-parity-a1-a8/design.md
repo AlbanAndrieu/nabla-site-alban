@@ -2,7 +2,7 @@
 
 ## Contexte et décision
 
-Corrections A1 intégrées et CI historique verte ; #388 attend le propriétaire et parité Bababou. Moteur natif triage codé, migration commune non reçue.
+Corrections A1 intégrées et CI historique verte ; #388 est CLOSED depuis la vérification du 23/12 ; réception complète de parité Bababou encore ouverte. Moteur natif triage codé, migration commune non reçue.
 
 Garder A1 avant A8 ; moteur OpenClaw canonique, extension Site, gates locales et Draft ; aucun retrait prématuré.
 

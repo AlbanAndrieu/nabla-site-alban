@@ -1,6 +1,6 @@
 # OpenSpec — mode d'emploi du dépôt
 
-Le CLI est épinglé à **2.4.1** dans `tooling/package-lock.json`. Node.js
+Le CLI est épinglé à **2.4.2** dans `tooling/package-lock.json`. Node.js
 22.20+ (Node 24 recommandé, conformément au toolchain Nabla). Les commandes
 s'exécutent depuis la racine du checkout isolé, sans installation globale :
 
@@ -46,7 +46,7 @@ La [roadmap canonique](../docs/quality-roadmap.md) conserve l'ordre, les preuves
 | UX-01 | [add-site-search](changes/add-site-search/tasks.md) |
 | UX-02 | [add-site-profile-menu](changes/add-site-profile-menu/tasks.md) |
 
-Ordre A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6 ; A5 PAIEMENT reste parqué et non actif. Les anciennes preuves H17/S1–S9 demeurent dans homelab-roadmap.md. A1 #388 attend OWNER ; pas de clôture automatique.
+Ordre A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6 ; A5 PAIEMENT reste parqué et non actif. Les anciennes preuves H17/S1–S9 demeurent dans homelab-roadmap.md. A1 #388 CLOSED ; réception parité complète encore ouverte. A4 mesuré et CLOSED (23/12), A7 reste ouvert ; pas d'archivage automatique.
 
 ## Règles pour les agents
 
@@ -55,7 +55,7 @@ reste l'index de sélection et des preuves ; les tâches détaillées et leur
 critère de sortie sont dans le changement OpenSpec lié. Lire sa proposition,
 sa conception, sa spec et ses tâches avant tout code ; traiter la première
 tâche non cochée compatible avec la priorité et les dépendances. Ne pas
-réimplémenter une tâche déjà reçue. Exécuter la validation OpenSpec locale
+réimplémenter une tâche déjà reçue. Utiliser l'état explicite CODE_READY de la roadmap ; si un prérequis privé, un reçu runtime ou une décision réservée manque, conserver NOT_RUN et passer au prochain lot exécutable sans demander d'action à l'opérateur. Aucun test simulé ne valide OWNER/LAN. Exécuter la validation OpenSpec locale
 selon [le mode d'emploi](openspec/README.md), puis les gates natives ; si
 le CLI ou un contrôle manque, noter NOT_RUN. Archiver uniquement après
 réception revue et sans fusion automatique. Aucun skill externe ou apply

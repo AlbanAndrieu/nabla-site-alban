@@ -43,6 +43,7 @@ def make_repo(
     (root / "docs").mkdir(parents=True)
     (root / "AGENTS.md").write_text("x\n")
     (root / T.ROADMAPS[0]).write_text(roadmap)
+    (root / T.ROADMAPS[1]).write_text("")
     sh(root, "git", "init", "-q", "-b", "feat/x")
     sh(root, "git", "config", "user.email", "t@example.invalid")
     sh(root, "git", "config", "user.name", "t")
@@ -111,7 +112,7 @@ class Selection(unittest.TestCase):
 
     def test_sub_rows_never_match_an_item(self):
         self.assertEqual(T._row("SEC", ["| SEC-01 | x |"]), {})
-        self.assertEqual(self.pick("| **A1** | CLOSED |\n"), "ROADMAP_REVIEW")
+        self.assertEqual(self.pick("| **A1** | CLOSED |\n"), "ROADMAP_IDLE")
 
     def test_cited_issue_state_is_not_the_row_status(self):
         self.assertEqual(
@@ -160,6 +161,84 @@ class Selection(unittest.TestCase):
             self.assertIn("ITEM : ROADMAP_UNCHANGED\n", idle)
             self.assertIn("ACTIONABLE : non", idle)
             self.assertIn("ITEM : ROADMAP_A3\n", run("check"))
+
+    def test_explicit_code_status_beats_historical_receipts(self):
+        rows = (
+            "| A8 | historique RUNTIME_WAIT et CLOSED | ancienne preuve |\n"
+            "| **A8** | P1 | **CODE_READY** tests ; RUNTIME_WAIT pour le reçu | x |\n"
+        )
+        self.assertEqual(self.pick(rows), "ROADMAP_A8")
+        self.assertEqual(
+            T._row("A8", rows.splitlines()),
+            T._row("A8", rows.splitlines()[1:]),
+        )
+
+    def test_waiting_rows_and_conflicting_tags_do_not_trigger_model(self):
+        for status in (
+            "RUNTIME_WAIT",
+            "OWNER_WAIT",
+            "DEPENDENCY_WAIT",
+            "CLOSED",
+            "PARKED",
+        ):
+            with self.subTest(status=status):
+                self.assertEqual(
+                    self.pick(f"| **A1** | P0 | **{status}** reçu |\n"),
+                    "ROADMAP_IDLE",
+                )
+        self.assertFalse(
+            T._row(
+                "A1",
+                [
+                    "| **A1** | P0 | **CODE_READY** code |",
+                    "| **A1** | P0 | **RUNTIME_WAIT** receipt |",
+                ],
+            ),
+        )
+        self.assertIn("ROADMAP_IDLE", T.IDLE_ITEMS)
+        self.assertIn("OBSERVATION_INCOMPLETE", T.IDLE_ITEMS)
+
+    def test_ux_search_precedes_profile_and_auth(self):
+        rows = (
+            "| **UX-02** | P2 | **DEPENDENCY_WAIT** UX-01 |\n"
+            "| **UX-01** | P2 | **CODE_READY** recherche |\n"
+            "| **AUTH** | P1 | **RUNTIME_WAIT** client |\n"
+        )
+        self.assertEqual(self.pick(rows), "ROADMAP_UX-01")
+        waiting = rows.replace("CODE_READY", "RUNTIME_WAIT")
+        self.assertEqual(self.pick(waiting), "ROADMAP_IDLE")
+        self.assertEqual(
+            self.pick(waiting.replace("DEPENDENCY_WAIT", "CODE_READY")), "ROADMAP_UX-02"
+        )
+
+    def test_homelab_action_uses_homelab_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp, "| **A2** | P1 | **RUNTIME_WAIT** déployé |\n")
+            (root / T.ROADMAPS[1]).write_text(
+                "| **S7** | P2 | **CODE_READY** inventaire |\n"
+            )
+            item, action = T.select(root, root / "s", "feat/x", gate(), [], [])
+            self.assertEqual(item, "ROADMAP_S7")
+            self.assertIn(T.ROADMAPS[1], action)
+            self.assertNotIn(T.ROADMAPS[0], action)
+            (root / T.ROADMAPS[1]).unlink()
+            self.assertEqual(
+                T.select(root, root / "s", "feat/x", gate(), [], [])[0],
+                "SOURCE_MISSING",
+            )
+
+    def test_idle_without_operator_or_runtime_does_not_invoke_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp, "| **A1** | P0 | **RUNTIME_WAIT** reçu |\n")
+            out = io.StringIO()
+            with (
+                patch.object(T, "resume", return_value=gate("NO_CHANGES")),
+                patch.object(T, "observe", return_value=([], [])),
+                contextlib.redirect_stdout(out),
+            ):
+                self.assertEqual(T.main(["start", "--repo-root", str(root)]), 0)
+            self.assertIn("ITEM : ROADMAP_IDLE", out.getvalue())
+            self.assertIn("ACTIONABLE : non", out.getvalue())
 
     def test_auth_comes_after_the_validated_ranks(self):
         self.assertEqual(T.PRIORITIES[-1], "AUTH")
