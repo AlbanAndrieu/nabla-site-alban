@@ -50,7 +50,7 @@ jobs:
     steps:
       - name: Verify Preview checkpoint exact SHA
         id: preview
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PREVIEW_REF: ${{ env.PREVIEW_REF }}
           DEPLOYED_SHA: ${{ env.DEPLOYED_SHA }}
@@ -82,7 +82,7 @@ jobs:
             );
 
       - name: Checkout exact deployed ZAP policy
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.DEPLOYED_SHA }}
           persist-credentials: false
@@ -94,7 +94,7 @@ jobs:
 
       - name: Request GitHub OIDC token for Vercel
         id: vercel-oidc
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const token = await core.getIDToken();
@@ -217,9 +217,9 @@ jobs:
             --group-add "$(id -g)" \
             --env PYTHONDONTWRITEBYTECODE=1 \
             --env ZAP_AUTH_HEADER --env ZAP_AUTH_HEADER_VALUE --env ZAP_AUTH_HEADER_SITE \
-            --env ZAP_SCAN_RUN_ID="${GITHUB_RUN_ID}" \
+            --env GITHUB_REPOSITORY --env ZAP_SCAN_RUN_ID="${GITHUB_RUN_ID}" \
             --volume "$scan_dir:/zap/wrk:rw" \
-            ghcr.io/zaproxy/zaproxy:2.17.0 \
+            ghcr.io/zaproxy/zaproxy:2.17.1 \
             zap-baseline.py --autooff -t "$PREVIEW_BASE_URL" -c rules.tsv \
               -J report_json.json -I -T 5 -s \
               -m 2 --hook=/zap/wrk/rate-limit-hook.py \

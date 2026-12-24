@@ -87,7 +87,7 @@ test("Dagger PoC is pinned, measurable and explicitly non-blocking", async () =>
 	assert.match(workflow, /git archive --format=tar\.gz/);
 	assert.match(
 		workflow,
-		/actions\/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f/,
+		/actions\/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9/,
 	);
 	assert.match(workflow, /retention-days: 1/);
 	assert.match(

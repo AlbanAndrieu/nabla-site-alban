@@ -68,7 +68,7 @@ test("quality gate checks production health before build and runs diff-scoped SA
 	assert.match(ci, /--output \/src\/semgrep\.sarif/);
 	assert.match(
 		ci,
-		/github\/codeql-action\/upload-sarif@cdf488f595d80d6e07e03d4674febd5ab45fa938 # v4/,
+		/github\/codeql-action\/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4/,
 	);
 	assert.match(ci, /category:\s*"semgrep-pr"/);
 	assert.match(ci, /name:\s*semgrep-sast-report/);
@@ -129,7 +129,7 @@ test("Preview and production DAST share a reviewed passive ZAP policy", async ()
 
 	for (const workflow of [zapPreview, production]) {
 		assert.doesNotMatch(workflow, /uses:\s*zaproxy\/action-baseline/);
-		assert.match(workflow, /ghcr\.io\/zaproxy\/zaproxy:2\.17\.0/);
+		assert.match(workflow, /ghcr\.io\/zaproxy\/zaproxy:2\.17\.1/);
 		assert.match(workflow, /zap-baseline\.py --autooff -t/);
 		assert.match(workflow, /-c rules\.tsv/);
 		assert.match(workflow, /-J report_json\.json/);

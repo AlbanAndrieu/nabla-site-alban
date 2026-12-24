@@ -7,8 +7,11 @@ import { appendFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const REPOSITORY = "AlbanAndrieu/nabla-site-alban";
-const MARKER_REPO = "nabla-site-alban";
+// Fichier identique dans les deux sites (source commune : nabla-openclaw).
+const REPOSITORIES = new Set([
+	"AlbanAndrieu/nabla-site-alban",
+	"AlbanAndrieu/nabla-site-bababou",
+]);
 const TOOLS = new Set(["nuclei", "zap"]);
 const OUTCOMES = new Set(["success", "failure", "cancelled", "skipped"]);
 const SHA = /^[a-f0-9]{40}$/;
@@ -23,7 +26,7 @@ export function makeScanReceipt(env, tool, outcome, observedAt = new Date()) {
 	if (
 		!TOOLS.has(tool) ||
 		!OUTCOMES.has(outcome) ||
-		env.GITHUB_REPOSITORY !== REPOSITORY ||
+		!REPOSITORIES.has(env.GITHUB_REPOSITORY) ||
 		!matchesString(RUN, env.GITHUB_RUN_ID) ||
 		!matchesString(ATTEMPT, env.GITHUB_RUN_ATTEMPT) ||
 		!matchesString(SHA, env.GITHUB_SHA) ||
@@ -36,7 +39,8 @@ export function makeScanReceipt(env, tool, outcome, observedAt = new Date()) {
 	if (tool === "zap" && !matchesString(SHA, deployed)) {
 		throw new Error("SCAN_RECEIPT_MISSING_DEPLOYED_SHA");
 	}
-	const marker = MARKER_REPO + "/" + tool + "/" + env.GITHUB_RUN_ID;
+	const site = env.GITHUB_REPOSITORY.split("/")[1];
+	const marker = site + "/" + tool + "/" + env.GITHUB_RUN_ID;
 	return {
 		schema_version: 1,
 		marker,

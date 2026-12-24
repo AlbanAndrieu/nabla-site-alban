@@ -23,14 +23,14 @@ jobs:
       BASE_URL: "https://www.albanandrieu.com"
     steps:
       - name: Checkout exact PR head
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
 
       # Reviewed shared CLI; no token, no moving branch, no scanner-time download.
       - name: Checkout shared H13 scan contract
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: AlbanAndrieu/nabla-compose
           # Squash de nabla-compose#603 sur master : durable, contrairement au commit de branche.
@@ -45,7 +45,7 @@ jobs:
       # Template files are untrusted scan inputs: pin their exact upstream Git
       # commit, and never execute scripts or GitHub Actions from that checkout.
       - name: Checkout immutable Nuclei template corpus
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: projectdiscovery/nuclei-templates
           ref: 573b82acea30711be3ecfbbb472ec8ad7734c895
@@ -245,7 +245,7 @@ jobs:
 
       - name: Upload scan report (restricted artifact lifetime)
         if: steps.nuclei.outcome == 'success' && steps.cleanup.outcome == 'success' && hashFiles('nuclei-results/nuclei.jsonl') != ''
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: nuclei-public-${{ github.run_id }}
           path: |

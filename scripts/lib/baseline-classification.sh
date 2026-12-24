@@ -170,6 +170,12 @@ maintenance_only_hop() {
         return 1
     fi
 
+    # Markdown servi par le site, y compris déplacé hors de public/ ou app/.
+    if ! git diff --quiet --no-renames "${parent}" "${child}" -- 'public/*.md' 'app/*.md'; then
+        printf '❌ PROD_BASE_MAINTENANCE_SCOPE: %s changes published Markdown\n' "${child}" >&2
+        return 1
+    fi
+
     for file in "${maintenance_files[@]}"; do
         case "${file}" in
             .assetsignore | docs/* | unit-tests/* | *.md | .github/* | .vscode/* | .idea/* | .agents/* | .cursor/* | .claude/* | .zap/* | .pre-commit-config.yaml | .pre-commit-pre-push.yaml | .python-version | mise.toml | renovate.json | eslint.config.js | stylelint.config.cjs | scripts/agent-quality-gate.sh | scripts/check_code_size.py | scripts/ci-performance-budget.sh | scripts/ci-scope.sh | scripts/lib/baseline-classification.sh | scripts/verify-master-baseline.sh | scripts/publish-vercel-preview-checkpoint.sh | scripts/quality-gate.sh | scripts/lib/quality-log-excerpt.awk | scripts/agent-output-metrics.sh | scripts/eslint-github-formatter.mjs)
