@@ -2,14 +2,16 @@
 
 import { Background, Controls, MiniMap, ReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
+import { useTranslations } from "next-intl";
 import type { HomelabHealthSnapshot } from "@/lib/homelabHealth";
-import type { SiteHealthV2 } from "@/lib/siteHealthV2";
 import { homelabHealthColor } from "@/lib/homelabHealthPresentation";
+import { homelabReactFlowAriaLabels } from "@/lib/homelabReactFlowAccessibility";
 import type { HomelabServicesCatalog } from "@/lib/homelabServices";
 import type {
 	ServiceTopology,
 	ServiceTopologySource,
 } from "@/lib/serviceTopology";
+import type { SiteHealthV2 } from "@/lib/siteHealthV2";
 import { ArchitectureDependencyEvidenceLegend } from "./ArchitectureDependencyEvidence";
 import styles from "./HierarchicalArchitectureExplorer.module.css";
 import {
@@ -51,6 +53,16 @@ export default function HierarchicalArchitectureExplorer({
 	initialMode = "ai",
 }: Readonly<Props>) {
 	const french = locale === "fr";
+	const t = useTranslations("homelab.reactFlow");
+	const ariaLabelConfig = homelabReactFlowAriaLabels({
+		nodeDescription: t("nodeDescription"),
+		edgeDescription: t("edgeDescription"),
+		controls: t("controls"),
+		zoomIn: t("zoomIn"),
+		zoomOut: t("zoomOut"),
+		fitView: t("fitView"),
+		miniMap: t("miniMap"),
+	});
 	const {
 		mode,
 		setMode,
@@ -136,6 +148,7 @@ export default function HierarchicalArchitectureExplorer({
 					nodes={nodes}
 					edges={edges}
 					nodeTypes={NODE_TYPES}
+					ariaLabelConfig={ariaLabelConfig}
 					colorMode="dark"
 					fitView
 					fitViewOptions={{ padding: 0.05 }}

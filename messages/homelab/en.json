@@ -1,5 +1,14 @@
 {
 	"homelab": {
+		"reactFlow": {
+			"nodeDescription": "Press Enter or Space to select a node, then Escape to clear the selection.",
+			"edgeDescription": "Press Enter or Space to select an edge, then Escape to clear the selection.",
+			"controls": "Diagram controls",
+			"zoomIn": "Zoom in",
+			"zoomOut": "Zoom out",
+			"fitView": "Fit diagram to view",
+			"miniMap": "Diagram overview"
+		},
 		"catalog": {
 			"noFreshEvidence": "Declared in the catalog; no recent availability evidence.",
 			"serviceType": "Technical type",
