@@ -77,7 +77,8 @@ export function siteHealthCoverage(
 		// Un verdict observé (ok, fail…) reste compté : la dérive reste visible.
 		if (declaredOff.has(ref) && (state === undefined || state === "unknown")) {
 			result.notRunning += 1;
-		} else if (state !== undefined && state !== "unknown") result.confirmed += 1;
+		} else if (state !== undefined && state !== "unknown")
+			result.confirmed += 1;
 		const rows = observations.get(ref) ?? [];
 		if (rows.some((row) => row.freshness === "stale")) result.historical += 1;
 		if (
