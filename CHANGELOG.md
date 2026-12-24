@@ -1,5 +1,19 @@
 # Changelog
 
+# [0.17.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.16.1...v0.17.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **homelab:** refuser les identités C4 ambiguës (S6) ([#450](https://github.com/AlbanAndrieu/nabla-site-alban/issues/450)) ([6bab96a](https://github.com/AlbanAndrieu/nabla-site-alban/commit/6bab96a224adda3309ed3434918f9f593fa0a1e8))
+* **security:** secrets signalés dans les dossiers *terraform, hooks et délais CI (BB-10) ([#451](https://github.com/AlbanAndrieu/nabla-site-alban/issues/451)) ([94eb213](https://github.com/AlbanAndrieu/nabla-site-alban/commit/94eb213acf50e0a181ec26739dbaace1230afda0))
+
+
+### Features
+
+* **homelab:** filtrer les scripts sans référence npm (S7) ([#452](https://github.com/AlbanAndrieu/nabla-site-alban/issues/452)) ([0368e79](https://github.com/AlbanAndrieu/nabla-site-alban/commit/0368e791260ac791cafaf06f73cc54f7f0041555))
+* **homelab:** graphe annoncé en français et spécification de la recherche ([#453](https://github.com/AlbanAndrieu/nabla-site-alban/issues/453)) ([7464b34](https://github.com/AlbanAndrieu/nabla-site-alban/commit/7464b344ca5ae3d6eb905334fbc6effe9b081ad3))
+
 ## [0.16.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.16.0...v0.16.1) (2026-12-24)
 
 
