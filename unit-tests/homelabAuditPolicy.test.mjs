@@ -4,6 +4,7 @@ import {
 	auditHeadersForUrl,
 	auditStoredEntries,
 	classifyAuditAccess,
+	classifyAuditDeployment,
 	expectedAccessMode,
 	safeAccessDiagnostic,
 	safeRateLimitMetadata,
@@ -157,5 +158,83 @@ test("Vercel challenge indicator is normalized and no raw mitigation value leaks
 			"set-cookie": "very-private",
 		}),
 		{ vercelMitigation: "other" },
+	);
+});
+
+const deployedSha = "a1".repeat(20);
+
+test("deployment receipt matches only the full expected Git SHA", () => {
+	assert.deepEqual(
+		classifyAuditDeployment(200, { gitSha: deployedSha }, deployedSha),
+		{ ok: true, reason: "matched", gitSha: deployedSha },
+	);
+	assert.deepEqual(
+		classifyAuditDeployment(
+			200,
+			{ gitSha: deployedSha.toUpperCase() },
+			deployedSha.toUpperCase(),
+		),
+		{ ok: true, reason: "matched", gitSha: deployedSha },
+	);
+});
+
+test("deployment receipt rejects absent, abbreviated or malformed expectations", () => {
+	for (const expected of [
+		undefined,
+		null,
+		"",
+		deployedSha.slice(0, 7),
+		"g".repeat(40),
+		123,
+		{},
+		deployedSha + "\n",
+	]) {
+		assert.deepEqual(
+			classifyAuditDeployment(200, { gitSha: deployedSha }, expected),
+			{ ok: false, reason: "invalid_expected_sha" },
+		);
+	}
+});
+
+test("deployment receipt never trusts transport failures or redirects", () => {
+	for (const status of [301, 302, 401, 403, 404, 429, 503, undefined, "200"]) {
+		assert.deepEqual(
+			classifyAuditDeployment(status, { gitSha: deployedSha }, deployedSha),
+			{ ok: false, reason: "deployment_http_error" },
+		);
+	}
+});
+
+test("deployment receipt rejects missing identity and never echoes raw payloads", () => {
+	for (const body of [
+		null,
+		undefined,
+		[],
+		"private",
+		{},
+		{ gitSha: 123 },
+		{ gitSha: "private" },
+		{ gitSha: deployedSha.slice(0, 7) },
+		{ gitSha: deployedSha + "\n" },
+	]) {
+		assert.deepEqual(classifyAuditDeployment(200, body, deployedSha), {
+			ok: false,
+			reason: "invalid_deployment_payload",
+		});
+	}
+});
+
+test("deployment change during acceptance is blocked rather than attributed to the expected SHA", () => {
+	assert.equal(
+		classifyAuditDeployment(200, { gitSha: deployedSha }, deployedSha).ok,
+		true,
+	);
+	assert.deepEqual(
+		classifyAuditDeployment(
+			200,
+			{ gitSha: "b2".repeat(20), token: "private" },
+			deployedSha,
+		),
+		{ ok: false, reason: "deployment_sha_mismatch" },
 	);
 });
