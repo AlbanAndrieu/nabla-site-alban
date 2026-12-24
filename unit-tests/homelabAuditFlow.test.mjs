@@ -5,7 +5,11 @@ import test from "node:test";
 const source = readFileSync(
 	new URL("../scripts/audit-homelab-access.mjs", import.meta.url),
 	"utf8",
-);
+)
+	// Le formateur coupe les appels longs : comparer sans la mise en page.
+	.replace(/\s+/g, " ")
+	.replace(/\( /g, "(")
+	.replace(/,? \)/g, ")");
 
 test("rate-limited access gate aborts before OWNER probes and page navigation", () => {
 	const gate = source.indexOf("if (!gate.ok)");
