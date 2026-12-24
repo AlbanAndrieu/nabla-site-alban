@@ -96,8 +96,7 @@ export function classifyAuditDeployment(status, body, expectedSha) {
 		/^[a-f0-9]{40}$/i.test(value);
 	if (!isFullSha(expectedSha))
 		return { ok: false, reason: "invalid_expected_sha" };
-	if (status !== 200)
-		return { ok: false, reason: "deployment_http_error" };
+	if (status !== 200) return { ok: false, reason: "deployment_http_error" };
 	if (
 		!body ||
 		typeof body !== "object" ||

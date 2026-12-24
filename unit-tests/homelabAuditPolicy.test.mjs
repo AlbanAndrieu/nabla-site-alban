@@ -180,8 +180,14 @@ test("deployment receipt matches only the full expected Git SHA", () => {
 
 test("deployment receipt rejects absent, abbreviated or malformed expectations", () => {
 	for (const expected of [
-		undefined, null, "", deployedSha.slice(0, 7), "g".repeat(40),
-		123, {}, deployedSha + "\n",
+		undefined,
+		null,
+		"",
+		deployedSha.slice(0, 7),
+		"g".repeat(40),
+		123,
+		{},
+		deployedSha + "\n",
 	]) {
 		assert.deepEqual(
 			classifyAuditDeployment(200, { gitSha: deployedSha }, expected),
@@ -201,19 +207,28 @@ test("deployment receipt never trusts transport failures or redirects", () => {
 
 test("deployment receipt rejects missing identity and never echoes raw payloads", () => {
 	for (const body of [
-		null, undefined, [], "private", {}, { gitSha: 123 },
-		{ gitSha: "private" }, { gitSha: deployedSha.slice(0, 7) },
+		null,
+		undefined,
+		[],
+		"private",
+		{},
+		{ gitSha: 123 },
+		{ gitSha: "private" },
+		{ gitSha: deployedSha.slice(0, 7) },
 		{ gitSha: deployedSha + "\n" },
 	]) {
-		assert.deepEqual(
-			classifyAuditDeployment(200, body, deployedSha),
-			{ ok: false, reason: "invalid_deployment_payload" },
-		);
+		assert.deepEqual(classifyAuditDeployment(200, body, deployedSha), {
+			ok: false,
+			reason: "invalid_deployment_payload",
+		});
 	}
 });
 
 test("deployment change during acceptance is blocked rather than attributed to the expected SHA", () => {
-	assert.equal(classifyAuditDeployment(200, { gitSha: deployedSha }, deployedSha).ok, true);
+	assert.equal(
+		classifyAuditDeployment(200, { gitSha: deployedSha }, deployedSha).ok,
+		true,
+	);
 	assert.deepEqual(
 		classifyAuditDeployment(
 			200,
