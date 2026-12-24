@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
 	copyFileSync,
-	mkdtempSync,
 	mkdirSync,
+	mkdtempSync,
 	rmSync,
 	writeFileSync,
 } from "node:fs";
