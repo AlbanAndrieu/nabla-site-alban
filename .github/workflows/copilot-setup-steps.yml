@@ -41,6 +41,7 @@ jobs:
     # on Ready (or explicit workflow_dispatch) without burning draft minutes.
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     # Set the permissions to the lowest permissions possible needed for your steps.
     # Copilot will be given its own token for its operations.

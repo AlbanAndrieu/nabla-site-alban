@@ -27,6 +27,7 @@ jobs:
     name: Publish requested PR Preview checkpoint
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       actions: read
       # Pushes the dedicated vercel-preview-pr-<n> checkpoint branch.
@@ -192,6 +193,7 @@ jobs:
       github.event.action == 'closed' &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       # Deletes the closed PR's dedicated Preview checkpoint refs.
       contents: write
