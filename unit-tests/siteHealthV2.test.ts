@@ -7,7 +7,7 @@ import {
 	siteHealthIndex,
 	siteHealthObservationIndex,
 	TRUENAS_RELAY_FRESH_SECONDS,
-} from "../lib/siteHealthV2";
+} from "../lib/siteHealthV2.ts";
 
 const REVISION = "sha256:" + "a".repeat(64);
 const DTO = {

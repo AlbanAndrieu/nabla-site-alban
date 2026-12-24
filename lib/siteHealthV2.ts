@@ -246,7 +246,8 @@ export function siteHealthObservationIndex(
 	catalogRevision: unknown,
 ): Map<string, SiteHealthObservationV2[]> {
 	const index = new Map<string, SiteHealthObservationV2[]>();
-	if (!health || health.catalogRevision !== catalogRevision) return index;
+	if (!health || health.boardState === "pending") return index;
+	if (health.catalogRevision !== catalogRevision) return index;
 	for (const entry of health.observations ?? []) {
 		const rows = index.get(entry.entityRef) ?? [];
 		rows.push(entry);
