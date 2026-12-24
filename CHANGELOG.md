@@ -1,5 +1,18 @@
 # Changelog
 
+# [0.16.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.6...v0.16.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **homelab:** conserver les sources après expiration du relais ([#448](https://github.com/AlbanAndrieu/nabla-site-alban/issues/448)) ([73349d0](https://github.com/AlbanAndrieu/nabla-site-alban/commit/73349d0535fabfc5d585a98fe538d6e819fe5e82))
+* **homelab:** refuser les métadonnées divergentes du graphe SERVICE ([#446](https://github.com/AlbanAndrieu/nabla-site-alban/issues/446)) ([e13c457](https://github.com/AlbanAndrieu/nabla-site-alban/commit/e13c45733bdcb2d9df08605679035839e17747fc))
+
+
+### Features
+
+* **homelab:** lier la recette S2 au SHA déployé ([#447](https://github.com/AlbanAndrieu/nabla-site-alban/issues/447)) ([ebd35c5](https://github.com/AlbanAndrieu/nabla-site-alban/commit/ebd35c5fdfcf6537d30d3eaf7bfc57fd6f9ad816))
+
 ## [0.15.6](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.15.5...v0.15.6) (2026-12-23)
 
 
