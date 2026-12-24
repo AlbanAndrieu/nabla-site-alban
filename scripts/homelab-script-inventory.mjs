@@ -36,7 +36,11 @@ export function buildHomelabScriptInventory(npmScripts = {}, scriptFiles = []) {
 }
 
 function parseArgs(argv) {
-	return { check: argv.includes("--check"), json: argv.includes("--json") };
+	return {
+		check: argv.includes("--check"),
+		json: argv.includes("--json"),
+		onlyUnreferenced: argv.includes("--only-unreferenced"),
+	};
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -54,10 +58,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		scriptFiles,
 	);
 
+	const entries = args.onlyUnreferenced
+		? inventory.filter((item) => !item.referenced)
+		: inventory;
+
 	if (args.json) {
-		console.log(JSON.stringify(inventory, null, 2));
+		console.log(JSON.stringify(entries, null, 2));
 	} else {
-		for (const item of inventory) {
+		for (const item of entries) {
 			const refs = item.npmRefs.length ? item.npmRefs.join(",") : "none";
 			console.log(
 				`INVENTORY ${item.file} refs=${refs} domain=${item.inferredDomain}`,
