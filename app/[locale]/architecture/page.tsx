@@ -6,8 +6,8 @@ import SectionHeading from "@/components/SectionHeading";
 import SiteWidgetsScript from "@/components/SiteWidgetsScript";
 import TopAnchor from "@/components/TopAnchor";
 import ActionLink from "@/components/ui/ActionLink";
-import { architectureMetadata } from "@/lib/architectureMetadata";
 import { routing } from "@/i18n/routing";
+import { architectureMetadata } from "@/lib/architectureMetadata";
 import { buildPageMetadata } from "@/lib/socialMetadata";
 import ArchitecturePrivateViews from "./ArchitecturePrivateViews";
 
