@@ -5,13 +5,17 @@
  * Requires the project's Playwright browser installation.
  */
 import { chromium } from "playwright";
-import { auditHeadersForUrl, auditStoredEntries, classifyAuditAccess, safeRateLimitMetadata, safeAccessDiagnostic } from "./homelab-audit-policy.mjs";
+import { auditHeadersForUrl, auditStoredEntries, classifyAuditAccess, classifyAuditDeployment, safeRateLimitMetadata, safeAccessDiagnostic } from "./homelab-audit-policy.mjs";
 
 const expected = process.env.HOMELAB_AUDIT_EXPECT?.trim();
 const base = process.env.BASE_URL?.trim() || "https://www.albanandrieu.com";
+const expectedSha = process.env.HOMELAB_AUDIT_SHA?.trim().toLowerCase();
 const accessJwt = process.env.HOMELAB_AUDIT_ACCESS_JWT?.trim();
 if (!["owner", "service", "denied"].includes(expected)) {
   console.error("Set HOMELAB_AUDIT_EXPECT=owner|service|denied"); process.exit(2);
+}
+if (!expectedSha || !/^[a-f0-9]{40}$/.test(expectedSha)) {
+  console.error("Set HOMELAB_AUDIT_SHA to the full expected deployed Git SHA"); process.exit(2);
 }
 const origin = new URL(base);
 if ((origin.protocol !== "https:" && !(origin.protocol === "http:" && ["localhost", "127.0.0.1"].includes(origin.hostname))) ||
@@ -51,6 +55,13 @@ try {
     const body = type.includes("application/json") ? await response.json().catch(() => null) : null;
     return { status: response.status(), body, headers: response.headers() };
   };
+  const checkDeployment = async (phase) => {
+    const response = await request("/api/deployment");
+    const receipt = classifyAuditDeployment(response.status, response.body, expectedSha);
+    audit("deployment (" + phase + ")", receipt.ok ? receipt.gitSha : "BLOCKED (" + receipt.reason + ")");
+    if (!receipt.ok) throw new AuditPreflightBlocked(receipt.reason);
+  };
+  await checkDeployment("start");
   const decision = await request("/api/homelab-access?diagnose=1");
   const gate = classifyAuditAccess(decision.status, decision.body);
   if (!gate.ok) {
@@ -144,6 +155,7 @@ try {
   ];
   assert(violations.length === 0, "browser persistence check: " + violations.join(", "));
   audit("browser persistence (reload)", violations.length ? "VIOLATIONS" : "PASS; no operational cache values");
+  await checkDeployment("end");
   await context.close();
 } catch (error) {
   if (error instanceof AuditPreflightBlocked) {
@@ -157,6 +169,6 @@ if (failures.length) {
   for (const message of failures) console.error("FAIL " + message);
   process.exitCode = 1;
 } else if (preflightBlocked) {
-  console.error("HOMELAB_ACCESS_AUDIT_BLOCKED: no access verdict; no subsequent probe requests. Investigate rate limiting and Retry-After, then run once from the real LAN.");
+  console.error("HOMELAB_ACCESS_AUDIT_BLOCKED: acceptance NOT_RUN; access or deployment unverified. No further requests. Check the deployment SHA and access metadata before rerunning from the authorized network.");
   process.exitCode = 4;
-} else console.log("HOMELAB_ACCESS_AUDIT_PASS: " + expected + " (environment observed, not simulated)");
+} else console.log("HOMELAB_ACCESS_AUDIT_PASS: " + expected + " (SHA " + expectedSha + "; environment observed, not simulated)");

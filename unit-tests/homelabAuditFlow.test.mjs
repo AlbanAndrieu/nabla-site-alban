@@ -17,3 +17,16 @@ test("audit does not spoof IP or share JWT with foreign domains", () => {
   assert.match(source, /new URL\(route.request\(\).url\(\)\).origin !== origin.origin/);
   assert.match(source, /maxRedirects: 0/);
 });
+
+test("audit pins deployment before access and rechecks after browser persistence", () => {
+  const initial = source.indexOf('await checkDeployment("start")');
+  const access = source.indexOf('const decision = await request("/api/homelab-access?diagnose=1")');
+  const persistence = source.indexOf('audit("browser persistence (reload)"');
+  const final = source.indexOf('await checkDeployment("end")');
+  assert.ok(initial >= 0 && initial < access);
+  assert.ok(final > persistence && persistence > access);
+  assert.match(source, /classifyAuditDeployment\(response.status, response.body, expectedSha\)/);
+  assert.match(source, /if \(!receipt.ok\) throw new AuditPreflightBlocked\(receipt.reason\)/);
+  assert.match(source, /const response = await request\("\/api\/deployment"\)/);
+  assert.match(source, /HOMELAB_AUDIT_SHA/);
+});
