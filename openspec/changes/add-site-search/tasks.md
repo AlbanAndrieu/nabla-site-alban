@@ -1,10 +1,11 @@
 # Tâches — Recherche du site et commandes en haut à droite
 
-Spécification seule à ce stade : aucune tâche n'est cochée sans preuve propre.
+Aucune tâche n'est cochée sans preuve propre.
 
 ## 1. Index
 
-- [ ] 1.1 [CODE] Générer l'index statique FR/EN depuis `SITE_PAGES` (pages indexables, titres et descriptions localisés, sections déclarées), avec tests : pages techniques absentes, parité FR/EN, ancres existantes, aucune donnée homelab.
+- [x] 1.1 [CODE] Générer l'index statique FR/EN depuis `SITE_PAGES` (pages indexables, titres et descriptions localisés, sections déclarées), avec tests : pages techniques absentes, parité FR/EN, ancres existantes, aucune donnée homelab.
+  Preuve : `unit-tests/siteSearch.test.ts`, 9 PASS ; index servi par `/api/site-search/<en|fr>`, statique au build.
 - [ ] 1.2 [CODE] Ajouter la fonction de recherche pure (casse, accents, tous les mots, classement) avec ses tests unitaires.
 
 ## 2. Interface
