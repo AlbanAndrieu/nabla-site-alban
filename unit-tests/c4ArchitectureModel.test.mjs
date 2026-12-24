@@ -85,9 +85,10 @@ for (const [variant, name] of [
 			};
 			const before = structuredClone(topology);
 			const view = projectC4Topology(topology, "containers");
-			assert.deepEqual(view.nodes.map((node) => node.id), [
-				"resource:default/truenas",
-			]);
+			assert.deepEqual(
+				view.nodes.map((node) => node.id),
+				["resource:default/truenas"],
+			);
 			assert.deepEqual(view.links, []);
 			assert.deepEqual(c4NodeRelations(view, duplicate.id), []);
 			assert.equal(view.omitted, 0);
@@ -99,15 +100,21 @@ for (const [variant, name] of [
 
 test("C4 L2 keeps same-name services with distinct full entity refs", () => {
 	const other = { ...sample.nodes[0], id: "component:other/fastapi" };
-	const view = projectC4Topology({
-		...sample,
-		nodes: [...sample.nodes, other],
-		relations: [...sample.relations, {
-			source: other.id,
-			target: "resource:default/truenas",
-			type: "dependsOn",
-		}],
-	}, "containers");
+	const view = projectC4Topology(
+		{
+			...sample,
+			nodes: [...sample.nodes, other],
+			relations: [
+				...sample.relations,
+				{
+					source: other.id,
+					target: "resource:default/truenas",
+					type: "dependsOn",
+				},
+			],
+		},
+		"containers",
+	);
 	assert.equal(view.nodes.length, 3);
 	assert.equal(view.links.length, 2);
 	assert.equal(c4NodeRelations(view, other.id).length, 1);
