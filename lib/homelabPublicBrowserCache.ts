@@ -120,6 +120,9 @@ function localCatalog(
 				: {}),
 		});
 	}
+	const servicesById = new Map(
+		services.map((service) => [service.id, service]),
+	);
 	let safeTopology: ServiceTopology | null = null;
 	if (
 		topology &&
@@ -134,6 +137,10 @@ function localCatalog(
 				n &&
 				typeof n === "object" &&
 				names.has(n.id) &&
+				n.name === servicesById.get(n.id)?.name &&
+				n.kind === servicesById.get(n.id)?.kind &&
+				n.category === servicesById.get(n.id)?.category &&
+				n.criticality === servicesById.get(n.id)?.criticality &&
 				isSafePublicText(n.name, 150) &&
 				isSafePublicText(n.kind, 80) &&
 				isSafePublicText(n.category, 80),
