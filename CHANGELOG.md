@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.19.0...v0.19.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **security:** normaliser les preuves ZAP A3 et corriger le triage A1 ([#458](https://github.com/AlbanAndrieu/nabla-site-alban/issues/458)) ([4963520](https://github.com/AlbanAndrieu/nabla-site-alban/commit/4963520d190b26369d8919d951f029739f336d32))
+
 # [0.19.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.18.0...v0.19.0) (2026-12-24)
 
 
