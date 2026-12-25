@@ -208,7 +208,8 @@ class Selection(unittest.TestCase):
         waiting = rows.replace("CODE_READY", "RUNTIME_WAIT")
         self.assertEqual(self.pick(waiting), "ROADMAP_IDLE")
         self.assertEqual(
-            self.pick(waiting.replace("DEPENDENCY_WAIT", "CODE_READY")), "ROADMAP_UX-02",
+            self.pick(waiting.replace("DEPENDENCY_WAIT", "CODE_READY")),
+            "ROADMAP_UX-02",
         )
 
     def test_homelab_action_uses_homelab_source(self):

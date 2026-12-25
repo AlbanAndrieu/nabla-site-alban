@@ -1,0 +1,31 @@
+# Passe du 25 décembre 2026 — A1 / Draft #458
+
+## Objectif et correction
+
+Rétablir le contrôle prioritaire de la Draft #458 avant un nouvel item de roadmap.
+Le run Pre-commit `51690031297` échoue à l'étape de contrôle canonique.
+`npm run quality:agent:fix` reproduit une modification déterministe de
+`unit-tests/test_agent_pass_triage.py`, puis converge : les deux arguments de
+l'assertion restent identiques, seule leur disposition est corrigée.
+Les 31 tests Python du triage et les 6 contrats Node de normalisation ZAP passent.
+Le `ResourceWarning` de la suite Python est préexistant ; aucun échec de test.
+
+## Dépendances de réception
+
+| Item | Classe | Blocage | Fiche de recette ou question |
+| --- | --- | --- | --- |
+| A1 | RUNTIME | CI du nouveau candidat et réception Preview NOT_RUN au moment de l'édition ; aucun déploiement effectué | docs/recettes/a1.md |
+| A3 | RUNTIME | Import privé et réception réelle des scanners NOT_RUN : accès privé indisponible | docs/recettes/a3.md |
+
+## Consolidation
+
+1. Statuts et preuves : distinguer le contrôle local corrigé du contrôle distant encore non reçu ; garder A1 et A3 en attente de réception.
+2. Doublons : la vue ZAP normalisée de #458 n'est plus proposée comme nouveau code ; les formats producteurs restent distincts.
+3. Priorité : A1 avant tout nouveau lot. Aucun workflow ni contrôle de sécurité modifié. Optimisation de performance non entreprise : correction de formatage sans coût applicatif mesurable ; A4 conserve les mesures via sa recette.
+
+## Limite du diagnostic distant
+
+Le téléchargement du journal GitHub redirige vers un stockage refusé par le
+proxy (403). Aucun contournement ni relance payante : la reproduction locale
+utilise les hooks verrouillés du dépôt. Le résultat de publication exact sera
+consigné dans la Draft ; ce fichier n'atteste ni L3 ni CI verte par anticipation.
