@@ -7,4 +7,9 @@
 - [ ] 1.2 A8 : réutiliser extension PT-01 existante, tester choix ITEM, statuts et reçus avec fixtures, mesurer temps/coût/fiabilité avant retrait du wrapper.
 - [x] 1.4 A8 [CODE] : états explicites de la roadmap, séparation code/recette, triage UX et arrêt sans appel modèle quand seuls les reçus restent. Preuve #456 : 31 tests Python et 8 tests Node du routeur L1 PASS (26 Python avant ; régressions nouvelles rouges sur ancien moteur), limites L2/L3/runtime NOT_RUN. Ne pas considérer PT-01 reçu.
 
+## PT-01/R2 — delta de conformité (25/12/2026)
+
+- [ ] 1.5 [CODE] Étendre les fixtures du triage Site : CODE_READY, RUNTIME_WAIT, Ready indépendante, UX/code versus format/doc, conservation 404/noindex, gate ou SHA absent, A5 différé ; routes attendues comparables avec Bababou. Réutiliser les tests Python/Node existants, pas de routeur local.
+- [ ] 1.6 Lorsque le contrat PT-01/R2 est disponible, vérifier adaptateur Site/politiques communes et rapport à SHA exact avec Bababou ; corriger seulement les écarts de parité. Réception réelle (trois passes, temps/coût/fiabilité, gates et rollback) NOT_RUN ; complète 1.2.
+
 Les statuts et preuves historiques résident dans la roadmap liée. Ne cocher qu'après preuve de la tâche ; conserver les limites et NOT_RUN. Aucun changement de priorité.
