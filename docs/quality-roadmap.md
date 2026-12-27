@@ -81,6 +81,8 @@ tâches OpenSpec portent les preuves ; ne pas relancer uniquement pour un reçu 
 
 **RUNTIME_WAIT** : import statique FR/EN du catalogue public Atlas AI Security (CC BY 4.0), filtres et provenance ; [OpenSpec](../openspec/changes/add-security-atlas/tasks.md). Pas de requête externe par visite ni de changement des flux RSS. Réception navigateur/Preview et gate L3 restent NOT_RUN ; la mise à jour des instantanés passe par une PR revue.
 
+**CB-04 — CyberBench (P1, 27/12)** : SPECIFIED / DEPENDENCY_WAIT ; le comparateur mesuré, distinct du radar documentaire, dépend du schéma public FastAPI CB-01 et de la qualification Workstation CB-03. [OpenSpec Atlas, §4](../openspec/changes/add-security-atlas/tasks.md). Aucun score inventé ni appel réseau/LLM à la visite ; runtime NOT_RUN. Ordre SEC et gates producteurs conservés.
+
 ## Priorités validées le 13 décembre 2026
 
 **Ordre Site : A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6. A5 différé.**

@@ -42,3 +42,35 @@ converties en zéro. Une évaluation éditeur, une évaluation indépendante et 
 système agentique ne sont pas comparables sans protocole identique.
 Les poids téléchargeables sous conditions distinctes et les poids sous licence
 permissive sont filtrables séparément. Tout est versionné et statique hors ligne.
+
+## CB-04 — Résultats mesurés CyberBench
+
+FastAPI est propriétaire du corpus de 120 cas, des métriques et du schéma
+`cyberbench-public/v1` (changement `add-cyberbench`), Compose de la
+plateforme et Workstation des mesures. Site consomme seulement un instantané
+JSON public synthétique explicitement revu et versionné dans Git, sans
+appel LLM, réseau, OWNER, LAN ou collecte à la visite. Le schéma producteur
+reste canonique ; vérifier version, allowlist, provenance et intégrité, comptes,
+unités, répétitions, statut et nulls avant remplacement atomique ; conserver
+le dernier instantané valide daté si export inaccessible ou refusé. Aucun
+prompt, log, identifiant d'actif, coût privé ou trace Langfuse publié. Limiter
+taille et cardinalité, données textuelles rendues comme texte.
+
+Conserver distinctes la vue documentaire actuelle et une vue « CyberBench
+Homelab » mesurée. Avant qualification : état non évalué, aucun score zéro
+ou fictif. La vue mesurée permet filtre par licence, modèle, révision,
+quantification, domaine et protocole. Matrice à quatre quadrants originale
+(non Gartner officiel) : proposer axe exactitude (%) et axe efficacité
+(tokens/s, même backend et profil de mesure, seuils documentés par lot
+avant comparaison). Aucun point si mesure absente ou configuration non
+comparable ; présenter les échecs de sécurité et lots incomplets séparément,
+sans classement par moyenne. Le radar mesuré présente les huit domaines
+CyberBench dans une échelle commune d'exactitude, avec nombres évalués et
+abstentions ; ne pas assimiler aux six axes de preuve documentaire. Afficher
+tableau métriques, seuils, statut, n, date, modèle/révision/quantification,
+lien public vers protocole et limites du corpus. Les références benchmarks
+tiers restent séparées : pas de conversion/amalgame de leurs scores.
+Accessibilité mobile 320/390 px, FR/EN et alternative tabulaire, navigation,
+SEO, recherche statique par copie éditoriale ; exclure toute donnée privée
+de l'index. Tests hors ligne sur export fictif explicite, absent, invalide
+et partiel ; réception Preview réelle seulement après preuve.

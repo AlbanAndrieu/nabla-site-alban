@@ -18,3 +18,9 @@
 - [x] 3.2 Ajouter la sous-page FR/EN, le filtre, les quadrants, le radar et les références.
 - [x] 3.3 Corriger le chargement JSON des tests CISO sous Node ESM.
 - [ ] 3.4 Valider la CI Preview, les tests navigateur complets et l'accessibilité.
+
+## 4. CB-04 — Résultats mesurés CyberBench (P1)
+
+- [ ] 4.1 Après définition du schéma FastAPI CB-01, préparer ingestion et validation hors ligne du JSON public synthétique ; contrôler fixtures invalides, nulls, versions, refus de champs privés et restauration du dernier instantané.
+- [ ] 4.2 Préparer vue mesurée distincte, filtres, quadrants, radar à huit axes, tableau comparatif accessible FR/EN et état non évalué ; tests sur corpus de démonstration explicitement identifié, pas de notes réelles fabriquées.
+- [ ] 4.3 Recevoir un lot complet revu CB-01/03/05, intégrer exclusivement les agrégats autorisés, vérifier Preview mobile/clavier/axe, SEO/recherche et gates au SHA exact. NOT_RUN.
