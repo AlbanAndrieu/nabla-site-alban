@@ -37,7 +37,9 @@ test.describe("Navigation and Links Tests", () => {
 		}
 	});
 
-	test("should have external links with proper attributes", async ({ page }) => {
+	test("should have external links with proper attributes", async ({
+		page,
+	}) => {
 		await page.goto("/");
 
 		const externalLinks = page.locator(
@@ -105,7 +107,9 @@ for (const { prefix, label, security } of [
 	{ prefix: "", label: "Main navigation", security: "Security" },
 	{ prefix: "/fr", label: "Navigation principale", security: "Sécurité" },
 ]) {
-	test(`primary navigation remains available and marks the active section (${label})`, async ({ page }) => {
+	test(`primary navigation remains available and marks the active section (${label})`, async ({
+		page,
+	}) => {
 		await page.setViewportSize({ width: 320, height: 640 });
 		await page.goto(`${prefix}/security/ctem`);
 		const nav = page.getByRole("navigation", { name: label, exact: true });
@@ -113,7 +117,10 @@ for (const { prefix, label, security } of [
 		const securityLink = nav.getByRole("link", { name: security, exact: true });
 		await expect(securityLink).toHaveAttribute("aria-current", "location");
 		await expect(securityLink).toHaveAttribute("href", `${prefix}/security`);
-		await expect(nav.getByRole("link", { name: "TrueNAS" })).toHaveAttribute("href", `${prefix}/truenas`);
+		await expect(nav.getByRole("link", { name: "TrueNAS" })).toHaveAttribute(
+			"href",
+			`${prefix}/truenas`,
+		);
 		await securityLink.focus();
 		await expect(securityLink).toBeFocused();
 		await securityLink.press("Enter");
@@ -126,14 +133,35 @@ for (const { prefix, label } of [
 	{ prefix: "", label: "Security navigation" },
 	{ prefix: "/fr", label: "Navigation sécurité" },
 ]) {
-	test(`CTEM cycle is readable and security navigation fits mobile (${label})`, async ({ page }) => {
+	test(`CTEM cycle is readable and security navigation fits mobile (${label})`, async ({
+		page,
+	}) => {
 		await page.setViewportSize({ width: 320, height: 640 });
 		await page.goto(`${prefix}/security/ctem`);
 		const nav = page.getByRole("navigation", { name: label, exact: true });
-		await expect(nav.getByRole("link")).toHaveCount(9);
+		const expectedPaths = [
+			"/security",
+			"/security/ciso",
+			"/security/ctem",
+			"/security/atlas",
+			"/security/atlas/models",
+			"/security/ctid",
+			"/security/compliance",
+			"/security/lexique",
+			"/security/dsomm",
+			"/security/yubikey",
+		].map((path) => `${prefix}${path}`);
+		await expect(nav.getByRole("link")).toHaveCount(expectedPaths.length);
+		expect(
+			await nav
+				.getByRole("link")
+				.evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
+		).toEqual(expectedPaths);
 		const active = nav.getByRole("link", { name: "CTEM", exact: true });
 		await expect(active).toHaveAttribute("aria-current", "page");
-		await expect(page.locator('[aria-labelledby="ctem-cycle"] ol li')).toHaveCount(5);
+		await expect(
+			page.locator('[aria-labelledby="ctem-cycle"] ol li'),
+		).toHaveCount(5);
 		const linkBoxes = await nav.getByRole("link").evaluateAll((links) =>
 			links.map((link) => {
 				const { x, width, height } = link.getBoundingClientRect();

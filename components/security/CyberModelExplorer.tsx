@@ -78,6 +78,7 @@ export default function CyberModelExplorer({
 				<label>
 					{copy.access}
 					<select
+						aria-label={copy.access}
 						value={access}
 						onChange={(event) => setAccess(event.target.value)}
 					>
@@ -99,6 +100,7 @@ export default function CyberModelExplorer({
 				<label>
 					{copy.scope}
 					<select
+						aria-label={copy.scope}
 						value={scope}
 						onChange={(event) => setScope(event.target.value)}
 					>
@@ -155,6 +157,7 @@ export default function CyberModelExplorer({
 					<label className={styles.modelSelect}>
 						{copy.selectModel}
 						<select
+							aria-label={copy.selectModel}
 							value={selected.id}
 							onChange={(event) => setSelectedId(event.target.value)}
 						>

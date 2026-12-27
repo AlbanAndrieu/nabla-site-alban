@@ -188,6 +188,13 @@
 	overflow-x: auto;
 }
 
+.referenceLink {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-block-start: 0.25rem;
+}
+
 .referenceTable {
 	width: 100%;
 	border-collapse: collapse;

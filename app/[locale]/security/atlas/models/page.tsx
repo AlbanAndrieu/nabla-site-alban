@@ -68,7 +68,10 @@ export default async function CyberModelsPage({ params }: Props) {
 								scored: forecast.scoredCount,
 							})}
 						</p>
-						<ExternalLink href={forecast.methodology}>
+						<ExternalLink
+							className={styles.referenceLink}
+							href={forecast.methodology}
+						>
 							{t("forecastMethod")}
 						</ExternalLink>
 					</section>
@@ -130,7 +133,10 @@ export default async function CyberModelsPage({ params }: Props) {
 								))}
 							</ul>
 						</details>
-						<ExternalLink href={forecast.benchmarkSource}>
+						<ExternalLink
+							className={styles.referenceLink}
+							href={forecast.benchmarkSource}
+						>
 							{t("forecastBenchmarks")}
 						</ExternalLink>
 					</section>

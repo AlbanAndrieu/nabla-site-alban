@@ -88,6 +88,7 @@ export default function AtlasExplorer({
 				<label>
 					{copy.type}
 					<select
+						aria-label={copy.type}
 						value={kind}
 						onChange={(event) => {
 							setKind(event.target.value);
@@ -103,6 +104,7 @@ export default function AtlasExplorer({
 				<label>
 					{copy.category}
 					<select
+						aria-label={copy.category}
 						value={category}
 						onChange={(event) => {
 							setCategory(event.target.value);

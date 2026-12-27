@@ -38,7 +38,7 @@ function OwnerAccessBar({
 			{trusted ? null : (
 				<>
 					<a
-						className="btn btn-outline-light btn-sm"
+						className="btn btn-outline-primary btn-sm"
 						href={`/api/auth/login?locale=${locale}`}
 						aria-describedby="homelab-owner-access-hint"
 						data-homelab-owner-login
@@ -51,6 +51,7 @@ function OwnerAccessBar({
 					</a>
 					{showDiagnostic ? (
 						<Link
+							className={styles.ownerDiagnosticLink}
 							href="/api/homelab-access?diagnose=1"
 							prefetch={false}
 							rel="nofollow"

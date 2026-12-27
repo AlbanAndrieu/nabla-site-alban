@@ -83,6 +83,8 @@ tâches OpenSpec portent les preuves ; ne pas relancer uniquement pour un reçu 
 
 **CB-04 — CyberBench (P1, 27/12)** : SPECIFIED / DEPENDENCY_WAIT ; le comparateur mesuré, distinct du radar documentaire, dépend du schéma public FastAPI CB-01 et de la qualification Workstation CB-03. [OpenSpec Atlas, §4](../openspec/changes/add-security-atlas/tasks.md). Aucun score inventé ni appel réseau/LLM à la visite ; runtime NOT_RUN. Ordre SEC et gates producteurs conservés.
 
+**Preview #460 (28/12)** : correctifs ciblés accessibilité, filtres et navigation ; recette Preview au nouveau SHA NOT_RUN. Résiduel 404 (propriétaire : Site Alban) : réponse HEAD sur HTML inconnu, HTTP 404/noindex corrects mais Cache-Control Vercel non conforme à no-store. Reproduire sur build Next de production et Preview Vercel, puis vérifier statut, noindex, no-store et cache des routes HTML existantes ; ne pas réintroduire de proxy global ni modifier le rendu statique protégé.
+
 ## Priorités validées le 13 décembre 2026
 
 **Ordre Site : A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6. A5 différé.**
