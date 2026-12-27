@@ -9,3 +9,8 @@
   (NOT_RUN).
 - [ ] 1.7 Évaluer une synchronisation planifiée hors Vercel, avec revue des changements
   de licence, retraits et ajouts ; aucune activation implicite.
+- [x] 2.1 Archiver les huit JSON officiels et contrôler SHA-256, tailles et parité FR/EN.
+- [x] 2.2 Vérifier la restauration à l'octet près et la régénération hors ligne.
+- [x] 2.3 Analyser les générations Forecast, répertorier les modèles cyber et les compléments.
+- [x] 2.4 Afficher les références et la distinction score absent / non évalué.
+- [ ] 2.5 Confirmer la CI complète et le rendu Preview.

@@ -1073,6 +1073,19 @@
 			"previous": "Previous",
 			"next": "Next",
 			"license": "License reported by Atlas"
-		}
+		},
+		"otherAtlases": "Other Atlas datasets",
+		"archiveNote": "Complete French and English JSON exports are archived in the repository with integrity checks. The local snapshot is used even if upstream is unavailable.",
+		"cyberModels": "AI models specialized in cybersecurity",
+		"cyberScope": "Forecast lists {catalog} released models; its cyber benchmark covers {cohort} entries, of which {scored} have a comparable category score.",
+		"forecastEntry": "Forecast catalog",
+		"supplementEntry": "Additional model (publisher source)",
+		"scoreMissing": "No comparable cyber score in Forecast",
+		"scoreUnknown": "Not listed in Forecast; not assessed here",
+		"scoreAvailable": "Comparable cyber score available in Forecast",
+		"benchmarkRefs": "Benchmark references",
+		"forecastMethod": "Forecast methodology",
+		"forecastCompare": "General-purpose models with a comparable cyber score (alphabetical order)",
+		"archiveLink": "Offline archive and restoration instructions"
 	}
 }

@@ -1073,6 +1073,19 @@
 			"previous": "Précédent",
 			"next": "Suivant",
 			"license": "Licence indiquée par Atlas"
-		}
+		},
+		"otherAtlases": "Autres jeux de données Atlas",
+		"archiveNote": "Les exports JSON intégraux en français et anglais sont archivés dans le dépôt avec contrôle d’intégrité. L’instantané local reste utilisable même si la source est indisponible.",
+		"cyberModels": "Modèles IA spécialisés en cybersécurité",
+		"cyberScope": "Forecast recense {catalog} modèles publiés ; son benchmark cyber couvre {cohort} entrées, dont {scored} disposent d’un score de catégorie comparable.",
+		"forecastEntry": "Catalogue Forecast",
+		"supplementEntry": "Modèle complémentaire (source éditeur)",
+		"scoreMissing": "Aucun score cyber comparable dans Forecast",
+		"scoreUnknown": "Absent de Forecast ; non évalué ici",
+		"scoreAvailable": "Score cyber comparable disponible dans Forecast",
+		"benchmarkRefs": "Références des benchmarks",
+		"forecastMethod": "Méthodologie Forecast",
+		"forecastCompare": "Modèles généralistes disposant d’un score cyber comparable (ordre alphabétique)",
+		"archiveLink": "Archive hors ligne et procédure de restauration"
 	}
 }

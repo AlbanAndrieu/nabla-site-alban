@@ -19,3 +19,15 @@ l'objet d'une tranche distincte.
 
 Retour arrière : restaurer le précédent instantané ou annuler la PR.
 Aucune activation, collecte de secrets ou dépense supplémentaire implicite.
+
+## Résilience et modèles IA
+
+Les quatre Atlas sont archivés en FR/EN, par membres gzip contrôlés via un
+manifeste SHA-256. La restauration reconstruit les JSON à l'octet près.
+La projection Security est hors ligne par défaut. La collecte est explicite,
+limitée et validée avant écriture ; aucun changement de licence implicite.
+
+Forecast utilise des exports JSON paginés et des générations distinctes pour
+le catalogue et les benchmarks. Une projection éditoriale recense les modèles
+Cyber explicites et les compléments sourcés chez les éditeurs ; les scores
+numériques et corpus ne sont pas recopiés faute de licence uniforme.

@@ -123,7 +123,10 @@ export default function AtlasExplorer({
 					? copy.empty
 					: copy.results
 							.replace("{start}", number.format(start + 1))
-							.replace("{end}", number.format(Math.min(start + pageSize, visible.length)))
+							.replace(
+								"{end}",
+								number.format(Math.min(start + pageSize, visible.length)),
+							)
 							.replace("{total}", number.format(visible.length))}
 			</p>
 			<ul className="resource-list">

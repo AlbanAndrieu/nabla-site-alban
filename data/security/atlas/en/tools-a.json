@@ -3,10 +3,7 @@
 		"id": "anvilogic",
 		"name": "Anvilogic",
 		"description": "Detection engineering and federated search on top of your SIEMs and data lakes.",
-		"categories": [
-			"Detection",
-			"Security data"
-		],
+		"categories": ["Detection", "Security data"],
 		"official": "https://www.anvilogic.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/anvilogic/"
 	},
@@ -14,10 +11,7 @@
 		"id": "caldera",
 		"name": "Apache Caldera",
 		"description": "Automated adversary emulation platform, created at MITRE.",
-		"categories": [
-			"Detection",
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Detection", "Offensive testing and bug bounty"],
 		"official": "https://caldera.apache.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/caldera/"
 	},
@@ -25,10 +19,7 @@
 		"id": "atomic-red-team",
 		"name": "Atomic Red Team",
 		"description": "Library of small tests that reproduce ATT&CK techniques so you can check your detections.",
-		"categories": [
-			"Detection",
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Detection", "Offensive testing and bug bounty"],
 		"official": "https://www.atomicredteam.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/atomic-red-team/"
 	},
@@ -36,10 +27,7 @@
 		"id": "attackiq",
 		"name": "AttackIQ",
 		"description": "Breach and attack simulation and continuous validation of defenses.",
-		"categories": [
-			"Detection",
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Detection", "Offensive testing and bug bounty"],
 		"official": "https://www.attackiq.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/attackiq/"
 	},
@@ -47,10 +35,7 @@
 		"id": "chainsaw",
 		"name": "Chainsaw",
 		"description": "Fast threat hunting in Windows forensic artifacts, using Sigma rules.",
-		"categories": [
-			"Detection",
-			"Incident response and forensics"
-		],
+		"categories": ["Detection", "Incident response and forensics"],
 		"official": "https://github.com/WithSecureOpenSource/chainsaw",
 		"source": "https://security.atlases.dev/en/ecosystem/chainsaw/"
 	},
@@ -58,10 +43,7 @@
 		"id": "cribl-detect",
 		"name": "Cribl Detect",
 		"description": "Detection coverage management and streaming detections, extended by the CardinalOps acquisition.",
-		"categories": [
-			"Detection",
-			"Security data"
-		],
+		"categories": ["Detection", "Security data"],
 		"official": "https://cribl.io/products/detect/",
 		"source": "https://security.atlases.dev/en/ecosystem/cribl-detect/"
 	},
@@ -69,9 +51,7 @@
 		"id": "dettect",
 		"name": "DeTT&CT",
 		"description": "Scores your log sources and detection coverage against ATT&CK.",
-		"categories": [
-			"Detection"
-		],
+		"categories": ["Detection"],
 		"official": "https://github.com/rabobank-cdc/DeTTECT",
 		"source": "https://security.atlases.dev/en/ecosystem/dettect/"
 	},
@@ -79,10 +59,7 @@
 		"id": "hayabusa",
 		"name": "Hayabusa",
 		"description": "Fast analysis of Windows event logs with Sigma rules.",
-		"categories": [
-			"Detection",
-			"Incident response and forensics"
-		],
+		"categories": ["Detection", "Incident response and forensics"],
 		"official": "https://github.com/Yamato-Security/hayabusa",
 		"source": "https://security.atlases.dev/en/ecosystem/hayabusa/"
 	},
@@ -90,10 +67,7 @@
 		"id": "limacharlie",
 		"name": "LimaCharlie",
 		"description": "API-first security platform where detection and response rules are written as code.",
-		"categories": [
-			"Detection",
-			"Endpoints and servers"
-		],
+		"categories": ["Detection", "Endpoints and servers"],
 		"official": "https://limacharlie.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/limacharlie/"
 	},
@@ -101,10 +75,7 @@
 		"id": "mitigant",
 		"name": "Mitigant",
 		"description": "Cloud attack emulation for testing detection and response.",
-		"categories": [
-			"Detection",
-			"Cloud security"
-		],
+		"categories": ["Detection", "Cloud security"],
 		"official": "https://www.mitigant.io/en",
 		"source": "https://security.atlases.dev/en/ecosystem/mitigant/"
 	},
@@ -112,10 +83,7 @@
 		"id": "sigma",
 		"name": "Sigma",
 		"description": "Open detection rule format that supports conversion to SIEMs with a compatible backend.",
-		"categories": [
-			"Detection",
-			"Open frameworks"
-		],
+		"categories": ["Detection", "Open frameworks"],
 		"official": "https://sigmahq.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/sigma/"
 	},
@@ -123,10 +91,7 @@
 		"id": "soc-prime",
 		"name": "SOC Prime",
 		"description": "Marketplace of ready-to-deploy detection rules, with AI tools for writing new ones.",
-		"categories": [
-			"Detection",
-			"Threat intelligence"
-		],
+		"categories": ["Detection", "Threat intelligence"],
 		"official": "https://socprime.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/soc-prime/"
 	},
@@ -134,10 +99,7 @@
 		"id": "stratus-red-team",
 		"name": "Stratus Red Team",
 		"description": "Emulates attack techniques in AWS, Azure, Entra ID, Google Cloud and Kubernetes.",
-		"categories": [
-			"Detection",
-			"Cloud security"
-		],
+		"categories": ["Detection", "Cloud security"],
 		"official": "https://stratus-red-team.cloud/",
 		"source": "https://security.atlases.dev/en/ecosystem/stratus-red-team/"
 	},
@@ -145,10 +107,7 @@
 		"id": "tidal-cyber",
 		"name": "Tidal Cyber",
 		"description": "Maps threat intelligence onto your existing defenses to show what is still poorly covered.",
-		"categories": [
-			"Detection",
-			"Threat intelligence"
-		],
+		"categories": ["Detection", "Threat intelligence"],
 		"official": "https://www.tidalcyber.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/tidal-cyber/"
 	},
@@ -156,10 +115,7 @@
 		"id": "yara-x",
 		"name": "YARA-X",
 		"description": "A rewrite of YARA in Rust, for spotting malicious files by pattern.",
-		"categories": [
-			"Detection",
-			"Incident response and forensics"
-		],
+		"categories": ["Detection", "Incident response and forensics"],
 		"official": "https://virustotal.github.io/yara-x/",
 		"source": "https://security.atlases.dev/en/ecosystem/yara-x/"
 	},
@@ -167,10 +123,7 @@
 		"id": "amazon-security-lake",
 		"name": "Amazon Security Lake",
 		"description": "Security data lake in your own AWS account, using the OCSF schema.",
-		"categories": [
-			"Security data",
-			"Cloud security"
-		],
+		"categories": ["Security data", "Cloud security"],
 		"official": "https://aws.amazon.com/security-lake/",
 		"source": "https://security.atlases.dev/en/ecosystem/amazon-security-lake/"
 	},
@@ -178,9 +131,7 @@
 		"id": "cribl-stream",
 		"name": "Cribl Stream",
 		"description": "Pipeline that filters, enriches and routes telemetry before it reaches the SIEM.",
-		"categories": [
-			"Security data"
-		],
+		"categories": ["Security data"],
 		"official": "https://cribl.io/products/stream/",
 		"source": "https://security.atlases.dev/en/ecosystem/cribl-stream/"
 	},
@@ -188,9 +139,7 @@
 		"id": "falcon-onum",
 		"name": "CrowdStrike Falcon Onum",
 		"description": "CrowdStrike’s real-time telemetry pipeline, built on Onum.",
-		"categories": [
-			"Security data"
-		],
+		"categories": ["Security data"],
 		"official": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/falcon-onum/",
 		"source": "https://security.atlases.dev/en/ecosystem/falcon-onum/"
 	},
@@ -198,10 +147,7 @@
 		"id": "datadog-cloud-siem",
 		"name": "Datadog Cloud SIEM",
 		"description": "SaaS SIEM built on Datadog’s log management platform.",
-		"categories": [
-			"Security data",
-			"Cloud security"
-		],
+		"categories": ["Security data", "Cloud security"],
 		"official": "https://www.datadoghq.com/product/cloud-siem/",
 		"source": "https://security.atlases.dev/en/ecosystem/datadog-cloud-siem/"
 	},
@@ -209,9 +155,7 @@
 		"id": "devo",
 		"name": "Devo Security Data Platform",
 		"description": "SaaS security data platform that combines SIEM, SOAR and behavior analytics.",
-		"categories": [
-			"Security data"
-		],
+		"categories": ["Security data"],
 		"official": "https://www.devo.com/platform/intelligent-siem/",
 		"source": "https://security.atlases.dev/en/ecosystem/devo/"
 	},
@@ -219,9 +163,7 @@
 		"id": "fluent-bit",
 		"name": "Fluent Bit",
 		"description": "Lightweight collector for logs, metrics and traces.",
-		"categories": [
-			"Security data"
-		],
+		"categories": ["Security data"],
 		"official": "https://fluentbit.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/fluent-bit/"
 	},
@@ -229,9 +171,7 @@
 		"id": "graylog",
 		"name": "Graylog",
 		"description": "Log management and SIEM, with an open edition.",
-		"categories": [
-			"Security data"
-		],
+		"categories": ["Security data"],
 		"official": "https://graylog.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/graylog/"
 	},
@@ -239,9 +179,7 @@
 		"id": "guardsix",
 		"name": "Guardsix (ex-Logpoint)",
 		"description": "European SIEM, NDR and SOAR, formerly Logpoint.",
-		"categories": [
-			"Security data"
-		],
+		"categories": ["Security data"],
 		"official": "https://guardsix.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/guardsix/"
 	},
@@ -249,10 +187,7 @@
 		"id": "opensearch-security-analytics",
 		"name": "OpenSearch Security Analytics",
 		"description": "SIEM module that ships with OpenSearch.",
-		"categories": [
-			"Security data",
-			"Detection"
-		],
+		"categories": ["Security data", "Detection"],
 		"official": "https://docs.opensearch.org/latest/security-analytics/",
 		"source": "https://security.atlases.dev/en/ecosystem/opensearch-security-analytics/"
 	},
@@ -260,10 +195,7 @@
 		"id": "panther",
 		"name": "Panther",
 		"description": "SIEM with detections written in Python, now owned by Databricks.",
-		"categories": [
-			"Security data",
-			"Detection"
-		],
+		"categories": ["Security data", "Detection"],
 		"official": "https://panther.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/panther/"
 	},
@@ -271,10 +203,7 @@
 		"id": "security-onion",
 		"name": "Security Onion",
 		"description": "Free Linux distribution for network monitoring, threat hunting and log management.",
-		"categories": [
-			"Security data",
-			"Incident response and forensics"
-		],
+		"categories": ["Security data", "Incident response and forensics"],
 		"official": "https://securityonionsolutions.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/security-onion/"
 	},
@@ -282,9 +211,7 @@
 		"id": "securonix",
 		"name": "Securonix Unified Defense SIEM",
 		"description": "SaaS SIEM with behavior analytics, SOAR, threat intelligence and AI agents.",
-		"categories": [
-			"Security data"
-		],
+		"categories": ["Security data"],
 		"official": "https://www.securonix.com/products/unified-defense-siem/",
 		"source": "https://security.atlases.dev/en/ecosystem/securonix/"
 	},
@@ -292,9 +219,7 @@
 		"id": "sumo-logic",
 		"name": "Sumo Logic",
 		"description": "Managed log analytics and SIEM, with AI agents.",
-		"categories": [
-			"Security data"
-		],
+		"categories": ["Security data"],
 		"official": "https://www.sumologic.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/sumo-logic/"
 	},
@@ -302,9 +227,7 @@
 		"id": "tenzir",
 		"name": "Tenzir",
 		"description": "Security data pipelines built on an open engine from a Hamburg vendor.",
-		"categories": [
-			"Security data"
-		],
+		"categories": ["Security data"],
 		"official": "https://tenzir.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/tenzir/"
 	},
@@ -312,9 +235,7 @@
 		"id": "vector",
 		"name": "Vector",
 		"description": "Open source log and metrics pipeline written in Rust.",
-		"categories": [
-			"Security data"
-		],
+		"categories": ["Security data"],
 		"official": "https://vector.dev/",
 		"source": "https://security.atlases.dev/en/ecosystem/vector/"
 	},
@@ -322,10 +243,7 @@
 		"id": "wazuh",
 		"name": "Wazuh",
 		"description": "Open source SIEM and XDR with an agent on endpoints and servers.",
-		"categories": [
-			"Security data",
-			"Endpoints and servers"
-		],
+		"categories": ["Security data", "Endpoints and servers"],
 		"official": "https://wazuh.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/wazuh/"
 	},
@@ -333,9 +251,7 @@
 		"id": "abuse-ch",
 		"name": "abuse.ch",
 		"description": "Free, community-fed platforms of malware indicators.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://abuse.ch/",
 		"source": "https://security.atlases.dev/en/ecosystem/abuse-ch/"
 	},
@@ -343,9 +259,7 @@
 		"id": "anomali",
 		"name": "Anomali",
 		"description": "Threat intelligence and security data combined in an agentic platform.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://www.anomali.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/anomali/"
 	},
@@ -353,9 +267,7 @@
 		"id": "bitsight",
 		"name": "Bitsight",
 		"description": "Security ratings, external attack surface and threat intelligence.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://www.bitsight.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/bitsight/"
 	},
@@ -363,9 +275,7 @@
 		"id": "board-of-cyber",
 		"name": "Board of Cyber Security Rating",
 		"description": "French automated, non-intrusive security rating of an organization and its suppliers.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://www.boardofcyber.io/en/nos-solutions/notation-cyber",
 		"source": "https://security.atlases.dev/en/ecosystem/board-of-cyber/"
 	},
@@ -373,9 +283,7 @@
 		"id": "citalid",
 		"name": "Citalid",
 		"description": "Cyber risk quantification (CRQ) driven by threat intelligence.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://www.citalid.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/citalid/"
 	},
@@ -383,10 +291,7 @@
 		"id": "strangebee-cortex",
 		"name": "Cortex",
 		"description": "Open source engine that analyzes observables and runs automated responses, built to work with TheHive.",
-		"categories": [
-			"Threat intelligence",
-			"Incident response and forensics"
-		],
+		"categories": ["Threat intelligence", "Incident response and forensics"],
 		"official": "https://strangebee.com/cortex/",
 		"source": "https://security.atlases.dev/en/ecosystem/strangebee-cortex/"
 	},
@@ -394,10 +299,7 @@
 		"id": "crowdsec",
 		"name": "CrowdSec",
 		"description": "Open source detection engine plus crowd-sourced IP reputation.",
-		"categories": [
-			"Threat intelligence",
-			"Network, SSE and browser"
-		],
+		"categories": ["Threat intelligence", "Network, SSE and browser"],
 		"official": "https://www.crowdsec.net/",
 		"source": "https://security.atlases.dev/en/ecosystem/crowdsec/"
 	},
@@ -405,9 +307,7 @@
 		"id": "cybelangel",
 		"name": "CybelAngel",
 		"description": "External monitoring: attack surface, data leaks, brand abuse and the dark web.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://cybelangel.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/cybelangel/"
 	},
@@ -415,9 +315,7 @@
 		"id": "cyware",
 		"name": "Cyware",
 		"description": "Threat intelligence and sharing platform, with AI agents that act on it.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://www.cyware.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/cyware/"
 	},
@@ -425,9 +323,7 @@
 		"id": "eclecticiq",
 		"name": "EclecticIQ",
 		"description": "Threat intelligence platform from a Dutch vendor, with built-in AI.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://www.eclecticiq.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/eclecticiq/"
 	},
@@ -435,9 +331,7 @@
 		"id": "google-threat-intelligence",
 		"name": "Google Threat Intelligence",
 		"description": "Intelligence from Google, Mandiant and VirusTotal, analyzed with Gemini.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://cloud.google.com/security/products/threat-intelligence",
 		"source": "https://security.atlases.dev/en/ecosystem/google-threat-intelligence/"
 	},
@@ -445,9 +339,7 @@
 		"id": "greynoise",
 		"name": "GreyNoise",
 		"description": "Separates internet background noise from activity aimed at your network.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://www.greynoise.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/greynoise/"
 	},
@@ -455,10 +347,7 @@
 		"id": "intelowl",
 		"name": "IntelOwl",
 		"description": "Enriches an indicator by querying dozens of sources in a single call.",
-		"categories": [
-			"Threat intelligence",
-			"Incident response and forensics"
-		],
+		"categories": ["Threat intelligence", "Incident response and forensics"],
 		"official": "https://intelowlproject.github.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/intelowl/"
 	},
@@ -466,10 +355,7 @@
 		"id": "malpedia",
 		"name": "Malpedia",
 		"description": "Encyclopedia of malware families, run by Fraunhofer FKIE.",
-		"categories": [
-			"Threat intelligence",
-			"Incident response and forensics"
-		],
+		"categories": ["Threat intelligence", "Incident response and forensics"],
 		"official": "https://malpedia.caad.fkie.fraunhofer.de/",
 		"source": "https://security.atlases.dev/en/ecosystem/malpedia/"
 	},
@@ -477,9 +363,7 @@
 		"id": "misp",
 		"name": "MISP",
 		"description": "Open source platform for sharing indicators between security teams.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://www.misp-project.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/misp/"
 	},
@@ -487,9 +371,7 @@
 		"id": "opencti",
 		"name": "OpenCTI",
 		"description": "Open threat intelligence platform built on STIX.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://filigran.io/products/opencti",
 		"source": "https://security.atlases.dev/en/ecosystem/opencti/"
 	},
@@ -497,9 +379,7 @@
 		"id": "recorded-future",
 		"name": "Recorded Future",
 		"description": "Commercial threat intelligence, owned by Mastercard.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://www.recordedfuture.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/recorded-future/"
 	},
@@ -507,9 +387,7 @@
 		"id": "securityscorecard",
 		"name": "SecurityScorecard",
 		"description": "A to F security ratings and the TITAN AI third-party risk management platform.",
-		"categories": [
-			"Threat intelligence"
-		],
+		"categories": ["Threat intelligence"],
 		"official": "https://securityscorecard.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/securityscorecard/"
 	},
@@ -517,10 +395,7 @@
 		"id": "zerofox",
 		"name": "ZeroFox",
 		"description": "External protection: brand impersonation, compromised credentials and takedowns.",
-		"categories": [
-			"Threat intelligence",
-			"Fraud, impersonation and deepfakes"
-		],
+		"categories": ["Threat intelligence", "Fraud, impersonation and deepfakes"],
 		"official": "https://www.zerofox.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/zerofox/"
 	},
@@ -528,9 +403,7 @@
 		"id": "autopsy",
 		"name": "Autopsy",
 		"description": "Desktop disk forensics interface built on The Sleuth Kit.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://www.sleuthkit.org/autopsy/",
 		"source": "https://security.atlases.dev/en/ecosystem/autopsy/"
 	},
@@ -538,9 +411,7 @@
 		"id": "binalyze-air",
 		"name": "Binalyze AIR",
 		"description": "Commercial platform for forensic collection and analysis at scale, built in Estonia.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://binalyze.ai/",
 		"source": "https://security.atlases.dev/en/ecosystem/binalyze-air/"
 	},
@@ -548,9 +419,7 @@
 		"id": "cisa-ctep",
 		"name": "CISA Tabletop Exercise Packages",
 		"description": "Ready-made packages for running your own tabletop exercise.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages",
 		"source": "https://security.atlases.dev/en/ecosystem/cisa-ctep/"
 	},
@@ -558,9 +427,7 @@
 		"id": "cyberchef",
 		"name": "CyberChef",
 		"description": "Open source web app from GCHQ to decode, convert and analyze data in the browser.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://gchq.github.io/CyberChef/",
 		"source": "https://security.atlases.dev/en/ecosystem/cyberchef/"
 	},
@@ -568,9 +435,7 @@
 		"id": "dfir-orc",
 		"name": "DFIR ORC",
 		"description": "Windows forensic artifact collector published by ANSSI, the French national cybersecurity agency.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://dfir-orc.github.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/dfir-orc/"
 	},
@@ -578,9 +443,7 @@
 		"id": "dfir-iris",
 		"name": "DFIR-IRIS",
 		"description": "Collaborative case management platform built by and for incident response teams.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://www.dfir-iris.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/dfir-iris/"
 	},
@@ -588,10 +451,7 @@
 		"id": "ncsc-exercise-in-a-box",
 		"name": "Exercise in a Box (NCSC)",
 		"description": "Free cyber incident response exercises from the UK’s cybersecurity agency.",
-		"categories": [
-			"Incident response and forensics",
-			"Human risk"
-		],
+		"categories": ["Incident response and forensics", "Human risk"],
 		"official": "https://www.ncsc.gov.uk/section/exercise-in-a-box/overview",
 		"source": "https://security.atlases.dev/en/ecosystem/ncsc-exercise-in-a-box/"
 	},
@@ -599,9 +459,7 @@
 		"id": "fir",
 		"name": "FIR (Fast Incident Response)",
 		"description": "Lightweight incident tracking tool written by the Société Générale CERT.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://github.com/certsocietegenerale/FIR",
 		"source": "https://security.atlases.dev/en/ecosystem/fir/"
 	},
@@ -609,10 +467,7 @@
 		"id": "glimps-malware",
 		"name": "GLIMPS Malware",
 		"description": "File and malware analysis by code genetics, with an investigation console for analysts.",
-		"categories": [
-			"Incident response and forensics",
-			"Threat intelligence"
-		],
+		"categories": ["Incident response and forensics", "Threat intelligence"],
 		"official": "https://www.glimps.re/produits/investiguer/glimps-malware-expert/",
 		"source": "https://security.atlases.dev/en/ecosystem/glimps-malware/"
 	},
@@ -620,9 +475,7 @@
 		"id": "grr",
 		"name": "GRR Rapid Response",
 		"description": "Remote live forensics framework with an agent on endpoints and a central server.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://github.com/google/grr",
 		"source": "https://security.atlases.dev/en/ecosystem/grr/"
 	},
@@ -630,10 +483,7 @@
 		"id": "immersive",
 		"name": "Immersive (Crisis Simulations)",
 		"description": "Branching cyber crisis exercises for the whole decision chain.",
-		"categories": [
-			"Incident response and forensics",
-			"Human risk"
-		],
+		"categories": ["Incident response and forensics", "Human risk"],
 		"official": "https://www.immersivelabs.com/use-case/crisis-management",
 		"source": "https://security.atlases.dev/en/ecosystem/immersive/"
 	},
@@ -641,9 +491,7 @@
 		"id": "joe-sandbox",
 		"name": "Joe Sandbox",
 		"description": "Automated analysis of suspicious files and URLs on Windows, macOS and Linux, in the cloud or on premises.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://www.joesecurity.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/joe-sandbox/"
 	},
@@ -651,9 +499,7 @@
 		"id": "magnet-axiom-cyber",
 		"name": "Magnet Axiom Cyber",
 		"description": "Commercial suite for remote collection and analysis in corporate investigations.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://www.magnetforensics.com/products/magnet-axiom-cyber/",
 		"source": "https://security.atlases.dev/en/ecosystem/magnet-axiom-cyber/"
 	},
@@ -661,10 +507,7 @@
 		"id": "shuffle",
 		"name": "Shuffle",
 		"description": "Open source SOAR platform that automates SOC tasks, with incident management.",
-		"categories": [
-			"Incident response and forensics",
-			"Detection"
-		],
+		"categories": ["Incident response and forensics", "Detection"],
 		"official": "https://shuffler.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/shuffle/"
 	},
@@ -672,9 +515,7 @@
 		"id": "timesketch",
 		"name": "Timesketch",
 		"description": "Collaborative forensic timeline analysis.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://timesketch.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/timesketch/"
 	},
@@ -682,9 +523,7 @@
 		"id": "tracecat",
 		"name": "Tracecat",
 		"description": "Open source security automation platform with cases, workflows and AI agents.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://www.tracecat.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/tracecat/"
 	},
@@ -692,10 +531,7 @@
 		"id": "velociraptor",
 		"name": "Velociraptor",
 		"description": "Open source forensic collection and threat hunting across thousands of endpoints.",
-		"categories": [
-			"Incident response and forensics",
-			"Endpoints and servers"
-		],
+		"categories": ["Incident response and forensics", "Endpoints and servers"],
 		"official": "https://docs.velociraptor.app/",
 		"source": "https://security.atlases.dev/en/ecosystem/velociraptor/"
 	},
@@ -703,10 +539,7 @@
 		"id": "vmray",
 		"name": "VMRay",
 		"description": "Dynamic sandbox for malware and phishing analysis, plus a threat intelligence feed.",
-		"categories": [
-			"Incident response and forensics",
-			"Threat intelligence"
-		],
+		"categories": ["Incident response and forensics", "Threat intelligence"],
 		"official": "https://www.vmray.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/vmray/"
 	},
@@ -714,9 +547,7 @@
 		"id": "volatility",
 		"name": "Volatility 3",
 		"description": "The standard tool for memory forensics.",
-		"categories": [
-			"Incident response and forensics"
-		],
+		"categories": ["Incident response and forensics"],
 		"official": "https://volatilityfoundation.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/volatility/"
 	},
@@ -724,10 +555,7 @@
 		"id": "advens",
 		"name": "Advens (mySOC)",
 		"description": "mySOC managed security service, qualified by ANSSI for detection (PDIS) and incident response (PRIS).",
-		"categories": [
-			"Managed services (MDR)",
-			"Incident response and forensics"
-		],
+		"categories": ["Managed services (MDR)", "Incident response and forensics"],
 		"official": "https://www.advens.com/mysoc/",
 		"source": "https://security.atlases.dev/en/ecosystem/advens/"
 	},
@@ -735,10 +563,7 @@
 		"id": "airbus-protect",
 		"name": "Airbus Protect",
 		"description": "SOC and MDR services from Airbus’s cybersecurity subsidiary, qualified by ANSSI for detection (PDIS).",
-		"categories": [
-			"Managed services (MDR)",
-			"Incident response and forensics"
-		],
+		"categories": ["Managed services (MDR)", "Incident response and forensics"],
 		"official": "https://www.protect.airbus.com/cybersecurity/managed-security-services/soc-services",
 		"source": "https://security.atlases.dev/en/ecosystem/airbus-protect/"
 	},
@@ -746,10 +571,7 @@
 		"id": "almond",
 		"name": "Almond (SOC CWATCH)",
 		"description": "CWATCH managed SOC and CERT from Almond, a French provider qualified by ANSSI for audits (PASSI) and consulting (PACS).",
-		"categories": [
-			"Managed services (MDR)",
-			"Incident response and forensics"
-		],
+		"categories": ["Managed services (MDR)", "Incident response and forensics"],
 		"official": "https://almond.eu/cybersecurity/i-need-detection/",
 		"source": "https://security.atlases.dev/en/ecosystem/almond/"
 	},
@@ -757,9 +579,7 @@
 		"id": "arctic-wolf",
 		"name": "Arctic Wolf MDR",
 		"description": "MDR with a 24/7 SOC and a named team for each customer.",
-		"categories": [
-			"Managed services (MDR)"
-		],
+		"categories": ["Managed services (MDR)"],
 		"official": "https://arcticwolf.com/solutions/managed-detection-and-response/",
 		"source": "https://security.atlases.dev/en/ecosystem/arctic-wolf/"
 	},
@@ -767,9 +587,7 @@
 		"id": "esentire",
 		"name": "eSentire MDR",
 		"description": "Canadian MDR with unlimited incident response included.",
-		"categories": [
-			"Managed services (MDR)"
-		],
+		"categories": ["Managed services (MDR)"],
 		"official": "https://www.esentire.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/esentire/"
 	},
@@ -777,9 +595,7 @@
 		"id": "expel",
 		"name": "Expel MDR",
 		"description": "MDR that works with your existing tools and shows you its investigations.",
-		"categories": [
-			"Managed services (MDR)"
-		],
+		"categories": ["Managed services (MDR)"],
 		"official": "https://expel.com/mdr-packages/",
 		"source": "https://security.atlases.dev/en/ecosystem/expel/"
 	},
@@ -787,9 +603,7 @@
 		"id": "eye-security",
 		"name": "Eye Security",
 		"description": "Dutch MDR provider that bundles monitoring, incident response and cyber insurance.",
-		"categories": [
-			"Managed services (MDR)"
-		],
+		"categories": ["Managed services (MDR)"],
 		"official": "https://eye.security/solution/managed-detection-and-response/",
 		"source": "https://security.atlases.dev/en/ecosystem/eye-security/"
 	},
@@ -797,10 +611,7 @@
 		"id": "huntress",
 		"name": "Huntress Managed EDR",
 		"description": "Managed EDR with a 24/7 SOC at a flat price.",
-		"categories": [
-			"Managed services (MDR)",
-			"Endpoints and servers"
-		],
+		"categories": ["Managed services (MDR)", "Endpoints and servers"],
 		"official": "https://www.huntress.com/platform/managed-edr",
 		"source": "https://security.atlases.dev/en/ecosystem/huntress/"
 	},
@@ -808,10 +619,7 @@
 		"id": "intrinsec",
 		"name": "Intrinsec (CERT Intrinsec)",
 		"description": "Incident response and crisis management, qualified by ANSSI as a PRIS.",
-		"categories": [
-			"Managed services (MDR)",
-			"Incident response and forensics"
-		],
+		"categories": ["Managed services (MDR)", "Incident response and forensics"],
 		"official": "https://www.intrinsec.com/cert-intrinsec/",
 		"source": "https://security.atlases.dev/en/ecosystem/intrinsec/"
 	},
@@ -819,10 +627,7 @@
 		"id": "kudelski-security",
 		"name": "Kudelski Security MDR",
 		"description": "MDR from Kudelski Security, the cybersecurity division of Switzerland’s Kudelski Group, covering IT and OT (industrial systems).",
-		"categories": [
-			"Managed services (MDR)",
-			"OT and IoT"
-		],
+		"categories": ["Managed services (MDR)", "OT and IoT"],
 		"official": "https://kudelskisecurity.com/services/detection-and-response/managed-detection-and-response",
 		"source": "https://security.atlases.dev/en/ecosystem/kudelski-security/"
 	},
@@ -842,10 +647,7 @@
 		"id": "nviso",
 		"name": "NVISO Managed Security Services",
 		"description": "MDR and managed security services from NVISO, a Belgian cybersecurity firm.",
-		"categories": [
-			"Managed services (MDR)",
-			"Incident response and forensics"
-		],
+		"categories": ["Managed services (MDR)", "Incident response and forensics"],
 		"official": "https://www.nviso.eu/service/managed-security-services",
 		"source": "https://security.atlases.dev/en/ecosystem/nviso/"
 	},
@@ -853,10 +655,7 @@
 		"id": "orange-cyberdefense",
 		"name": "Orange Cyberdefense",
 		"description": "Orange’s cybersecurity arm, qualified by ANSSI for detection (PDIS) and incident response (PRIS).",
-		"categories": [
-			"Managed services (MDR)",
-			"Incident response and forensics"
-		],
+		"categories": ["Managed services (MDR)", "Incident response and forensics"],
 		"official": "https://www.orangecyberdefense.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/orange-cyberdefense/"
 	},
@@ -864,9 +663,7 @@
 		"id": "sophos-mdr",
 		"name": "Sophos MDR",
 		"description": "Sophos 24/7 MDR service that also works with other EDR tools.",
-		"categories": [
-			"Managed services (MDR)"
-		],
+		"categories": ["Managed services (MDR)"],
 		"official": "https://www.sophos.com/en-us/products/managed-detection-and-response",
 		"source": "https://security.atlases.dev/en/ecosystem/sophos-mdr/"
 	},
@@ -874,10 +671,7 @@
 		"id": "sopra-steria",
 		"name": "Sopra Steria (cybersécurité)",
 		"description": "French IT services group qualified by ANSSI for audits (PASSI), detection (PDIS) and incident response (PRIS).",
-		"categories": [
-			"Managed services (MDR)",
-			"Incident response and forensics"
-		],
+		"categories": ["Managed services (MDR)", "Incident response and forensics"],
 		"official": "https://www.soprasteria.fr/services/offre-cybersecurite",
 		"source": "https://security.atlases.dev/en/ecosystem/sopra-steria/"
 	},
@@ -885,10 +679,7 @@
 		"id": "thales-cyber",
 		"name": "Thales Cyber Solutions",
 		"description": "Thales managed SOC and incident response, qualified by ANSSI for detection (PDIS) and response (PRIS).",
-		"categories": [
-			"Managed services (MDR)",
-			"Incident response and forensics"
-		],
+		"categories": ["Managed services (MDR)", "Incident response and forensics"],
 		"official": "https://www.thalesgroup.com/en/solutions-catalogue/cybersecurity/cybersecurity-services/managed-detection-and-response",
 		"source": "https://security.atlases.dev/en/ecosystem/thales-cyber/"
 	},
@@ -908,10 +699,7 @@
 		"id": "wavestone",
 		"name": "Wavestone (CERT-Wavestone)",
 		"description": "Consulting firm CERT, qualified by ANSSI as a PRIS.",
-		"categories": [
-			"Managed services (MDR)",
-			"Incident response and forensics"
-		],
+		"categories": ["Managed services (MDR)", "Incident response and forensics"],
 		"official": "https://www.wavestone.com/fr/nos-expertises/cybersecurite-wavestone/cert-wavestone/",
 		"source": "https://security.atlases.dev/en/ecosystem/wavestone/"
 	},
@@ -919,9 +707,7 @@
 		"id": "zscaler-mdr",
 		"name": "Zscaler MDR (ex-Red Canary)",
 		"description": "Red Canary’s MDR, now sold by Zscaler.",
-		"categories": [
-			"Managed services (MDR)"
-		],
+		"categories": ["Managed services (MDR)"],
 		"official": "https://www.zscaler.com/products-and-solutions/managed-detection-and-response",
 		"source": "https://security.atlases.dev/en/ecosystem/zscaler-mdr/"
 	},
@@ -929,9 +715,7 @@
 		"id": "airlock-digital",
 		"name": "Airlock Digital",
 		"description": "Application allowlisting from an Australian vendor.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://www.airlockdigital.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/airlock-digital/"
 	},
@@ -939,9 +723,7 @@
 		"id": "check-point-harmony-endpoint",
 		"name": "Check Point Harmony Endpoint",
 		"description": "EPP, EDR and XDR in one agent, managed on premises, in the cloud or by a service provider.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://www.checkpoint.com/harmony/endpoint/",
 		"source": "https://security.atlases.dev/en/ecosystem/check-point-harmony-endpoint/"
 	},
@@ -949,9 +731,7 @@
 		"id": "cis-cat",
 		"name": "CIS-CAT et CIS Benchmarks",
 		"description": "Assess configurations against the CIS Benchmarks.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://www.cisecurity.org/cybersecurity-tools/cis-cat-pro",
 		"source": "https://security.atlases.dev/en/ecosystem/cis-cat/"
 	},
@@ -959,10 +739,7 @@
 		"id": "cyberwatch",
 		"name": "Cyberwatch",
 		"description": "French vulnerability and compliance management platform, available as SaaS, on premises or air-gapped.",
-		"categories": [
-			"Endpoints and servers",
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Endpoints and servers", "Offensive testing and bug bounty"],
 		"official": "https://cyberwatch.com/plateforme-ctem/gestion-des-vulnerabilites",
 		"source": "https://security.atlases.dev/en/ecosystem/cyberwatch/"
 	},
@@ -970,9 +747,7 @@
 		"id": "fleet",
 		"name": "Fleet",
 		"description": "Open device management built on osquery.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://fleetdm.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/fleet/"
 	},
@@ -980,9 +755,7 @@
 		"id": "fortiedr",
 		"name": "FortiEDR",
 		"description": "Fortinet EDR with a lightweight agent, automated response and offline protection.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://www.fortinet.com/products/endpoint-security/fortiedr",
 		"source": "https://security.atlases.dev/en/ecosystem/fortiedr/"
 	},
@@ -990,9 +763,7 @@
 		"id": "g-data",
 		"name": "G DATA Endpoint Security et XDR",
 		"description": "Endpoint protection and XDR from a German vendor with support based in Germany.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://www.gdata.de/unternehmen/endpoint-security-software",
 		"source": "https://security.atlases.dev/en/ecosystem/g-data/"
 	},
@@ -1000,9 +771,7 @@
 		"id": "hardeningkitty",
 		"name": "HardeningKitty",
 		"description": "Windows auditing and hardening in PowerShell.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://github.com/scipag/HardeningKitty",
 		"source": "https://security.atlases.dev/en/ecosystem/hardeningkitty/"
 	},
@@ -1010,9 +779,7 @@
 		"id": "heimdal",
 		"name": "Heimdal",
 		"description": "Danish platform that combines patch management, antivirus, EDR, XDR and a managed SOC service.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://heimdalsecurity.com/enterprise-security/products/extended-detection-and-response",
 		"source": "https://security.atlases.dev/en/ecosystem/heimdal/"
 	},
@@ -1020,9 +787,7 @@
 		"id": "lynis",
 		"name": "Lynis",
 		"description": "Security auditing and hardening checks for Linux, macOS and Unix.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://cisofy.com/lynis/",
 		"source": "https://security.atlases.dev/en/ecosystem/lynis/"
 	},
@@ -1030,9 +795,7 @@
 		"id": "openscap",
 		"name": "OpenSCAP",
 		"description": "Configuration compliance scanning in the SCAP format.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://www.open-scap.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/openscap/"
 	},
@@ -1040,10 +803,7 @@
 		"id": "osquery",
 		"name": "osquery",
 		"description": "Query endpoints in SQL: processes, ports, packages, users.",
-		"categories": [
-			"Endpoints and servers",
-			"Incident response and forensics"
-		],
+		"categories": ["Endpoints and servers", "Incident response and forensics"],
 		"official": "https://osquery.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/osquery/"
 	},
@@ -1051,10 +811,7 @@
 		"id": "pradeo",
 		"name": "Pradeo",
 		"description": "French mobile security vendor: threat defense for Android and iOS, plus app security testing.",
-		"categories": [
-			"Endpoints and servers",
-			"AppSec and supply chain"
-		],
+		"categories": ["Endpoints and servers", "AppSec and supply chain"],
 		"official": "https://www.pradeo.com/fr/solution/securite-mobile/mobile-threat-defense/",
 		"source": "https://security.atlases.dev/en/ecosystem/pradeo/"
 	},
@@ -1062,10 +819,7 @@
 		"id": "sysmon",
 		"name": "Sysmon",
 		"description": "Detailed activity logging for Windows endpoints, with a Linux version.",
-		"categories": [
-			"Endpoints and servers",
-			"Detection"
-		],
+		"categories": ["Endpoints and servers", "Detection"],
 		"official": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
 		"source": "https://security.atlases.dev/en/ecosystem/sysmon/"
 	},
@@ -1073,10 +827,7 @@
 		"id": "tehtris",
 		"name": "Tehtris EDR",
 		"description": "French EPP and EDR hosted in Europe, with a SecNumCloud option.",
-		"categories": [
-			"Endpoints and servers",
-			"Managed services (MDR)"
-		],
+		"categories": ["Endpoints and servers", "Managed services (MDR)"],
 		"official": "https://tehtris.com/edr",
 		"source": "https://security.atlases.dev/en/ecosystem/tehtris/"
 	},
@@ -1084,9 +835,7 @@
 		"id": "threatlocker",
 		"name": "ThreatLocker",
 		"description": "Application allowlisting and ringfencing of approved software.",
-		"categories": [
-			"Endpoints and servers"
-		],
+		"categories": ["Endpoints and servers"],
 		"official": "https://www.threatlocker.com/capabilities/allowlisting",
 		"source": "https://security.atlases.dev/en/ecosystem/threatlocker/"
 	},
@@ -1094,10 +843,7 @@
 		"id": "trend-vision-one",
 		"name": "TrendAI Vision One",
 		"description": "Trend Micro platform that combines endpoint protection, XDR, SIEM and cyber risk exposure management.",
-		"categories": [
-			"Endpoints and servers",
-			"Security data"
-		],
+		"categories": ["Endpoints and servers", "Security data"],
 		"official": "https://www.trendaisecurity.com/en-us/platform",
 		"source": "https://security.atlases.dev/en/ecosystem/trend-vision-one/"
 	},
@@ -1105,9 +851,7 @@
 		"id": "akamai-guardicore",
 		"name": "Akamai Guardicore Segmentation",
 		"description": "Akamai microsegmentation that limits an attacker’s lateral movement.",
-		"categories": [
-			"Network, SSE and browser"
-		],
+		"categories": ["Network, SSE and browser"],
 		"official": "https://www.akamai.com/products/akamai-guardicore-segmentation",
 		"source": "https://security.atlases.dev/en/ecosystem/akamai-guardicore/"
 	},
@@ -1115,10 +859,7 @@
 		"id": "chrome-enterprise-premium",
 		"name": "Chrome Enterprise Premium",
 		"description": "Adds data loss prevention (DLP) and context-aware access to Chrome.",
-		"categories": [
-			"Network, SSE and browser",
-			"Data security"
-		],
+		"categories": ["Network, SSE and browser", "Data security"],
 		"official": "https://chromeenterprise.google/products/chrome-enterprise-premium/",
 		"source": "https://security.atlases.dev/en/ecosystem/chrome-enterprise-premium/"
 	},
@@ -1137,10 +878,7 @@
 		"id": "falcon-seraphic",
 		"name": "CrowdStrike Falcon Seraphic Enterprise Browser",
 		"description": "Secures the browsers people already use, with no new browser or proxy.",
-		"categories": [
-			"Network, SSE and browser",
-			"Endpoints and servers"
-		],
+		"categories": ["Network, SSE and browser", "Endpoints and servers"],
 		"official": "https://www.crowdstrike.com/en-us/platform/falcon-seraphic-enterprise-browser/",
 		"source": "https://security.atlases.dev/en/ecosystem/falcon-seraphic/"
 	},
@@ -1148,10 +886,7 @@
 		"id": "darktrace",
 		"name": "Darktrace / NETWORK",
 		"description": "Flags unusual network behavior and can cut off a suspicious connection.",
-		"categories": [
-			"Network, SSE and browser",
-			"OT and IoT"
-		],
+		"categories": ["Network, SSE and browser", "OT and IoT"],
 		"official": "https://www.darktrace.com/products/network",
 		"source": "https://security.atlases.dev/en/ecosystem/darktrace/"
 	},
@@ -1159,9 +894,7 @@
 		"id": "olfeo",
 		"name": "Ekinops SSE (ex-Olfeo)",
 		"description": "Olfeo’s secure web gateway and security service edge (SSE), now sold under the Ekinops brand.",
-		"categories": [
-			"Network, SSE and browser"
-		],
+		"categories": ["Network, SSE and browser"],
 		"official": "https://www.ekinops.com/fr/produits-services/cybersecurite/sse",
 		"source": "https://security.atlases.dev/en/ecosystem/olfeo/"
 	},
@@ -1169,10 +902,7 @@
 		"id": "ermes",
 		"name": "Ermes Browser Security",
 		"description": "Italian browser extension that protects the browser people already use: data leaks, phishing, AI tool use.",
-		"categories": [
-			"Network, SSE and browser",
-			"Data security"
-		],
+		"categories": ["Network, SSE and browser", "Data security"],
 		"official": "https://www.ermes.company/browser-security",
 		"source": "https://security.atlases.dev/en/ecosystem/ermes/"
 	},
@@ -1180,9 +910,7 @@
 		"id": "exeon",
 		"name": "Exeon.NDR",
 		"description": "Swiss network detection and response (NDR) that works from metadata, with no sensor or agent.",
-		"categories": [
-			"Network, SSE and browser"
-		],
+		"categories": ["Network, SSE and browser"],
 		"official": "https://exeon.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/exeon/"
 	},
@@ -1201,10 +929,7 @@
 		"id": "fortigate",
 		"name": "FortiGate",
 		"description": "Fortinet next-generation firewall (NGFW), as an appliance, a virtual machine or a service.",
-		"categories": [
-			"Network, SSE and browser",
-			"OT and IoT"
-		],
+		"categories": ["Network, SSE and browser", "OT and IoT"],
 		"official": "https://www.fortinet.com/products/next-generation-firewall",
 		"source": "https://security.atlases.dev/en/ecosystem/fortigate/"
 	},
@@ -1212,9 +937,7 @@
 		"id": "gatewatcher",
 		"name": "Gatewatcher NDR",
 		"description": "French network detection and response platform, with sensors qualified by ANSSI.",
-		"categories": [
-			"Network, SSE and browser"
-		],
+		"categories": ["Network, SSE and browser"],
 		"official": "https://www.gatewatcher.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/gatewatcher/"
 	},
@@ -1222,10 +945,7 @@
 		"id": "imperva",
 		"name": "Imperva Application Security",
 		"description": "Thales suite that protects web apps and APIs: WAF, bot management, DDoS, client-side protection.",
-		"categories": [
-			"Network, SSE and browser",
-			"AppSec and supply chain"
-		],
+		"categories": ["Network, SSE and browser", "AppSec and supply chain"],
 		"official": "https://www.imperva.com/products/application-security/",
 		"source": "https://security.atlases.dev/en/ecosystem/imperva/"
 	},
@@ -1233,10 +953,7 @@
 		"id": "island",
 		"name": "Island Enterprise Browser",
 		"description": "A browser built for work, with company security rules built in.",
-		"categories": [
-			"Network, SSE and browser",
-			"Data security"
-		],
+		"categories": ["Network, SSE and browser", "Data security"],
 		"official": "https://www.island.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/island/"
 	},
@@ -1244,10 +961,7 @@
 		"id": "jizo-ai",
 		"name": "Jizô AI",
 		"description": "French network detection and response (NDR) for IT, OT and cloud, air-gapped networks included.",
-		"categories": [
-			"Network, SSE and browser",
-			"OT and IoT"
-		],
+		"categories": ["Network, SSE and browser", "OT and IoT"],
 		"official": "https://www.jizo.ai/fr/",
 		"source": "https://security.atlases.dev/en/ecosystem/jizo-ai/"
 	},
@@ -1255,9 +969,7 @@
 		"id": "menlo-security",
 		"name": "Menlo Security",
 		"description": "Secures browsing through remote isolation, an extension or an enterprise browser.",
-		"categories": [
-			"Network, SSE and browser"
-		],
+		"categories": ["Network, SSE and browser"],
 		"official": "https://www.menlosecurity.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/menlo-security/"
 	},
@@ -1265,10 +977,7 @@
 		"id": "netbird",
 		"name": "NetBird",
 		"description": "Zero trust private network on WireGuard, managed or self-hosted.",
-		"categories": [
-			"Network, SSE and browser",
-			"Identity and access"
-		],
+		"categories": ["Network, SSE and browser", "Identity and access"],
 		"official": "https://netbird.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/netbird/"
 	},
@@ -1276,9 +985,7 @@
 		"id": "opnsense",
 		"name": "OPNsense",
 		"description": "Open source firewall and router on FreeBSD, backed by a Dutch company.",
-		"categories": [
-			"Network, SSE and browser"
-		],
+		"categories": ["Network, SSE and browser"],
 		"official": "https://opnsense.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/opnsense/"
 	},
@@ -1286,10 +993,7 @@
 		"id": "stormshield",
 		"name": "Stormshield Network Security",
 		"description": "French firewalls qualified by ANSSI, from branch offices to industrial networks.",
-		"categories": [
-			"Network, SSE and browser",
-			"OT and IoT"
-		],
+		"categories": ["Network, SSE and browser", "OT and IoT"],
 		"official": "https://www.stormshield.com/products-services/products/network-security/",
 		"source": "https://security.atlases.dev/en/ecosystem/stormshield/"
 	},
@@ -1297,10 +1001,7 @@
 		"id": "suricata",
 		"name": "Suricata",
 		"description": "Open source intrusion detection and prevention engine with network monitoring.",
-		"categories": [
-			"Network, SSE and browser",
-			"Detection"
-		],
+		"categories": ["Network, SSE and browser", "Detection"],
 		"official": "https://suricata.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/suricata/"
 	},
@@ -1308,10 +1009,7 @@
 		"id": "ubika",
 		"name": "UBIKA WAAP",
 		"description": "French web application and API protection (WAAP), formerly Rohde & Schwarz Cybersecurity France.",
-		"categories": [
-			"Network, SSE and browser",
-			"AppSec and supply chain"
-		],
+		"categories": ["Network, SSE and browser", "AppSec and supply chain"],
 		"official": "https://www.ubikasec.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/ubika/"
 	},
@@ -1319,10 +1017,7 @@
 		"id": "vectra-ai",
 		"name": "Vectra AI Platform (NDR)",
 		"description": "Detects attacks across network, identity and cloud, then ranks them by urgency.",
-		"categories": [
-			"Network, SSE and browser",
-			"Identity and access"
-		],
+		"categories": ["Network, SSE and browser", "Identity and access"],
 		"official": "https://www.vectra.ai/products/ndr",
 		"source": "https://security.atlases.dev/en/ecosystem/vectra-ai/"
 	},
@@ -1330,10 +1025,7 @@
 		"id": "zeek",
 		"name": "Zeek",
 		"description": "Open source network monitor that writes a detailed log of every exchange.",
-		"categories": [
-			"Network, SSE and browser",
-			"Security data"
-		],
+		"categories": ["Network, SSE and browser", "Security data"],
 		"official": "https://zeek.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/zeek/"
 	},
@@ -1341,9 +1033,7 @@
 		"id": "aws-security-hub",
 		"name": "AWS Security Hub",
 		"description": "Collects and correlates AWS security findings: posture, vulnerabilities and threats.",
-		"categories": [
-			"Cloud security"
-		],
+		"categories": ["Cloud security"],
 		"official": "https://aws.amazon.com/security-hub/",
 		"source": "https://security.atlases.dev/en/ecosystem/aws-security-hub/"
 	},
@@ -1351,10 +1041,7 @@
 		"id": "checkov",
 		"name": "Checkov",
 		"description": "Static analysis for infrastructure as code: Terraform, CloudFormation, Kubernetes, Helm.",
-		"categories": [
-			"Cloud security",
-			"AppSec and supply chain"
-		],
+		"categories": ["Cloud security", "AppSec and supply chain"],
 		"official": "https://www.checkov.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/checkov/"
 	},
@@ -1362,9 +1049,7 @@
 		"id": "cloud-custodian",
 		"name": "Cloud Custodian",
 		"description": "YAML rules that find noncompliant cloud resources and fix them.",
-		"categories": [
-			"Cloud security"
-		],
+		"categories": ["Cloud security"],
 		"official": "https://cloudcustodian.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/cloud-custodian/"
 	},
@@ -1372,9 +1057,7 @@
 		"id": "cyscale",
 		"name": "Cyscale",
 		"description": "Agentless cloud-native application protection platform (CNAPP), AI workloads included.",
-		"categories": [
-			"Cloud security"
-		],
+		"categories": ["Cloud security"],
 		"official": "https://www.cyscale.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/cyscale/"
 	},
@@ -1382,10 +1065,7 @@
 		"id": "falco",
 		"name": "Falco",
 		"description": "Runtime threat detection for containers, Kubernetes and Linux hosts.",
-		"categories": [
-			"Cloud security",
-			"Detection"
-		],
+		"categories": ["Cloud security", "Detection"],
 		"official": "https://falco.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/falco/"
 	},
@@ -1393,10 +1073,7 @@
 		"id": "google-scc",
 		"name": "Google Security Command Center",
 		"description": "Posture, threat detection and AI workload protection for Google Cloud.",
-		"categories": [
-			"Cloud security",
-			"Native cloud and lab guardrails"
-		],
+		"categories": ["Cloud security", "Native cloud and lab guardrails"],
 		"official": "https://cloud.google.com/security/products/security-command-center",
 		"source": "https://security.atlases.dev/en/ecosystem/google-scc/"
 	},
@@ -1404,9 +1081,7 @@
 		"id": "kubescape",
 		"name": "Kubescape",
 		"description": "Kubernetes posture and vulnerability scanning, from manifest to running cluster.",
-		"categories": [
-			"Cloud security"
-		],
+		"categories": ["Cloud security"],
 		"official": "https://kubescape.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/kubescape/"
 	},
@@ -1414,10 +1089,7 @@
 		"id": "kyverno",
 		"name": "Kyverno",
 		"description": "Policy engine for Kubernetes, with policies written in YAML and CEL.",
-		"categories": [
-			"Cloud security",
-			"AppSec and supply chain"
-		],
+		"categories": ["Cloud security", "AppSec and supply chain"],
 		"official": "https://kyverno.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/kyverno/"
 	},
@@ -1425,9 +1097,7 @@
 		"id": "neuvector",
 		"name": "NeuVector",
 		"description": "Open source container security: container firewall, image scanning and runtime protection.",
-		"categories": [
-			"Cloud security"
-		],
+		"categories": ["Cloud security"],
 		"official": "https://open-docs.neuvector.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/neuvector/"
 	},
@@ -1435,9 +1105,7 @@
 		"id": "open-policy-agent",
 		"name": "Open Policy Agent (OPA)",
 		"description": "Evaluates API access rules and Kubernetes deployment policies.",
-		"categories": [
-			"Cloud security"
-		],
+		"categories": ["Cloud security"],
 		"official": "https://www.openpolicyagent.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/open-policy-agent/"
 	},
@@ -1445,9 +1113,7 @@
 		"id": "prowler",
 		"name": "Prowler",
 		"description": "Open source security and compliance checks for AWS, Azure, Google Cloud and Kubernetes.",
-		"categories": [
-			"Cloud security"
-		],
+		"categories": ["Cloud security"],
 		"official": "https://prowler.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/prowler/"
 	},
@@ -1455,9 +1121,7 @@
 		"id": "steampipe",
 		"name": "Steampipe",
 		"description": "Query cloud and SaaS APIs with SQL, without copying the data.",
-		"categories": [
-			"Cloud security"
-		],
+		"categories": ["Cloud security"],
 		"official": "https://steampipe.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/steampipe/"
 	},
@@ -1465,10 +1129,7 @@
 		"id": "trivy",
 		"name": "Trivy",
 		"description": "Open source scanner for container images, Kubernetes and infrastructure as code.",
-		"categories": [
-			"Cloud security",
-			"AppSec and supply chain"
-		],
+		"categories": ["Cloud security", "AppSec and supply chain"],
 		"official": "https://trivy.dev/",
 		"source": "https://security.atlases.dev/en/ecosystem/trivy/"
 	},
@@ -1476,9 +1137,7 @@
 		"id": "black-duck",
 		"name": "Black Duck",
 		"description": "Coverity static analysis, open source component analysis and the Signal agentic AI.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://www.blackduck.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/black-duck/"
 	},
@@ -1497,10 +1156,7 @@
 		"id": "chainguard",
 		"name": "Chainguard",
 		"description": "Minimal container images built from source, with near-zero CVEs.",
-		"categories": [
-			"AppSec and supply chain",
-			"Cloud security"
-		],
+		"categories": ["AppSec and supply chain", "Cloud security"],
 		"official": "https://www.chainguard.dev/",
 		"source": "https://security.atlases.dev/en/ecosystem/chainguard/"
 	},
@@ -1508,9 +1164,7 @@
 		"id": "codacy",
 		"name": "Codacy",
 		"description": "Checks agent-generated code in the IDE and reviews changes in pull requests.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://www.codacy.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/codacy/"
 	},
@@ -1518,9 +1172,7 @@
 		"id": "cycode",
 		"name": "Cycode",
 		"description": "ASPM platform covering code, dependencies, secrets and CI/CD pipelines.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://cycode.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/cycode/"
 	},
@@ -1539,10 +1191,7 @@
 		"id": "gitguardian",
 		"name": "GitGuardian",
 		"description": "French vendor that detects secrets leaked in code, CI and registries.",
-		"categories": [
-			"AppSec and supply chain",
-			"Identity and access"
-		],
+		"categories": ["AppSec and supply chain", "Identity and access"],
 		"official": "https://www.gitguardian.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/gitguardian/"
 	},
@@ -1550,9 +1199,7 @@
 		"id": "gitleaks",
 		"name": "Gitleaks",
 		"description": "Open source secrets scanner for Git history, files and directories.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://gitleaks.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/gitleaks/"
 	},
@@ -1560,9 +1207,7 @@
 		"id": "greptile",
 		"name": "Greptile",
 		"description": "AI code review that can also read pull requests for security flaws (Security Review).",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://www.greptile.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/greptile/"
 	},
@@ -1592,9 +1237,7 @@
 		"id": "osv-scanner",
 		"name": "OSV-Scanner",
 		"description": "Matches a project’s dependencies against vulnerabilities in the OSV.dev database.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://google.github.io/osv-scanner/",
 		"source": "https://security.atlases.dev/en/ecosystem/osv-scanner/"
 	},
@@ -1602,9 +1245,7 @@
 		"id": "dependency-track",
 		"name": "OWASP Dependency-Track",
 		"description": "Tracks every project’s components from CycloneDX SBOMs and follows their vulnerabilities.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://dependencytrack.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/dependency-track/"
 	},
@@ -1612,9 +1253,7 @@
 		"id": "semgrep-ce",
 		"name": "Semgrep Community Edition",
 		"description": "Open source static analysis engine whose rules look like the code they match.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://semgrep.dev/",
 		"source": "https://security.atlases.dev/en/ecosystem/semgrep-ce/"
 	},
@@ -1622,10 +1261,7 @@
 		"id": "socket",
 		"name": "Socket",
 		"description": "Detects and blocks malicious open source packages before they reach a project.",
-		"categories": [
-			"AppSec and supply chain",
-			"Model supply chain"
-		],
+		"categories": ["AppSec and supply chain", "Model supply chain"],
 		"official": "https://socket.dev/",
 		"source": "https://security.atlases.dev/en/ecosystem/socket/"
 	},
@@ -1633,9 +1269,7 @@
 		"id": "sonarqube",
 		"name": "SonarQube Server",
 		"description": "Checks code quality and security on every pull request on your own servers, with a free open source edition.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://www.sonarsource.com/products/sonarqube/server/",
 		"source": "https://security.atlases.dev/en/ecosystem/sonarqube/"
 	},
@@ -1643,9 +1277,7 @@
 		"id": "sonatype",
 		"name": "Sonatype",
 		"description": "Nexus artifact repository, a firewall against malicious packages, and dependency analysis.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://www.sonatype.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/sonatype/"
 	},
@@ -1653,9 +1285,7 @@
 		"id": "syft",
 		"name": "Syft",
 		"description": "Generates an SBOM from a container image or a file system.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://github.com/anchore/syft",
 		"source": "https://security.atlases.dev/en/ecosystem/syft/"
 	},
@@ -1663,9 +1293,7 @@
 		"id": "trufflehog",
 		"name": "TruffleHog",
 		"description": "Finds leaked secrets and checks what they can still unlock.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://trufflesecurity.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/trufflehog/"
 	},
@@ -1673,9 +1301,7 @@
 		"id": "veracode",
 		"name": "Veracode",
 		"description": "SaaS application security testing for source code, running apps, dependencies and containers.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://www.veracode.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/veracode/"
 	},
@@ -1683,9 +1309,7 @@
 		"id": "xygeni",
 		"name": "Xygeni",
 		"description": "Spanish AppSec platform, from code scanning to malicious package defense.",
-		"categories": [
-			"AppSec and supply chain"
-		],
+		"categories": ["AppSec and supply chain"],
 		"official": "https://xygeni.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/xygeni/"
 	},
@@ -1704,9 +1328,7 @@
 		"id": "alias-csi",
 		"name": "Alias Robotics CSI",
 		"description": "Spanish offensive AI suite that succeeds the open source CAI framework.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://aliasrobotics.com/cybersecuritysuperintelligence.php",
 		"source": "https://security.atlases.dev/en/ecosystem/alias-csi/"
 	},
@@ -1714,9 +1336,7 @@
 		"id": "armadin",
 		"name": "Armadin",
 		"description": "US platform of AI agent attacks backed by human red team experts.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://www.armadin.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/armadin/"
 	},
@@ -1724,10 +1344,7 @@
 		"id": "bloodhound",
 		"name": "BloodHound",
 		"description": "Maps attack paths in Active Directory and Entra ID.",
-		"categories": [
-			"Offensive testing and bug bounty",
-			"Identity and access"
-		],
+		"categories": ["Offensive testing and bug bounty", "Identity and access"],
 		"official": "https://specterops.io/bloodhound-overview/",
 		"source": "https://security.atlases.dev/en/ecosystem/bloodhound/"
 	},
@@ -1735,9 +1352,7 @@
 		"id": "bugcrowd",
 		"name": "Bugcrowd",
 		"description": "Bug bounty, pentest as a service and red teaming, with the Savant AI layer.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://www.bugcrowd.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/bugcrowd/"
 	},
@@ -1756,10 +1371,7 @@
 		"id": "cymulate",
 		"name": "Cymulate",
 		"description": "Continuous validation of security controls through simulated attacks.",
-		"categories": [
-			"Offensive testing and bug bounty",
-			"Detection"
-		],
+		"categories": ["Offensive testing and bug bounty", "Detection"],
 		"official": "https://cymulate.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/cymulate/"
 	},
@@ -1767,9 +1379,7 @@
 		"id": "equixly",
 		"name": "Equixly",
 		"description": "Autonomous pentesting of APIs, web apps and MCP servers, with data processed in the EU.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://equixly.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/equixly/"
 	},
@@ -1777,9 +1387,7 @@
 		"id": "fleuret-ai",
 		"name": "Fleuret AI",
 		"description": "AI-driven continuous pentesting, hosted in Paris.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://fleuret.ai/",
 		"source": "https://security.atlases.dev/en/ecosystem/fleuret-ai/"
 	},
@@ -1787,9 +1395,7 @@
 		"id": "hackerone",
 		"name": "HackerOne",
 		"description": "Bug bounty, vulnerability disclosure and pentests run by researchers and agents.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://www.hackerone.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/hackerone/"
 	},
@@ -1797,9 +1403,7 @@
 		"id": "hackuity",
 		"name": "Hackuity",
 		"description": "French platform that aggregates and prioritizes vulnerabilities found by security tools.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://www.hackuity.ai/",
 		"source": "https://security.atlases.dev/en/ecosystem/hackuity/"
 	},
@@ -1807,9 +1411,7 @@
 		"id": "intigriti",
 		"name": "Intigriti",
 		"description": "Belgian platform for bug bounty, vulnerability disclosure and pentest as a service.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://www.intigriti.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/intigriti/"
 	},
@@ -1817,9 +1419,7 @@
 		"id": "metasploit",
 		"name": "Metasploit",
 		"description": "Open source penetration testing framework, developed with Rapid7.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://www.metasploit.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/metasploit/"
 	},
@@ -1838,9 +1438,7 @@
 		"id": "novee",
 		"name": "Novee",
 		"description": "Israeli AI pentest platform with fixed per-asset pricing.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://novee.security/",
 		"source": "https://security.atlases.dev/en/ecosystem/novee/"
 	},
@@ -1859,10 +1457,7 @@
 		"id": "openvas",
 		"name": "OPENVAS",
 		"description": "Greenbone’s open source vulnerability scanner, in a free edition and as enterprise appliances.",
-		"categories": [
-			"Offensive testing and bug bounty",
-			"Endpoints and servers"
-		],
+		"categories": ["Offensive testing and bug bounty", "Endpoints and servers"],
 		"official": "https://www.greenbone.net/en/",
 		"source": "https://security.atlases.dev/en/ecosystem/openvas/"
 	},
@@ -1870,9 +1465,7 @@
 		"id": "pentagi",
 		"name": "PentAGI",
 		"description": "Self-hosted, open source team of autonomous pentest agents.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://pentagi.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/pentagi/"
 	},
@@ -1891,10 +1484,7 @@
 		"id": "picus",
 		"name": "Picus Security",
 		"description": "Breach and attack simulation and exposure validation, partly run by AI agents.",
-		"categories": [
-			"Offensive testing and bug bounty",
-			"Detection"
-		],
+		"categories": ["Offensive testing and bug bounty", "Detection"],
 		"official": "https://www.picussecurity.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/picus/"
 	},
@@ -1902,9 +1492,7 @@
 		"id": "runsybil",
 		"name": "RunSybil",
 		"description": "US offensive security platform built on AI agents, thinly documented.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://www.runsybil.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/runsybil/"
 	},
@@ -1923,9 +1511,7 @@
 		"id": "synack",
 		"name": "Synack",
 		"description": "Pentesting by vetted researchers and by Sara, an autonomous agent.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://www.synack.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/synack/"
 	},
@@ -1933,9 +1519,7 @@
 		"id": "yogosha",
 		"name": "Yogosha",
 		"description": "French bug bounty and pentest-as-a-service platform with supervised AI agents.",
-		"categories": [
-			"Offensive testing and bug bounty"
-		],
+		"categories": ["Offensive testing and bug bounty"],
 		"official": "https://yogosha.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/yogosha/"
 	},
@@ -1943,9 +1527,7 @@
 		"id": "authentik",
 		"name": "authentik",
 		"description": "Open source identity provider you host yourself.",
-		"categories": [
-			"Identity and access"
-		],
+		"categories": ["Identity and access"],
 		"official": "https://goauthentik.io/",
 		"source": "https://security.atlases.dev/en/ecosystem/authentik/"
 	},
@@ -1953,9 +1535,7 @@
 		"id": "cisco-duo",
 		"name": "Cisco Duo",
 		"description": "Cloud MFA with device checks.",
-		"categories": [
-			"Identity and access"
-		],
+		"categories": ["Identity and access"],
 		"official": "https://duo.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/cisco-duo/"
 	},
@@ -1963,10 +1543,7 @@
 		"id": "delinea",
 		"name": "Delinea Secret Server",
 		"description": "Privileged account vault with session recording.",
-		"categories": [
-			"Identity and access",
-			"Encryption, keys and certificates"
-		],
+		"categories": ["Identity and access", "Encryption, keys and certificates"],
 		"official": "https://delinea.com/",
 		"source": "https://security.atlases.dev/en/ecosystem/delinea/"
 	},
@@ -1974,9 +1551,7 @@
 		"id": "keycloak",
 		"name": "Keycloak",
 		"description": "Open source identity server: SSO, federation and MFA for your apps.",
-		"categories": [
-			"Identity and access"
-		],
+		"categories": ["Identity and access"],
 		"official": "https://www.keycloak.org/",
 		"source": "https://security.atlases.dev/en/ecosystem/keycloak/"
 	},
@@ -1984,9 +1559,7 @@
 		"id": "memority",
 		"name": "Memority",
 		"description": "Managed IAM service from a French vendor.",
-		"categories": [
-			"Identity and access"
-		],
+		"categories": ["Identity and access"],
 		"official": "https://www.memority.eu/fr",
 		"source": "https://security.atlases.dev/en/ecosystem/memority/"
 	},
@@ -1994,9 +1567,7 @@
 		"id": "midpoint",
 		"name": "midPoint",
 		"description": "Open source identity governance (IGA) from Slovakia.",
-		"categories": [
-			"Identity and access"
-		],
+		"categories": ["Identity and access"],
 		"official": "https://evolveum.com/midpoint/",
 		"source": "https://security.atlases.dev/en/ecosystem/midpoint/"
 	}

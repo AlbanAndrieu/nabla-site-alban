@@ -22,3 +22,24 @@ avec attribution CC BY 4.0, date de source et liens vers les fiches originales.
 - **WHEN** une fiche Atlas apparaît dans le catalogue
 - **THEN** elle reste distincte d'un outil déployé ou d'une preuve de sécurité
   du homelab et le texte distant est rendu comme texte, jamais comme HTML.
+
+### Requirement: Restauration hors ligne
+
+Le dépôt SHALL contenir les exports JSON intégraux FR/EN des quatre Atlas
+avec manifeste, origine, licence, tailles et empreintes d'intégrité.
+
+#### Scenario: Source indisponible
+
+- **WHEN** la source distante ne répond pas
+- **THEN** les huit JSON peuvent être reconstruits sans réseau et le catalogue
+  Security régénéré à partir de la version archivée.
+
+### Requirement: Références de modèles cyber
+
+Le catalogue SHALL distinguer modèles spécialisés connus de Forecast,
+compléments sourcés par les éditeurs et modèles généralistes évalués.
+
+#### Scenario: Score indisponible
+
+- **WHEN** un modèle est absent du benchmark ou n'a pas de score comparable
+- **THEN** l'interface indique l'absence de mesure sans inventer de score.

@@ -1,10 +1,12 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { restoreSource } from "./atlas-source-archive.mjs";
 
 const origin = "https://security.atlases.dev";
-const output = fileURLToPath(new URL("../data/security/atlas/", import.meta.url));
-const maxBytes = 5 * 1024 * 1024;
+const output = fileURLToPath(
+	new URL("../data/security/atlas/", import.meta.url),
+);
 const locales = ["en", "fr"];
 
 function requireText(value) {
@@ -59,7 +61,10 @@ export function projectAtlas(raw, locale) {
 		throw new Error("Unexpected Atlas source metadata or license");
 	}
 	const categories = Object.fromEntries(
-		uniqueIds(raw.toolCategories).map((item) => [id(item.id), requireText(item.label)]),
+		uniqueIds(raw.toolCategories).map((item) => [
+			id(item.id),
+			requireText(item.label),
+		]),
 	);
 	const concepts = uniqueIds(raw.concepts).map((item) => ({
 		id: id(item.id),
@@ -111,44 +116,44 @@ export function validateParity(en, fr) {
 		throw new Error("Atlas exports use different revisions");
 	}
 	for (const kind of ["concepts", "tools", "platforms"]) {
-		const ids = (data) => data[kind].map((item) => item.id).sort().join(",");
+		const ids = (data) =>
+			data[kind]
+				.map((item) => item.id)
+				.sort()
+				.join(",");
 		if (ids(en) !== ids(fr)) {
 			throw new Error(`Atlas FR/EN mismatch: ${kind}`);
 		}
 	}
 }
 
-async function fetchExport(locale) {
-	const response = await fetch(`${origin}/${locale}/index.json`, {
-		redirect: "error",
-		signal: AbortSignal.timeout(30000),
-		headers: { Accept: "application/json" },
-	});
-	if (!response.ok || !response.headers.get("content-type")?.includes("json")) {
-		throw new Error("Atlas export unavailable");
-	}
-	const chunks = [];
-	let size = 0;
-	for await (const chunk of response.body) {
-		size += chunk.length;
-		if (size > maxBytes) {
-			throw new Error("Atlas export exceeds size limit");
-		}
-		chunks.push(chunk);
-	}
-	return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+export function formatSnapshot(value) {
+	return `${JSON.stringify(value, null, "\t").replace(
+		/^(\t*)"categories": (\[\n[^\]]+?\n\t*\]),/gm,
+		(match, indent, array) => {
+			const compact = JSON.parse(array).map((part) => JSON.stringify(part));
+			const line = `${indent}"categories": [${compact.join(", ")}],`;
+			return line.replaceAll("\t", "  ").length <= 80 ? line : match;
+		},
+	)}\n`;
 }
 
 async function main() {
 	const args = process.argv.slice(2);
-	if (args.length !== 0 && (args.length !== 2 || args[0] !== "--input-dir")) {
-		throw new Error("Usage: node scripts/sync-security-atlas.mjs [--input-dir DIR]");
+	const offline =
+		args.length === 0 || (args.length === 1 && args[0] === "--offline");
+	if (!offline && (args.length !== 2 || args[0] !== "--input-dir")) {
+		throw new Error(
+			"Usage: node scripts/sync-security-atlas.mjs [--offline | --input-dir DIR]",
+		);
 	}
 	const snapshots = {};
 	for (const locale of locales) {
-		const raw = args.length
-			? JSON.parse(await readFile(join(args[1], `${locale}-index.json`), "utf8"))
-			: await fetchExport(locale);
+		const raw = offline
+			? JSON.parse((await restoreSource("security", locale)).toString("utf8"))
+			: JSON.parse(
+					await readFile(join(args[1], `${locale}-index.json`), "utf8"),
+				);
 		snapshots[locale] = projectAtlas(raw, locale);
 	}
 	validateParity(snapshots.en, snapshots.fr);
@@ -161,7 +166,7 @@ async function main() {
 			"tools-b.json": data.tools.slice(Math.ceil(data.tools.length / 2)),
 			"platforms.json": data.platforms,
 		})) {
-			const content = `${JSON.stringify(value, null, "\t")}\n`;
+			const content = formatSnapshot(value);
 			if (Buffer.byteLength(content) > 120 * 1024) {
 				throw new Error(`Atlas snapshot too large: ${locale}/${filename}`);
 			}
@@ -173,7 +178,9 @@ async function main() {
 		await mkdir(join(output, locale), { recursive: true });
 		await writeFile(join(output, locale, filename), content);
 	}
-	console.log("Atlas FR/EN snapshots generated; review diff before committing.");
+	console.log(
+		"Atlas FR/EN snapshots generated; review diff before committing.",
+	);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
