@@ -1,5 +1,12 @@
 import { createHash } from "node:crypto";
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import {
+	mkdir,
+	mkdtemp,
+	readdir,
+	readFile,
+	rm,
+	writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -151,7 +158,17 @@ export async function archiveSources(inputDir) {
 	const manifest = {
 		version: 1,
 		format: "gzip-members",
-		sources: entries.map(({ members, ...entry }) => entry),
+		sources: entries.map((entry) => ({
+			atlas: entry.atlas,
+			locale: entry.locale,
+			source: entry.source,
+			dateModified: entry.dateModified,
+			license: entry.license,
+			bytes: entry.bytes,
+			sha256: entry.sha256,
+			counts: entry.counts,
+			parts: entry.parts,
+		})),
 	};
 	await writeFile(
 		join(archiveRoot, "manifest.json"),
@@ -225,7 +242,7 @@ export async function restoreSource(atlas, locale) {
 	return bytes;
 }
 
-async function fetchSources() {
+export async function fetchSources() {
 	const dir = await mkdtemp(join(tmpdir(), "atlas-sources-"));
 	try {
 		for (const atlas of Object.keys(atlases)) {

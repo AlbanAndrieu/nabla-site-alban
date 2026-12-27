@@ -186,3 +186,16 @@ test("cyber model references distinguish missing from unassessed scores", () => 
 		assert.equal("score" in item, false);
 	}
 });
+
+test("unavailable upstream keeps the committed archive intact", async (t) => {
+	const { fetchSources } = await import("../scripts/atlas-source-archive.mjs");
+	const manifest = read("sources/manifest.json");
+	const request = t.mock.method(
+		globalThis,
+		"fetch",
+		async () => new Response("Unavailable", { status: 503 }),
+	);
+	await assert.rejects(fetchSources(), /Atlas export unavailable/);
+	assert.equal(request.mock.callCount(), 1);
+	assert.deepEqual(read("sources/manifest.json"), manifest);
+});
