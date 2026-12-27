@@ -86,6 +86,31 @@ for (const locale of ["en", "fr"] as const) {
 		assert.match(page, /<SecurityCoreSections locale=\{locale\}/);
 	});
 
+	test(`${locale}: cybersecurity Atlas pages reuse their public metadata`, async () => {
+		const index = buildSiteSearchIndex(locale);
+		const copy = JSON.parse(
+			await readFile(
+				new URL(`../messages/security/${locale}.json`, import.meta.url),
+				"utf8",
+			),
+		);
+		for (const [slug, pageCopy] of [
+			["security/atlas", copy.atlasPage],
+			["security/atlas/models", copy.atlasModelsPage],
+		] as const) {
+			assert.deepEqual(
+				index.find((page) => page.slug === slug),
+				{
+					slug,
+					href: canonicalPagePath(slug, locale),
+					title: pageCopy.title,
+					description: pageCopy.description,
+					sections: [],
+				},
+			);
+		}
+	});
+
 	test(`${locale}: public projection contains no operational fields, hosts or links`, () => {
 		const index = buildSiteSearchIndex(locale);
 		for (const page of index) {
