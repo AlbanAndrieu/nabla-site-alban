@@ -31,3 +31,14 @@ Forecast utilise des exports JSON paginés et des générations distinctes pour
 le catalogue et les benchmarks. Une projection éditoriale recense les modèles
 Cyber explicites et les compléments sourcés chez les éditeurs ; les scores
 numériques et corpus ne sont pas recopiés faute de licence uniforme.
+
+## Sous-page de modèles cyber
+
+La matrice est une représentation éditoriale à quatre quadrants, non affiliée
+à Gartner. L'abscisse compte les domaines documentés (seuil 4/6), l'ordonnée
+les domaines évalués (seuil 2/6). Le radar a deux anneaux de niveau de preuve
+(déclaration, évaluation rapportée) ; les données inconnues sont omises, jamais
+converties en zéro. Une évaluation éditeur, une évaluation indépendante et un
+système agentique ne sont pas comparables sans protocole identique.
+Les poids téléchargeables sous conditions distinctes et les poids sous licence
+permissive sont filtrables séparément. Tout est versionné et statique hors ligne.

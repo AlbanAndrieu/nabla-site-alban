@@ -40,6 +40,10 @@ export const SITE_PAGES = {
 		category: "editorialShowcase",
 		seo: { priority: 0.75, changeFrequency: "monthly" },
 	},
+	"security/atlas/models": {
+		category: "editorialShowcase",
+		seo: { priority: 0.74, changeFrequency: "monthly" },
+	},
 	"security/dsomm": {
 		category: "editorialShowcase",
 		seo: { priority: 0.76, changeFrequency: "monthly" },

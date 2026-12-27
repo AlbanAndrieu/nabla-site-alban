@@ -1,0 +1,217 @@
+.explorer {
+	display: grid;
+	gap: 1.5rem;
+	min-width: 0;
+	text-align: start;
+}
+
+.filters {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+	gap: 0.75rem;
+}
+
+.filters label,
+.modelSelect {
+	display: grid;
+	gap: 0.35rem;
+	min-width: 0;
+}
+
+.filters input,
+.filters select,
+.modelSelect select {
+	width: 100%;
+	min-width: 0;
+	min-height: 44px;
+	padding: 0.5rem;
+	border: 1px solid var(--border-color, #64748b);
+	border-radius: 0.5rem;
+	background: var(--bg-secondary, #1e293b);
+	color: var(--text-primary, #f8fafc);
+}
+
+.matrix {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.6rem;
+}
+
+.quadrant {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.5rem;
+	min-width: 0;
+	min-height: 8rem;
+	padding: 0.7rem;
+	border: 1px solid var(--border-color, #64748b);
+	border-radius: 0.6rem;
+	background: var(--bg-secondary, #1e293b);
+}
+
+.quadrant h3 {
+	font-size: 0.95rem;
+	overflow-wrap: anywhere;
+}
+
+.modelButton {
+	display: grid;
+	gap: 0.25rem;
+	min-height: 44px;
+	padding: 0.5rem;
+	border: 1px solid var(--border-color, #64748b);
+	border-radius: 0.4rem;
+	background: var(--bg-primary, #0f172a);
+	color: var(--text-primary, #f8fafc);
+	text-align: start;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.modelButton[aria-pressed="true"] {
+	border-color: currentColor;
+	box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.modelButton small {
+	color: var(--text-secondary, #cbd5e1);
+}
+
+.explorer :focus-visible,
+.tableScroll:focus-visible {
+	outline: 3px solid var(--accent-color, #f59e0b);
+	outline-offset: 3px;
+}
+
+.verticalAxis,
+.horizontalAxis {
+	font-weight: 600;
+	text-align: center;
+}
+
+.radarLayout {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	align-items: start;
+	gap: 1rem;
+}
+
+.radarFigure {
+	min-width: 0;
+	margin: 0;
+}
+
+.radar {
+	display: block;
+	width: 100%;
+	max-width: 24rem;
+	margin-inline: auto;
+	color: var(--text-primary, #f8fafc);
+}
+
+.ring {
+	fill: none;
+	stroke: currentColor;
+	stroke-opacity: 0.4;
+}
+
+.axisNumber {
+	fill: currentColor;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.radarLine {
+	stroke: currentColor;
+	stroke-width: 2;
+}
+
+.declaredPoint {
+	fill: var(--bg-primary, #0f172a);
+	stroke: currentColor;
+	stroke-width: 2;
+}
+
+.evaluatedPoint {
+	fill: currentColor;
+}
+
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.legend span {
+	display: inline-flex;
+	gap: 0.35rem;
+	align-items: center;
+}
+
+.legendDeclared,
+.legendEvaluated {
+	display: inline-block;
+	width: 0.8rem;
+	height: 0.8rem;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+}
+
+.legendEvaluated {
+	background: currentColor;
+}
+
+.evidenceList {
+	display: grid;
+	gap: 0.6rem;
+	min-width: 0;
+}
+
+.evidenceList div {
+	padding: 0.6rem;
+	border: 1px solid var(--border-color, #64748b);
+	border-radius: 0.4rem;
+	overflow-wrap: anywhere;
+}
+
+.evidenceList dt {
+	font-weight: 700;
+}
+
+.evidenceList dd {
+	margin: 0.25rem 0 0;
+}
+
+.tableScroll {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.referenceTable {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: start;
+}
+
+.referenceTable th,
+.referenceTable td {
+	padding: 0.65rem;
+	border-bottom: 1px solid var(--border-color, #64748b);
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+
+.referenceTable th {
+	text-align: start;
+}
+
+@media (max-width: 480px) {
+	.quadrant {
+		padding: 0.4rem;
+	}
+
+	.modelButton {
+		font-size: 0.8rem;
+	}
+}

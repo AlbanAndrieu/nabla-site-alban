@@ -60,7 +60,7 @@ Les capacités des outils ne sont pas des preuves de déploiement homelab.
 entrées dans le classement cyber (3 pages), 25 scores de catégorie comparables
 et 6 modèles Cyber nommés explicitement dans le catalogue. Ces six modèles
 ne disposent pas d'un score de catégorie comparable dans cet instantané.
-Quatre modèles spécialisés complémentaires sont référencés directement depuis
+Six modèles spécialisés complémentaires sont référencés directement depuis
 les sources éditeurs et ne figurent pas dans le catalogue Forecast consulté.
 Les modèles généralistes disposant d'un score sont listés par ordre alphabétique,
 sans reproduire de valeur numérique ni classement.
@@ -71,3 +71,23 @@ republié ; les références des benchmarks renvoient à leur source primaire.
 L'absence de score n'est pas zéro ; l'absence de modèle n'est pas une évaluation.
 Les générations catalogue et benchmark sont affichées dans le JSON ; les
 pages d'une même génération ont été rapprochées avant de compter les entrées.
+
+## Profils de preuves et benchmarks
+
+`cyber-model-profiles.json` complète le catalogue Forecast avec les fiches
+éditeurs examinées le 27 décembre 2026 et Qwen3.8-27B (alternative
+généraliste, poids sous licence Apache-2.0 déclarée, observations AA Xhigh).
+La sous-page `/security/atlas/models` et sa version FR proposent :
+
+- Recherche, filtre spécialisation et licence/accès (distingue poids ouverts
+  sous conditions Llama et licence permissive déclarée).
+- Matrice à quatre quadrants : nombre de domaines documentés (seuil 4/6)
+  et évalués (seuil 2/6). Aucune note de performance n'est calculée.
+- Radar interactif à six axes : documenté / évalué, sans point en cas
+  d'absence de source. Chaque élément renvoie à une preuve.
+- Référentiel de benchmarks avec provenance et métrique ; les résultats
+  de systèmes agentiques, éditeurs ou tiers ne sont pas amalgamés.
+
+Le filtre permissif porte sur la licence publiée des poids, pas sur une
+certification Open Source AI. Les modèles et preuves sont une sélection
+éditoriale, et non une validation de leurs capacités sur le homelab.

@@ -88,6 +88,22 @@
 			"source": "https://huggingface.co/WhiteRabbitNeo/Llama-3.1-WhiteRabbitNeo-2-8B",
 			"inForecast": false,
 			"cyberScoreAvailable": null
+		},
+		{
+			"name": "MiST-8B",
+			"provider": "Dream",
+			"releaseDate": null,
+			"source": "https://huggingface.co/dreamgroup/MiST-8B",
+			"inForecast": false,
+			"cyberScoreAvailable": null
+		},
+		{
+			"name": "CyberPal 2.0-20B",
+			"provider": "IBM Research",
+			"releaseDate": null,
+			"source": "https://huggingface.co/cyber-pal-security/CyberPal2.0-20B",
+			"inForecast": false,
+			"cyberScoreAvailable": null
 		}
 	],
 	"comparators": [

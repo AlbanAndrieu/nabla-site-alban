@@ -14,3 +14,7 @@
 - [x] 2.3 Analyser les générations Forecast, répertorier les modèles cyber et les compléments.
 - [x] 2.4 Afficher les références et la distinction score absent / non évalué.
 - [ ] 2.5 Confirmer la CI complète et le rendu Preview.
+- [x] 3.1 Ajouter le profil de preuves sourcé et les licences vérifiées, avec un comparateur généraliste permissif.
+- [x] 3.2 Ajouter la sous-page FR/EN, le filtre, les quadrants, le radar et les références.
+- [x] 3.3 Corriger le chargement JSON des tests CISO sous Node ESM.
+- [ ] 3.4 Valider la CI Preview, les tests navigateur complets et l'accessibilité.

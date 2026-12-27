@@ -43,3 +43,21 @@ compléments sourcés par les éditeurs et modèles généralistes évalués.
 
 - **WHEN** un modèle est absent du benchmark ou n'a pas de score comparable
 - **THEN** l'interface indique l'absence de mesure sans inventer de score.
+
+### Requirement: Comparaison documentée des modèles IA cyber
+
+Le site SHALL fournir une sous-page FR/EN indexable pour les modèles cyber,
+avec filtres licence, accès, spécialisation, matrice à quatre quadrants,
+radar de preuves par domaine et référentiel de benchmarks sourcé.
+
+#### Scenario: Filtrer les poids ouverts
+
+- **WHEN** la personne sélectionne les poids téléchargeables ou la licence permissive
+- **THEN** les contrôles, la matrice et la sélection du radar sont synchronisés ;
+  les dérivés à conditions spécifiques ne sont pas déclarés open source.
+
+#### Scenario: Compétence non documentée
+
+- **WHEN** un domaine ne dispose pas de source explicite
+- **THEN** aucun point n'est tracé et le domaine reste non documenté dans la liste.
+  La matrice compte les domaines documentés et évalués, sans score inventé.

@@ -139,51 +139,17 @@ export default async function AtlasPage({ params }: Props) {
 								{t("forecastMethod")}
 							</ExternalLink>
 						</p>
-						<ul className="resource-list">
-							{forecast.specialized.map((model) => (
-								<li key={model.name}>
-									<ExternalLink href={model.source}>{model.name}</ExternalLink>
-									{" — "}
-									{model.provider}
-									{model.releaseDate ? ` · ${model.releaseDate}` : ""}
-									<p>
-										{t(model.inForecast ? "forecastEntry" : "supplementEntry")}
-										{" · "}
-										{t(
-											model.cyberScoreAvailable === null
-												? "scoreUnknown"
-												: model.cyberScoreAvailable
-													? "scoreAvailable"
-													: "scoreMissing",
-										)}
-									</p>
-								</li>
-							))}
-						</ul>
-						<details>
-							<summary>{t("forecastCompare")}</summary>
-							<ul className="resource-list">
-								{forecast.comparators.map((model) => (
-									<li key={model.name}>
-										<ExternalLink href={model.source}>
-											{model.name}
-										</ExternalLink>
-									</li>
-								))}
-							</ul>
-						</details>
-						<details>
-							<summary>{t("benchmarkRefs")}</summary>
-							<ul className="resource-list">
-								{forecast.benchmarks.map((benchmark) => (
-									<li key={benchmark.name}>
-										<ExternalLink href={benchmark.source}>
-											{benchmark.name}
-										</ExternalLink>
-									</li>
-								))}
-							</ul>
-						</details>
+						<p>
+							<a
+								href={
+									locale === "fr"
+										? "/fr/security/atlas/models"
+										: "/security/atlas/models"
+								}
+							>
+								{t("cyberModelPage")}
+							</a>
+						</p>
 					</section>
 					{detection && (
 						<section
