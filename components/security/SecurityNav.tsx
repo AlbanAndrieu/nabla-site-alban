@@ -6,6 +6,7 @@ const links = [
 	["overview", "/security"],
 	["ciso", "/security/ciso"],
 	["ctem", "/security/ctem"],
+	["atlas", "/security/atlas"],
 	["ctid", "/security/ctid"],
 	["compliance", "/security/compliance"],
 	["glossary", "/security/lexique"],

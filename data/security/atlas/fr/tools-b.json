@@ -1,0 +1,1972 @@
+[
+	{
+		"id": "netwrix",
+		"name": "Netwrix Auditor",
+		"description": "Audit des changements et des accès sur Active Directory, Entra ID, Microsoft 365, serveurs de fichiers et bases de données.",
+		"categories": [
+			"Identité et accès",
+			"Sécurité des données"
+		],
+		"official": "https://netwrix.com/en/products/auditor/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/netwrix/"
+	},
+	{
+		"id": "nevis",
+		"name": "Nevis ID",
+		"description": "Gestion des identités et des accès clients (CIAM) suisse, avec connexion sans mot de passe et détection de fraude.",
+		"categories": [
+			"Identité et accès",
+			"Fraude, usurpation et deepfakes"
+		],
+		"official": "https://www.nevis.net/en/nevis-id",
+		"source": "https://security.atlases.dev/fr/ecosysteme/nevis/"
+	},
+	{
+		"id": "omada",
+		"name": "Omada Identity Cloud",
+		"description": "Gouvernance des identités en SaaS, éditeur danois.",
+		"categories": [
+			"Identité et accès"
+		],
+		"official": "https://omadaidentity.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/omada/"
+	},
+	{
+		"id": "openfga",
+		"name": "OpenFGA",
+		"description": "Décide si une personne peut accéder à une ressource à partir des relations entre comptes, groupes et objets.",
+		"categories": [
+			"Identité et accès"
+		],
+		"official": "https://openfga.dev/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/openfga/"
+	},
+	{
+		"id": "ory",
+		"name": "Ory",
+		"description": "Briques open source d’identité : comptes, OAuth2 et permissions.",
+		"categories": [
+			"Identité et accès"
+		],
+		"official": "https://www.ory.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/ory/"
+	},
+	{
+		"id": "pingcastle",
+		"name": "PingCastle",
+		"description": "Audit de sécurité d’Active Directory, né en France, aujourd’hui chez Netwrix.",
+		"categories": [
+			"Identité et accès"
+		],
+		"official": "https://www.pingcastle.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/pingcastle/"
+	},
+	{
+		"id": "radiant-logic",
+		"name": "Radiant Logic (RadiantOne)",
+		"description": "Plateforme de données d’identité qui réunit comptes humains, comptes techniques et agents IA dans un seul référentiel.",
+		"categories": [
+			"Identité et accès"
+		],
+		"official": "https://www.radiantlogic.com/radiantone-platform/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/radiant-logic/"
+	},
+	{
+		"id": "semperis",
+		"name": "Semperis",
+		"description": "Audit, surveillance et reprise d’Active Directory et d’Entra ID.",
+		"categories": [
+			"Identité et accès",
+			"Sauvegarde et reprise"
+		],
+		"official": "https://www.semperis.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/semperis/"
+	},
+	{
+		"id": "silverfort",
+		"name": "Silverfort",
+		"description": "MFA partout et pare-feu d’authentification, sans agent.",
+		"categories": [
+			"Identité et accès"
+		],
+		"official": "https://www.silverfort.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/silverfort/"
+	},
+	{
+		"id": "systancia",
+		"name": "Systancia cyberelements",
+		"description": "Accès à privilèges, accès distant sans VPN et IAM, éditeur alsacien.",
+		"categories": [
+			"Identité et accès",
+			"Réseau, SSE et navigateur"
+		],
+		"official": "https://www.systancia.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/systancia/"
+	},
+	{
+		"id": "trustbuilder",
+		"name": "TrustBuilder",
+		"description": "Plateforme française de gestion des accès et d’authentification forte (MFA), en SaaS opéré en Europe.",
+		"categories": [
+			"Identité et accès"
+		],
+		"official": "https://trustbuilder.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/trustbuilder/"
+	},
+	{
+		"id": "workos",
+		"name": "WorkOS",
+		"description": "Connexion, SSO, SCIM et autorisation des serveurs MCP pour les éditeurs de logiciels.",
+		"categories": [
+			"Identité et accès"
+		],
+		"official": "https://workos.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/workos/"
+	},
+	{
+		"id": "yubico",
+		"name": "YubiKey",
+		"description": "Clés matérielles FIDO2 et passkeys qui résistent à l’hameçonnage.",
+		"categories": [
+			"Identité et accès"
+		],
+		"official": "https://www.yubico.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/yubico/"
+	},
+	{
+		"id": "zitadel",
+		"name": "ZITADEL",
+		"description": "Plateforme d’identité multi-tenant et open source, pensée API d’abord.",
+		"categories": [
+			"Identité et accès"
+		],
+		"official": "https://zitadel.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/zitadel/"
+	},
+	{
+		"id": "amazon-macie",
+		"name": "Amazon Macie",
+		"description": "Découverte des données sensibles dans Amazon S3.",
+		"categories": [
+			"Sécurité des données",
+			"Sécurité du cloud"
+		],
+		"official": "https://aws.amazon.com/macie/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/amazon-macie/"
+	},
+	{
+		"id": "arx",
+		"name": "ARX",
+		"description": "Anonymisation de données tabulaires, logiciel libre issu de la recherche.",
+		"categories": [
+			"Sécurité des données",
+			"Confidentialité et calcul confidentiel"
+		],
+		"official": "https://arx.deidentifier.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/arx/"
+	},
+	{
+		"id": "cyberhaven",
+		"name": "Cyberhaven",
+		"description": "DLP qui suit la provenance des données (lignage).",
+		"categories": [
+			"Sécurité des données"
+		],
+		"official": "https://www.cyberhaven.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cyberhaven/"
+	},
+	{
+		"id": "eperi",
+		"name": "eperi sEcure",
+		"description": "Chiffrement des données avant leur arrivée dans le SaaS, éditeur allemand.",
+		"categories": [
+			"Sécurité des données",
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://eperi.com/en/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/eperi/"
+	},
+	{
+		"id": "google-sdp",
+		"name": "Google Cloud Sensitive Data Protection",
+		"description": "Inspection, découverte et désidentification des données dans Google Cloud.",
+		"categories": [
+			"Sécurité des données",
+			"Confidentialité et calcul confidentiel"
+		],
+		"official": "https://cloud.google.com/sensitive-data-protection",
+		"source": "https://security.atlases.dev/fr/ecosysteme/google-sdp/"
+	},
+	{
+		"id": "nightfall",
+		"name": "Nightfall AI",
+		"description": "DLP pour les applications SaaS, les navigateurs et les outils d’IA.",
+		"categories": [
+			"Sécurité des données"
+		],
+		"official": "https://www.nightfall.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/nightfall/"
+	},
+	{
+		"id": "primx",
+		"name": "PRIM'X (ZONECENTRAL, Zed!)",
+		"description": "Chiffrement de fichiers et de conteneurs, éditeur lyonnais.",
+		"categories": [
+			"Sécurité des données",
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://www.primx.eu/fr/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/primx/"
+	},
+	{
+		"id": "protegrity",
+		"name": "Protegrity",
+		"description": "Tokenisation et protection des données au niveau du champ.",
+		"categories": [
+			"Sécurité des données"
+		],
+		"official": "https://www.protegrity.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/protegrity/"
+	},
+	{
+		"id": "seald",
+		"name": "Seald",
+		"description": "SDK de chiffrement E2EE à intégrer dans une application, racheté par OVHcloud.",
+		"categories": [
+			"Sécurité des données",
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://www.seald.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/seald/"
+	},
+	{
+		"id": "symantec-dlp",
+		"name": "Symantec Data Loss Prevention",
+		"description": "DLP des grandes entreprises : postes, réseau, messagerie et stockage.",
+		"categories": [
+			"Sécurité des données"
+		],
+		"official": "https://www.broadcom.com/products/cybersecurity/information-protection/data-loss-prevention",
+		"source": "https://security.atlases.dev/fr/ecosysteme/symantec-dlp/"
+	},
+	{
+		"id": "thales-ciphertrust",
+		"name": "Thales CipherTrust Data Security Platform",
+		"description": "Chiffrement transparent, tokenisation et gestion des clés sous une même console.",
+		"categories": [
+			"Sécurité des données",
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://cpl.thalesgroup.com/encryption/data-security-platform",
+		"source": "https://security.atlases.dev/fr/ecosysteme/thales-ciphertrust/"
+	},
+	{
+		"id": "tonic",
+		"name": "Tonic.ai",
+		"description": "Données de test désidentifiées ou synthétiques.",
+		"categories": [
+			"Sécurité des données",
+			"Confidentialité et calcul confidentiel"
+		],
+		"official": "https://www.tonic.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/tonic/"
+	},
+	{
+		"id": "tresorit",
+		"name": "Tresorit",
+		"description": "Partage et stockage de fichiers chiffrés côté client, entreprise du groupe La Poste suisse.",
+		"categories": [
+			"Sécurité des données"
+		],
+		"official": "https://tresorit.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/tresorit/"
+	},
+	{
+		"id": "1password",
+		"name": "1Password",
+		"description": "Gestionnaire de mots de passe d’entreprise, étendu aux identifiants des machines et des agents IA.",
+		"categories": [
+			"Chiffrement, clés et certificats",
+			"Identité et accès"
+		],
+		"official": "https://1password.com/product/enterprise-password-manager",
+		"source": "https://security.atlases.dev/fr/ecosysteme/1password/"
+	},
+	{
+		"id": "aqtive-guard",
+		"name": "AQtive Guard",
+		"description": "Inventaire cryptographique de SandboxAQ, qui importe aussi des CBOM.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://www.aqtiveguard.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/aqtive-guard/"
+	},
+	{
+		"id": "cbomkit",
+		"name": "CBOMkit",
+		"description": "Outils open source pour produire, afficher et contrôler des CBOM.",
+		"categories": [
+			"Chiffrement, clés et certificats",
+			"Sécurité applicative et chaîne logicielle"
+		],
+		"official": "https://github.com/cbomkit/cbomkit",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cbomkit/"
+	},
+	{
+		"id": "cert-manager",
+		"name": "cert-manager",
+		"description": "Émission et renouvellement automatiques des certificats dans Kubernetes.",
+		"categories": [
+			"Chiffrement, clés et certificats",
+			"Sécurité du cloud"
+		],
+		"official": "https://cert-manager.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cert-manager/"
+	},
+	{
+		"id": "cryptonext",
+		"name": "CryptoNext Security",
+		"description": "Inventaire cryptographique et migration post-quantique, éditeur parisien.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://www.cryptonext-security.com/en/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cryptonext/"
+	},
+	{
+		"id": "digicert-tlm",
+		"name": "DigiCert Trust Lifecycle Manager",
+		"description": "Inventaire et renouvellement automatique des certificats.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://www.digicert.com/trust-lifecycle-manager",
+		"source": "https://security.atlases.dev/fr/ecosysteme/digicert-tlm/"
+	},
+	{
+		"id": "ejbca",
+		"name": "EJBCA",
+		"description": "PKI d’entreprise open source, d’origine suédoise, chez Keyfactor.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://www.keyfactor.com/products/ejbca-enterprise/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/ejbca/"
+	},
+	{
+		"id": "eviden-kms",
+		"name": "Eviden KMS (ex-Cosmian KMS)",
+		"description": "Serveur de gestion de clés écrit en Rust, avec un mode FIPS 140-3, repris par Eviden.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://github.com/Cosmian/kms",
+		"source": "https://security.atlases.dev/fr/ecosysteme/eviden-kms/"
+	},
+	{
+		"id": "fortanix",
+		"name": "Fortanix Data Security Manager",
+		"description": "Gestion de clés, HSM et secrets réunis, en SaaS ou sur site.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://www.fortanix.com/platform/data-security-manager",
+		"source": "https://security.atlases.dev/fr/ecosysteme/fortanix/"
+	},
+	{
+		"id": "hashicorp-vault",
+		"name": "HashiCorp Vault",
+		"description": "Coffre de secrets, chiffrement en service et PKI, sous Business Source License.",
+		"categories": [
+			"Chiffrement, clés et certificats",
+			"Sécurité applicative et chaîne logicielle"
+		],
+		"official": "https://developer.hashicorp.com/vault",
+		"source": "https://security.atlases.dev/fr/ecosysteme/hashicorp-vault/"
+	},
+	{
+		"id": "infisical",
+		"name": "Infisical",
+		"description": "Gestion des secrets et des certificats, open source.",
+		"categories": [
+			"Chiffrement, clés et certificats",
+			"Sécurité applicative et chaîne logicielle"
+		],
+		"official": "https://infisical.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/infisical/"
+	},
+	{
+		"id": "lets-encrypt",
+		"name": "Let’s Encrypt",
+		"description": "Autorité de certification gratuite et automatisée.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://letsencrypt.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/lets-encrypt/"
+	},
+	{
+		"id": "liboqs",
+		"name": "Open Quantum Safe (liboqs)",
+		"description": "Bibliothèque C d’algorithmes post-quantiques pour tester et intégrer.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://openquantumsafe.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/liboqs/"
+	},
+	{
+		"id": "openbao",
+		"name": "OpenBao",
+		"description": "Fork open source de Vault, géré au sein de la Linux Foundation.",
+		"categories": [
+			"Chiffrement, clés et certificats",
+			"Sécurité applicative et chaîne logicielle"
+		],
+		"official": "https://openbao.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/openbao/"
+	},
+	{
+		"id": "passbolt",
+		"name": "Passbolt",
+		"description": "Gestionnaire de mots de passe open source pour les équipes, édité au Luxembourg.",
+		"categories": [
+			"Chiffrement, clés et certificats",
+			"Identité et accès"
+		],
+		"official": "https://www.passbolt.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/passbolt/"
+	},
+	{
+		"id": "pqshield",
+		"name": "PQShield",
+		"description": "Implémentations post-quantiques pour puces et équipements, éditeur d’Oxford.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://pqshield.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/pqshield/"
+	},
+	{
+		"id": "securosys",
+		"name": "Securosys (Primus HSM, CloudHSM)",
+		"description": "Modules matériels de sécurité (HSM) suisses, en boîtier ou en service cloud.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://www.securosys.com/en/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/securosys/"
+	},
+	{
+		"id": "step-ca",
+		"name": "Smallstep step-ca",
+		"description": "Autorité de certification privée open source, compatible ACME.",
+		"categories": [
+			"Chiffrement, clés et certificats",
+			"Identité et accès"
+		],
+		"official": "https://smallstep.com/docs/step-ca/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/step-ca/"
+	},
+	{
+		"id": "thales-luna",
+		"name": "Thales Luna HSM",
+		"description": "Modules matériels de sécurité (HSM) en boîtier réseau, carte, clé USB ou service cloud.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://cpl.thalesgroup.com/encryption/hardware-security-modules/network-hsms",
+		"source": "https://security.atlases.dev/fr/ecosysteme/thales-luna/"
+	},
+	{
+		"id": "utimaco",
+		"name": "Utimaco",
+		"description": "HSM généralistes et de paiement, éditeur d’Aix-la-Chapelle.",
+		"categories": [
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://utimaco.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/utimaco/"
+	},
+	{
+		"id": "acronis",
+		"name": "Acronis Cyber Protect",
+		"description": "Sauvegarde et protection des postes réunies dans un même agent.",
+		"categories": [
+			"Sauvegarde et reprise",
+			"Postes et serveurs"
+		],
+		"official": "https://www.acronis.com/en/products/cyber-protect/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/acronis/"
+	},
+	{
+		"id": "atempo",
+		"name": "Atempo (Tina, Lina, Miria)",
+		"description": "Éditeur français de sauvegarde : serveurs, postes et très gros volumes de fichiers.",
+		"categories": [
+			"Sauvegarde et reprise"
+		],
+		"official": "https://www.atempo.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/atempo/"
+	},
+	{
+		"id": "bacula-enterprise",
+		"name": "Bacula Enterprise",
+		"description": "Sauvegarde d’entreprise dérivée du logiciel libre Bacula, sans facturation au volume.",
+		"categories": [
+			"Sauvegarde et reprise"
+		],
+		"official": "https://www.baculasystems.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/bacula-enterprise/"
+	},
+	{
+		"id": "cohesity",
+		"name": "Cohesity DataProtect",
+		"description": "Sauvegarde d’entreprise, NetBackup compris, avec coffre isolé et recherche en langage courant.",
+		"categories": [
+			"Sauvegarde et reprise"
+		],
+		"official": "https://www.cohesity.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cohesity/"
+	},
+	{
+		"id": "commvault",
+		"name": "Commvault",
+		"description": "Sauvegarde et reprise des données, des identités et des applications SaaS.",
+		"categories": [
+			"Sauvegarde et reprise",
+			"Identité et accès"
+		],
+		"official": "https://www.commvault.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/commvault/"
+	},
+	{
+		"id": "druva",
+		"name": "Druva",
+		"description": "Sauvegarde en SaaS des applications, des identités, des postes et du cloud.",
+		"categories": [
+			"Sauvegarde et reprise"
+		],
+		"official": "https://www.druva.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/druva/"
+	},
+	{
+		"id": "element",
+		"name": "Element",
+		"description": "Messagerie et visioconférence chiffrées sur Matrix, installables chez soi, même sans Internet.",
+		"categories": [
+			"Sauvegarde et reprise"
+		],
+		"official": "https://element.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/element/"
+	},
+	{
+		"id": "keepit",
+		"name": "Keepit",
+		"description": "Sauvegarde des applications SaaS dans le cloud propre de l’éditeur danois.",
+		"categories": [
+			"Sauvegarde et reprise"
+		],
+		"official": "https://www.keepit.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/keepit/"
+	},
+	{
+		"id": "olvid",
+		"name": "Olvid",
+		"description": "Messagerie chiffrée française, sans numéro de téléphone ni annuaire.",
+		"categories": [
+			"Sauvegarde et reprise"
+		],
+		"official": "https://www.olvid.io/en/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/olvid/"
+	},
+	{
+		"id": "proxmox-backup-server",
+		"name": "Proxmox Backup Server",
+		"description": "Serveur de sauvegarde open source autrichien, incrémental et dédupliqué.",
+		"categories": [
+			"Sauvegarde et reprise"
+		],
+		"official": "https://www.proxmox.com/en/products/proxmox-backup-server/overview",
+		"source": "https://security.atlases.dev/fr/ecosysteme/proxmox-backup-server/"
+	},
+	{
+		"id": "rubrik",
+		"name": "Rubrik Security Cloud",
+		"description": "Protection des données et reprise après cyberattaque, pilotées depuis une console SaaS.",
+		"categories": [
+			"Sauvegarde et reprise"
+		],
+		"official": "https://www.rubrik.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/rubrik/"
+	},
+	{
+		"id": "veeam",
+		"name": "Veeam Data Platform",
+		"description": "Sauvegarde et reprise multienvironnement, avec copies immuables et recherche de logiciels malveillants.",
+		"categories": [
+			"Sauvegarde et reprise"
+		],
+		"official": "https://www.veeam.com/products/veeam-data-platform.html",
+		"source": "https://security.atlases.dev/fr/ecosysteme/veeam/"
+	},
+	{
+		"id": "velero",
+		"name": "Velero",
+		"description": "Sauvegarde et restauration des ressources et volumes Kubernetes.",
+		"categories": [
+			"Sauvegarde et reprise",
+			"Sécurité du cloud"
+		],
+		"official": "https://velero.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/velero/"
+	},
+	{
+		"id": "cisco-cyber-vision",
+		"name": "Cisco Cyber Vision",
+		"description": "Inventaire des actifs et détection des menaces sur les réseaux de technologies opérationnelles (OT).",
+		"categories": [
+			"OT et objets connectés"
+		],
+		"official": "https://www.cisco.com/site/us/en/products/security/industrial-security/cyber-vision/index.html",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cisco-cyber-vision/"
+	},
+	{
+		"id": "claroty",
+		"name": "Claroty xDome",
+		"description": "Inventorie et surveille les systèmes cyber-physiques des usines, hôpitaux et bâtiments.",
+		"categories": [
+			"OT et objets connectés"
+		],
+		"official": "https://claroty.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/claroty/"
+	},
+	{
+		"id": "dragos",
+		"name": "Dragos Platform",
+		"description": "Détecte les intrusions dans les réseaux industriels à partir du renseignement propre à l’OT.",
+		"categories": [
+			"OT et objets connectés",
+			"Renseignement sur la menace"
+		],
+		"official": "https://www.dragos.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/dragos/"
+	},
+	{
+		"id": "forescout",
+		"name": "Forescout eyeInspect",
+		"description": "Recense et surveille les objets connectés, équipements médicaux et systèmes industriels.",
+		"categories": [
+			"OT et objets connectés",
+			"Réseau, SSE et navigateur"
+		],
+		"official": "https://www.forescout.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/forescout/"
+	},
+	{
+		"id": "malcolm",
+		"name": "Malcolm",
+		"description": "Analyse ouverte du trafic réseau, publiée par l’agence américaine CISA.",
+		"categories": [
+			"OT et objets connectés",
+			"Réseau, SSE et navigateur"
+		],
+		"official": "https://cisagov.github.io/Malcolm/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/malcolm/"
+	},
+	{
+		"id": "microsoft-defender-iot",
+		"name": "Microsoft Defender for IoT",
+		"description": "Surveille les réseaux industriels et les objets connectés depuis l’écosystème Defender.",
+		"categories": [
+			"OT et objets connectés",
+			"Postes et serveurs"
+		],
+		"official": "https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/microsoft-defender-iot/"
+	},
+	{
+		"id": "nozomi-networks",
+		"name": "Nozomi Networks",
+		"description": "Surveille les réseaux industriels et les objets connectés avec des capteurs passifs.",
+		"categories": [
+			"OT et objets connectés"
+		],
+		"official": "https://www.nozominetworks.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/nozomi-networks/"
+	},
+	{
+		"id": "opswat",
+		"name": "OPSWAT MetaDefender",
+		"description": "Contrôle les fichiers et les flux qui entrent dans les sites critiques.",
+		"categories": [
+			"OT et objets connectés",
+			"Sécurité des données"
+		],
+		"official": "https://www.opswat.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/opswat/"
+	},
+	{
+		"id": "rhebo",
+		"name": "Rhebo Industrial Protector",
+		"description": "Sonde de détection d’intrusion pour les réseaux industriels, éditée à Leipzig.",
+		"categories": [
+			"OT et objets connectés"
+		],
+		"official": "https://rhebo.com/en",
+		"source": "https://security.atlases.dev/fr/ecosysteme/rhebo/"
+	},
+	{
+		"id": "runzero",
+		"name": "runZero",
+		"description": "Inventorie tous les actifs IT, OT, IoT et cloud, sans agent.",
+		"categories": [
+			"OT et objets connectés"
+		],
+		"official": "https://www.runzero.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/runzero/"
+	},
+	{
+		"id": "seclab",
+		"name": "Seclab Xcore",
+		"description": "Isolation électronique et contrôle des supports pour les sites industriels, conçus près de Montpellier.",
+		"categories": [
+			"OT et objets connectés"
+		],
+		"official": "https://www.seclab-security.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/seclab/"
+	},
+	{
+		"id": "txone",
+		"name": "TXOne Networks",
+		"description": "Protège les postes, les réseaux et les supports amovibles des sites industriels.",
+		"categories": [
+			"OT et objets connectés",
+			"Postes et serveurs"
+		],
+		"official": "https://www.txone.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/txone/"
+	},
+	{
+		"id": "waterfall-security",
+		"name": "Waterfall Unidirectional Gateways",
+		"description": "Passerelles unidirectionnelles entre réseau industriel et réseau de gestion.",
+		"categories": [
+			"OT et objets connectés"
+		],
+		"official": "https://waterfall-security.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/waterfall-security/"
+	},
+	{
+		"id": "biocatch",
+		"name": "BioCatch",
+		"description": "Biométrie comportementale contre la prise de compte et les arnaques bancaires.",
+		"categories": [
+			"Fraude, usurpation et deepfakes"
+		],
+		"official": "https://www.biocatch.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/biocatch/"
+	},
+	{
+		"id": "c2pa",
+		"name": "Content Credentials (C2PA)",
+		"description": "Standard ouvert qui signe l’origine et les retouches d’un contenu.",
+		"categories": [
+			"Fraude, usurpation et deepfakes",
+			"Référentiels ouverts"
+		],
+		"official": "https://c2pa.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/c2pa/"
+	},
+	{
+		"id": "deploy",
+		"name": "Deploy (ex-Hive)",
+		"description": "Modèles qui repèrent les images, vidéos, sons et textes générés par IA.",
+		"categories": [
+			"Fraude, usurpation et deepfakes"
+		],
+		"official": "https://deploy.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/deploy/"
+	},
+	{
+		"id": "duckduckgoose",
+		"name": "DuckDuckGoose",
+		"description": "Détection de deepfakes explicable, conçue à Delft pour les parcours d’identité.",
+		"categories": [
+			"Fraude, usurpation et deepfakes"
+		],
+		"official": "https://www.duckduckgoose.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/duckduckgoose/"
+	},
+	{
+		"id": "getreal-security",
+		"name": "GetReal Security",
+		"description": "Vérifie qu’une personne en visioconférence ou un fichier média est authentique.",
+		"categories": [
+			"Fraude, usurpation et deepfakes",
+			"Réponse à incident et forensique"
+		],
+		"official": "https://www.getrealsecurity.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/getreal-security/"
+	},
+	{
+		"id": "idnow",
+		"name": "IDnow",
+		"description": "Vérification d’identité et signature électronique, éditées à Munich.",
+		"categories": [
+			"Fraude, usurpation et deepfakes",
+			"Identité et accès"
+		],
+		"official": "https://www.idnow.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/idnow/"
+	},
+	{
+		"id": "jumio",
+		"name": "Jumio",
+		"description": "Vérification d’identité et signaux de risque pour l’ouverture de compte.",
+		"categories": [
+			"Fraude, usurpation et deepfakes",
+			"Identité et accès"
+		],
+		"official": "https://www.jumio.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/jumio/"
+	},
+	{
+		"id": "pindrop",
+		"name": "Pindrop",
+		"description": "Repère les voix clonées et la fraude dans les centres d’appels et les réunions.",
+		"categories": [
+			"Fraude, usurpation et deepfakes"
+		],
+		"official": "https://www.pindrop.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/pindrop/"
+	},
+	{
+		"id": "reality-defender",
+		"name": "Reality Defender",
+		"description": "Détecte les deepfakes dans les images, la voix et la vidéo.",
+		"categories": [
+			"Fraude, usurpation et deepfakes"
+		],
+		"official": "https://www.realitydefender.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/reality-defender/"
+	},
+	{
+		"id": "sardine",
+		"name": "Sardine",
+		"description": "Antifraude et conformité LCB-FT à partir de l’appareil et du comportement.",
+		"categories": [
+			"Fraude, usurpation et deepfakes"
+		],
+		"official": "https://www.sardine.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/sardine/"
+	},
+	{
+		"id": "sensity",
+		"name": "Sensity",
+		"description": "Plateforme néerlandaise d’analyse des deepfakes, avec rapports de forensique.",
+		"categories": [
+			"Fraude, usurpation et deepfakes",
+			"Réponse à incident et forensique"
+		],
+		"official": "https://sensity.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/sensity/"
+	},
+	{
+		"id": "sightengine",
+		"name": "Sightengine",
+		"description": "API française qui repère images, vidéos et voix générées par IA.",
+		"categories": [
+			"Fraude, usurpation et deepfakes"
+		],
+		"official": "https://sightengine.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/sightengine/"
+	},
+	{
+		"id": "unissey",
+		"name": "Unissey",
+		"description": "Biométrie faciale française contre les attaques par masque, rejeu ou deepfake.",
+		"categories": [
+			"Fraude, usurpation et deepfakes",
+			"Identité et accès"
+		],
+		"official": "https://www.unissey.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/unissey/"
+	},
+	{
+		"id": "veriff",
+		"name": "Veriff",
+		"description": "Vérification d’identité en ligne, éditée à Tallinn.",
+		"categories": [
+			"Fraude, usurpation et deepfakes",
+			"Identité et accès"
+		],
+		"official": "https://www.veriff.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/veriff/"
+	},
+	{
+		"id": "adaptive-security",
+		"name": "Adaptive Security",
+		"description": "Simulations d’attaques par IA, voix clonée et deepfake compris.",
+		"categories": [
+			"Facteur humain",
+			"Fraude, usurpation et deepfakes"
+		],
+		"official": "https://www.adaptivesecurity.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/adaptive-security/"
+	},
+	{
+		"id": "arsen",
+		"name": "Arsen",
+		"description": "Simulations françaises d’hameçonnage et d’appels avec voix générée par IA.",
+		"categories": [
+			"Facteur humain",
+			"Fraude, usurpation et deepfakes"
+		],
+		"official": "https://arsen.co/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/arsen/"
+	},
+	{
+		"id": "cofense",
+		"name": "Cofense",
+		"description": "Simulations d’hameçonnage reliées au traitement des messages signalés.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://cofense.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cofense/"
+	},
+	{
+		"id": "conscio",
+		"name": "Conscio Technologies",
+		"description": "Programmes de sensibilisation conçus près de Vannes.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://www.conscio-technologies.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/conscio/"
+	},
+	{
+		"id": "cybsafe",
+		"name": "CybSafe",
+		"description": "Gestion du risque humain fondée sur les sciences du comportement, éditée à Londres.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://www.cybsafe.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cybsafe/"
+	},
+	{
+		"id": "hoxhunt",
+		"name": "Hoxhunt",
+		"description": "Entraînement à l’hameçonnage adapté à chaque salarié, conçu à Helsinki.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://hoxhunt.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/hoxhunt/"
+	},
+	{
+		"id": "hucency",
+		"name": "Hucency (ex-Avant de cliquer)",
+		"description": "Sensibilisation et simulations d’hameçonnage françaises, ex-Avant de cliquer.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://hucency.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/hucency/"
+	},
+	{
+		"id": "keepnet",
+		"name": "Keepnet",
+		"description": "Simulateurs d’hameçonnage par courriel, SMS, QR code et téléphone.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://keepnetlabs.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/keepnet/"
+	},
+	{
+		"id": "knowbe4",
+		"name": "KnowBe4",
+		"description": "Formations et simulations d’hameçonnage, avec un bouton de signalement dans la messagerie.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://www.knowbe4.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/knowbe4/"
+	},
+	{
+		"id": "living-security",
+		"name": "Living Security",
+		"description": "Mesure du risque humain à partir des signaux des outils de sécurité et RH.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://www.livingsecurity.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/living-security/"
+	},
+	{
+		"id": "lucy-security",
+		"name": "Lucy",
+		"description": "Simulations d’attaques et formation, installables chez soi, éditées en Suisse.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://lucysecurity.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/lucy-security/"
+	},
+	{
+		"id": "riot",
+		"name": "Riot",
+		"description": "Coach conversationnel de sensibilisation dans Slack et Teams.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://riot.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/riot/"
+	},
+	{
+		"id": "sosafe",
+		"name": "SoSafe",
+		"description": "Sensibilisation et gestion du risque humain, éditées à Cologne.",
+		"categories": [
+			"Facteur humain"
+		],
+		"official": "https://sosafe-awareness.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/sosafe/"
+	},
+	{
+		"id": "agent-router",
+		"name": "Agent Router",
+		"description": "Routeur open source du trafic IA bâti sur Envoy, anciennement Envoy AI Gateway.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://theagentrouter.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/agent-router/"
+	},
+	{
+		"id": "agentgateway",
+		"name": "agentgateway",
+		"description": "Proxy open source pour le trafic des agents : modèles, outils MCP et échanges A2A.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://agentgateway.dev/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/agentgateway/"
+	},
+	{
+		"id": "agentcore-gateway",
+		"name": "Amazon Bedrock AgentCore Gateway",
+		"description": "Passerelle gérée d’AWS qui transforme API et fonctions en outils MCP et contrôle chaque appel des agents.",
+		"categories": [
+			"Passerelles IA et MCP",
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://aws.amazon.com/bedrock/agentcore/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/agentcore-gateway/"
+	},
+	{
+		"id": "azure-api-center",
+		"name": "Azure API Center",
+		"description": "Inventaire d’API d’Azure, utilisable comme registre privé de serveurs MCP.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://learn.microsoft.com/en-us/azure/api-center/overview",
+		"source": "https://security.atlases.dev/fr/ecosysteme/azure-api-center/"
+	},
+	{
+		"id": "azure-apim",
+		"name": "Azure API Management AI gateway",
+		"description": "Fonctions de passerelle IA intégrées au service de gestion d’API d’Azure.",
+		"categories": [
+			"Passerelles IA et MCP",
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities",
+		"source": "https://security.atlases.dev/fr/ecosysteme/azure-apim/"
+	},
+	{
+		"id": "cloudflare-ai-gateway",
+		"name": "Cloudflare AI Gateway",
+		"description": "Passerelle gérée devant les fournisseurs de modèles : journaux, cache, limites de débit et garde-fous.",
+		"categories": [
+			"Passerelles IA et MCP",
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://www.cloudflare.com/developer-platform/products/ai-gateway/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cloudflare-ai-gateway/"
+	},
+	{
+		"id": "contextforge",
+		"name": "ContextForge",
+		"description": "Registre et proxy open source d’IBM qui fédère serveurs MCP, agents A2A et API REST ou gRPC.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://github.com/IBM/mcp-context-forge",
+		"source": "https://security.atlases.dev/fr/ecosysteme/contextforge/"
+	},
+	{
+		"id": "docker-mcp-gateway",
+		"name": "Docker MCP Gateway",
+		"description": "Passerelle open source qui fait tourner chaque serveur MCP dans un conteneur isolé.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://www.docker.com/products/mcp-catalog-and-toolkit/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/docker-mcp-gateway/"
+	},
+	{
+		"id": "gravitee",
+		"name": "Gravitee Agent Management",
+		"description": "Module de la plateforme d’API Gravitee pour le trafic vers les modèles, les serveurs MCP et entre agents.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://www.gravitee.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/gravitee/"
+	},
+	{
+		"id": "kong-ai-gateway",
+		"name": "Kong AI Gateway",
+		"description": "Greffons IA et MCP de la passerelle d’API Kong.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://konghq.com/products/kong-ai-gateway",
+		"source": "https://security.atlases.dev/fr/ecosysteme/kong-ai-gateway/"
+	},
+	{
+		"id": "litellm",
+		"name": "LiteLLM",
+		"description": "Proxy open source qui place plus de 140 fournisseurs de modèles derrière une API compatible OpenAI.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://www.litellm.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/litellm/"
+	},
+	{
+		"id": "mcp-registry",
+		"name": "MCP Registry",
+		"description": "Registre public officiel des métadonnées de serveurs MCP, en préversion.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://modelcontextprotocol.io/registry/about",
+		"source": "https://security.atlases.dev/fr/ecosysteme/mcp-registry/"
+	},
+	{
+		"id": "obot",
+		"name": "Obot",
+		"description": "Plateforme open source qui héberge, catalogue et gouverne les serveurs MCP d’une organisation.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://obot.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/obot/"
+	},
+	{
+		"id": "portkey-gateway",
+		"name": "Portkey AI Gateway",
+		"description": "Passerelle open source avec garde-fous, devenue la base de la passerelle IA de Prisma AIRS.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://github.com/Portkey-AI/gateway",
+		"source": "https://security.atlases.dev/fr/ecosysteme/portkey-gateway/"
+	},
+	{
+		"id": "runlayer",
+		"name": "Runlayer",
+		"description": "Passerelle MCP commerciale qui applique droits et contrôles aux appels d’outils des agents.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://www.runlayer.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/runlayer/"
+	},
+	{
+		"id": "traefik-hub",
+		"name": "Traefik Hub AI Gateway",
+		"description": "Modules IA et MCP de Traefik Hub, la passerelle d’API de Traefik Labs.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://traefik.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/traefik-hub/"
+	},
+	{
+		"id": "truefoundry",
+		"name": "TrueFoundry AI Gateway",
+		"description": "Passerelle de modèles et d’outils MCP, en SaaS ou dans votre propre cloud.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://www.truefoundry.com/ai-gateway",
+		"source": "https://security.atlases.dev/fr/ecosysteme/truefoundry/"
+	},
+	{
+		"id": "tyk-ai-studio",
+		"name": "Tyk AI Studio",
+		"description": "Plateforme open source qui encadre l’accès aux modèles : passerelle, catalogue de services et chat.",
+		"categories": [
+			"Passerelles IA et MCP"
+		],
+		"official": "https://tyk.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/tyk-ai-studio/"
+	},
+	{
+		"id": "agentdojo",
+		"name": "AgentDojo",
+		"description": "Banc d’essai ouvert des injections de prompt contre les agents qui utilisent des outils, et de leurs défenses.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://agentdojo.spylab.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/agentdojo/"
+	},
+	{
+		"id": "cyberseceval",
+		"name": "CyberSecEval",
+		"description": "Bancs d’évaluation de Meta qui mesurent les risques de cybersécurité d’un LLM.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://meta-llama.github.io/PurpleLlama/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cyberseceval/"
+	},
+	{
+		"id": "deepteam",
+		"name": "DeepTeam",
+		"description": "Cadre open source de red teaming pour LLM et agents, en cours d’intégration à DeepEval.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://www.trydeepteam.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/deepteam/"
+	},
+	{
+		"id": "garak",
+		"name": "garak",
+		"description": "Scanner open source de vulnérabilités des LLM, porté par NVIDIA.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://garak.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/garak/"
+	},
+	{
+		"id": "gpt-oss-safeguard",
+		"name": "gpt-oss-safeguard",
+		"description": "Modèles de raisonnement à poids ouverts d’OpenAI qui classent un contenu selon votre propre politique.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://openai.com/index/introducing-gpt-oss-safeguard/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/gpt-oss-safeguard/"
+	},
+	{
+		"id": "granite-guardian",
+		"name": "Granite Guardian",
+		"description": "Modèles d’IBM qui détectent contenus nuisibles, jailbreaks et hallucinations, appels d’outils compris.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://www.ibm.com/granite/docs/models/guardian",
+		"source": "https://security.atlases.dev/fr/ecosysteme/granite-guardian/"
+	},
+	{
+		"id": "guardrails-ai",
+		"name": "Guardrails AI",
+		"description": "Cadre Python qui vérifie entrées et sorties d’un LLM avec des validateurs réutilisables.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://www.guardrailsai.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/guardrails-ai/"
+	},
+	{
+		"id": "inspect-ai",
+		"name": "Inspect",
+		"description": "Cadre open source d’évaluation des LLM et des agents, créé par l’AI Security Institute britannique.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://inspect.aisi.org.uk/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/inspect-ai/"
+	},
+	{
+		"id": "llama-guard",
+		"name": "Llama Guard 4",
+		"description": "Classifieur de sécurité de Meta pour les prompts et les réponses, en texte et en images.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://huggingface.co/meta-llama/Llama-Guard-4-12B",
+		"source": "https://security.atlases.dev/fr/ecosysteme/llama-guard/"
+	},
+	{
+		"id": "prompt-guard",
+		"name": "Llama Prompt Guard 2",
+		"description": "Petits classifieurs de Meta qui repèrent injection de prompt et jailbreak avant l’appel au modèle.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M",
+		"source": "https://security.atlases.dev/fr/ecosysteme/prompt-guard/"
+	},
+	{
+		"id": "llamafirewall",
+		"name": "LlamaFirewall",
+		"description": "Cadre open source de Meta qui protège agents et applications LLM avec plusieurs analyseurs.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall",
+		"source": "https://security.atlases.dev/fr/ecosysteme/llamafirewall/"
+	},
+	{
+		"id": "nemo-guardrails",
+		"name": "NeMo Guardrails",
+		"description": "Bibliothèque open source de NVIDIA pour poser des contrôles programmables autour d’un LLM ou d’un agent.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://github.com/NVIDIA-NeMo/Guardrails",
+		"source": "https://security.atlases.dev/fr/ecosysteme/nemo-guardrails/"
+	},
+	{
+		"id": "pyrit",
+		"name": "PyRIT",
+		"description": "Boîte à outils open source de l’AI Red Team de Microsoft pour éprouver les systèmes d’IA générative.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://github.com/microsoft/PyRIT",
+		"source": "https://security.atlases.dev/fr/ecosysteme/pyrit/"
+	},
+	{
+		"id": "spikee",
+		"name": "Spikee",
+		"description": "Kit open source de Reversec pour mesurer la résistance aux injections de prompt et aux jailbreaks.",
+		"categories": [
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://spikee.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/spikee/"
+	},
+	{
+		"id": "akamai-firewall-ai",
+		"name": "Akamai Firewall for AI",
+		"description": "Pare-feu d’Akamai qui contrôle les prompts et les réponses des applications d’IA, en disponibilité limitée.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://www.akamai.com/products/firewall-for-ai",
+		"source": "https://security.atlases.dev/fr/ecosysteme/akamai-firewall-ai/"
+	},
+	{
+		"id": "bedrock-guardrails",
+		"name": "Amazon Bedrock Guardrails",
+		"description": "Garde-fous configurables d’Amazon Bedrock, appliqués aux prompts et aux réponses des modèles.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://aws.amazon.com/bedrock/guardrails/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/bedrock-guardrails/"
+	},
+	{
+		"id": "azure-content-safety",
+		"name": "Azure AI Content Safety",
+		"description": "Service de Microsoft qui analyse textes et images et repère les attaques par prompt avec Prompt Shields.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://azure.microsoft.com/en-us/products/ai-services/ai-content-safety",
+		"source": "https://security.atlases.dev/fr/ecosysteme/azure-content-safety/"
+	},
+	{
+		"id": "cloudflare-ai-security-apps",
+		"name": "Cloudflare AI Security for Apps",
+		"description": "Module du WAF de Cloudflare qui repère les endpoints de modèles et analyse les prompts qui leur arrivent (anciennement Firewall for AI).",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://www.cloudflare.com/application-services/products/firewall-for-ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cloudflare-ai-security-apps/"
+	},
+	{
+		"id": "databricks-unity-gateway",
+		"name": "Databricks Unity Gateway",
+		"description": "Couche de gouvernance de Databricks, appuyée sur Unity Catalog, pour les modèles, les agents et les serveurs MCP.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs",
+			"Passerelles IA et MCP"
+		],
+		"official": "https://www.databricks.com/product/artificial-intelligence/ai-gateway",
+		"source": "https://security.atlases.dev/fr/ecosysteme/databricks-unity-gateway/"
+	},
+	{
+		"id": "model-armor",
+		"name": "Google Cloud Model Armor",
+		"description": "Service de Google Cloud qui filtre prompts et réponses, quel que soit le modèle.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://cloud.google.com/security/products/model-armor",
+		"source": "https://security.atlases.dev/fr/ecosysteme/model-armor/"
+	},
+	{
+		"id": "watsonx-guardrails",
+		"name": "IBM watsonx.ai guardrails",
+		"description": "Filtres de modération de watsonx.ai, actifs par défaut sur les entrées et sorties des modèles.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://www.ibm.com/products/watsonx-ai",
+		"source": "https://security.atlases.dev/fr/ecosysteme/watsonx-guardrails/"
+	},
+	{
+		"id": "mistral-moderation",
+		"name": "Mistral Moderation",
+		"description": "API de modération de Mistral AI et garde-fous déclarés dans les requêtes de chat et d’agents.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://docs.mistral.ai/capabilities/guardrailing/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/mistral-moderation/"
+	},
+	{
+		"id": "oci-genai-guardrails",
+		"name": "OCI Generative AI guardrails",
+		"description": "Garde-fous du service Generative AI d’Oracle Cloud : modération, injection de prompt, données personnelles.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/guardrails.htm",
+		"source": "https://security.atlases.dev/fr/ecosysteme/oci-genai-guardrails/"
+	},
+	{
+		"id": "openai-moderation",
+		"name": "OpenAI Moderation API",
+		"description": "API gratuite d’OpenAI qui classe textes et images dans 13 catégories de contenus nuisibles.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://developers.openai.com/api/docs/guides/moderation",
+		"source": "https://security.atlases.dev/fr/ecosysteme/openai-moderation/"
+	},
+	{
+		"id": "ovhcloud-ai-endpoints",
+		"name": "OVHcloud AI Endpoints (Qwen3Guard)",
+		"description": "Modèles de modération Qwen3Guard servis par OVHcloud depuis l’Union européenne.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/ovhcloud-ai-endpoints/"
+	},
+	{
+		"id": "vertex-ai-safety",
+		"name": "Vertex AI safety filters",
+		"description": "Filtres de contenu intégrés aux modèles Gemini sur Vertex AI, réglables par catégorie.",
+		"categories": [
+			"Garde-fous natifs des clouds et des labs"
+		],
+		"official": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters",
+		"source": "https://security.atlases.dev/fr/ecosysteme/vertex-ai-safety/"
+	},
+	{
+		"id": "cisco-aibom",
+		"name": "Cisco AI BOM",
+		"description": "Dresse l’inventaire des modèles, agents et serveurs MCP présents dans un code source.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles"
+		],
+		"official": "https://github.com/cisco-ai-defense/aibom",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cisco-aibom/"
+	},
+	{
+		"id": "cisco-mcp-scanner",
+		"name": "Cisco MCP Scanner",
+		"description": "Analyse un serveur MCP et ses outils avant de le brancher à un agent.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles",
+			"Passerelles IA et MCP"
+		],
+		"official": "https://github.com/cisco-ai-defense/mcp-scanner",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cisco-mcp-scanner/"
+	},
+	{
+		"id": "cyclonedx",
+		"name": "CycloneDX (ML-BOM)",
+		"description": "Format d’inventaire qui décrit modèles et jeux de données à côté du logiciel.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles",
+			"Sécurité applicative et chaîne logicielle"
+		],
+		"official": "https://cyclonedx.org/capabilities/mlbom/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cyclonedx/"
+	},
+	{
+		"id": "fickling",
+		"name": "Fickling",
+		"description": "Décompile et analyse les fichiers Pickle, y compris ceux de PyTorch.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles"
+		],
+		"official": "https://github.com/trailofbits/fickling",
+		"source": "https://security.atlases.dev/fr/ecosysteme/fickling/"
+	},
+	{
+		"id": "hf-hub-scanning",
+		"name": "Hugging Face Hub",
+		"description": "Analyse chaque fichier publié sur le Hub : logiciels malveillants, Pickle, secrets.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles"
+		],
+		"official": "https://huggingface.co/docs/hub/security",
+		"source": "https://security.atlases.dev/fr/ecosysteme/hf-hub-scanning/"
+	},
+	{
+		"id": "jfrog-ai-security",
+		"name": "JFrog AI Security",
+		"description": "Registre et filtrage des modèles, serveurs MCP et skills d’agents.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles",
+			"Passerelles IA et MCP"
+		],
+		"official": "https://jfrog.com/ai-catalog/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/jfrog-ai-security/"
+	},
+	{
+		"id": "kitops",
+		"name": "KitOps",
+		"description": "Empaquette modèle, données, prompts et code dans un artefact OCI versionné.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles"
+		],
+		"official": "https://kitops.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/kitops/"
+	},
+	{
+		"id": "manifest",
+		"name": "Manifest",
+		"description": "Inventorie les modèles d’IA de vos logiciels et de ceux de vos fournisseurs.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles",
+			"Sécurité applicative et chaîne logicielle"
+		],
+		"official": "https://www.manifestcyber.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/manifest/"
+	},
+	{
+		"id": "mend-ai",
+		"name": "Mend AI",
+		"description": "Repère les modèles et agents dans le code et tient leur AI-BOM à jour.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles",
+			"Sécurité applicative et chaîne logicielle"
+		],
+		"official": "https://www.mend.io/mend-ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/mend-ai/"
+	},
+	{
+		"id": "modelscan",
+		"name": "ModelScan",
+		"description": "Repère le code caché dans un fichier de modèle avant son chargement.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles"
+		],
+		"official": "https://github.com/protectai/modelscan",
+		"source": "https://security.atlases.dev/fr/ecosysteme/modelscan/"
+	},
+	{
+		"id": "model-signing",
+		"name": "OpenSSF Model Signing",
+		"description": "Signe un modèle et vérifie qu’il n’a pas été modifié depuis.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles"
+		],
+		"official": "https://github.com/sigstore/model-transparency",
+		"source": "https://security.atlases.dev/fr/ecosysteme/model-signing/"
+	},
+	{
+		"id": "owasp-aibom-generator",
+		"name": "OWASP AIBOM Generator",
+		"description": "Produit l’AI-BOM d’un modèle publié sur Hugging Face et note sa complétude.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles"
+		],
+		"official": "https://owasp-genai-aibom.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/owasp-aibom-generator/"
+	},
+	{
+		"id": "safetensors",
+		"name": "Safetensors",
+		"description": "Format de poids de modèle qui ne peut pas exécuter de code au chargement.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles"
+		],
+		"official": "https://huggingface.co/docs/safetensors/index",
+		"source": "https://security.atlases.dev/fr/ecosysteme/safetensors/"
+	},
+	{
+		"id": "snyk-agent-scan",
+		"name": "Snyk Agent Scan",
+		"description": "Inventorie les agents, serveurs MCP et skills d’un poste et cherche leurs failles.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles",
+			"Sécurité applicative et chaîne logicielle"
+		],
+		"official": "https://github.com/snyk/agent-scan",
+		"source": "https://security.atlases.dev/fr/ecosysteme/snyk-agent-scan/"
+	},
+	{
+		"id": "spdx",
+		"name": "SPDX 3.0",
+		"description": "Norme d’inventaire logiciel dont la version 3.0 décrit aussi modèles et données.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles",
+			"Sécurité applicative et chaîne logicielle"
+		],
+		"official": "https://spdx.dev/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/spdx/"
+	},
+	{
+		"id": "xygeni-ai",
+		"name": "Xygeni AI Security",
+		"description": "Module de Xygeni qui inventorie modèles, agents, skills et serveurs MCP du code.",
+		"categories": [
+			"Chaîne d’approvisionnement des modèles",
+			"Sécurité applicative et chaîne logicielle"
+		],
+		"official": "https://xygeni.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/xygeni-ai/"
+	},
+	{
+		"id": "concrete-ml",
+		"name": "Concrete ML",
+		"description": "Exécute des modèles sur des données chiffrées (chiffrement homomorphe).",
+		"categories": [
+			"Confidentialité et calcul confidentiel"
+		],
+		"official": "https://github.com/zama-ai/concrete-ml",
+		"source": "https://security.atlases.dev/fr/ecosysteme/concrete-ml/"
+	},
+	{
+		"id": "confidential-containers",
+		"name": "Confidential Containers",
+		"description": "Projet open source qui place les pods dans des VM confidentielles attestées.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Sécurité du cloud"
+		],
+		"official": "https://confidentialcontainers.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/confidential-containers/"
+	},
+	{
+		"id": "contrast",
+		"name": "Contrast",
+		"description": "Fait tourner des pods Kubernetes dans des machines virtuelles confidentielles.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Sécurité du cloud"
+		],
+		"official": "https://docs.edgeless.systems/contrast",
+		"source": "https://security.atlases.dev/fr/ecosysteme/contrast/"
+	},
+	{
+		"id": "enclaive",
+		"name": "enclaive",
+		"description": "Plateforme allemande de calcul confidentiel, avec clés libérées après attestation.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://www.enclaive.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/enclaive/"
+	},
+	{
+		"id": "fortanix-confidential-ai",
+		"name": "Fortanix Confidential AI",
+		"description": "Exécute modèles et données dans des enclaves, avec des clés libérées après attestation.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Chiffrement, clés et certificats"
+		],
+		"official": "https://www.fortanix.com/platform/confidential-ai",
+		"source": "https://security.atlases.dev/fr/ecosysteme/fortanix-confidential-ai/"
+	},
+	{
+		"id": "limina",
+		"name": "Limina",
+		"description": "Repère et masque les données personnelles, de santé et de paiement dans 52 langues.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Sécurité des données"
+		],
+		"official": "https://www.getlimina.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/limina/"
+	},
+	{
+		"id": "nymiz",
+		"name": "Nymiz",
+		"description": "Anonymise et pseudonymise documents et bases de données dans 102 langues.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Sécurité des données"
+		],
+		"official": "https://www.nymiz.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/nymiz/"
+	},
+	{
+		"id": "octopize",
+		"name": "Octopize Avatar",
+		"description": "Produit des données synthétiques anonymes à partir d’un jeu de données réel.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Sécurité des données"
+		],
+		"official": "https://www.octopize.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/octopize/"
+	},
+	{
+		"id": "opendp",
+		"name": "OpenDP",
+		"description": "Bibliothèque de confidentialité différentielle en Rust, Python et R.",
+		"categories": [
+			"Confidentialité et calcul confidentiel"
+		],
+		"official": "https://opendp.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/opendp/"
+	},
+	{
+		"id": "presidio",
+		"name": "Presidio",
+		"description": "Détecte et masque les données personnelles dans un texte, une image ou une table.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Sécurité des données"
+		],
+		"official": "https://github.com/data-privacy-stack/presidio",
+		"source": "https://security.atlases.dev/fr/ecosysteme/presidio/"
+	},
+	{
+		"id": "privatemode",
+		"name": "Privatemode",
+		"description": "Inférence chiffrée pendant le traitement, en Europe, compatible OpenAI.",
+		"categories": [
+			"Confidentialité et calcul confidentiel"
+		],
+		"official": "https://www.privatemode.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/privatemode/"
+	},
+	{
+		"id": "protecto",
+		"name": "Protecto",
+		"description": "Remplace les données sensibles par des tokens avant qu’elles n’atteignent un agent.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Passerelles IA et MCP"
+		],
+		"official": "https://www.protecto.ai/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/protecto/"
+	},
+	{
+		"id": "skyflow",
+		"name": "Skyflow",
+		"description": "Coffre de données personnelles qui remplace les valeurs par des tokens.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Sécurité des données"
+		],
+		"official": "https://www.skyflow.com/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/skyflow/"
+	},
+	{
+		"id": "tinfoil",
+		"name": "Tinfoil",
+		"description": "Inférence dans des enclaves matérielles, vérifiable par le client.",
+		"categories": [
+			"Confidentialité et calcul confidentiel"
+		],
+		"official": "https://tinfoil.sh/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/tinfoil/"
+	},
+	{
+		"id": "tonic-textual",
+		"name": "Tonic Textual",
+		"description": "Retire ou remplace les données sensibles des textes et documents avant l’entraînement.",
+		"categories": [
+			"Confidentialité et calcul confidentiel",
+			"Sécurité des données"
+		],
+		"official": "https://www.tonic.ai/products/textual",
+		"source": "https://security.atlases.dev/fr/ecosysteme/tonic-textual/"
+	},
+	{
+		"id": "bsi-c5",
+		"name": "BSI C5",
+		"description": "Catalogue allemand d’exigences pour les services cloud, vérifié par un auditeur.",
+		"categories": [
+			"Référentiels ouverts",
+			"Sécurité du cloud"
+		],
+		"official": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/kriterienkatalog-c5_node.html",
+		"source": "https://security.atlases.dev/fr/ecosysteme/bsi-c5/"
+	},
+	{
+		"id": "cis-controls",
+		"name": "CIS Controls v8.1",
+		"description": "Liste priorisée de mesures de sécurité, graduée en trois groupes de mise en œuvre.",
+		"categories": [
+			"Référentiels ouverts"
+		],
+		"official": "https://www.cisecurity.org/controls",
+		"source": "https://security.atlases.dev/fr/ecosysteme/cis-controls/"
+	},
+	{
+		"id": "csa-aicm",
+		"name": "CSA AI Controls Matrix",
+		"description": "Catalogue de contrôles pour l’IA, relié à l’ISO 42001, à l’AI Act et au NIST.",
+		"categories": [
+			"Référentiels ouverts"
+		],
+		"official": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
+		"source": "https://security.atlases.dev/fr/ecosysteme/csa-aicm/"
+	},
+	{
+		"id": "ebios-rm",
+		"name": "EBIOS Risk Manager",
+		"description": "Méthode française d’analyse des risques numériques, publiée par l’ANSSI.",
+		"categories": [
+			"Référentiels ouverts"
+		],
+		"official": "https://messervices.cyber.gouv.fr/guides/la-methode-ebios-risk-manager-le-guide",
+		"source": "https://security.atlases.dev/fr/ecosysteme/ebios-rm/"
+	},
+	{
+		"id": "etsi-en-304-223",
+		"name": "ETSI EN 304 223",
+		"description": "Norme européenne d’exigences de base pour la sécurité des systèmes d’IA.",
+		"categories": [
+			"Référentiels ouverts"
+		],
+		"official": "https://www.etsi.org/newsroom/press-releases/2627-etsi-releases-world-leading-standard-for-securing-ai",
+		"source": "https://security.atlases.dev/fr/ecosysteme/etsi-en-304-223/"
+	},
+	{
+		"id": "mitre-atlas",
+		"name": "MITRE ATLAS",
+		"description": "Pendant d’ATT&CK pour les attaques contre les systèmes d’IA.",
+		"categories": [
+			"Référentiels ouverts"
+		],
+		"official": "https://atlas.mitre.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/mitre-atlas/"
+	},
+	{
+		"id": "mitre-attack",
+		"name": "MITRE ATT&CK",
+		"description": "Base des tactiques et techniques des attaquants, observées dans des attaques réelles.",
+		"categories": [
+			"Référentiels ouverts",
+			"Détection",
+			"Renseignement sur la menace"
+		],
+		"official": "https://attack.mitre.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/mitre-attack/"
+	},
+	{
+		"id": "mitre-d3fend",
+		"name": "MITRE D3FEND",
+		"description": "Graphe des contre-mesures défensives, relié aux techniques d’ATT&CK.",
+		"categories": [
+			"Référentiels ouverts",
+			"Détection"
+		],
+		"official": "https://d3fend.mitre.org/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/mitre-d3fend/"
+	},
+	{
+		"id": "nist-ai-rmf",
+		"name": "NIST AI RMF",
+		"description": "Cadre américain de gestion des risques de l’IA, en quatre fonctions.",
+		"categories": [
+			"Référentiels ouverts"
+		],
+		"official": "https://www.nist.gov/itl/ai-risk-management-framework",
+		"source": "https://security.atlases.dev/fr/ecosysteme/nist-ai-rmf/"
+	},
+	{
+		"id": "nist-csf",
+		"name": "NIST Cybersecurity Framework 2.0",
+		"description": "Cadre américain de gestion des risques cyber, organisé en six fonctions.",
+		"categories": [
+			"Référentiels ouverts"
+		],
+		"official": "https://www.nist.gov/cyberframework",
+		"source": "https://security.atlases.dev/fr/ecosysteme/nist-csf/"
+	},
+	{
+		"id": "ocsf",
+		"name": "OCSF",
+		"description": "Schéma commun pour les événements de sécurité, quel que soit l’outil source.",
+		"categories": [
+			"Référentiels ouverts",
+			"Données de sécurité"
+		],
+		"official": "https://ocsf.io/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/ocsf/"
+	},
+	{
+		"id": "owasp-agentic-top10",
+		"name": "OWASP Top 10 for Agentic Applications 2026",
+		"description": "Les dix risques propres aux agents d’IA, du détournement d’objectif aux agents incontrôlés.",
+		"categories": [
+			"Référentiels ouverts",
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/owasp-agentic-top10/"
+	},
+	{
+		"id": "owasp-llm-top10",
+		"name": "OWASP Top 10 for LLM Applications 2026",
+		"description": "Les dix risques majeurs des applications fondées sur un LLM, édition 2026.",
+		"categories": [
+			"Référentiels ouverts",
+			"Garde-fous et évaluations ouverts"
+		],
+		"official": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/owasp-llm-top10/"
+	},
+	{
+		"id": "secnumcloud",
+		"name": "SecNumCloud",
+		"description": "Référentiel de l’ANSSI pour qualifier un service cloud, protection juridique comprise.",
+		"categories": [
+			"Référentiels ouverts",
+			"Sécurité du cloud"
+		],
+		"official": "https://cyber.gouv.fr/documents/388/secnumcloud-referentiel-exigences-v3.2.pdf",
+		"source": "https://security.atlases.dev/fr/ecosysteme/secnumcloud/"
+	},
+	{
+		"id": "stix-taxii",
+		"name": "STIX et TAXII",
+		"description": "Langage et protocole standard pour échanger du renseignement sur la menace.",
+		"categories": [
+			"Référentiels ouverts",
+			"Renseignement sur la menace"
+		],
+		"official": "https://oasis-open.github.io/cti-documentation/",
+		"source": "https://security.atlases.dev/fr/ecosysteme/stix-taxii/"
+	}
+]

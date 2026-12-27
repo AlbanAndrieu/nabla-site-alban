@@ -31,6 +31,7 @@ const expectedSitemapUrls = [
 	`${canonicalOrigin}/expertise`,
 	`${canonicalOrigin}/contact`,
 	`${canonicalOrigin}/security`,
+	`${canonicalOrigin}/security/atlas`,
 	`${canonicalOrigin}/security/dsomm`,
 	`${canonicalOrigin}/security/lexique`,
 	`${canonicalOrigin}/security/compliance`,
@@ -62,6 +63,7 @@ const migratedSeoSlugs = [
 
 const localizedSeoSlugs = [
 	...migratedSeoSlugs,
+	"security/atlas",
 	"security/dsomm",
 	"security/lexique",
 	"security/compliance",

@@ -17,6 +17,7 @@ const expectedSeoSlugs = [
 	"expertise",
 	"contact",
 	"security",
+	"security/atlas",
 	"security/dsomm",
 	"security/lexique",
 	"security/compliance",

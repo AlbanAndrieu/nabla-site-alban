@@ -77,6 +77,10 @@ n'est pas modifié sans reproduction fiable ; la Preview réelle, les mesures
 navigateur et l'import privé restent NOT_RUN. Le reçu A8 ci-dessous et les
 tâches OpenSpec portent les preuves ; ne pas relancer uniquement pour un reçu absent.
 
+## SEC-08 — Atlas de cybersécurité (27/12)
+
+**RUNTIME_WAIT** : import statique FR/EN du catalogue public Atlas AI Security (CC BY 4.0), filtres et provenance ; [OpenSpec](../openspec/changes/add-security-atlas/tasks.md). Pas de requête externe par visite ni de changement des flux RSS. Réception navigateur/Preview et gate L3 restent NOT_RUN ; la mise à jour des instantanés passe par une PR revue.
+
 ## Priorités validées le 13 décembre 2026
 
 **Ordre Site : A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6. A5 différé.**

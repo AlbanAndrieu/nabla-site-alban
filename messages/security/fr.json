@@ -834,7 +834,8 @@
 		"compliance": "Normes et conformité",
 		"glossary": "Lexique",
 		"dsomm": "DevSecOps",
-		"yubikey": "YubiKey"
+		"yubikey": "YubiKey",
+		"atlas": "Atlas"
 	},
 	"ctidView": {
 		"filters": {
@@ -1044,6 +1045,34 @@
 				"us": "États-Unis",
 				"international": "International"
 			}
+		}
+	},
+	"atlasPage": {
+		"title": "Atlas de cybersécurité",
+		"description": "Un référentiel consultable sur la cybersécurité et la sécurité de l’IA, de la détection et réponse à l’identité, au cloud, au code et à la gouvernance.",
+		"sourceTitle": "Source et provenance",
+		"attribution": "Données adaptées de",
+		"date": "Instantané de la source : {date}",
+		"scope": "{tools} outils spécialisés · {platforms} plateformes · {concepts} fiches pédagogiques",
+		"limits": "Données éditoriales externes, et non inventaire du homelab ou audit de sécurité. Les capacités des plateformes sont documentées, sans mesure de leur efficacité. Les licences des outils ne figurent pas dans l’index public : vérifier la fiche source. Aucun classement ni score externe n’est reproduit.",
+		"download": "Export JSON original",
+		"detection": "Détection et réponse",
+		"detectionSummary": "Combiner télémétrie des postes (EDR), du réseau (NDR), corrélation des événements (SIEM/XDR) et procédures de réponse (SOAR). Pour un laboratoire, privilégier Wazuh, Suricata, Zeek et osquery comme candidats ; versionner les règles de détection et prévoir une validation humaine avant les actions sensibles. Il s’agit d’une architecture proposée, pas d’un état de déploiement.",
+		"concepts": "Concepts de sécurité",
+		"catalog": "Catalogue des outils et plateformes",
+		"filters": {
+			"search": "Rechercher",
+			"category": "Catégorie / famille",
+			"all": "Tout",
+			"tools": "Outils spécialisés",
+			"platforms": "Plateformes",
+			"type": "Type",
+			"results": "{start}–{end} sur {total} résultats",
+			"empty": "Aucun résultat correspondant.",
+			"official": "Site officiel",
+			"previous": "Précédent",
+			"next": "Suivant",
+			"license": "Licence indiquée par Atlas"
 		}
 	}
 }

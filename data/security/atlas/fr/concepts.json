@@ -1,0 +1,190 @@
+{
+	"metadata": {
+		"source": "https://security.atlases.dev/fr/",
+		"dateModified": "2026-12-27",
+		"license": "CC-BY-4.0",
+		"exportUrl": "https://security.atlases.dev/fr/index.json"
+	},
+	"concepts": [
+		{
+			"id": "menace-2026",
+			"name": "La menace en 2026",
+			"description": "Comprendre qui attaque les entreprises, comment une attaque se déroule et ce que l’IA a changé côté attaquant, à partir des chiffres publics de 2025 et 2026.",
+			"source": "https://security.atlases.dev/fr/comprendre/menace-2026/"
+		},
+		{
+			"id": "cadres-referentiels",
+			"name": "Cadres et référentiels",
+			"description": "Savoir à quoi servent NIST CSF, ISO 27001, CIS Controls, MITRE ATT&CK et D3FEND, et choisir celui qui répond à la question que vous vous posez.",
+			"source": "https://security.atlases.dev/fr/comprendre/cadres-referentiels/"
+		},
+		{
+			"id": "soc-metiers",
+			"name": "Le SOC et ses métiers",
+			"description": "Comprendre ce que fait un centre opérationnel de sécurité, qui y travaille, quand l’externaliser et comment l’IA déplace le travail des analystes vers la supervision et l’ingénierie.",
+			"source": "https://security.atlases.dev/fr/comprendre/soc-metiers/"
+		},
+		{
+			"id": "detection-reponse",
+			"name": "Détection et réponse",
+			"description": "Savoir comment naissent les alertes, ce que font SIEM, EDR, NDR, XDR et SOAR, et comment passer d’une alerte à une réponse maîtrisée.",
+			"source": "https://security.atlases.dev/fr/comprendre/detection-reponse/"
+		},
+		{
+			"id": "vulnerabilites",
+			"name": "Vulnérabilités, correctifs et exposition",
+			"description": "Trier les failles qui comptent vraiment chez vous, les corriger dans des délais tenables et réduire ce que vous exposez sur Internet.",
+			"source": "https://security.atlases.dev/fr/comprendre/vulnerabilites/"
+		},
+		{
+			"id": "identite-acces",
+			"name": "Identité et accès",
+			"description": "Contrôler qui accède à quoi, avec des comptes uniques, une authentification qui résiste à l’hameçonnage et des droits limités au besoin, pour les personnes comme pour les machines et les agents.",
+			"source": "https://security.atlases.dev/fr/comprendre/identite-acces/"
+		},
+		{
+			"id": "zero-trust",
+			"name": "Zero trust et accès réseau",
+			"description": "Comprendre le zero trust, qui vérifie chaque accès au lieu de faire confiance au réseau interne, et les services (ZTNA, SSE, SASE) qui remplacent peu à peu le VPN.",
+			"source": "https://security.atlases.dev/fr/comprendre/zero-trust/"
+		},
+		{
+			"id": "postes-serveurs",
+			"name": "Postes et serveurs",
+			"description": "Protéger ordinateurs, téléphones et serveurs : antivirus, EPP et EDR, durcissement, gestion de la flotte, et ce que les agents d’IA changent sur le poste en 2026.",
+			"source": "https://security.atlases.dev/fr/comprendre/postes-serveurs/"
+		},
+		{
+			"id": "cloud",
+			"name": "Sécurité du cloud",
+			"description": "Savoir ce qui reste à la charge du client dans le cloud, et comment CSPM, CWPP et CNAPP repèrent les mauvais réglages et les chemins d’attaque avant un attaquant.",
+			"source": "https://security.atlases.dev/fr/comprendre/cloud/"
+		},
+		{
+			"id": "donnees-chiffrement",
+			"name": "Données et chiffrement",
+			"description": "Savoir où sont les données sensibles, qui y accède et par où elles sortent (DSPM, DLP), les protéger par le chiffrement, les clés et les secrets, et préparer le passage à la cryptographie post-quantique.",
+			"source": "https://security.atlases.dev/fr/comprendre/donnees-chiffrement/"
+		},
+		{
+			"id": "messagerie-humain",
+			"name": "Messagerie et facteur humain",
+			"description": "Empêcher qu’on usurpe le domaine de l’entreprise (SPF, DKIM, DMARC), filtrer la fraude, et faire des salariés des capteurs : signalement facile, exercices utiles, procédures qui résistent aux imitations de voix et de vidéo.",
+			"source": "https://security.atlases.dev/fr/comprendre/messagerie-humain/"
+		},
+		{
+			"id": "sauvegarde-crise",
+			"name": "Sauvegarde, continuité et crise",
+			"description": "Pouvoir repartir après un rançongiciel ou une panne : des sauvegardes que l’attaquant ne peut pas détruire, des objectifs de reprise décidés avec les métiers, des plans testés et une cellule de crise qui sait qui décide.",
+			"source": "https://security.atlases.dev/fr/comprendre/sauvegarde-crise/"
+		},
+		{
+			"id": "copilote-agent-soc",
+			"name": "Du copilote à l’agent de SOC",
+			"description": "Distinguer l’assistant qu’on interroge de l’agent qui enquête seul, puis décider quelles actions on lui confie et sous quelle identité.",
+			"source": "https://security.atlases.dev/fr/comprendre/copilote-agent-soc/"
+		},
+		{
+			"id": "tri-enquete-agents",
+			"name": "Tri et enquête par agents",
+			"description": "Comprendre comment des agents trient et instruisent les alertes, d’après les chaînes publiées par Anthropic, Elastic, Figma et Slack, et ce que les analystes gardent.",
+			"source": "https://security.atlases.dev/fr/comprendre/tri-enquete-agents/"
+		},
+		{
+			"id": "detection-en-code",
+			"name": "Ingénierie de détection en code",
+			"description": "Écrire, tester et publier les règles de détection comme du logiciel, pour que des personnes et des agents puissent les proposer sans affaiblir la surveillance.",
+			"source": "https://security.atlases.dev/fr/comprendre/detection-en-code/"
+		},
+		{
+			"id": "offensif-agents",
+			"name": "Tests offensifs par agents",
+			"description": "Comprendre ce que des agents changent au test d’intrusion, à la red team et au bug bounty, et comment les tenir dans un périmètre autorisé.",
+			"source": "https://security.atlases.dev/fr/comprendre/offensif-agents/"
+		},
+		{
+			"id": "failles-code-agents",
+			"name": "Trouver et corriger les failles du code avec des agents",
+			"description": "Voir comment des agents trouvent et corrigent les failles du code et des dépendances, et pourquoi la difficulté passe de la découverte à la correction.",
+			"source": "https://security.atlases.dev/fr/comprendre/failles-code-agents/"
+		},
+		{
+			"id": "mesurer-soc",
+			"name": "Mesurer un SOC augmenté",
+			"description": "Choisir les mesures qui disent si des agents améliorent vraiment le SOC, et les obtenir sans dépendre des chiffres des éditeurs.",
+			"source": "https://security.atlases.dev/fr/comprendre/mesurer-soc/"
+		},
+		{
+			"id": "injection-garde-fous",
+			"name": "Injection de prompt et garde-fous",
+			"description": "Comprendre pourquoi un assistant d’IA peut obéir à un texte piégé, et quelles protections réduisent ce risque sans jamais l’effacer.",
+			"source": "https://security.atlases.dev/fr/comprendre/injection-garde-fous/"
+		},
+		{
+			"id": "agents-mcp",
+			"name": "Sécurité des agents et des serveurs MCP",
+			"description": "Protéger des agents qui agissent à votre place : connaître leurs outils, contrôler les serveurs MCP, les faire travailler dans un espace fermé et garder le moyen de les arrêter.",
+			"source": "https://security.atlases.dev/fr/comprendre/agents-mcp/"
+		},
+		{
+			"id": "identite-agents",
+			"name": "Identité et droits des agents",
+			"description": "Décider avec quels droits un agent agit, lui donner une identité qu’on peut suivre et révoquer, et ne jamais lui confier le mot de passe ou le compte d’une personne : une délégation passe par un token à son nom.",
+			"source": "https://security.atlases.dev/fr/comprendre/identite-agents/"
+		},
+		{
+			"id": "ia-fantome",
+			"name": "IA fantôme et usages des salariés",
+			"description": "Voir quels outils d’IA les salariés utilisent vraiment, leur proposer mieux et poser des règles qui protègent les données sans bloquer le travail.",
+			"source": "https://security.atlases.dev/fr/comprendre/ia-fantome/"
+		},
+		{
+			"id": "red-team-ia",
+			"name": "Red teaming de l’IA",
+			"description": "Attaquer ses propres modèles, applications et agents d’IA, avec méthode et autorisation, pour trouver leurs failles avant un vrai attaquant.",
+			"source": "https://security.atlases.dev/fr/comprendre/red-team-ia/"
+		},
+		{
+			"id": "supply-chain-modeles",
+			"name": "Chaîne d’approvisionnement des modèles",
+			"description": "Savoir d’où viennent les modèles, les données et les composants d’IA qu’on utilise, vérifier qu’ils ne sont pas piégés et pouvoir réagir quand l’un d’eux l’est.",
+			"source": "https://security.atlases.dev/fr/comprendre/supply-chain-modeles/"
+		},
+		{
+			"id": "reglementation-ue",
+			"name": "Réglementation européenne",
+			"description": "Savoir quels textes européens visent votre organisation, ce que chacun demande en cybersécurité et en IA, et à quelles dates, pour les traiter dans un seul programme de conformité.",
+			"source": "https://security.atlases.dev/fr/comprendre/reglementation-ue/"
+		},
+		{
+			"id": "souverainete",
+			"name": "Souveraineté et hébergement qualifié",
+			"description": "Savoir quel droit s’applique à vos données de sécurité et à vos prestataires, lire une qualification SecNumCloud, une attestation C5 ou une qualification de prestataire, et réserver l’hébergement qualifié aux cas qui l’exigent.",
+			"source": "https://security.atlases.dev/fr/comprendre/souverainete/"
+		},
+		{
+			"id": "acheter-construire",
+			"name": "Acheter, construire ou externaliser",
+			"description": "Décider pour chaque brique de sécurité s’il vaut mieux acheter une plateforme, assembler des outils spécialisés, construire en interne ou confier le travail à un prestataire, et garder la possibilité d’en sortir.",
+			"source": "https://security.atlases.dev/fr/comprendre/acheter-construire/"
+		},
+		{
+			"id": "pilotage-direction",
+			"name": "Budget, risques et indicateurs pour la direction",
+			"description": "Fixer avec la direction le risque cyber qu’elle accepte, en déduire un budget et une couverture d’assurance, et suivre quelques indicateurs qui disent si la sécurité progresse, IA comprise.",
+			"source": "https://security.atlases.dev/fr/comprendre/pilotage-direction/"
+		},
+		{
+			"id": "securite-cycle-dev",
+			"name": "La sécurité dans le cycle de développement",
+			"description": "Intégrer la sécurité à chaque étape du développement, de la conception à la production, sans en faire porter toute la charge aux développeurs, et mesurer si ça marche.",
+			"source": "https://security.atlases.dev/fr/comprendre/securite-cycle-dev/"
+		},
+		{
+			"id": "organiser-securite",
+			"name": "Organiser la sécurité : équipes, domaines et charge",
+			"description": "Choisir comment l’équipe de sécurité travaille avec les équipes produit, ce qu’on demande à chacune de savoir, et comment découper les droits des personnes comme des agents.",
+			"source": "https://security.atlases.dev/fr/comprendre/organiser-securite/"
+		}
+	]
+}

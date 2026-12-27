@@ -834,7 +834,8 @@
 		"compliance": "Standards and compliance",
 		"glossary": "Glossary",
 		"dsomm": "DevSecOps",
-		"yubikey": "YubiKey"
+		"yubikey": "YubiKey",
+		"atlas": "Atlas"
 	},
 	"ctidView": {
 		"filters": {
@@ -1044,6 +1045,34 @@
 				"us": "United States",
 				"international": "International"
 			}
+		}
+	},
+	"atlasPage": {
+		"title": "Cybersecurity Atlas",
+		"description": "A searchable reference for cybersecurity and AI security, from detection and response to identity, cloud, code and governance.",
+		"sourceTitle": "Source and provenance",
+		"attribution": "Data adapted from",
+		"date": "Upstream snapshot: {date}",
+		"scope": "{tools} specialized tools · {platforms} platforms · {concepts} concept guides",
+		"limits": "External editorial data, not a homelab inventory or a security audit. Platform capabilities are documented claims, not measured effectiveness. Tool licenses are not included in the public index; verify them on the upstream product page. No upstream rankings or scores are reproduced.",
+		"download": "Original JSON export",
+		"detection": "Detection and response",
+		"detectionSummary": "Combine endpoint telemetry (EDR), network telemetry (NDR), event correlation (SIEM/XDR) and response workflows (SOAR). In a lab, prioritize Wazuh, Suricata, Zeek and osquery as candidates; use versioned detection rules and human review before sensitive response actions. This is a proposed architecture, not a deployment status.",
+		"concepts": "Security concepts",
+		"catalog": "Tool and platform directory",
+		"filters": {
+			"search": "Search",
+			"category": "Category / family",
+			"all": "All",
+			"tools": "Specialized tools",
+			"platforms": "Platforms",
+			"type": "Type",
+			"results": "{start}–{end} of {total} results",
+			"empty": "No matching results.",
+			"official": "Official website",
+			"previous": "Previous",
+			"next": "Next",
+			"license": "License reported by Atlas"
 		}
 	}
 }

@@ -1,0 +1,11 @@
+# Tâches — Atlas
+
+- [x] 1.1 Vérifier licence, robots.txt et exports FR/EN.
+- [x] 1.2 Projeter les données publiques et contrôler la parité sur les exports réels.
+- [x] 1.3 Implémenter la page statique, les liens sources, filtres et pagination.
+- [x] 1.4 Ajouter les contrats de projection et des instantanés.
+- [ ] 1.5 Valider OpenSpec, L3, CI et Preview FR/EN (NOT_RUN).
+- [ ] 1.6 Vérifier la lisibilité mobile, le clavier, Axe et la fraîcheur sur la Preview
+  (NOT_RUN).
+- [ ] 1.7 Évaluer une synchronisation planifiée hors Vercel, avec revue des changements
+  de licence, retraits et ajouts ; aucune activation implicite.

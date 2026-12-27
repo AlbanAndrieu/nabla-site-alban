@@ -130,7 +130,7 @@ for (const { prefix, label } of [
 		await page.setViewportSize({ width: 320, height: 640 });
 		await page.goto(`${prefix}/security/ctem`);
 		const nav = page.getByRole("navigation", { name: label, exact: true });
-		await expect(nav.getByRole("link")).toHaveCount(8);
+		await expect(nav.getByRole("link")).toHaveCount(9);
 		const active = nav.getByRole("link", { name: "CTEM", exact: true });
 		await expect(active).toHaveAttribute("aria-current", "page");
 		await expect(page.locator('[aria-labelledby="ctem-cycle"] ol li')).toHaveCount(5);

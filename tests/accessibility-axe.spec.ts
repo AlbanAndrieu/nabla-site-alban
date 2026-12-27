@@ -6,6 +6,7 @@ const localizedRoutePairs = [
 	["/contact", "/fr/contact"],
 	["/policy", "/fr/policy"],
 	["/security", "/fr/security"],
+	["/security/atlas", "/fr/security/atlas"],
 	["/architecture", "/fr/architecture"],
 	["/truenas", "/fr/truenas"],
 	["/nabla", "/fr/nabla"],
