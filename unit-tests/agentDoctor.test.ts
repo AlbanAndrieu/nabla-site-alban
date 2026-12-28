@@ -77,6 +77,11 @@ test("agent doctor fails closed on branch, hook and toolchain drift", async () =
 			'#!/usr/bin/env bash\nprintf "pre-commit 4.6.2\\n"\n',
 		);
 
+		await writeExecutable(
+			path.join(bin, "opencode"),
+			"#!/usr/bin/env bash\nexit 1\n",
+		);
+
 		const hooks = path.join(cwd, ".git", "hooks");
 		// `git init` only creates hooks/ when the init template provides it.
 		await mkdir(hooks, { recursive: true });
@@ -103,6 +108,7 @@ test("agent doctor fails closed on branch, hook and toolchain drift", async () =
 		assert.match(healthy.stdout, /npm=12\.2\.0/);
 		assert.match(healthy.stdout, /python=3\.12\.10/);
 		assert.match(healthy.stdout, /pre-commit=4\.6\.2/);
+		assert.match(healthy.stdout, /opencode=unavailable/);
 
 		await git(cwd, "switch", "master");
 		await assert.rejects(
