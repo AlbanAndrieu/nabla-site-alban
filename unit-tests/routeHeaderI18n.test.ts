@@ -15,20 +15,29 @@ test("route header keeps breadcrumb labels local without requesting a missing si
 });
 
 test("route header groups RSS and the only home link before the locale control", async () => {
-	const source = await readFile(new URL("../components/RouteHeader.tsx", import.meta.url), "utf8");
-	const controls = source.indexOf('className={styles.controls}');
+	const source = await readFile(
+		new URL("../components/RouteHeader.tsx", import.meta.url),
+		"utf8",
+	);
+	const controls = source.indexOf("className={styles.controls}");
 	const rss = source.indexOf('href="/feed.xml"', controls);
-	const home = source.indexOf('href={homeHref}', controls);
-	const locale = source.indexOf('{showLanguageSwitcher ?', controls);
+	const home = source.indexOf("href={homeHref}", controls);
+	const locale = source.indexOf("{showLanguageSwitcher ?", controls);
 	assert.ok(controls >= 0 && rss > controls && home > rss && locale > home);
 	assert.match(source, /rss: "RSS feed"/);
 	assert.match(source, /rss: "Flux RSS"/);
 	assert.match(source, /aria-label={labels\.rss}/);
 	assert.match(source, /aria-current={!parts\.length \? "page" : undefined}/);
 	assert.equal(source.match(/href={homeHref}/g)?.length, 1);
-	const primaryPages = source.slice(source.indexOf('const PRIMARY_PAGES'), source.indexOf('function routeParts'));
+	const primaryPages = source.slice(
+		source.indexOf("const PRIMARY_PAGES"),
+		source.indexOf("function routeParts"),
+	);
 	assert.doesNotMatch(primaryPages, /"index"/);
-	const breadcrumb = source.slice(source.indexOf('aria-label={labels.breadcrumb}'), controls);
+	const breadcrumb = source.slice(
+		source.indexOf("aria-label={labels.breadcrumb}"),
+		controls,
+	);
 	assert.doesNotMatch(breadcrumb, /homeHref/);
 	assert.match(breadcrumb, /href={parentHref}/);
 });
