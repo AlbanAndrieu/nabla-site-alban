@@ -8,14 +8,19 @@ export type SiteSearchResult = {
 };
 
 function normalizeSearchText(value: string): string {
-	return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+	return value
+		.normalize("NFD")
+		.replace(/[\u0300-\u036f]/g, "")
+		.toLowerCase();
 }
 
 export function searchSitePages(
 	index: readonly SiteSearchPage[],
 	query: string,
 ): SiteSearchResult[] {
-	const words = [...new Set(normalizeSearchText(query).split(/\s+/).filter(Boolean))];
+	const words = [
+		...new Set(normalizeSearchText(query).split(/\s+/).filter(Boolean)),
+	];
 	if (words.length === 0) return [];
 
 	const matches: { result: SiteSearchResult; score: number }[] = [];
