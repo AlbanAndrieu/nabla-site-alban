@@ -6,6 +6,8 @@ const localizedRoutePairs = [
 	["/contact", "/fr/contact"],
 	["/policy", "/fr/policy"],
 	["/security", "/fr/security"],
+	["/security/atlas", "/fr/security/atlas"],
+	["/security/atlas/models", "/fr/security/atlas/models"],
 	["/architecture", "/fr/architecture"],
 	["/truenas", "/fr/truenas"],
 	["/nabla", "/fr/nabla"],
@@ -36,7 +38,9 @@ function formatViolations(
 				return `${node.target.join(" ")} => ${message}`;
 			});
 			const overflow =
-				violation.nodes.length > 4 ? ` (+${violation.nodes.length - 4} more)` : "";
+				violation.nodes.length > 4
+					? ` (+${violation.nodes.length - 4} more)`
+					: "";
 
 			return `${violation.id} [${violation.impact ?? "unknown"}] ${violation.help} :: ${nodes.join(" | ")}${overflow}`;
 		})
@@ -55,13 +59,7 @@ test.describe("axe accessibility audit EN/FR", () => {
 				}
 
 				const results = await new AxeBuilder({ page })
-					.withTags([
-						"wcag2a",
-						"wcag2aa",
-						"wcag21a",
-						"wcag21aa",
-						"wcag22aa",
-					])
+					.withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
 					.analyze();
 
 				if (results.violations.length > 0) {

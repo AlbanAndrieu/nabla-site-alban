@@ -1,0 +1,1172 @@
+[
+	{
+		"id": "7ai",
+		"name": "7AI",
+		"description": "Pour les équipes qui veulent conserver leurs outils de détection et transmettre leurs méthodes aux agents. Un analyste peut décrire dans une Skill les vérifications à faire pour un type d’alerte et préciser quand prévenir l’équipe.",
+		"categories": ["Agents d’investigation SOC"],
+		"official": "https://7ai.com/platform",
+		"source": "https://security.atlases.dev/fr/plateformes/7ai/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "abnormal-ai",
+		"name": "Abnormal AI",
+		"description": "Organisations sous Microsoft 365 ou Google Workspace exposées à la fraude par messagerie sans lien ni pièce jointe, qui veulent soulager l’équipe qui traite les signalements.",
+		"categories": ["Messagerie et hameçonnage"],
+		"official": "https://abnormal.ai/",
+		"source": "https://security.atlases.dev/fr/plateformes/abnormal-ai/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "aembit",
+		"name": "Aembit",
+		"description": "Équipes plateforme et sécurité qui veulent retirer les clés d’API et les mots de passe de service de leur code et de leurs coffres, entre clouds, Kubernetes et SaaS. Elle convient aussi à une équipe qui branche des agents sur des serveurs MCP internes et veut savoir quel agent, pour quel utilisateur, appelle quel outil.",
+		"categories": ["Identités des agents et des machines"],
+		"official": "https://aembit.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/aembit/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "aikido-security",
+		"name": "Aikido Security",
+		"description": "Équipes de développement et petites équipes de sécurité, européennes notamment, qui veulent un seul outil pour le code, les dépendances, les conteneurs et le cloud, avec des correctifs livrés en PR et des tests d’intrusion menés par des agents.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://www.aikido.dev/",
+		"source": "https://security.atlases.dev/fr/plateformes/aikido-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "aistrike",
+		"name": "AiStrike",
+		"description": "Équipes SOC qui gardent leur SIEM et leur EDR et veulent faire instruire toutes leurs alertes, nettoyer leurs règles de détection et moins dépendre d’un prestataire MDR (détection et réponse managées). Les MSSP ont une console multi-tenant en marque blanche.",
+		"categories": ["Agents d’investigation SOC"],
+		"official": "https://www.aistrike.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/aistrike/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "akto",
+		"name": "Akto Agentic AI Security",
+		"description": "Équipes qui construisent leurs propres agents et serveurs MCP, veulent les attaquer avant la mise en production puis les protéger ensuite, et surveiller en même temps les agents de code de leurs développeurs. Le code ouvert convient à qui veut tout installer chez soi.",
+		"categories": ["Sécurité des applications et agents d’IA"],
+		"official": "https://www.akto.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/akto/",
+		"license": "Open source (MIT)"
+	},
+	{
+		"id": "auth0-for-ai-agents",
+		"name": "Auth0 for AI Agents",
+		"description": "Équipes qui construisent un assistant ou un agent dans une application destinée à leurs clients, et qui veulent que l’agent appelle Gmail, Slack ou une API interne avec les droits de l’utilisateur, avec son accord au moment des actions sensibles. Les salariés d’une entreprise relèvent d’Okta Workforce Identity, traité dans la famille voisine. Une équipe qui cherche à découvrir ses comptes de service existants n’y trouvera pas de découverte.",
+		"categories": ["Identités des agents et des machines"],
+		"official": "https://auth0.com/ai",
+		"source": "https://security.atlases.dev/fr/plateformes/auth0-for-ai-agents/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "beyondtrust-pathfinder",
+		"name": "BeyondTrust Pathfinder",
+		"description": "Équipes qui gèrent comptes à privilèges et accès des prestataires, et veulent voir quels chemins mènent aux droits élevés dans leurs clouds, annuaires et outils d’IA.",
+		"categories": ["Identités et accès des personnes"],
+		"official": "https://www.beyondtrust.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/beyondtrust-pathfinder/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "bigid",
+		"name": "BigID",
+		"description": "Grandes entreprises et organisations régulées dont les données sont dispersées dans de nombreux systèmes, sur site comme dans le cloud, et qui veulent confier les corrections aux propriétaires des données. Elle sert aussi à une équipe qui prépare Copilot, Gemini ou ChatGPT Enterprise et doit d’abord réduire le sur-partage. BigID complète les étiquettes Microsoft Purview et les outils de prévention des fuites de données (DLP) déjà en place.",
+		"categories": ["Sécurité des données (DSPM, DLP)"],
+		"official": "https://bigid.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/bigid/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "bitdefender-gravityzone",
+		"name": "Bitdefender GravityZone",
+		"description": "Entreprises de toute taille et prestataires de services managés qui veulent un EDR européen, en cloud, dans un centre de données souverain chez OVHcloud ou SysEleven, ou sur leurs propres serveurs.",
+		"categories": ["Postes et serveurs (EPP, EDR)"],
+		"official": "https://www.bitdefender.com/en-us/business/products/gravityzone-enterprise-security",
+		"source": "https://security.atlases.dev/fr/plateformes/bitdefender-gravityzone/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "blinkops",
+		"name": "BlinkOps",
+		"description": "Équipes sécurité et IT qui veulent assembler leurs propres agents et workflows sans code, et garder l’exécution des actions dans leur réseau grâce aux runners.",
+		"categories": ["Orchestration et réponse agentiques"],
+		"official": "https://www.blinkops.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/blinkops/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "cato-ai-security",
+		"name": "Cato AI Security",
+		"description": "Entreprises déjà clientes de Cato SASE qui veulent encadrer ChatGPT, Copilot ou Claude sans ajouter de proxy ni d’agent : le trafic des sites et des postes passe déjà par le cloud Cato. Utile aussi à une équipe conformité qui doit montrer, service par service, qui utilise quelle IA.",
+		"categories": ["Contrôle des usages de l’IA"],
+		"official": "https://www.catonetworks.com/platform/ai-security-for-end-users/",
+		"source": "https://security.atlases.dev/fr/plateformes/cato-ai-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "cato-sase-cloud",
+		"name": "Cato SASE Cloud Platform",
+		"description": "Entreprises multisites qui veulent remplacer liens MPLS, pare-feu d’agence et VPN par un service géré, avec une seule console pour le réseau et la sécurité ; équipes qui veulent qu’un poste suspect soit restreint automatiquement, sans attendre un analyste.",
+		"categories": ["Accès et réseau (SSE, SASE)"],
+		"official": "https://www.catonetworks.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/cato-sase-cloud/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "check-point-ai-guardrails",
+		"name": "Check Point AI Guardrails (Lakera)",
+		"description": "Équipes de développement qui intègrent la détection dans leur propre application ou passerelle et veulent garder la main sur le blocage, avec une option d’installation hors ligne.",
+		"categories": ["Sécurité des applications et agents d’IA"],
+		"official": "https://www.checkpoint.com/ai-security/ai-agent-security/",
+		"source": "https://security.atlases.dev/fr/plateformes/check-point-ai-guardrails/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "check-point-sase",
+		"name": "Check Point SASE",
+		"description": "Entreprises déjà équipées de pare-feu Check Point qui veulent une politique d’accès commune pour les bureaux et les salariés à distance ; équipes qui veulent inspecter le trafic web sur le poste pour garder la vitesse de navigation.",
+		"categories": ["Accès et réseau (SSE, SASE)"],
+		"official": "https://www.checkpoint.com/harmony/sase/",
+		"source": "https://security.atlases.dev/fr/plateformes/check-point-sase/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "check-point-workforce-ai-security",
+		"name": "Check Point Workforce AI Security",
+		"description": "Entreprises qui veulent voir et encadrer l’IA utilisée par leurs salariés jusqu’aux agents de code et aux serveurs MCP des postes, et distinguer comptes d’entreprise et comptes personnels sur ChatGPT, Claude, Gemini ou Copilot.",
+		"categories": ["Contrôle des usages de l’IA"],
+		"official": "https://www.checkpoint.com/ai-security/ai-workforce-security/",
+		"source": "https://security.atlases.dev/fr/plateformes/check-point-workforce-ai-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "checkmarx-one",
+		"name": "Checkmarx One",
+		"description": "Grandes entreprises qui veulent une plateforme AppSec unique sur devis, avec un tri des failles par exploitabilité, des correctifs livrés en PR et des contrôles dans les assistants de code des développeurs.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://checkmarx.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/checkmarx-one/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "cisco-ai-defense",
+		"name": "Cisco AI Defense",
+		"description": "Entreprises déjà clientes de Cisco qui exposent des applications ou des agents d’IA et veulent garder l’inspection dans leur propre cluster grâce au mode hybride.",
+		"categories": ["Sécurité des applications et agents d’IA"],
+		"official": "https://www.cisco.com/site/us/en/products/security/ai-defense/index.html",
+		"source": "https://security.atlases.dev/fr/plateformes/cisco-ai-defense/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "cisco-secure-access",
+		"name": "Cisco Secure Access",
+		"description": "Entreprises déjà équipées d’Umbrella, de Duo ou des pare-feu Cisco qui veulent remplacer le VPN et filtrer le web depuis une seule console ; équipes qui doivent encadrer l’usage des applications d’IA générative par les salariés.",
+		"categories": ["Accès et réseau (SSE, SASE)"],
+		"official": "https://www.cisco.com/site/us/en/products/security/secure-access/index.html",
+		"source": "https://security.atlases.dev/fr/plateformes/cisco-secure-access/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "claude-security",
+		"name": "Claude Security",
+		"description": "Équipes de sécurité applicative déjà sur Claude Enterprise qui veulent une lecture du code proche de celle d’un chercheur, en plus de leurs outils SAST et de leur analyse des dépendances.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://claude.com/product/claude-security",
+		"source": "https://security.atlases.dev/fr/plateformes/claude-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "cloudflare-one",
+		"name": "Cloudflare One",
+		"description": "Entreprises qui veulent remplacer le VPN et filtrer le web depuis un seul réseau mondial, en commençant gratuitement sur une petite équipe ; équipes qui doivent encadrer l’usage de ChatGPT, Claude ou Gemini et l’accès aux serveurs MCP internes.",
+		"categories": ["Accès et réseau (SSE, SASE)"],
+		"official": "https://www.cloudflare.com/zero-trust/",
+		"source": "https://security.atlases.dev/fr/plateformes/cloudflare-one/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "coderabbit-security",
+		"name": "CodeRabbit Security",
+		"description": "Équipes qui relisent déjà leurs PR avec CodeRabbit et veulent y ajouter une revue de sécurité continue, sans outil d’analyse de plus à brancher.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://www.coderabbit.ai/secure",
+		"source": "https://security.atlases.dev/fr/plateformes/coderabbit-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "codex-security",
+		"name": "Codex Security",
+		"description": "Équipes sur GitHub qui paient déjà ChatGPT Business ou Enterprise et veulent des constats reproduits plutôt qu’une longue liste d’alertes, avec la possibilité d’automatiser les analyses en CI par la CLI.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://learn.chatgpt.com/docs/security",
+		"source": "https://security.atlases.dev/fr/plateformes/codex-security/",
+		"license": "CLI, SDK et plugin Apache 2.0, service en ligne propriétaire"
+	},
+	{
+		"id": "concentric-ai",
+		"name": "Concentric AI Semantic Intelligence",
+		"description": "Entreprises qui ont beaucoup de documents non structurés dans Microsoft 365, des partages de fichiers et le cloud, et qui veulent les classer sans passer des mois à écrire des règles.",
+		"categories": ["Sécurité des données (DSPM, DLP)"],
+		"official": "https://concentric.ai/platform/",
+		"source": "https://security.atlases.dev/fr/plateformes/concentric-ai/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "conifers-cognitivesoc",
+		"name": "Conifers CognitiveSOC",
+		"description": "SOC d’entreprise et prestataires de services de sécurité managés (MSSP) qui veulent automatiser enquête et réponse sur une pile d’outils hétérogène, avec des données gardées dans une région choisie, y compris en Europe, ou dans leur propre tenant Azure. Les MSSP ont des espaces clients imbriqués, chacun avec sa base de connaissances.",
+		"categories": ["Agents d’investigation SOC"],
+		"official": "https://www.conifers.ai/",
+		"source": "https://security.atlases.dev/fr/plateformes/conifers-cognitivesoc/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "corgea",
+		"name": "Corgea",
+		"description": "Équipes qui veulent un SAST dont le bruit est filtré par l’IA, des correctifs relus en PR et un tarif lisible par développeur.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://corgea.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/corgea/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "cortex-agentix",
+		"name": "Cortex AgentiX",
+		"description": "Clients de Palo Alto Networks, anciens utilisateurs de XSOAR compris, qui veulent ajouter des agents à leurs playbooks sans changer d’outil.",
+		"categories": ["Orchestration et réponse agentiques"],
+		"official": "https://www.paloaltonetworks.com/cortex/agentix",
+		"source": "https://security.atlases.dev/fr/plateformes/cortex-agentix/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "cortex-cloud",
+		"name": "Cortex Cloud",
+		"description": "Entreprises déjà clientes de Prisma Cloud ou de Cortex XSIAM qui veulent la posture du cloud et la réponse aux incidents sur une même console, avec des agents encadrés par leurs playbooks.",
+		"categories": ["Sécurité du cloud (CNAPP)"],
+		"official": "https://www.paloaltonetworks.com/cortex/cloud",
+		"source": "https://security.atlases.dev/fr/plateformes/cortex-cloud/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "cortex-xsiam",
+		"name": "Cortex XSIAM",
+		"description": "Grands SOC qui veulent une seule plateforme à la place d’outils séparés de SIEM, d’EDR (détection et réponse sur les postes) et de SOAR, ou qui utilisent déjà les pare-feu et l’agent XDR de Palo Alto Networks.",
+		"categories": ["Plateformes SecOps (SIEM, XDR)"],
+		"official": "https://www.paloaltonetworks.com/cortex/cortex-xsiam",
+		"source": "https://security.atlases.dev/fr/plateformes/cortex-xsiam/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "crowdstrike-falcon-cloud-security",
+		"name": "CrowdStrike Falcon Cloud Security",
+		"description": "Équipes qui protègent déjà postes et serveurs avec le capteur Falcon et veulent suivre la posture et les attaques de leurs clouds dans la même console, avec les mêmes workflows de réponse.",
+		"categories": ["Sécurité du cloud (CNAPP)"],
+		"official": "https://www.crowdstrike.com/en-us/platform/cloud-security/",
+		"source": "https://security.atlases.dev/fr/plateformes/crowdstrike-falcon-cloud-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "crowdstrike-falcon-insight",
+		"name": "CrowdStrike Falcon Insight XDR",
+		"description": "Entreprises moyennes et grandes, avec une équipe SOC, qui veulent l’EDR, le tri des alertes par agents et l’automatisation dans une même console, et éventuellement confier la surveillance au service MDR Falcon Complete.",
+		"categories": ["Postes et serveurs (EPP, EDR)"],
+		"official": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
+		"source": "https://security.atlases.dev/fr/plateformes/crowdstrike-falcon-insight/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "crowdstrike-falcon-siem",
+		"name": "CrowdStrike Falcon Next-Gen SIEM",
+		"description": "Équipes de SOC (centre des opérations de sécurité) déjà équipées de l’EDR Falcon qui veulent réunir journaux tiers, automatisation et agents d’IA dans la même console, sans infrastructure à gérer.",
+		"categories": ["Plateformes SecOps (SIEM, XDR)"],
+		"official": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/",
+		"source": "https://security.atlases.dev/fr/plateformes/crowdstrike-falcon-siem/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "cyera",
+		"name": "Cyera",
+		"description": "Grandes entreprises dont les données sensibles sont dispersées entre plusieurs clouds, Microsoft 365 et des partages de fichiers, et dont l’équipe DLP passe trop de temps sur de fausses alertes.",
+		"categories": ["Sécurité des données (DSPM, DLP)"],
+		"official": "https://www.cyera.com/platform",
+		"source": "https://security.atlases.dev/fr/plateformes/cyera/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "descope",
+		"name": "Descope",
+		"description": "Éditeurs et équipes produit qui exposent un serveur MCP ou font appeler des services tiers par un agent, et qui veulent régler consentement, scopes et coffre de tokens dans un même outil, avec une région de données au choix. Une équipe qui cherche à découvrir les comptes de service déjà présents n’y trouvera pas d’inventaire, et la plateforme ne vise pas l’identité des salariés.",
+		"categories": ["Identités des agents et des machines"],
+		"official": "https://www.descope.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/descope/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "drata",
+		"name": "Drata",
+		"description": "Équipes sécurité et conformité qui tiennent plusieurs référentiels à la fois, revoient beaucoup de fournisseurs et répondent souvent aux questionnaires de sécurité de leurs clients.",
+		"categories": ["Gouvernance, risques et conformité"],
+		"official": "https://drata.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/drata/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "dropzone-ai",
+		"name": "Dropzone AI",
+		"description": "Équipes SOC et prestataires de services de sécurité managés (MSSP) qui veulent faire instruire toutes leurs alertes sans écrire de playbooks, sur un parc déjà équipé d’un SIEM et d’un EDR du marché. Les administrations fédérales américaines ont une offre à part, certifiée FedRAMP High.",
+		"categories": ["Agents d’investigation SOC"],
+		"official": "https://www.dropzone.ai/",
+		"source": "https://security.atlases.dev/fr/plateformes/dropzone-ai/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "elastic-security",
+		"name": "Elastic Security",
+		"description": "Équipes qui veulent un SIEM facturé au volume, avec le choix du modèle d’IA, de la région et du mode d’hébergement, y compris sur leurs propres serveurs avec un modèle local.",
+		"categories": ["Plateformes SecOps (SIEM, XDR)"],
+		"official": "https://www.elastic.co/security",
+		"source": "https://security.atlases.dev/fr/plateformes/elastic-security/",
+		"license": "Cœur AGPLv3, SSPL ou Elastic License 2.0 ; solution de sécurité sous Elastic License 2.0"
+	},
+	{
+		"id": "enkrypt-ai",
+		"name": "Enkrypt AI Red Teaming",
+		"description": "Équipes qui livrent des chatbots ou des agents et veulent un test avant chaque mise en production, piloté par API et payé à l’usage, sans passer par un commercial pour commencer. Le pont relais teste aussi un modèle resté dans le réseau interne, et l’offre Enterprise s’installe dans votre cloud.",
+		"categories": ["Red teaming et évaluation de l’IA"],
+		"official": "https://www.enkryptai.com/product/agent-red-teaming",
+		"source": "https://security.atlases.dev/fr/plateformes/enkrypt-ai/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "escape",
+		"name": "Escape",
+		"description": "Équipes de sécurité applicative qui publient souvent et veulent un test d’intrusion à chaque fusion de code, avec des preuves rejouables et des correctifs confiés à leurs agents de code. Les organisations multi-clients y trouvent des tests d’isolement entre comptes.",
+		"categories": ["Tests offensifs autonomes"],
+		"official": "https://escape.tech/",
+		"source": "https://security.atlases.dev/fr/plateformes/escape/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "eset-protect",
+		"name": "ESET PROTECT",
+		"description": "PME, entreprises moyennes et prestataires de services managés (MSP) qui veulent une XDR européenne administrée dans le cloud ou sur leurs serveurs, avec en option le service MDR (détection et réponse managées) d’ESET.",
+		"categories": ["Postes et serveurs (EPP, EDR)"],
+		"official": "https://www.eset.com/us/business/enterprise-protection/",
+		"source": "https://security.atlases.dev/fr/plateformes/eset-protect/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "ethiack",
+		"name": "Ethiack",
+		"description": "Équipes de sécurité européennes qui veulent tester en continu leur surface exposée et lancer des tests d’intrusion autonomes à prix public, avec des données gardées dans l’UE. Celles qui ont besoin de hackers humains pour le mobile ou des technologies rares passent par les tests Expert.",
+		"categories": ["Tests offensifs autonomes"],
+		"official": "https://ethiack.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/ethiack/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "exaforce",
+		"name": "Exaforce",
+		"description": "Équipes de sécurité très présentes dans le cloud et le SaaS qui veulent remplacer ou compléter leur SIEM et confier l’enquête et la réponse à des agents, avec la possibilité de laisser le MDR d’Exaforce exploiter la plateforme.",
+		"categories": ["Agents d’investigation SOC"],
+		"official": "https://www.exaforce.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/exaforce/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "f5-ai-guardrails",
+		"name": "F5 AI Guardrails",
+		"description": "Organisations qui veulent un point de contrôle unique devant plusieurs fournisseurs de modèles et des agents comme Claude Code, avec des garde-fous écrits en langage courant et une installation possible dans leur propre cluster.",
+		"categories": ["Sécurité des applications et agents d’IA"],
+		"official": "https://www.f5.com/products/ai-guardrails",
+		"source": "https://security.atlases.dev/fr/plateformes/f5-ai-guardrails/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "filigran-openaev",
+		"name": "Filigran OpenAEV",
+		"description": "Équipes de sécurité qui veulent vérifier en continu que leur EDR et leur SIEM détectent de vraies techniques d’attaque, sur leurs propres serveurs si besoin, avec un modèle d’IA local ou européen. Les utilisateurs d’OpenCTI retrouvent le même éditeur et la même couche d’agents.",
+		"categories": ["Tests offensifs autonomes"],
+		"official": "https://filigran.io/products/openaev",
+		"source": "https://security.atlases.dev/fr/plateformes/filigran-openaev/",
+		"license": "Open source (Apache 2.0), Enterprise Edition sous licence commerciale"
+	},
+	{
+		"id": "forcepoint-data-security-cloud",
+		"name": "Forcepoint Data Security Cloud",
+		"description": "Grandes entreprises qui ont déjà une DLP Forcepoint et veulent y ajouter la découverte des données, une classification explicable et la protection des usages de l’IA, avec les mêmes politiques sur le web, la messagerie, le cloud et les postes.",
+		"categories": ["Sécurité des données (DSPM, DLP)"],
+		"official": "https://www.forcepoint.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/forcepoint-data-security-cloud/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "giskard-hub",
+		"name": "Giskard Hub",
+		"description": "Banques, assureurs et autres entreprises européennes qui mettent en service des assistants clients ou des agents métier et veulent un audit lisible par la direction, puis des tests de non-régression programmés. L’hébergement dans l’UE par défaut et l’éditeur français comptent pour leurs achats.",
+		"categories": ["Red teaming et évaluation de l’IA"],
+		"official": "https://www.giskard.ai/",
+		"source": "https://security.atlases.dev/fr/plateformes/giskard-hub/",
+		"license": "Bibliothèque Apache 2.0, Hub propriétaire"
+	},
+	{
+		"id": "gitguardian-nhi-governance",
+		"name": "GitGuardian NHI Governance",
+		"description": "Équipes sécurité applicative et plateforme qui ont déjà des centaines de secrets dans plusieurs coffres et veulent savoir lesquels ont fuité, qui en répond et lesquels donnent trop de droits. Elle convient aussi à une organisation qui laisse ses développeurs utiliser Claude Code, Cursor ou Codex et veut voir quels serveurs MCP tournent sur les postes.",
+		"categories": ["Identités des agents et des machines"],
+		"official": "https://www.gitguardian.com/nhi-governance",
+		"source": "https://security.atlases.dev/fr/plateformes/gitguardian-nhi-governance/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "github-code-security",
+		"name": "GitHub Code Security",
+		"description": "Organisations dont le code vit déjà sur GitHub et qui veulent l’analyse, les alertes et les correctifs au même endroit que les PR, sans outil de plus à brancher.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://github.com/security/advanced-security/code-security",
+		"source": "https://security.atlases.dev/fr/plateformes/github-code-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "google-secops",
+		"name": "Google Security Operations",
+		"description": "SOC qui ingèrent de gros volumes de journaux, déjà présents sur Google Cloud ou à l’aise avec IAM, et qui veulent un premier tri des alertes par agent avant l’analyste.",
+		"categories": ["Plateformes SecOps (SIEM, XDR)"],
+		"official": "https://cloud.google.com/security/products/security-operations",
+		"source": "https://security.atlases.dev/fr/plateformes/google-secops/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "hadrian",
+		"name": "Hadrian",
+		"description": "Entreprises moyennes et grandes, surtout en Europe (finance, énergie, aérien, maritime, commerce), qui veulent valider en continu leur exposition vue d’internet. Convient aussi aux équipes qui veulent un test d’intrusion à chaque version d’une application, sans contrat au long cours.",
+		"categories": ["Tests offensifs autonomes"],
+		"official": "https://hadrian.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/hadrian/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "harfanglab",
+		"name": "HarfangLab",
+		"description": "Administrations, opérateurs d’importance vitale et entreprises européennes qui exigent un EDR qualifié par l’ANSSI, des données en Europe ou une installation sur leurs propres serveurs, y compris sur un réseau coupé d’Internet.",
+		"categories": ["Postes et serveurs (EPP, EDR)"],
+		"official": "https://harfanglab.io/edr/",
+		"source": "https://security.atlases.dev/fr/plateformes/harfanglab/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "harmonic-security",
+		"name": "Harmonic Security",
+		"description": "Équipes sécurité qui laissent les salariés et les développeurs utiliser l’IA générative et veulent arrêter les fuites de données au moment de l’envoi, avec un message qui explique la règle au salarié. Utile aussi pour encadrer Claude Code, Codex, Cursor et les serveurs MCP sur les postes.",
+		"categories": ["Contrôle des usages de l’IA"],
+		"official": "https://www.harmonic.security/",
+		"source": "https://security.atlases.dev/fr/plateformes/harmonic-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "hiddenlayer",
+		"name": "HiddenLayer AI Security Platform",
+		"description": "Équipes qui construisent leurs propres applications et agents d’IA et qui veulent contrôler aussi les modèles qu’elles téléchargent, y compris dans un environnement isolé d’Internet.",
+		"categories": ["Sécurité des applications et agents d’IA"],
+		"official": "https://www.hiddenlayer.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/hiddenlayer/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "hornetsecurity-365-total-protection",
+		"name": "Hornetsecurity 365 Total Protection",
+		"description": "PME et ETI sous Microsoft 365 qui achètent leur sécurité par un intégrateur ou un MSP et veulent un contrat signé avec une entité européenne, avec messagerie, sauvegarde et sensibilisation dans un seul abonnement.",
+		"categories": ["Messagerie et hameçonnage"],
+		"official": "https://www.hornetsecurity.com/en/services/365-total-protection/",
+		"source": "https://security.atlases.dev/fr/plateformes/hornetsecurity-365-total-protection/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "idira-identity-security-platform",
+		"name": "Idira Identity Security Platform",
+		"description": "Grandes entreprises qui gèrent beaucoup de comptes à privilèges sur site et dans plusieurs clouds, et qui veulent coffre, sessions, accès juste-à-temps et détection des abus dans un même tenant.",
+		"categories": ["Identités et accès des personnes"],
+		"official": "https://www.paloaltonetworks.com/idira",
+		"source": "https://security.atlases.dev/fr/plateformes/idira-identity-security-platform/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "intezer-ai-soc",
+		"name": "Intezer AI SOC",
+		"description": "Équipes SOC et prestataires de services de sécurité managés (MSSP) qui reçoivent beaucoup d’alertes de postes de travail et veulent une analyse forensique de chacune, ou qui veulent quitter un service de détection et réponse managé (MDR) sans recruter d’équipe de nuit.",
+		"categories": ["Agents d’investigation SOC"],
+		"official": "https://intezer.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/intezer-ai-soc/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "intruder-ai-pentesting",
+		"name": "Intruder AI Pentesting",
+		"description": "Équipes produit ou sécurité qui veulent un test d’intrusion web avant une version ou pour un audit, sans attendre un prestataire, et qui hébergent le code sur GitHub, GitLab, Bitbucket Cloud ou Azure Repos.",
+		"categories": ["Tests offensifs autonomes"],
+		"official": "https://www.intruder.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/intruder-ai-pentesting/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "ironscales",
+		"name": "IRONSCALES",
+		"description": "PME et ETI sous Microsoft 365 ou Google Workspace, souvent servies par un MSP, qui veulent une correction automatique des hameçonnages et une enquête à la demande sans équipe SOC dédiée à la messagerie.",
+		"categories": ["Messagerie et hameçonnage"],
+		"official": "https://ironscales.com/platform",
+		"source": "https://security.atlases.dev/fr/plateformes/ironscales/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "keycard",
+		"name": "Keycard",
+		"description": "Équipes qui construisent des agents ou des serveurs MCP et veulent que chaque appel d’outil soit rattaché à un agent et à une personne nommés, avec des droits outil par outil. Elle convient aussi pour encadrer les agents de code comme Claude Code ou Cursor, qui reçoivent des identifiants limités à la session au lieu des clés du développeur. Une équipe qui cherche un inventaire des comptes de service existants dans ses clouds et ses SaaS n’y trouvera pas de découverte.",
+		"categories": ["Identités des agents et des machines"],
+		"official": "https://www.keycard.ai/",
+		"source": "https://security.atlases.dev/fr/plateformes/keycard/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "knostic",
+		"name": "Knostic Kirin",
+		"description": "Équipes de sécurité applicative et de postes de travail dont les développeurs utilisent déjà Claude Code, Cursor ou Copilot et qui veulent savoir quels serveurs MCP et extensions tournent sur les machines, puis en restreindre l’usage.",
+		"categories": ["Contrôle des usages de l’IA"],
+		"official": "https://www.knostic.ai/kirin",
+		"source": "https://security.atlases.dev/fr/plateformes/knostic/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "microsoft-defender-for-cloud",
+		"name": "Microsoft Defender for Cloud",
+		"description": "Organisations déjà sur Azure et Microsoft 365 qui veulent suivre la posture et protéger les charges de leurs trois clouds dans le même portail que Defender XDR, avec une facturation à l’usage.",
+		"categories": ["Sécurité du cloud (CNAPP)"],
+		"official": "https://www.microsoft.com/en-us/security/business/cloud-security/microsoft-defender-cloud",
+		"source": "https://security.atlases.dev/fr/plateformes/microsoft-defender-for-cloud/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "microsoft-defender-endpoint",
+		"name": "Microsoft Defender for Endpoint",
+		"description": "Entreprises déjà équipées de Microsoft 365 E5 et d’Entra ID, dont le SOC (centre des opérations de sécurité) travaille dans le portail Defender et veut des agents sans ajouter d’outil.",
+		"categories": ["Postes et serveurs (EPP, EDR)"],
+		"official": "https://www.microsoft.com/en-us/security/business/endpoint-security/microsoft-defender-endpoint",
+		"source": "https://security.atlases.dev/fr/plateformes/microsoft-defender-endpoint/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "microsoft-defender-office-365",
+		"name": "Microsoft Defender for Office 365",
+		"description": "Entreprises sous Microsoft 365 qui veulent protéger leur messagerie sans ajouter de passerelle, et dont le SOC (centre des opérations de sécurité) travaille déjà dans le portail Defender.",
+		"categories": ["Messagerie et hameçonnage"],
+		"official": "https://www.microsoft.com/en-us/security/business/siem-and-xdr/microsoft-defender-office-365",
+		"source": "https://security.atlases.dev/fr/plateformes/microsoft-defender-office-365/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "microsoft-entra-agent-id",
+		"name": "Microsoft Entra Agent ID",
+		"description": "Organisations déjà sur Microsoft Entra ID qui créent des agents avec Copilot Studio, Microsoft Foundry ou leurs propres outils, et qui veulent les gérer comme les autres identités. Elle convient aussi à une équipe identité qui doit savoir qui répond de chaque agent et retirer ses accès à la fin d’un projet.",
+		"categories": ["Identités des agents et des machines"],
+		"official": "https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id",
+		"source": "https://security.atlases.dev/fr/plateformes/microsoft-entra-agent-id/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "microsoft-entra-id",
+		"name": "Microsoft Entra ID",
+		"description": "Organisations déjà sur Microsoft 365 ou Azure qui veulent tenir la connexion, l’accès conditionnel et les revues de droits au même endroit. Les agents reviennent moins cher avec Microsoft 365 E5 ou E7, qui inclut leurs unités de calcul.",
+		"categories": ["Identités et accès des personnes"],
+		"official": "https://learn.microsoft.com/en-us/entra/",
+		"source": "https://security.atlases.dev/fr/plateformes/microsoft-entra-id/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "microsoft-foundry-ai-red-teaming-agent",
+		"name": "Microsoft Foundry AI Red Teaming Agent",
+		"description": "Équipes qui construisent des applications ou des agents sur Microsoft Foundry ou Azure OpenAI et veulent un contrôle de sécurité automatique avant la mise en service, puis à intervalles réguliers. Une application hors Azure se teste en local par une fonction Python écrite pour l’occasion, sans les risques propres aux agents.",
+		"categories": ["Red teaming et évaluation de l’IA"],
+		"official": "https://learn.microsoft.com/en-us/azure/foundry/concepts/ai-red-teaming-agent",
+		"source": "https://security.atlases.dev/fr/plateformes/microsoft-foundry-ai-red-teaming-agent/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "microsoft-purview",
+		"name": "Microsoft Purview",
+		"description": "Organisations déjà sous Microsoft 365 E5, ou sous E3 avec le module Purview Suite, dont les données sensibles vivent surtout dans Exchange, SharePoint, OneDrive, Teams et sur des postes Windows ou macOS, et qui veulent un seul jeu de politiques pour tous ces lieux.",
+		"categories": ["Sécurité des données (DSPM, DLP)"],
+		"official": "https://www.microsoft.com/en-us/security/business/microsoft-purview",
+		"source": "https://security.atlases.dev/fr/plateformes/microsoft-purview/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "microsoft-purview-dspm-ai",
+		"name": "Microsoft Purview DSPM for AI",
+		"description": "Entreprises déjà en Microsoft 365 E5 ou Purview Suite qui veulent encadrer Copilot et les IA du web avec les mêmes étiquettes et règles DLP que leurs courriels et fichiers.",
+		"categories": ["Contrôle des usages de l’IA"],
+		"official": "https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about",
+		"source": "https://security.atlases.dev/fr/plateformes/microsoft-purview-dspm-ai/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "microsoft-security-exposure-management",
+		"name": "Microsoft Security Exposure Management",
+		"description": "Entreprises déjà équipées de Defender et de Microsoft 365 E5 qui veulent une vue unique de leur exposition et relier vulnérabilités, identités et configurations cloud aux chemins qui mènent à leurs actifs critiques.",
+		"categories": ["Gestion de l’exposition"],
+		"official": "https://learn.microsoft.com/en-us/security-exposure-management/microsoft-security-exposure-management",
+		"source": "https://security.atlases.dev/fr/plateformes/microsoft-security-exposure-management/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "microsoft-sentinel",
+		"name": "Microsoft Sentinel",
+		"description": "Entreprises déjà équipées de Microsoft 365, d’Entra ID et de Defender, qui veulent un SIEM sans infrastructure à gérer et des agents Security Copilot inclus dans leurs licences E5 ou E7.",
+		"categories": ["Plateformes SecOps (SIEM, XDR)"],
+		"official": "https://www.microsoft.com/en-us/security/business/siem-and-xdr/microsoft-sentinel",
+		"source": "https://security.atlases.dev/fr/plateformes/microsoft-sentinel/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "mimecast-email-security",
+		"name": "Mimecast Email & Collaboration Security",
+		"description": "Grandes entreprises et ETI, souvent en secteur régulé, qui veulent filtrer la messagerie en passerelle ou par API avec un seul fournisseur pour la protection, l’archivage et la sensibilisation, et confier si besoin les signalements à un SOC externe.",
+		"categories": ["Messagerie et hameçonnage"],
+		"official": "https://www.mimecast.com/products/email-and-collaboration-security/",
+		"source": "https://security.atlases.dev/fr/plateformes/mimecast-email-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "mindflow",
+		"name": "Mindflow",
+		"description": "Équipes sécurité et IT européennes qui veulent un éditeur français, des données à Francfort par défaut et le libre choix du modèle, y compris Mistral ou un modèle hébergé chez elles.",
+		"categories": ["Orchestration et réponse agentiques"],
+		"official": "https://www.mindflow.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/mindflow/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "mindgard",
+		"name": "Mindgard AI Security Platform",
+		"description": "Équipes de sécurité offensive et de sécurité applicative qui éprouvent des assistants, des agents ou des modèles d’image avant chaque mise en production et veulent des constats reproductibles à remettre aux développeurs. Les pentesteurs qui travaillent dans Burp Suite disposent d’une extension officielle.",
+		"categories": ["Red teaming et évaluation de l’IA"],
+		"official": "https://mindgard.ai/",
+		"source": "https://security.atlases.dev/fr/plateformes/mindgard/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "netskope-one",
+		"name": "Netskope One",
+		"description": "Grandes entreprises qui veulent remplacer VPN et proxy par un seul service cloud, avec une DLP poussée sur le web, les applications SaaS et les outils d’IA générative des salariés.",
+		"categories": ["Accès et réseau (SSE, SASE)"],
+		"official": "https://www.netskope.com/netskope-one",
+		"source": "https://security.atlases.dev/fr/plateformes/netskope-one/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "neuraltrust",
+		"name": "NeuralTrust",
+		"description": "Entreprises européennes qui veulent un point de contrôle unique pour les appels de leurs applications et agents vers les modèles et les serveurs MCP, en gardant les prompts dans leur propre infrastructure.",
+		"categories": ["Sécurité des applications et agents d’IA"],
+		"official": "https://neuraltrust.ai/",
+		"source": "https://security.atlases.dev/fr/plateformes/neuraltrust/",
+		"license": "Passerelle TrustGate Apache 2.0, TrustGuard et TrustTest propriétaires"
+	},
+	{
+		"id": "horizon3-nodezero",
+		"name": "NodeZero",
+		"description": "Entreprises moyennes et grandes, prestataires de services managés (MSP) et administrations américaines qui veulent tester leur réseau interne, leur Active Directory et leur périmètre externe entre deux tests d’intrusion annuels, puis vérifier chaque correctif.",
+		"categories": ["Tests offensifs autonomes"],
+		"official": "https://horizon3.ai/nodezero/",
+		"source": "https://security.atlases.dev/fr/plateformes/horizon3-nodezero/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "noma-security",
+		"name": "Noma Security",
+		"description": "Équipes de sécurité qui veulent savoir à quels fichiers les agents des métiers ont accès et limiter leurs actions sans interdire tout un outil. Elles peuvent aussi encadrer les agents de code et les applications que leurs développeurs créent dans le cloud.",
+		"categories": ["Sécurité des applications et agents d’IA"],
+		"official": "https://noma.security/",
+		"source": "https://security.atlases.dev/fr/plateformes/noma-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "okta-for-ai-agents",
+		"name": "Okta for AI Agents",
+		"description": "Entreprises déjà sur Okta Workforce Identity qui voient arriver des agents dans Salesforce Agentforce, Copilot Studio, Bedrock AgentCore ou sur les postes des développeurs, et veulent les gouverner avec les mêmes outils que les comptes humains : annuaire, demandes d’accès, certifications, journaux.",
+		"categories": ["Identités des agents et des machines"],
+		"official": "https://www.okta.com/products/govern-ai-agent-identity/",
+		"source": "https://security.atlases.dev/fr/plateformes/okta-for-ai-agents/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "okta-workforce-identity",
+		"name": "Okta Workforce Identity",
+		"description": "Entreprises qui veulent un fournisseur d’identité distinct de leur suite bureautique et de leur cloud, et qui veulent tenir la connexion, les demandes d’accès et les revues de droits dans la même console.",
+		"categories": ["Identités et accès des personnes"],
+		"official": "https://www.okta.com/products/workforce-identity/",
+		"source": "https://security.atlases.dev/fr/plateformes/okta-workforce-identity/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "onetrust",
+		"name": "OneTrust",
+		"description": "Grandes entreprises qui suivent déjà confidentialité, risque des tiers et conformité dans des outils séparés et veulent un seul registre, surtout si elles doivent recenser leurs usages de l’IA pour l’AI Act et encadrer des agents déployés sur plusieurs clouds.",
+		"categories": ["Gouvernance, risques et conformité"],
+		"official": "https://www.onetrust.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/onetrust/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "optro",
+		"name": "Optro",
+		"description": "Grandes entreprises et sociétés cotées qui mènent audit interne, SOX, risques IT et conformité multi-référentiels dans un même outil, et qui veulent automatiser les tests de contrôles.",
+		"categories": ["Gouvernance, risques et conformité"],
+		"official": "https://optro.ai/",
+		"source": "https://security.atlases.dev/fr/plateformes/optro/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "orca",
+		"name": "Orca Security",
+		"description": "Équipes qui veulent couvrir vite plusieurs clouds sans déployer d’agent sur chaque machine, puis automatiser le tri et le suivi des correctifs avec des agents réglés sur leurs propres règles.",
+		"categories": ["Sécurité du cloud (CNAPP)"],
+		"official": "https://orca.security/",
+		"source": "https://security.atlases.dev/fr/plateformes/orca/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "palo-alto-ai-access-security",
+		"name": "Palo Alto Networks AI Access Security",
+		"description": "Entreprises déjà équipées de pare-feu Palo Alto ou de Prisma Access qui veulent trier les applications d’IA entre autorisées, tolérées et interdites, et arrêter les fuites dans les prompts sans ajouter d’agent sur les postes.",
+		"categories": ["Contrôle des usages de l’IA"],
+		"official": "https://docs.paloaltonetworks.com/ai-access-security",
+		"source": "https://security.atlases.dev/fr/plateformes/palo-alto-ai-access-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "patrowl",
+		"name": "Patrowl",
+		"description": "Entreprises et groupes à filiales, souvent soumis à NIS2 ou DORA, avec une petite équipe de sécurité, qui veulent un test d’intrusion continu de leur surface Internet sans trier eux-mêmes les faux positifs, et qui tiennent à un éditeur et à un hébergement français.",
+		"categories": ["Gestion de l’exposition"],
+		"official": "https://patrowl.io/en/continuous-threat-exposure-management-ctem",
+		"source": "https://security.atlases.dev/fr/plateformes/patrowl/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "pentera",
+		"name": "Pentera",
+		"description": "Grandes entreprises qui veulent valider en continu, sans risque pour la production, leurs défenses internes, externes, cloud et web, et garder sur leurs propres machines les tests du réseau interne.",
+		"categories": ["Tests offensifs autonomes"],
+		"official": "https://pentera.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/pentera/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "pingone-advanced-identity-cloud",
+		"name": "PingOne Advanced Identity Cloud",
+		"description": "Grandes entreprises, souvent déjà clientes de ForgeRock ou de Ping, qui veulent un tenant isolé, des parcours d’authentification sur mesure pour salariés et partenaires, et la gouvernance des accès dans le même produit.",
+		"categories": ["Identités et accès des personnes"],
+		"official": "https://docs.pingidentity.com/pingoneaic/home.html",
+		"source": "https://security.atlases.dev/fr/plateformes/pingone-advanced-identity-cloud/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "prisma-airs",
+		"name": "Prisma AIRS",
+		"description": "Grandes entreprises déjà équipées de Palo Alto Networks qui exposent des applications ou des agents d’IA et veulent les mêmes politiques et journaux que pour leurs pare-feu.",
+		"categories": ["Sécurité des applications et agents d’IA"],
+		"official": "https://www.paloaltonetworks.com/ai-security/prisma-airs",
+		"source": "https://security.atlases.dev/fr/plateformes/prisma-airs/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "prisma-sase",
+		"name": "Prisma SASE",
+		"description": "Entreprises déjà équipées des pare-feu Palo Alto Networks qui veulent appliquer les mêmes règles aux salariés nomades et aux sites distants, et gérer le tout dans une seule console.",
+		"categories": ["Accès et réseau (SSE, SASE)"],
+		"official": "https://www.paloaltonetworks.com/sase",
+		"source": "https://security.atlases.dev/fr/plateformes/prisma-sase/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "promptfoo",
+		"name": "Promptfoo Enterprise",
+		"description": "Équipes produit et sécurité qui livrent des assistants, des applications RAG ou des agents et veulent rejouer les mêmes tests dans la CI à chaque version. L’édition gratuite permet de commencer sans contrat, puis Enterprise ajoute le travail en équipe, les rapports et les garde-fous.",
+		"categories": ["Red teaming et évaluation de l’IA"],
+		"official": "https://www.promptfoo.dev/",
+		"source": "https://security.atlases.dev/fr/plateformes/promptfoo/",
+		"license": "Outil MIT, offre entreprise propriétaire"
+	},
+	{
+		"id": "proofpoint-core-email-protection",
+		"name": "Proofpoint Core Email Protection",
+		"description": "Grandes organisations qui veulent une passerelle de messagerie, une protection par API ou les deux, et qui reçoivent beaucoup de signalements de salariés à trier.",
+		"categories": ["Messagerie et hameçonnage"],
+		"official": "https://www.proofpoint.com/us/products/email-protection",
+		"source": "https://security.atlases.dev/fr/plateformes/proofpoint-core-email-protection/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "prophet-ai",
+		"name": "Prophet AI",
+		"description": "Équipes SOC qui veulent faire instruire chaque alerte de leur SIEM (gestion des informations et des événements de sécurité) et de leur EDR (détection et réponse sur les postes) sans écrire de playbooks, et qui tiennent à voir les requêtes derrière chaque verdict. Avec AI Watchtower, la plateforme peut remplacer un service de détection et de réponse managé (MDR).",
+		"categories": ["Agents d’investigation SOC"],
+		"official": "https://www.prophetsecurity.ai/",
+		"source": "https://security.atlases.dev/fr/plateformes/prophet-ai/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "qevlar-ai",
+		"name": "Qevlar AI",
+		"description": "Grands comptes et prestataires de services de sécurité managés (MSSP) européens qui veulent faire instruire toutes leurs alertes sans réécrire leurs playbooks, et garder les données dans l’UE ou sur leurs propres serveurs. Chaque client d’un MSSP a son propre espace, avec son contexte et sa configuration.",
+		"categories": ["Agents d’investigation SOC"],
+		"official": "https://www.qevlar.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/qevlar-ai/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "qualys-etm",
+		"name": "Qualys Enterprise TruRisk Management",
+		"description": "Grandes entreprises déjà équipées de Qualys VMDR qui veulent réunir les constats de plusieurs scanners et EDR, et ne corriger d’abord que les failles réellement exploitables.",
+		"categories": ["Gestion de l’exposition"],
+		"official": "https://www.qualys.com/apps/enterprise-trurisk-management",
+		"source": "https://security.atlases.dev/fr/plateformes/qualys-etm/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "rapid7-exposure-command",
+		"name": "Rapid7 Exposure Command",
+		"description": "Équipes de gestion des vulnérabilités d’une ETI ou d’un grand groupe, avec un parc hybride déjà couvert par des scanners et un EDR (détection et réponse sur les postes), qui veulent un seul inventaire et une liste de correctifs triée par risque, reliée à Jira ou ServiceNow.",
+		"categories": ["Gestion de l’exposition"],
+		"official": "https://www.rapid7.com/products/command/exposure-management/",
+		"source": "https://security.atlases.dev/fr/plateformes/rapid7-exposure-command/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "sailpoint-identity-security-cloud",
+		"name": "SailPoint Human Fabric (Identity Security Cloud)",
+		"description": "Grandes entreprises et organisations régulées qui doivent prouver à l’auditeur qui a accès à quoi, faire tourner des certifications sur des centaines d’applications et répercuter vite les arrivées, mobilités et départs.",
+		"categories": ["Identités et accès des personnes"],
+		"official": "https://documentation.sailpoint.com/saas/help/index.html",
+		"source": "https://security.atlases.dev/fr/plateformes/sailpoint-identity-security-cloud/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "secureframe",
+		"name": "Secureframe",
+		"description": "Éditeurs de logiciels et entreprises de taille moyenne qui préparent un premier audit SOC 2 ou ISO 27001 avec une petite équipe de sécurité, et sous-traitants de la défense américaine qui visent la certification CMMC.",
+		"categories": ["Gouvernance, risques et conformité"],
+		"official": "https://secureframe.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/secureframe/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "sekoia-soc-platform",
+		"name": "Sekoia AI SOC Platform",
+		"description": "Organisations européennes, MSSP compris, qui veulent un SOC en SaaS hébergé en France, avec une région sur une infrastructure qualifiée SecNumCloud, ou installé chez elles quand elles se passent de l’IA.",
+		"categories": ["Plateformes SecOps (SIEM, XDR)"],
+		"official": "https://www.sekoia.com/platform",
+		"source": "https://security.atlases.dev/fr/plateformes/sekoia-soc-platform/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "semgrep",
+		"name": "Semgrep AppSec Platform",
+		"description": "Équipes AppSec qui écrivent leurs propres règles d’analyse et veulent réduire le bruit des alertes, avec des correctifs livrés en PR et des assistants de code branchés sur la plateforme.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://semgrep.dev/",
+		"source": "https://security.atlases.dev/fr/plateformes/semgrep/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "sentinelone-singularity-endpoint",
+		"name": "SentinelOne Singularity Endpoint",
+		"description": "Équipes de sécurité qui veulent un EDR qui bloque sans attendre le cloud, avec un analyste IA dans la même console, sur un parc de postes, de serveurs et de charges sur AWS, Azure ou Google Cloud. Utile aussi aux équipes qui achètent par AWS Marketplace et paient à l’usage.",
+		"categories": ["Postes et serveurs (EPP, EDR)"],
+		"official": "https://www.sentinelone.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/sentinelone-singularity-endpoint/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "sentra",
+		"name": "Sentra",
+		"description": "Entreprises qui déploient Copilot, Gemini ou leurs propres agents et veulent savoir quelles données sensibles ces outils peuvent lire, sans faire sortir les données de leur cloud.",
+		"categories": ["Sécurité des données (DSPM, DLP)"],
+		"official": "https://www.sentra.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/sentra/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "servicenow-irm",
+		"name": "ServiceNow Integrated Risk Management",
+		"description": "Grandes organisations déjà sur ServiceNow (ITSM, opérations de sécurité) qui veulent tenir risques, contrôles et constats dans les mêmes tables et les mêmes files de travail.",
+		"categories": ["Gouvernance, risques et conformité"],
+		"official": "https://www.servicenow.com/products/integrated-risk-management.html",
+		"source": "https://security.atlases.dev/fr/plateformes/servicenow-irm/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "snyk",
+		"name": "Snyk AI Security Platform",
+		"description": "Équipes de développement qui veulent une seule plateforme pour le code, les dépendances et les conteneurs, branchée sur leur forge, leur IDE et leurs assistants de code.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://snyk.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/snyk/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "sonarqube-cloud",
+		"name": "SonarQube Cloud",
+		"description": "Équipes de développement qui veulent un contrôle de qualité et de sécurité sur chaque PR, avec des agents de code encadrés par les mêmes règles que les développeurs.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://www.sonarsource.com/products/sonarqube/cloud/",
+		"source": "https://security.atlases.dev/fr/plateformes/sonarqube-cloud/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "sophos-intercept-x",
+		"name": "Sophos XDR (Sophos Endpoint, ex-Intercept X)",
+		"description": "PME et entreprises de taille moyenne qui veulent protéger postes et serveurs et mener leurs enquêtes dans une seule console, avec la possibilité de confier plus tard la surveillance au service MDR de Sophos.",
+		"categories": ["Postes et serveurs (EPP, EDR)"],
+		"official": "https://www.sophos.com/en-us/products/extended-detection-and-response",
+		"source": "https://security.atlases.dev/fr/plateformes/sophos-intercept-x/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "splunk-enterprise-security",
+		"name": "Splunk Enterprise Security",
+		"description": "Grandes équipes SOC qui ont déjà leurs journaux dans Splunk et veulent ajouter tri et réponse par agents sans changer de SIEM, en gardant la main sur chaque action par les règles d’accord de SOAR.",
+		"categories": ["Plateformes SecOps (SIEM, XDR)"],
+		"official": "https://www.splunk.com/en_us/products/enterprise-security.html",
+		"source": "https://security.atlases.dev/fr/plateformes/splunk-enterprise-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "stytch",
+		"name": "Stytch",
+		"description": "Éditeurs de SaaS qui veulent que ChatGPT, Claude ou leurs propres agents accèdent aux données de leurs utilisateurs avec leur accord, et que l’administrateur d’un client puisse autoriser ou refuser ces applications. Elle ne convient pas à qui cherche un inventaire des comptes de service d’une entreprise ni à qui veut héberger ses données en Europe.",
+		"categories": ["Identités des agents et des machines"],
+		"official": "https://stytch.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/stytch/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "sublime-security",
+		"name": "Sublime Security",
+		"description": "Équipes de sécurité qui veulent lire et modifier leurs règles de détection, garder la main sur les actions de l’agent et, au besoin, héberger la plateforme dans leur propre compte AWS.",
+		"categories": ["Messagerie et hameçonnage"],
+		"official": "https://sublime.security/",
+		"source": "https://security.atlases.dev/fr/plateformes/sublime-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "swimlane-turbine",
+		"name": "Swimlane Turbine",
+		"description": "SOC d’entreprise et MSSP qui automatisent beaucoup d’actions par jour, veulent des playbooks sans code et un déploiement au choix, cloud, sur site ou isolé.",
+		"categories": ["Orchestration et réponse agentiques"],
+		"official": "https://swimlane.com/swimlane-turbine/",
+		"source": "https://security.atlases.dev/fr/plateformes/swimlane-turbine/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "sysdig-secure",
+		"name": "Sysdig Secure",
+		"description": "Équipes qui font tourner beaucoup de conteneurs et de Kubernetes et veulent relier les vulnérabilités à ce qui s’exécute vraiment, puis confier le classement et le suivi des correctifs à l’IA.",
+		"categories": ["Sécurité du cloud (CNAPP)"],
+		"official": "https://www.sysdig.com/products/secure",
+		"source": "https://security.atlases.dev/fr/plateformes/sysdig-secure/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "teleport-machine-workload-identity",
+		"name": "Teleport Machine & Workload Identity",
+		"description": "Équipes plateforme et infrastructure qui veulent retirer les secrets longs de leurs pipelines de CI/CD, de Terraform et de leurs services, avec la même politique d’accès que pour les ingénieurs. Elle convient aussi à une équipe qui fait travailler des agents sur des serveurs, des bases ou des clusters Kubernetes et veut des droits minimaux, une trace par commande et un arrêt immédiat en cas de dérive. Une entreprise qui ne gère que des comptes SaaS trouvera l’offre trop centrée sur l’infrastructure.",
+		"categories": ["Identités des agents et des machines"],
+		"official": "https://goteleport.com/platform/machine-and-workload-identity/",
+		"source": "https://security.atlases.dev/fr/plateformes/teleport-machine-workload-identity/",
+		"license": "Open source (AGPL-3.0, API Apache 2.0), fonctions Enterprise sous licence commerciale"
+	},
+	{
+		"id": "tenable-one",
+		"name": "Tenable One (Hexa AI)",
+		"description": "Équipes de gestion des vulnérabilités qui utilisent déjà Nessus ou Tenable Vulnerability Management et veulent réunir scanners, cloud, outils de code et EDR (détection et réponse sur les postes) dans une seule liste priorisée, puis confier les tâches répétitives à des agents.",
+		"categories": ["Gestion de l’exposition"],
+		"official": "https://www.tenable.com/products/tenable-one",
+		"source": "https://security.atlases.dev/fr/plateformes/tenable-one/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "terra-security",
+		"name": "Terra Security",
+		"description": "Équipes de sécurité qui veulent des tests continus sur plusieurs surfaces (web, réseau, applications d’IA) avec un pentesteur humain qui garde la main, ou qui doivent faire tourner l’outil dans leur cloud ou hors ligne, avec leur propre modèle.",
+		"categories": ["Tests offensifs autonomes"],
+		"official": "https://www.terra.security/",
+		"source": "https://security.atlases.dev/fr/plateformes/terra-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "strangebee-thehive",
+		"name": "TheHive",
+		"description": "SOC, CERT et MSSP (prestataires de sécurité managée) qui veulent garder cas et automatisation chez eux, avec un éditeur français et le modèle d’IA de leur choix, local compris.",
+		"categories": ["Orchestration et réponse agentiques"],
+		"official": "https://strangebee.com/thehive/",
+		"source": "https://security.atlases.dev/fr/plateformes/strangebee-thehive/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "tines-stories",
+		"name": "Tines Stories",
+		"description": "Équipes sécurité et IT qui construisent leurs workflows sans code, veulent choisir leur modèle d’IA, voire l’héberger, et cherchent un éditeur européen avec des régions en UE.",
+		"categories": ["Orchestration et réponse agentiques"],
+		"official": "https://www.tines.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/tines-stories/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "torq-hypersoc",
+		"name": "Torq HyperSOC",
+		"description": "SOC de taille moyenne ou grande qui veulent confier le premier tri et les réponses courantes à des agents, sous contrôle humain, et qui ont déjà un abonnement chez un fournisseur de modèles.",
+		"categories": ["Orchestration et réponse agentiques"],
+		"official": "https://torq.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/torq-hypersoc/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "upwind",
+		"name": "Upwind",
+		"description": "Équipes cloud et plateforme qui veulent partir de ce qui tourne vraiment (processus, appels réseau, API exposées) pour trier posture et vulnérabilités, et qui acceptent un capteur dans leurs clusters et machines.",
+		"categories": ["Sécurité du cloud (CNAPP)"],
+		"official": "https://www.upwind.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/upwind/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "vanta",
+		"name": "Vanta",
+		"description": "Éditeurs de logiciels et entreprises de taille moyenne qui doivent obtenir puis tenir un rapport SOC 2 ou une certification ISO 27001, avec un parc déjà dans le cloud et en SaaS, et qui veulent confier à l’IA la collecte des preuves et les questionnaires de sécurité.",
+		"categories": ["Gouvernance, risques et conformité"],
+		"official": "https://www.vanta.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/vanta/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "varonis",
+		"name": "Varonis Data Security Platform",
+		"description": "Entreprises qui ont des années de fichiers sur Microsoft 365, des partages réseau et des applications SaaS, qui veulent réduire les accès ouverts avant de déployer Copilot et faire corriger ces accès par la plateforme plutôt qu’à la main.",
+		"categories": ["Sécurité des données (DSPM, DLP)"],
+		"official": "https://www.varonis.com/platform",
+		"source": "https://security.atlases.dev/fr/plateformes/varonis/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "wallix-pam",
+		"name": "WALLIX PAM",
+		"description": "Organisations européennes qui doivent tracer les accès des administrateurs et des prestataires à leurs serveurs, équipements réseau ou systèmes industriels, et qui veulent un produit installé chez elles ou hébergé en France par un éditeur français.",
+		"categories": ["Identités et accès des personnes"],
+		"official": "https://www.wallix.com/products/privileged-access-management-software/",
+		"source": "https://security.atlases.dev/fr/plateformes/wallix-pam/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "withsecure-elements",
+		"name": "WithSecure Elements XDR",
+		"description": "PME, entreprises moyennes et prestataires de services managés en Europe qui veulent une XDR européenne en SaaS, avec une IA hébergée dans l’UE et des prix publics.",
+		"categories": ["Postes et serveurs (EPP, EDR)"],
+		"official": "https://www.withsecure.com/en/for-business/platform/xdr/",
+		"source": "https://security.atlases.dev/fr/plateformes/withsecure-elements/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "wiz",
+		"name": "Wiz",
+		"description": "Équipes de sécurité qui gèrent plusieurs clouds publics et veulent un inventaire sans agent, puis confier le tri des alertes et la préparation des correctifs à des agents.",
+		"categories": ["Sécurité du cloud (CNAPP)"],
+		"official": "https://www.wiz.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/wiz/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "xbow",
+		"name": "XBOW",
+		"description": "Équipes de sécurité applicative qui exposent beaucoup d’applications web et d’API, veulent tester à chaque version ou en continu et ne recevoir que des failles prouvées. Les équipes sur Microsoft Sentinel ou Jira trouvent des connecteurs prêts.",
+		"categories": ["Tests offensifs autonomes"],
+		"official": "https://xbow.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/xbow/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "xm-cyber-cem",
+		"name": "XM Cyber Continuous Exposure Management",
+		"description": "Grandes entreprises aux environnements hybrides (Active Directory, sur site, plusieurs clouds) qui croulent sous les vulnérabilités et veulent savoir lesquelles mènent vraiment à leurs actifs critiques, avec un éditeur adossé à un groupe européen.",
+		"categories": ["Gestion de l’exposition"],
+		"official": "https://xmcyber.com/platform/",
+		"source": "https://security.atlases.dev/fr/plateformes/xm-cyber-cem/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "yeswehack",
+		"name": "YesWeHack",
+		"description": "Grandes entreprises et organismes publics européens qui veulent réunir chercheurs humains, tests d’intrusion classiques et tests par agents sur une plateforme française hébergée dans l’UE, avec un tri des rapports assuré par l’éditeur.",
+		"categories": ["Tests offensifs autonomes"],
+		"official": "https://www.yeswehack.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/yeswehack/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "zafran",
+		"name": "Zafran Exposure Management",
+		"description": "Grandes équipes de gestion des vulnérabilités qui ont déjà plusieurs scanners, des EDR et des pare-feu, et veulent trier les constats selon les défenses réellement en place, puis confier aux agents le suivi des correctifs.",
+		"categories": ["Gestion de l’exposition"],
+		"official": "https://www.zafran.io/platform",
+		"source": "https://security.atlases.dev/fr/plateformes/zafran/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "zenity",
+		"name": "Zenity",
+		"description": "Équipes qui veulent laisser salariés et prestataires utiliser les mêmes outils depuis leurs agents, tout en réservant certaines opérations aux salariés.",
+		"categories": ["Sécurité des applications et agents d’IA"],
+		"official": "https://zenity.io/",
+		"source": "https://security.atlases.dev/fr/plateformes/zenity/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "zeropath",
+		"name": "ZeroPath",
+		"description": "Équipes AppSec qui veulent des constats vérifiés et des correctifs relus en PR, avec des politiques écrites en langage courant et un contrôle fin de ce que fait l’agent.",
+		"categories": ["Sécurité du code par agents"],
+		"official": "https://zeropath.com/",
+		"source": "https://security.atlases.dev/fr/plateformes/zeropath/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "zscaler-ai-security",
+		"name": "Zscaler AI Guard for Users",
+		"description": "Entreprises déjà clientes de ZIA qui veulent encadrer ChatGPT, Copilot, Claude, Gemini et les assistants de code de leurs salariés sans ajouter un autre proxy ni une extension de navigateur.",
+		"categories": ["Contrôle des usages de l’IA"],
+		"official": "https://www.zscaler.com/products-and-solutions/ai-guard-for-users",
+		"source": "https://security.atlases.dev/fr/plateformes/zscaler-ai-security/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "zscaler-ai-red-teaming",
+		"name": "Zscaler AI Red Teaming",
+		"description": "Entreprises qui exposent des chatbots ou des agents à leurs clients et veulent des tests programmés à chaque version, surtout si elles utilisent déjà Zscaler : les politiques produites par le red teaming s’importent dans AI Guard. Les applications internes restent testables sans ouvrir le pare-feu, grâce au broker.",
+		"categories": ["Red teaming et évaluation de l’IA"],
+		"official": "https://www.zscaler.com/products-and-solutions/ai-red-teaming",
+		"source": "https://security.atlases.dev/fr/plateformes/zscaler-ai-red-teaming/",
+		"license": "Propriétaire"
+	},
+	{
+		"id": "zscaler-zero-trust-exchange",
+		"name": "Zscaler Zero Trust Exchange (ZIA, ZPA)",
+		"description": "Grandes entreprises qui remplacent leurs proxys et leur VPN par un service cloud unique pour tous les salariés, au bureau comme à distance, et qui ont déjà un fournisseur d’identité comme Okta ou Entra ID.",
+		"categories": ["Accès et réseau (SSE, SASE)"],
+		"official": "https://www.zscaler.com/products-and-solutions/zscaler-internet-access",
+		"source": "https://security.atlases.dev/fr/plateformes/zscaler-zero-trust-exchange/",
+		"license": "Propriétaire"
+	}
+]

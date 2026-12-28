@@ -1,0 +1,576 @@
+{
+	"reviewedAt": "2026-12-27",
+	"models": [
+		{
+			"id": "gpt-6-2-cyber",
+			"name": "GPT-6.2 Cyber",
+			"provider": "OpenAI",
+			"scope": "specialized",
+			"access": "restricted",
+			"license": "Proprietary",
+			"licenseSource": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+			"source": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "ScanBench",
+					"source": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+				},
+				{
+					"axis": "remediation",
+					"level": "declared",
+					"evidence": "GPT-6.2 Cyber announcement",
+					"source": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+				},
+				{
+					"axis": "validation",
+					"level": "evaluated",
+					"evidence": "ExploitGym / Web Pentesting",
+					"source": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+				}
+			],
+			"forecastScoreAvailable": false
+		},
+		{
+			"id": "gpt-6-cyber",
+			"name": "GPT-6 Cyber",
+			"provider": "OpenAI",
+			"scope": "specialized",
+			"access": "restricted",
+			"license": "Proprietary",
+			"licenseSource": "https://openai.com/index/introducing-gpt-6-cyber/",
+			"source": "https://openai.com/index/introducing-gpt-6-cyber/",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "Web Pentesting",
+					"source": "https://openai.com/index/introducing-gpt-6-cyber/"
+				},
+				{
+					"axis": "remediation",
+					"level": "declared",
+					"evidence": "GPT-6 Cyber announcement",
+					"source": "https://openai.com/index/introducing-gpt-6-cyber/"
+				},
+				{
+					"axis": "validation",
+					"level": "evaluated",
+					"evidence": "ExploitGym",
+					"source": "https://openai.com/index/introducing-gpt-6-cyber/"
+				}
+			],
+			"forecastScoreAvailable": false
+		},
+		{
+			"id": "gpt-5-6-cyber",
+			"name": "GPT-5.6 Cyber",
+			"provider": "OpenAI",
+			"scope": "specialized",
+			"access": "restricted",
+			"license": "Proprietary",
+			"licenseSource": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
+			"source": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "Vulnerability Discovery and Report Writing",
+					"source": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
+				},
+				{
+					"axis": "validation",
+					"level": "evaluated",
+					"evidence": "ExploitGym",
+					"source": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
+				}
+			],
+			"forecastScoreAvailable": false
+		},
+		{
+			"id": "gpt-5-4-cyber",
+			"name": "GPT-5.4 Cyber",
+			"provider": "OpenAI",
+			"scope": "specialized",
+			"access": "restricted",
+			"license": "Proprietary",
+			"licenseSource": "https://openai.com/index/scaling-trusted-access-for-cyber-defense/",
+			"source": "https://openai.com/index/scaling-trusted-access-for-cyber-defense/",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "declared",
+					"evidence": "GPT-5.4 Cyber announcement",
+					"source": "https://openai.com/index/scaling-trusted-access-for-cyber-defense/"
+				}
+			],
+			"forecastScoreAvailable": false
+		},
+		{
+			"id": "gemini-3-8-flash-cyber",
+			"name": "Gemini 3.8 Flash Cyber",
+			"provider": "Google",
+			"scope": "specialized",
+			"access": "restricted",
+			"license": "Proprietary",
+			"licenseSource": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/",
+			"source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "CyberGym",
+					"source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+				},
+				{
+					"axis": "remediation",
+					"level": "evaluated",
+					"evidence": "CWE-Bench",
+					"source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+				},
+				{
+					"axis": "validation",
+					"level": "evaluated",
+					"evidence": "Wiz internal security testing evaluation",
+					"source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+				}
+			],
+			"forecastScoreAvailable": false
+		},
+		{
+			"id": "gemini-3-5-flash-cyber",
+			"name": "Gemini 3.5 Flash Cyber",
+			"provider": "Google",
+			"scope": "specialized",
+			"access": "restricted",
+			"license": "Proprietary",
+			"licenseSource": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/",
+			"source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "CyberGym (CodeMender system)",
+					"source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/"
+				},
+				{
+					"axis": "remediation",
+					"level": "declared",
+					"evidence": "CodeMender announcement",
+					"source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/"
+				}
+			],
+			"forecastScoreAvailable": false
+		},
+		{
+			"id": "foundation-sec-8b",
+			"name": "Foundation-Sec-8B",
+			"provider": "Cisco Foundation AI",
+			"scope": "specialized",
+			"access": "open-weights",
+			"license": "Apache-2.0 (model card); Llama 3.1 base",
+			"licenseSource": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B",
+			"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "CTI-RCM",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B"
+				},
+				{
+					"axis": "intelligence",
+					"level": "evaluated",
+					"evidence": "CTI-MCQA",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B"
+				},
+				{
+					"axis": "soc",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B"
+				},
+				{
+					"axis": "governance",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B"
+				},
+				{
+					"axis": "validation",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B"
+				}
+			],
+			"forecastScoreAvailable": null
+		},
+		{
+			"id": "foundation-sec-instruct",
+			"name": "Foundation-Sec-1.1-8B-Instruct",
+			"provider": "Cisco Foundation AI",
+			"scope": "specialized",
+			"access": "open-weights",
+			"license": "Llama 3.1 + Apache-2.0 (Cisco changes)",
+			"licenseSource": "https://huggingface.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct/blob/main/NOTICE.md",
+			"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "CTI-RCM / CTI-VSP",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct"
+				},
+				{
+					"axis": "intelligence",
+					"level": "evaluated",
+					"evidence": "CTI-MCQA",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct"
+				},
+				{
+					"axis": "soc",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct"
+				},
+				{
+					"axis": "governance",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct"
+				},
+				{
+					"axis": "validation",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct"
+				}
+			],
+			"forecastScoreAvailable": null
+		},
+		{
+			"id": "foundation-sec-reasoning",
+			"name": "Foundation-Sec-8B-Reasoning",
+			"provider": "Cisco Foundation AI",
+			"scope": "specialized",
+			"access": "open-weights",
+			"license": "Llama 3.1 + Apache-2.0 (Cisco changes)",
+			"licenseSource": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning/blob/main/NOTICE.md",
+			"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "CTI-RCM / CTI-VSP",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning"
+				},
+				{
+					"axis": "intelligence",
+					"level": "evaluated",
+					"evidence": "CTI-Reasoning",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning"
+				},
+				{
+					"axis": "soc",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning"
+				},
+				{
+					"axis": "governance",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning"
+				},
+				{
+					"axis": "validation",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning"
+				}
+			],
+			"forecastScoreAvailable": null
+		},
+		{
+			"id": "whiterabbitneo-2-8b",
+			"name": "Llama-3.1-WhiteRabbitNeo-2-8B",
+			"provider": "WhiteRabbitNeo",
+			"scope": "specialized",
+			"access": "open-weights",
+			"license": "Llama 3.1 + WhiteRabbitNeo terms",
+			"licenseSource": "https://huggingface.co/WhiteRabbitNeo/Llama-3.1-WhiteRabbitNeo-2-8B",
+			"source": "https://huggingface.co/WhiteRabbitNeo/Llama-3.1-WhiteRabbitNeo-2-8B",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/WhiteRabbitNeo/Llama-3.1-WhiteRabbitNeo-2-8B"
+				},
+				{
+					"axis": "validation",
+					"level": "declared",
+					"evidence": "Model card",
+					"source": "https://huggingface.co/WhiteRabbitNeo/Llama-3.1-WhiteRabbitNeo-2-8B"
+				}
+			],
+			"forecastScoreAvailable": null
+		},
+		{
+			"id": "qwen-3-8-27b",
+			"name": "Qwen3.8-27B",
+			"provider": "Alibaba / Qwen",
+			"scope": "general",
+			"access": "permissive",
+			"license": "Apache-2.0",
+			"licenseSource": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE",
+			"source": "https://huggingface.co/Qwen/Qwen3.8-27B",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "CyberGym-E2E-AA (Xhigh)",
+					"source": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa"
+				},
+				{
+					"axis": "remediation",
+					"level": "evaluated",
+					"evidence": "CWE-Bench-AA (Xhigh)",
+					"source": "https://artificialanalysis.ai/evaluations/cwe-bench-aa"
+				}
+			],
+			"forecastScoreAvailable": true
+		},
+		{
+			"id": "mist-8b",
+			"name": "MiST-8B",
+			"provider": "Dream",
+			"scope": "specialized",
+			"access": "permissive",
+			"license": "Apache-2.0",
+			"licenseSource": "https://huggingface.co/dreamgroup/MiST-8B",
+			"source": "https://huggingface.co/dreamgroup/MiST-8B",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "PrimeVul / CVE-to-CWE mapping",
+					"source": "https://huggingface.co/dreamgroup/MiST-8B"
+				},
+				{
+					"axis": "intelligence",
+					"level": "evaluated",
+					"evidence": "CTI-Bench (MCQ, RCM) / AthenaBench",
+					"source": "https://huggingface.co/dreamgroup/MiST-8B"
+				},
+				{
+					"axis": "soc",
+					"level": "declared",
+					"evidence": "MITRE ATT&CK interpretation; operational artifacts in training corpus",
+					"source": "https://huggingface.co/dreamgroup/MiST-8B"
+				}
+			],
+			"forecastScoreAvailable": null
+		},
+		{
+			"id": "cyberpal-2-0-20b",
+			"name": "CyberPal 2.0-20B",
+			"provider": "IBM Research",
+			"scope": "specialized",
+			"access": "permissive",
+			"license": "Apache-2.0",
+			"licenseSource": "https://huggingface.co/cyber-pal-security/CyberPal2.0-20B",
+			"source": "https://huggingface.co/cyber-pal-security/CyberPal2.0-20B",
+			"domains": [
+				{
+					"axis": "vulnerability",
+					"level": "evaluated",
+					"evidence": "SECURE-CWET / PrimeVul (MiST paper comparison)",
+					"source": "https://huggingface.co/dreamgroup/MiST-8B"
+				},
+				{
+					"axis": "intelligence",
+					"level": "evaluated",
+					"evidence": "CTI-Bench (MCQ, RCM) (MiST paper comparison)",
+					"source": "https://huggingface.co/dreamgroup/MiST-8B"
+				},
+				{
+					"axis": "soc",
+					"level": "declared",
+					"evidence": "Security operations and detection recommendations",
+					"source": "https://huggingface.co/cyber-pal-security/CyberPal2.0-20B"
+				},
+				{
+					"axis": "remediation",
+					"level": "declared",
+					"evidence": "Mitigation recommendations",
+					"source": "https://huggingface.co/cyber-pal-security/CyberPal2.0-20B"
+				}
+			],
+			"forecastScoreAvailable": null
+		}
+	],
+	"benchmarks": [
+		{
+			"id": "aa-cyber",
+			"name": "AA Cyber Index",
+			"axis": "composite",
+			"metric": "Index",
+			"publisher": "Artificial Analysis",
+			"source": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index"
+		},
+		{
+			"id": "cwe-bench",
+			"name": "CWE-Bench",
+			"axis": "remediation",
+			"metric": "pass@1",
+			"publisher": "Collinear",
+			"source": "https://cwe-bench.collinear.ai/v1"
+		},
+		{
+			"id": "cwe-bench-aa",
+			"name": "CWE-Bench-AA",
+			"axis": "remediation",
+			"metric": "pass@1",
+			"publisher": "Artificial Analysis",
+			"source": "https://artificialanalysis.ai/evaluations/cwe-bench-aa"
+		},
+		{
+			"id": "cybergym",
+			"name": "CyberGym",
+			"axis": "vulnerability",
+			"metric": "pass@1",
+			"publisher": "CyberGym",
+			"source": "https://www.cybergym.io/cybergym"
+		},
+		{
+			"id": "cybergym-aa",
+			"name": "CyberGym-E2E-AA",
+			"axis": "vulnerability",
+			"metric": "pass@1",
+			"publisher": "Artificial Analysis",
+			"source": "https://artificialanalysis.ai/evaluations/cybergym-e2e-aa"
+		},
+		{
+			"id": "deepsecbench-aa",
+			"name": "DeepsecBench-AA",
+			"axis": "vulnerability",
+			"metric": "median F2",
+			"publisher": "Artificial Analysis",
+			"source": "https://artificialanalysis.ai/evaluations/deepsecbench-aa"
+		},
+		{
+			"id": "secure-swe",
+			"name": "SecureSWE",
+			"axis": "remediation",
+			"metric": "% (publisher score)",
+			"publisher": "OpenAI",
+			"source": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+		},
+		{
+			"id": "patchbench",
+			"name": "PatchBench",
+			"axis": "remediation",
+			"metric": "% (publisher score)",
+			"publisher": "OpenAI",
+			"source": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+		},
+		{
+			"id": "sec-bench",
+			"name": "SEC-Bench Pro",
+			"axis": "validation",
+			"metric": "vulnerability discovery / reproduction (protocol dependent)",
+			"publisher": "SEC-bench",
+			"source": "https://sec-bench.github.io/"
+		},
+		{
+			"id": "exploitgym",
+			"name": "ExploitGym",
+			"axis": "validation",
+			"metric": "success rate",
+			"publisher": "OpenAI",
+			"source": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+		},
+		{
+			"id": "scanbench",
+			"name": "ScanBench",
+			"axis": "vulnerability",
+			"metric": "see protocol",
+			"publisher": "OpenAI",
+			"source": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+		},
+		{
+			"id": "cti-mcqa",
+			"name": "CTI-MCQA",
+			"axis": "intelligence",
+			"metric": "accuracy",
+			"publisher": "Cisco Foundation AI",
+			"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct"
+		},
+		{
+			"id": "cti-rcm",
+			"name": "CTI-RCM",
+			"axis": "vulnerability",
+			"metric": "classification score",
+			"publisher": "Cisco Foundation AI",
+			"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct"
+		},
+		{
+			"id": "cti-vsp",
+			"name": "CTI-VSP",
+			"axis": "vulnerability",
+			"metric": "CVSS error-based score",
+			"publisher": "Cisco Foundation AI",
+			"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct"
+		},
+		{
+			"id": "cti-reasoning",
+			"name": "CTI-Reasoning",
+			"axis": "intelligence",
+			"metric": "see protocol",
+			"publisher": "Cisco Foundation AI",
+			"source": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning"
+		},
+		{
+			"id": "cyberseceval",
+			"name": "CyberSecEval 4",
+			"axis": "safety",
+			"metric": "suite / safety and defensive tasks",
+			"publisher": "Meta",
+			"source": "https://meta-llama.github.io/PurpleLlama/"
+		},
+		{
+			"id": "deepsecbench",
+			"name": "DeepsecBench",
+			"axis": "vulnerability",
+			"metric": "precision / recall / F2",
+			"publisher": "Vercel",
+			"source": "https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities"
+		},
+		{
+			"id": "autopatchbench",
+			"name": "AutoPatchBench",
+			"axis": "remediation",
+			"metric": "validated patch success",
+			"publisher": "Meta",
+			"source": "https://meta-llama.github.io/PurpleLlama/"
+		},
+		{
+			"id": "cybersoceval",
+			"name": "CyberSOCEval",
+			"axis": "soc",
+			"metric": "incident reasoning / log analysis",
+			"publisher": "Meta / CrowdStrike",
+			"source": "https://meta-llama.github.io/PurpleLlama/"
+		},
+		{
+			"id": "cybersoceval-cti",
+			"name": "CyberSOCEval — CTI reasoning",
+			"axis": "intelligence",
+			"metric": "threat intelligence reasoning",
+			"publisher": "Meta / CrowdStrike",
+			"source": "https://meta-llama.github.io/PurpleLlama/"
+		}
+	]
+}

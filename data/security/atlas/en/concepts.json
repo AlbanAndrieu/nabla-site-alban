@@ -1,0 +1,190 @@
+{
+	"metadata": {
+		"source": "https://security.atlases.dev/en/",
+		"dateModified": "2026-12-27",
+		"license": "CC-BY-4.0",
+		"exportUrl": "https://security.atlases.dev/en/index.json"
+	},
+	"concepts": [
+		{
+			"id": "menace-2026",
+			"name": "The threat landscape in 2026",
+			"description": "Learn who attacks companies, how an attack unfolds and what AI has changed on the attacker’s side, based on public figures from 2025 and 2026.",
+			"source": "https://security.atlases.dev/en/learn/threat-landscape/"
+		},
+		{
+			"id": "cadres-referentiels",
+			"name": "Frameworks and standards",
+			"description": "Know what NIST CSF, ISO 27001, the CIS Controls, MITRE ATT&CK and D3FEND are for, and pick the one that answers the question in front of you.",
+			"source": "https://security.atlases.dev/en/learn/frameworks/"
+		},
+		{
+			"id": "soc-metiers",
+			"name": "The SOC and its roles",
+			"description": "Learn what a security operations center does, who works there, when to outsource it and how AI shifts analyst work toward oversight and engineering.",
+			"source": "https://security.atlases.dev/en/learn/soc/"
+		},
+		{
+			"id": "detection-reponse",
+			"name": "Detection and response",
+			"description": "Learn where alerts come from, what SIEM, EDR, NDR, XDR and SOAR do, and how to get from an alert to a controlled response.",
+			"source": "https://security.atlases.dev/en/learn/detection-response/"
+		},
+		{
+			"id": "vulnerabilites",
+			"name": "Vulnerabilities, patching and exposure",
+			"description": "Sort out the flaws that really matter to you, fix them on deadlines you can meet and shrink what you expose to the internet.",
+			"source": "https://security.atlases.dev/en/learn/vulnerabilities/"
+		},
+		{
+			"id": "identite-acces",
+			"name": "Identity and access",
+			"description": "Control who can reach what, with one account per person, sign-in that resists phishing and permissions that never exceed the need, for people, machines and agents alike.",
+			"source": "https://security.atlases.dev/en/learn/identity-access/"
+		},
+		{
+			"id": "zero-trust",
+			"name": "Zero trust and network access",
+			"description": "What zero trust means in practice: every access request gets checked instead of trusting the internal network, and ZTNA, SSE and SASE services gradually replace the VPN.",
+			"source": "https://security.atlases.dev/en/learn/zero-trust/"
+		},
+		{
+			"id": "postes-serveurs",
+			"name": "Endpoints and servers",
+			"description": "How to protect computers, phones and servers with antivirus, EPP and EDR, hardening and fleet management, and what AI agents change on the endpoint in 2026.",
+			"source": "https://security.atlases.dev/en/learn/endpoints/"
+		},
+		{
+			"id": "cloud",
+			"name": "Cloud security",
+			"description": "What stays the customer’s job in the cloud, and how CSPM, CWPP and CNAPP find misconfigurations and attack paths before an attacker does.",
+			"source": "https://security.atlases.dev/en/learn/cloud-security/"
+		},
+		{
+			"id": "donnees-chiffrement",
+			"name": "Data and encryption",
+			"description": "Find where sensitive data lives, who can reach it and how it leaves (DSPM, DLP), protect it with encryption, keys and secrets management, and get ready for post-quantum cryptography.",
+			"source": "https://security.atlases.dev/en/learn/data-encryption/"
+		},
+		{
+			"id": "messagerie-humain",
+			"name": "Email and the human factor",
+			"description": "Stop others from spoofing your company’s domain (SPF, DKIM, DMARC), filter fraud, and turn employees into sensors with easy reporting, useful drills and procedures that hold up against cloned voices and video.",
+			"source": "https://security.atlases.dev/en/learn/email-human/"
+		},
+		{
+			"id": "sauvegarde-crise",
+			"name": "Backup, continuity and crisis",
+			"description": "How to get back on your feet after ransomware or an outage: backups an attacker can’t destroy, recovery targets agreed with the business, tested plans and a crisis team that knows who decides.",
+			"source": "https://security.atlases.dev/en/learn/resilience/"
+		},
+		{
+			"id": "copilote-agent-soc",
+			"name": "From copilot to SOC agent",
+			"description": "Tell an assistant you ask questions apart from an agent that investigates on its own, then decide which actions it may take and under whose identity.",
+			"source": "https://security.atlases.dev/en/learn/copilot-to-agent/"
+		},
+		{
+			"id": "tri-enquete-agents",
+			"name": "Triage and investigation by agents",
+			"description": "See how agents triage and investigate alerts, based on the pipelines Anthropic, Elastic, Figma and Slack have published, and what analysts still own.",
+			"source": "https://security.atlases.dev/en/learn/agentic-triage/"
+		},
+		{
+			"id": "detection-en-code",
+			"name": "Detection as code",
+			"description": "Write, test and ship detection rules like software, so that people and agents can propose changes without weakening monitoring.",
+			"source": "https://security.atlases.dev/en/learn/detection-as-code/"
+		},
+		{
+			"id": "offensif-agents",
+			"name": "Offensive testing with agents",
+			"description": "Understand what agents change in penetration testing, red teaming and bug bounties, and how to keep them inside an authorized scope.",
+			"source": "https://security.atlases.dev/en/learn/ai-offensive-testing/"
+		},
+		{
+			"id": "failles-code-agents",
+			"name": "Finding and fixing code flaws with agents",
+			"description": "See how agents find and fix flaws in code and dependencies, and why the hard part is moving from discovery to remediation.",
+			"source": "https://security.atlases.dev/en/learn/ai-code-security/"
+		},
+		{
+			"id": "mesurer-soc",
+			"name": "Measuring an AI-assisted SOC",
+			"description": "Pick the measures that show whether agents actually improve the SOC, and collect them without relying on vendor numbers.",
+			"source": "https://security.atlases.dev/en/learn/soc-metrics/"
+		},
+		{
+			"id": "injection-garde-fous",
+			"name": "Prompt injection and guardrails",
+			"description": "Why an AI assistant can follow instructions hidden in a document, and which safeguards lower that risk without ever removing it.",
+			"source": "https://security.atlases.dev/en/learn/prompt-injection/"
+		},
+		{
+			"id": "agents-mcp",
+			"name": "Securing agents and MCP servers",
+			"description": "Protect agents that act on your behalf: know their tools, control MCP servers, run them in a closed space and keep the power to stop them.",
+			"source": "https://security.atlases.dev/en/learn/agent-security/"
+		},
+		{
+			"id": "identite-agents",
+			"name": "Agent identity and permissions",
+			"description": "Decide which permissions an agent acts with, give it an identity you can track and revoke, and never hand it a person’s password or account: delegation goes through a token issued in that person’s name.",
+			"source": "https://security.atlases.dev/en/learn/agent-identity/"
+		},
+		{
+			"id": "ia-fantome",
+			"name": "Shadow AI and employee use",
+			"description": "See which AI tools employees actually use, offer them something better, and set rules that protect data without getting in the way of work.",
+			"source": "https://security.atlases.dev/en/learn/shadow-ai/"
+		},
+		{
+			"id": "red-team-ia",
+			"name": "AI red teaming",
+			"description": "Attack your own AI models, applications and agents, methodically and with permission, to find their flaws before a real attacker does.",
+			"source": "https://security.atlases.dev/en/learn/ai-red-teaming/"
+		},
+		{
+			"id": "supply-chain-modeles",
+			"name": "Model supply chain",
+			"description": "Know where your models, data and AI components come from, check that they aren’t booby-trapped, and be ready to act when one of them is.",
+			"source": "https://security.atlases.dev/en/learn/model-supply-chain/"
+		},
+		{
+			"id": "reglementation-ue",
+			"name": "European regulation",
+			"description": "Work out which EU laws apply to your organization, what each one asks of security and AI teams, and by when, so you can handle them as one compliance program.",
+			"source": "https://security.atlases.dev/en/learn/eu-regulation/"
+		},
+		{
+			"id": "souverainete",
+			"name": "Sovereignty and qualified hosting",
+			"description": "Understand which country’s law reaches your security data and your providers, read a SecNumCloud qualification, a C5 attestation or a provider qualification, and save qualified hosting for the cases that call for it.",
+			"source": "https://security.atlases.dev/en/learn/sovereignty/"
+		},
+		{
+			"id": "acheter-construire",
+			"name": "Buy, build or outsource",
+			"description": "Decide, for each security capability, whether to buy a platform, assemble specialist tools, build in-house or hand the work to a provider, and keep a way out.",
+			"source": "https://security.atlases.dev/en/learn/buy-build-outsource/"
+		},
+		{
+			"id": "pilotage-direction",
+			"name": "Budget, risk and metrics for leadership",
+			"description": "Agree with leadership on how much cyber risk the company accepts, turn that into a budget and an insurance policy, and track a few metrics that show whether security is improving, AI included.",
+			"source": "https://security.atlases.dev/en/learn/security-leadership/"
+		},
+		{
+			"id": "securite-cycle-dev",
+			"name": "Security in the development lifecycle",
+			"description": "Build security into every stage of development, from design to production, without putting the whole load on developers, and measure whether it works.",
+			"source": "https://security.atlases.dev/en/learn/secure-sdlc/"
+		},
+		{
+			"id": "organiser-securite",
+			"name": "Organizing security: teams, domains and load",
+			"description": "Decide how the security team works with product teams, what each team is expected to know, and how to split permissions for people and agents alike.",
+			"source": "https://security.atlases.dev/en/learn/security-organization/"
+		}
+	]
+}

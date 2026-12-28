@@ -38,6 +38,14 @@ export function buildSiteSearchIndex(locale: AppLocale): SiteSearchPage[] {
 		},
 		contact: base.contactPage.meta,
 		security: security.securityPage.meta,
+		"security/atlas": {
+			title: security.atlasPage.title,
+			description: security.atlasPage.description,
+		},
+		"security/atlas/models": {
+			title: security.atlasModelsPage.title,
+			description: security.atlasModelsPage.description,
+		},
 		"security/dsomm": security.dsommPage.meta,
 		"security/lexique": security.securityGlossaryPage.meta,
 		"security/compliance": {

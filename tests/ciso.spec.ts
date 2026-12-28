@@ -1,7 +1,15 @@
 // tests/ciso.spec.ts
 
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import approvedSources from "../public/ciso-rss-feeds.json";
+
+// Playwright's Node ESM loader cannot load an unattributed JSON import.
+const approvedSources = JSON.parse(
+	readFileSync(
+		new URL("../public/ciso-rss-feeds.json", import.meta.url),
+		"utf8",
+	),
+) as { sources: unknown[] };
 
 test.describe("CISO Dashboard", () => {
 	const cases = [
