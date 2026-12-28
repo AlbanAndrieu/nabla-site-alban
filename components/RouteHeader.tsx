@@ -140,8 +140,7 @@ export default function RouteHeader() {
 								slug,
 								locale === "fr" ? "fr" : "en",
 							);
-							const current =
-								parts.join("/") === slug;
+							const current = parts.join("/") === slug;
 							const activeSection = parts[0] === slug;
 							return (
 								<li key={slug}>

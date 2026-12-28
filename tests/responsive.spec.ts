@@ -100,6 +100,8 @@ test.describe("Responsive Design Tests", () => {
 		const locale = page.locator('header label[for="route-header-locale"]');
 		const localeLabel = locale.locator(":scope > span");
 		const localeSelect = page.locator("#route-header-locale");
+		await expect(page.locator('header a[href="/feed.xml"]')).toHaveCount(1);
+		await expect(page.locator('header a[href="/"]')).toHaveCount(1);
 		await expect(nav).toBeVisible();
 		await expect(locale).toBeVisible();
 		await expect(localeLabel).toBeVisible();
@@ -110,8 +112,8 @@ test.describe("Responsive Design Tests", () => {
 		expect(tabletNavBox).not.toBeNull();
 		expect(tabletLocaleBox).not.toBeNull();
 		if (tabletNavBox && tabletLocaleBox) {
-			expect(tabletNavBox.y + tabletNavBox.height).toBeLessThanOrEqual(
-				tabletLocaleBox.y + 1,
+			expect(tabletLocaleBox.y + tabletLocaleBox.height).toBeLessThanOrEqual(
+					tabletNavBox.y + 1,
 			);
 		}
 
