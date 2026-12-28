@@ -6,7 +6,8 @@ Aucune tâche n'est cochée sans preuve propre.
 
 - [x] 1.1 [CODE] Générer l'index statique FR/EN depuis `SITE_PAGES` (pages indexables, titres et descriptions localisés, sections déclarées), avec tests : pages techniques absentes, parité FR/EN, ancres existantes, aucune donnée homelab.
   Preuve : `unit-tests/siteSearch.test.ts`, 9 PASS ; index servi par `/api/site-search/<en|fr>`, statique au build.
-- [ ] 1.2 [CODE] Ajouter la fonction de recherche pure (casse, accents, tous les mots, classement) avec ses tests unitaires.
+- [x] 1.2 [CODE] Ajouter la fonction de recherche pure (casse, accents, tous les mots, classement) avec ses tests unitaires.
+  Preuve : `unit-tests/siteSearchQuery.test.ts`, 9 PASS ; classement titre de page, puis section, puis description.
 
 ## 2. Interface
 
