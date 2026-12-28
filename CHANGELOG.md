@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.20.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.19.1...v0.20.0) (2026-12-28)
+
+
+### Features
+
+* **security:** intégrer le catalogue Atlas de cybersécurité ([#460](https://github.com/AlbanAndrieu/nabla-site-alban/issues/460)) ([7e3104b](https://github.com/AlbanAndrieu/nabla-site-alban/commit/7e3104bb66ffc3114391b9c1b6a333da357214f1)), closes [#385](https://github.com/AlbanAndrieu/nabla-site-alban/issues/385)
+
 ## [0.19.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.19.0...v0.19.1) (2026-12-25)
 
 
