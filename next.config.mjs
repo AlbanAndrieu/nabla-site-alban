@@ -5,6 +5,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 import {
 	HTML_ROUTE_SLUGS,
+	SECURITY_MOVED_SLUGS,
 	SECURITY_ROUTE_REDIRECTS,
 	SEO_HTML_MIGRATION_SLUGS,
 } from "./lib/htmlRoutes.config.mjs";
@@ -98,6 +99,27 @@ const defaultLocalePrefixRedirects = [
 	},
 ];
 
+/*
+ * Une URL `.html` de premier niveau inconnue finit en 404 statique : le CDN y
+ * mettrait `public, max-age=0` et aucun noindex. L'ancien proxy posait ces deux
+ * en-têtes ; une règle statique le fait sans fonction.
+ */
+const knownTopLevelHtml = [
+	...HTML_ROUTE_SLUGS,
+	...SECURITY_MOVED_SLUGS,
+	...SEO_HTML_MIGRATION_SLUGS,
+	"index",
+	"checkout",
+	"checkout-tjm",
+].join("|");
+const unknownHtmlHeaders = {
+	source: `/:file((?!(?:${knownTopLevelHtml})\\.html$)[^/]+\\.html)`,
+	headers: [
+		{ key: "Cache-Control", value: "no-store, max-age=0" },
+		{ key: "X-Robots-Tag", value: "noindex, nofollow" },
+	],
+};
+
 const baselineSecurityHeaders = [
 	{ key: "X-Content-Type-Options", value: "nosniff" },
 	{ key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -130,6 +152,7 @@ const nextConfig = {
 				source: "/:path*",
 				headers: baselineSecurityHeaders,
 			},
+			unknownHtmlHeaders,
 		];
 	},
 	async redirects() {
