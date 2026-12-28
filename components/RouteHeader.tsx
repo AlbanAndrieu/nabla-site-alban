@@ -15,15 +15,16 @@ const ROUTE_HEADER_LABELS = {
 	en: {
 		breadcrumb: "Breadcrumb",
 		home: "Home",
+		rss: "RSS feed",
 	},
 	fr: {
 		breadcrumb: "Fil d’Ariane",
 		home: "Accueil",
+		rss: "Flux RSS",
 	},
 } as const;
 
 const PRIMARY_PAGES = [
-	"index",
 	"expertise",
 	"security",
 	"nabla",
@@ -62,7 +63,6 @@ export default function RouteHeader() {
 	const pathname = usePathname();
 	const router = useRouter();
 	const parts = routeParts(pathname);
-	const showNavigation = parts.length > 0;
 	const showLanguageSwitcher = ROUTE_HEADER_LANGUAGE_SWITCHER_ENABLED;
 	const labels = ROUTE_HEADER_LABELS[locale === "fr" ? "fr" : "en"];
 
@@ -83,51 +83,56 @@ export default function RouteHeader() {
 		router.replace(localizedPath(nextLocale, targetParts));
 	}
 
-	const headerClassName = showNavigation
+	const headerClassName = parentHref
 		? styles.header
 		: `${styles.header} ${styles.root}`;
 
 	return (
 		<header className={headerClassName}>
 			<Container className={styles.inner}>
-				{showNavigation ? (
+				{parentHref && parentSegment ? (
 					<nav className={styles.nav} aria-label={labels.breadcrumb}>
-						<Link
-							className={styles.home}
-							href={homeHref}
-							aria-label={labels.home}
-						>
-							<i className="fas fa-home" aria-hidden="true" />
-							<span>{labels.home}</span>
+						<Link className={styles.parent} href={parentHref}>
+							<i className="fas fa-arrow-left" aria-hidden="true" />
+							<span>{parentLabel(parentSegment, locale)}</span>
 						</Link>
-						{parentHref && parentSegment ? (
-							<>
-								<span className={styles.separator} aria-hidden="true">
-									/
-								</span>
-								<Link className={styles.parent} href={parentHref}>
-									<i className="fas fa-arrow-left" aria-hidden="true" />
-									<span>{parentLabel(parentSegment, locale)}</span>
-								</Link>
-							</>
-						) : null}
 					</nav>
 				) : null}
-				{showLanguageSwitcher ? (
-					<label htmlFor="route-header-locale" className={styles.locale}>
-						<span>{t("localeSwitcherLabel")}</span>
-						<select
-							id="route-header-locale"
-							value={locale}
-							onChange={handleLocaleChange}
-							aria-label={t("switchLanguage")}
-							className={styles.select}
-						>
-							<option value="en">{t("languageName.en")}</option>
-							<option value="fr">{t("languageName.fr")}</option>
-						</select>
-					</label>
-				) : null}
+				<div className={styles.controls}>
+					<a
+						className={styles.home}
+						href="/feed.xml"
+						aria-label={labels.rss}
+						title={labels.rss}
+					>
+						<i className="fas fa-rss" aria-hidden="true" />
+						<span>{labels.rss}</span>
+					</a>
+					<Link
+						className={styles.home}
+						href={homeHref}
+						aria-label={labels.home}
+						aria-current={!parts.length ? "page" : undefined}
+					>
+						<i className="fas fa-home" aria-hidden="true" />
+						<span>{labels.home}</span>
+					</Link>
+					{showLanguageSwitcher ? (
+						<label htmlFor="route-header-locale" className={styles.locale}>
+							<span>{t("localeSwitcherLabel")}</span>
+							<select
+								id="route-header-locale"
+								value={locale}
+								onChange={handleLocaleChange}
+								aria-label={t("switchLanguage")}
+								className={styles.select}
+							>
+								<option value="en">{t("languageName.en")}</option>
+								<option value="fr">{t("languageName.fr")}</option>
+							</select>
+						</label>
+					) : null}
+				</div>
 				<nav className={styles.primary} aria-label={t("navigation.label")}>
 					<ul className={styles.primaryList}>
 						{PRIMARY_PAGES.map((slug) => {
@@ -136,8 +141,8 @@ export default function RouteHeader() {
 								locale === "fr" ? "fr" : "en",
 							);
 							const current =
-								slug === "index" ? !parts.length : parts.join("/") === slug;
-							const activeSection = slug !== "index" && parts[0] === slug;
+								parts.join("/") === slug;
+							const activeSection = parts[0] === slug;
 							return (
 								<li key={slug}>
 									<Link

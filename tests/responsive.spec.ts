@@ -96,7 +96,7 @@ test.describe("Responsive Design Tests", () => {
 		await page.goto("/architecture", { waitUntil: "domcontentloaded" });
 		await expectNoHorizontalOverflow(page);
 
-		const nav = page.locator("header nav").first();
+		const nav = page.locator("header nav").last();
 		const locale = page.locator('header label[for="route-header-locale"]');
 		const localeLabel = locale.locator(":scope > span");
 		const localeSelect = page.locator("#route-header-locale");

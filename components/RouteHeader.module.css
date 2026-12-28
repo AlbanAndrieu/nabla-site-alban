@@ -19,6 +19,16 @@
 	justify-content: flex-end;
 }
 
+.controls {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: var(--ui-space-sm);
+	min-width: 0;
+	margin-inline-start: auto;
+}
+
 .nav,
 .home,
 .parent,
@@ -64,10 +74,6 @@
 	outline-offset: 3px;
 }
 
-.separator {
-	color: var(--ui-text-secondary);
-}
-
 .locale {
 	flex: 0 1 auto;
 	justify-content: flex-end;
@@ -105,6 +111,11 @@
 	.nav {
 		flex-basis: 100%;
 		order: 1;
+	}
+
+	.controls {
+		order: 2;
+		width: 100%;
 	}
 
 	.locale {
@@ -150,10 +161,6 @@
 }
 
 @media (max-width: 26rem) {
-	.separator {
-		display: none;
-	}
-
 	.parent {
 		flex-basis: 100%;
 	}
