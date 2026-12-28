@@ -1,0 +1,303 @@
+{
+	"version": 1,
+	"format": "gzip-members",
+	"sources": [
+		{
+			"atlas": "security",
+			"locale": "en",
+			"source": "https://security.atlases.dev/en/index.json",
+			"dateModified": "2026-12-27",
+			"license": "CC-BY-4.0",
+			"bytes": 1981573,
+			"sha256": "0cd85bedcd4fb52e32efc1f78c9e2f9e8d1f9a2ecf7e3de2693d7f9d2f767671",
+			"counts": {
+				"tools": 381,
+				"platforms": 130,
+				"concepts": 30,
+				"criteria": 130,
+				"glossary": 190,
+				"toolCategories": 23
+			},
+			"parts": [
+				{
+					"file": "part-001.json.gz",
+					"sha256": "8e9b235ef80a41a5bce6a66a833b4bc1bb8ac29c7ffd1262708be69374140326",
+					"bytes": 109226
+				},
+				{
+					"file": "part-002.json.gz",
+					"sha256": "bd09a2b9cd644db25cdc900b1e1fee40e3ede8f481fe6471c7ec077981db58c8",
+					"bytes": 111783
+				},
+				{
+					"file": "part-003.json.gz",
+					"sha256": "93a5f5ddbb67c6e117e0abd227b9919aae49a6b8ae93eba449032d4ea06c3ff1",
+					"bytes": 57417
+				},
+				{
+					"file": "part-004.json.gz",
+					"sha256": "b11e1d741d15b0c42ca8b437a0e3bace52f93facec1405b2b897386e69034272",
+					"bytes": 58586
+				},
+				{
+					"file": "part-005.json.gz",
+					"sha256": "62509035fcd17c1211e09a0383008a0342746b2946765d95073da8e7123227a0",
+					"bytes": 88782
+				}
+			]
+		},
+		{
+			"atlas": "security",
+			"locale": "fr",
+			"source": "https://security.atlases.dev/fr/index.json",
+			"dateModified": "2026-12-27",
+			"license": "CC-BY-4.0",
+			"bytes": 2119427,
+			"sha256": "d29bd4c49dbd8a57138d466175d8dbf78a0c17f0fb1eb6c773ea06e1b456a410",
+			"counts": {
+				"tools": 381,
+				"platforms": 130,
+				"concepts": 30,
+				"criteria": 130,
+				"glossary": 190,
+				"toolCategories": 23
+			},
+			"parts": [
+				{
+					"file": "part-001.json.gz",
+					"sha256": "c72d2ad52fa2703a3c58b7fe017deeb7af9fe2a9d9f904d6625ae6371f16c291",
+					"bytes": 109849
+				},
+				{
+					"file": "part-002.json.gz",
+					"sha256": "98962a4a6d03aee5279a52a2b052adcb5dd7a7b912cf6e3dfb65e341bef7f11e",
+					"bytes": 112004
+				},
+				{
+					"file": "part-003.json.gz",
+					"sha256": "a39fb215f02f7ad83c876065ad10b5bcd24f56f61c9cb554afcebad04114dcb5",
+					"bytes": 58093
+				},
+				{
+					"file": "part-004.json.gz",
+					"sha256": "6d00a6d629717ccbced6110636d1dc76f8d363d68f334ad3cedcf195fc5fa0f1",
+					"bytes": 59419
+				},
+				{
+					"file": "part-005.json.gz",
+					"sha256": "1530b191981382336a92901726c6dbedf9cdb7a977fda7437c97ac6901469969",
+					"bytes": 58031
+				},
+				{
+					"file": "part-006.json.gz",
+					"sha256": "00f0b2d6140d3686660380a88221d45e4a34065375d6a6649ad66e1c8d1d8b3d",
+					"bytes": 62731
+				}
+			]
+		},
+		{
+			"atlas": "agents",
+			"locale": "en",
+			"source": "https://agents.atlases.dev/en/index.json",
+			"dateModified": "2026-12-27",
+			"license": "CC-BY-4.0",
+			"bytes": 1610356,
+			"sha256": "445906c1bdec6fac913677b8441007f6d6868e503c5a5f4bcaa1915348c9d6c0",
+			"counts": {
+				"tools": 268,
+				"platforms": 81,
+				"concepts": 25,
+				"criteria": 80,
+				"glossary": 117,
+				"toolCategories": 23
+			},
+			"parts": [
+				{
+					"file": "part-001.json.gz",
+					"sha256": "9a6eb96b5b62eca5f35af95b138b9b835a0ea8e89507a672c92b67b69444f318",
+					"bytes": 57721
+				},
+				{
+					"file": "part-002.json.gz",
+					"sha256": "5713d73aef1550bc5f997e3b16a8ffccadec80fc426e248c83d2ba9def702459",
+					"bytes": 111067
+				},
+				{
+					"file": "part-003.json.gz",
+					"sha256": "7b428d1f5f9dc28ea4a7acf397adb3008d3338f2f491bc468ef70508bd4a39f8",
+					"bytes": 108577
+				},
+				{
+					"file": "part-004.json.gz",
+					"sha256": "0ad4b3a2cdb3ee3c6e9ef4e21bd2f6ba58a6cda861d3b91d55d24462b80aa2e3",
+					"bytes": 68387
+				}
+			]
+		},
+		{
+			"atlas": "agents",
+			"locale": "fr",
+			"source": "https://agents.atlases.dev/fr/index.json",
+			"dateModified": "2026-12-27",
+			"license": "CC-BY-4.0",
+			"bytes": 1737681,
+			"sha256": "0d13992a7f679c1dfb0ed2fad2d757a31cfe4ad5ac586c2ab61e40bf98b4352c",
+			"counts": {
+				"tools": 268,
+				"platforms": 81,
+				"concepts": 25,
+				"criteria": 80,
+				"glossary": 117,
+				"toolCategories": 23
+			},
+			"parts": [
+				{
+					"file": "part-001.json.gz",
+					"sha256": "8bfeed3cfa6c186794f52fce0323c3c4946c1983ef4779f86551343285f07347",
+					"bytes": 58336
+				},
+				{
+					"file": "part-002.json.gz",
+					"sha256": "1cd411881c7356e2b494164dcf32b71427c709ad9b414e01456bbe1e3a856540",
+					"bytes": 112193
+				},
+				{
+					"file": "part-003.json.gz",
+					"sha256": "7dfae3a37356ab610e778cbb7149e6ced3ec1ebd87dbca9b1bc9239ed45859f7",
+					"bytes": 109673
+				},
+				{
+					"file": "part-004.json.gz",
+					"sha256": "d0a6cda0f30fda1d44e58fbd28ef668893e3b4b1e2be5c4d234289ab0094924f",
+					"bytes": 96357
+				}
+			]
+		},
+		{
+			"atlas": "sdlc",
+			"locale": "en",
+			"source": "https://sdlc.atlases.dev/en/index.json",
+			"dateModified": "2026-12-27",
+			"license": "CC-BY-4.0",
+			"bytes": 1095993,
+			"sha256": "65baa6f0c92fb410060a3477f55be97837b5c6554be5610c95aa27497515631e",
+			"counts": {
+				"tools": 173,
+				"platforms": 78,
+				"concepts": 22,
+				"criteria": 63,
+				"glossary": 166,
+				"toolCategories": 19
+			},
+			"parts": [
+				{
+					"file": "part-001.json.gz",
+					"sha256": "945dcb3823032e3a8000c5deeab30fd64fc57f3e68916d2df9ba42de5c245d73",
+					"bytes": 99271
+				},
+				{
+					"file": "part-002.json.gz",
+					"sha256": "79642649f40c3c89ebcc2da04d4e870a6b5e4726f10b8da46c7719167b55debd",
+					"bytes": 106015
+				},
+				{
+					"file": "part-003.json.gz",
+					"sha256": "162f80797c9a7be883f8c758e46b2767450cfa848744d1798a2a2fd41343ef2a",
+					"bytes": 10576
+				}
+			]
+		},
+		{
+			"atlas": "sdlc",
+			"locale": "fr",
+			"source": "https://sdlc.atlases.dev/fr/index.json",
+			"dateModified": "2026-12-27",
+			"license": "CC-BY-4.0",
+			"bytes": 1168724,
+			"sha256": "e66823c311fd9cf5d0ed498d73571292fe9158ee61c9ad43a1600c00016ac876",
+			"counts": {
+				"tools": 173,
+				"platforms": 78,
+				"concepts": 22,
+				"criteria": 63,
+				"glossary": 166,
+				"toolCategories": 19
+			},
+			"parts": [
+				{
+					"file": "part-001.json.gz",
+					"sha256": "2e742be1e5c2623e7679ee3bc39661fec3754813a3f3d33f46ec80fb166fc774",
+					"bytes": 100847
+				},
+				{
+					"file": "part-002.json.gz",
+					"sha256": "13a273b91f9aa08448e857da6dbab4f46de44be6e2e251bc6d7a33448fbb402e",
+					"bytes": 102601
+				},
+				{
+					"file": "part-003.json.gz",
+					"sha256": "5d95f70476ff099b691e7809392b9f8cc8fe9905a9d3420e72aaa3a9ea77deaa",
+					"bytes": 30351
+				}
+			]
+		},
+		{
+			"atlas": "data",
+			"locale": "en",
+			"source": "https://data.atlases.dev/en/index.json",
+			"dateModified": "2026-12-27",
+			"license": "CC-BY-4.0",
+			"bytes": 539620,
+			"sha256": "abfd0882466cb55a71ca3e72b00c2d72e7faeccad7dd299e037c00f961a6a95b",
+			"counts": {
+				"tools": 293,
+				"platforms": 34,
+				"concepts": 44,
+				"criteria": 31,
+				"glossary": 270,
+				"toolCategories": 17
+			},
+			"parts": [
+				{
+					"file": "part-001.json.gz",
+					"sha256": "7a9ea5da23bcfd1af00d152573f05e013edfe417daf4639ad97990b5127104a0",
+					"bytes": 64157
+				},
+				{
+					"file": "part-002.json.gz",
+					"sha256": "63d290864419951512e6543c1f0c8efbb93b3d969715fbb68410269e4d6c0b63",
+					"bytes": 64954
+				}
+			]
+		},
+		{
+			"atlas": "data",
+			"locale": "fr",
+			"source": "https://data.atlases.dev/fr/index.json",
+			"dateModified": "2026-12-27",
+			"license": "CC-BY-4.0",
+			"bytes": 587390,
+			"sha256": "9b65f78d55b813fce7c3caae755fcedddcc247dc2e8bd1dc51544ad06144f42e",
+			"counts": {
+				"tools": 293,
+				"platforms": 34,
+				"concepts": 44,
+				"criteria": 31,
+				"glossary": 270,
+				"toolCategories": 17
+			},
+			"parts": [
+				{
+					"file": "part-001.json.gz",
+					"sha256": "37afead9128709420a110935aa65bade50449a545afeee66c1208293635bdebf",
+					"bytes": 64463
+				},
+				{
+					"file": "part-002.json.gz",
+					"sha256": "2aaf5f5c53e8573e667f31b0419a8e11c071c4d79e9a3771e286d22749531508",
+					"bytes": 76906
+				}
+			]
+		}
+	]
+}

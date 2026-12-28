@@ -1,0 +1,188 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { restoreSource } from "./atlas-source-archive.mjs";
+
+const origin = "https://security.atlases.dev";
+const output = fileURLToPath(
+	new URL("../data/security/atlas/", import.meta.url),
+);
+const locales = ["en", "fr"];
+
+function requireText(value) {
+	if (typeof value !== "string" || !value.trim() || value.length > 2000) {
+		throw new Error("Invalid Atlas text");
+	}
+	return value;
+}
+
+function id(value) {
+	if (!/^[a-z0-9][a-z0-9-]*$/.test(requireText(value))) {
+		throw new Error("Invalid Atlas identifier");
+	}
+	return value;
+}
+
+function httpsUrl(value, atlasOnly = false) {
+	const url = new URL(requireText(value));
+	if (
+		url.protocol !== "https:" ||
+		url.username ||
+		url.password ||
+		(atlasOnly && url.origin !== origin)
+	) {
+		throw new Error("Invalid Atlas URL");
+	}
+	return url.href;
+}
+
+function uniqueIds(items) {
+	if (!Array.isArray(items) || items.length === 0 || items.length > 2000) {
+		throw new Error("Invalid Atlas collection");
+	}
+	const ids = items.map((item) => id(item.id));
+	if (new Set(ids).size !== ids.length) {
+		throw new Error("Duplicate Atlas identifiers");
+	}
+	return items;
+}
+
+export function projectAtlas(raw, locale) {
+	if (
+		!locales.includes(locale) ||
+		raw.name !== "Atlas AI Security" ||
+		raw.language !== locale ||
+		raw.url !== `${origin}/${locale}/` ||
+		raw.license !== "CC-BY-4.0" ||
+		typeof raw.dateModified !== "string" ||
+		!/^\d{4}-\d{2}-\d{2}$/.test(raw.dateModified) ||
+		!Number.isFinite(Date.parse(raw.dateModified))
+	) {
+		throw new Error("Unexpected Atlas source metadata or license");
+	}
+	const categories = Object.fromEntries(
+		uniqueIds(raw.toolCategories).map((item) => [
+			id(item.id),
+			requireText(item.label),
+		]),
+	);
+	const concepts = uniqueIds(raw.concepts).map((item) => ({
+		id: id(item.id),
+		name: requireText(item.title),
+		description: requireText(item.summary),
+		source: httpsUrl(item.page, true),
+	}));
+	const tools = uniqueIds(raw.tools).map((item) => {
+		if (
+			!Array.isArray(item.categories) ||
+			item.categories.length === 0 ||
+			item.categories.some((category) => !Object.hasOwn(categories, category))
+		) {
+			throw new Error("Unknown Atlas tool category");
+		}
+		return {
+			id: id(item.id),
+			name: requireText(item.name),
+			description: requireText(item.note),
+			categories: item.categories.map((category) => categories[category]),
+			official: httpsUrl(item.url),
+			source: `${origin}/${locale}/${locale === "fr" ? "ecosysteme" : "ecosystem"}/${id(item.id)}/`,
+		};
+	});
+	const platforms = uniqueIds(raw.platforms).map((item) => ({
+		id: id(item.id),
+		name: requireText(item.name),
+		description: requireText(item.fit),
+		categories: [requireText(item.family)],
+		official: httpsUrl(item.official_url),
+		source: httpsUrl(item.page, true),
+		license: requireText(item.license),
+	}));
+	return {
+		metadata: {
+			source: raw.url,
+			dateModified: raw.dateModified,
+			license: raw.license,
+			exportUrl: `${origin}/${locale}/index.json`,
+		},
+		concepts,
+		tools,
+		platforms,
+	};
+}
+
+export function validateParity(en, fr) {
+	if (en.metadata.dateModified !== fr.metadata.dateModified) {
+		throw new Error("Atlas exports use different revisions");
+	}
+	for (const kind of ["concepts", "tools", "platforms"]) {
+		const ids = (data) =>
+			data[kind]
+				.map((item) => item.id)
+				.sort()
+				.join(",");
+		if (ids(en) !== ids(fr)) {
+			throw new Error(`Atlas FR/EN mismatch: ${kind}`);
+		}
+	}
+}
+
+export function formatSnapshot(value) {
+	return `${JSON.stringify(value, null, "\t").replace(
+		/^(\t*)"categories": (\[\n[^\]]+?\n\t*\]),/gm,
+		(match, indent, array) => {
+			const compact = JSON.parse(array).map((part) => JSON.stringify(part));
+			const line = `${indent}"categories": [${compact.join(", ")}],`;
+			return line.replaceAll("\t", "  ").length <= 80 ? line : match;
+		},
+	)}\n`;
+}
+
+async function main() {
+	const args = process.argv.slice(2);
+	const offline =
+		args.length === 0 || (args.length === 1 && args[0] === "--offline");
+	if (!offline && (args.length !== 2 || args[0] !== "--input-dir")) {
+		throw new Error(
+			"Usage: node scripts/sync-security-atlas.mjs [--offline | --input-dir DIR]",
+		);
+	}
+	const snapshots = {};
+	for (const locale of locales) {
+		const raw = offline
+			? JSON.parse((await restoreSource("security", locale)).toString("utf8"))
+			: JSON.parse(
+					await readFile(join(args[1], `${locale}-index.json`), "utf8"),
+				);
+		snapshots[locale] = projectAtlas(raw, locale);
+	}
+	validateParity(snapshots.en, snapshots.fr);
+	const files = [];
+	for (const locale of locales) {
+		const data = snapshots[locale];
+		for (const [filename, value] of Object.entries({
+			"concepts.json": { metadata: data.metadata, concepts: data.concepts },
+			"tools-a.json": data.tools.slice(0, Math.ceil(data.tools.length / 2)),
+			"tools-b.json": data.tools.slice(Math.ceil(data.tools.length / 2)),
+			"platforms.json": data.platforms,
+		})) {
+			const content = formatSnapshot(value);
+			if (Buffer.byteLength(content) > 120 * 1024) {
+				throw new Error(`Atlas snapshot too large: ${locale}/${filename}`);
+			}
+			files.push([locale, filename, content]);
+		}
+	}
+	// Both languages are validated before replacing any checked-in data.
+	for (const [locale, filename, content] of files) {
+		await mkdir(join(output, locale), { recursive: true });
+		await writeFile(join(output, locale, filename), content);
+	}
+	console.log(
+		"Atlas FR/EN snapshots generated; review diff before committing.",
+	);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+	await main();
+}
