@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.21.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.20.0...v0.21.0) (2026-12-28)
+
+
+### Features
+
+* **recherche:** fonction de recherche pure FR/EN (UX-01) ([#461](https://github.com/AlbanAndrieu/nabla-site-alban/issues/461)) ([c64c0db](https://github.com/AlbanAndrieu/nabla-site-alban/commit/c64c0db759928d9adb00c5604937f439ca62ffa2)), closes [#385](https://github.com/AlbanAndrieu/nabla-site-alban/issues/385)
+
 # [0.20.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.19.1...v0.20.0) (2026-12-28)
 
 
