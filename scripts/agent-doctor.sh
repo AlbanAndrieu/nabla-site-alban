@@ -71,7 +71,8 @@ done
 [[ -d node_modules && -f node_modules/.package-lock.json ]] || fail "AGENT_DOCTOR_DEPS_MISSING" "run 'npm ci --no-audit --no-fund' before the strict local gate"
 
 if command -v opencode >/dev/null 2>&1; then
-    OPENCODE_VERSION="$(opencode --version 2>&1 | head -n1)"
+    # Version informative : un opencode en erreur (shim mise non approuvé) ne bloque pas le contrôle.
+    OPENCODE_VERSION="$(opencode --version 2>/dev/null | head -n1)" || OPENCODE_VERSION="unavailable"
 else
     OPENCODE_VERSION="unavailable"
 fi
