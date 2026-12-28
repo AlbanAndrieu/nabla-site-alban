@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import type { ChangeEvent } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 import Container from "@/components/ui/Container";
 import { canonicalPagePath } from "@/lib/sitePageCatalog";
 import styles from "./RouteHeader.module.css";
@@ -15,14 +15,18 @@ const ROUTE_HEADER_LABELS = {
 	en: {
 		breadcrumb: "Breadcrumb",
 		home: "Home",
-		rss: "RSS feed",
 	},
 	fr: {
 		breadcrumb: "Fil d’Ariane",
 		home: "Accueil",
-		rss: "Flux RSS",
 	},
 } as const;
+
+// Nom de chaque langue dans sa propre langue, français d'abord (demande du 24/12).
+const LOCALES = [
+	{ code: "fr", name: "Français" },
+	{ code: "en", name: "English" },
+] as const;
 
 const PRIMARY_PAGES = [
 	"expertise",
@@ -61,7 +65,6 @@ export default function RouteHeader() {
 	const locale = useLocale();
 	const t = useTranslations("site");
 	const pathname = usePathname();
-	const router = useRouter();
 	const parts = routeParts(pathname);
 	const showLanguageSwitcher = ROUTE_HEADER_LANGUAGE_SWITCHER_ENABLED;
 	const labels = ROUTE_HEADER_LABELS[locale === "fr" ? "fr" : "en"];
@@ -72,16 +75,6 @@ export default function RouteHeader() {
 	const parentHref = parentParts.length
 		? localizedPath(locale, parentParts)
 		: null;
-
-	function handleLocaleChange(event: ChangeEvent<HTMLSelectElement>) {
-		const nextLocale = event.target.value;
-		const hasHtmlSuffix = pathname.endsWith(".html");
-		const targetParts = [...parts];
-		if (hasHtmlSuffix && targetParts.length) {
-			targetParts[targetParts.length - 1] += ".html";
-		}
-		router.replace(localizedPath(nextLocale, targetParts));
-	}
 
 	const headerClassName = parentHref
 		? styles.header
@@ -100,38 +93,47 @@ export default function RouteHeader() {
 				) : null}
 				<div className={styles.controls}>
 					<a
-						className={styles.home}
+						className={styles.control}
 						href="/feed.xml"
-						aria-label={labels.rss}
-						title={labels.rss}
+						aria-label={t("rssFeedAria")}
+						title={t("rssFeedAria")}
 					>
 						<i className="fas fa-rss" aria-hidden="true" />
-						<span>{labels.rss}</span>
 					</a>
 					<Link
-						className={styles.home}
+						className={styles.control}
 						href={homeHref}
 						aria-label={labels.home}
+						title={labels.home}
 						aria-current={!parts.length ? "page" : undefined}
 					>
 						<i className="fas fa-home" aria-hidden="true" />
-						<span>{labels.home}</span>
 					</Link>
 					{showLanguageSwitcher ? (
-						<label htmlFor="route-header-locale" className={styles.locale}>
-							<span>{t("localeSwitcherLabel")}</span>
-							<select
-								id="route-header-locale"
-								value={locale}
-								onChange={handleLocaleChange}
-								aria-label={t("switchLanguage")}
-								className={styles.select}
-							>
-								<option value="en">{t("languageName.en")}</option>
-								<option value="fr">{t("languageName.fr")}</option>
-							</select>
-						</label>
+						<nav
+							id="route-header-locale"
+							className={styles.locale}
+							aria-label={t("switchLanguage")}
+						>
+							{LOCALES.map(({ code, name }) => (
+								<Link
+									key={code}
+									className={styles.control}
+									// Sans suffixe .html : les pages historiques y redirigent elles-mêmes.
+									href={localizedPath(code, parts)}
+									prefetch={false}
+									lang={code}
+									hrefLang={code}
+									aria-label={name}
+									title={name}
+									aria-current={locale === code ? "true" : undefined}
+								>
+									{code.toUpperCase()}
+								</Link>
+							))}
+						</nav>
 					) : null}
+					<ThemeToggle locale={locale === "fr" ? "fr" : "en"} />
 				</div>
 				<nav className={styles.primary} aria-label={t("navigation.label")}>
 					<ul className={styles.primaryList}>

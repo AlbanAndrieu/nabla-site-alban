@@ -11,11 +11,6 @@
 		"backHome": "Retour à l’accueil",
 		"backToTop": "Retour en haut",
 		"backToTopAria": "Retour en haut de la page",
-		"localeSwitcherLabel": "Langue",
-		"languageName": {
-			"en": "Anglais",
-			"fr": "Français"
-		},
 		"switchLanguage": "Changer de langue",
 		"rssFeedAria": "Flux RSS de ce site",
 		"copyright": "© {year} Alban Andrieu. Professionnel DevSecOps indépendant.",
