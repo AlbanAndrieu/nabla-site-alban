@@ -11,7 +11,8 @@ Aucune tâche n'est cochée sans preuve propre.
 
 ## 2. Interface
 
-- [ ] 2.1 [CODE] Regrouper dans `RouteHeader` flux RSS, accueil, langue FR/EN et thème existant, sans doublon ; adapter `routeHeaderI18n.test.ts` et les tests de thème.
+- [x] 2.1 [CODE] Regrouper dans `RouteHeader` flux RSS, accueil, langue FR/EN et thème existant, sans doublon ; adapter `routeHeaderI18n.test.ts` et les tests de thème.
+  Preuve : `unit-tests/routeHeaderI18n.test.ts` ; Playwright `responsive`, `theme-toggle`, `accessibility-keyboard`.
 - [ ] 2.2 [CODE] Ajouter la loupe et la boîte de dialogue de recherche : `Ctrl+K`/`⌘K`, chargement à l'ouverture, états chargement, vide, aucun résultat et échec, messages FR/EN. Dépend de 1.1, 1.2 et 2.1.
 - [ ] 2.3 [CODE] Tests Playwright : clavier, retour du focus, axe-core en clair et sombre, 320/390 px, aucune requête contenant la saisie. Dépend de 2.2.
 

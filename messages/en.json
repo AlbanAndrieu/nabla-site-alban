@@ -11,11 +11,6 @@
 		"backHome": "Back to home",
 		"backToTop": "Back to top",
 		"backToTopAria": "Back to top of page",
-		"localeSwitcherLabel": "Language",
-		"languageName": {
-			"en": "English",
-			"fr": "French"
-		},
 		"switchLanguage": "Switch language",
 		"rssFeedAria": "RSS feed for this site",
 		"copyright": "© {year} Alban Andrieu. Independent DevSecOps Professional.",

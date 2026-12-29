@@ -113,7 +113,7 @@ for (const { prefix, label, security } of [
 		await page.setViewportSize({ width: 320, height: 640 });
 		await page.goto(`${prefix}/security/ctem`);
 		const nav = page.getByRole("navigation", { name: label, exact: true });
-		await expect(nav.getByRole("link")).toHaveCount(6);
+		await expect(nav.getByRole("link")).toHaveCount(5);
 		const securityLink = nav.getByRole("link", { name: security, exact: true });
 		await expect(securityLink).toHaveAttribute("aria-current", "location");
 		await expect(securityLink).toHaveAttribute("href", `${prefix}/security`);

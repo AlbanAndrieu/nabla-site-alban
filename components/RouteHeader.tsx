@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import type { ChangeEvent } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 import Container from "@/components/ui/Container";
 import { canonicalPagePath } from "@/lib/sitePageCatalog";
 import styles from "./RouteHeader.module.css";
@@ -22,8 +22,13 @@ const ROUTE_HEADER_LABELS = {
 	},
 } as const;
 
+// Nom de chaque langue dans sa propre langue, français d'abord (demande du 24/12).
+const LOCALES = [
+	{ code: "fr", name: "Français" },
+	{ code: "en", name: "English" },
+] as const;
+
 const PRIMARY_PAGES = [
-	"index",
 	"expertise",
 	"security",
 	"nabla",
@@ -60,9 +65,7 @@ export default function RouteHeader() {
 	const locale = useLocale();
 	const t = useTranslations("site");
 	const pathname = usePathname();
-	const router = useRouter();
 	const parts = routeParts(pathname);
-	const showNavigation = parts.length > 0;
 	const showLanguageSwitcher = ROUTE_HEADER_LANGUAGE_SWITCHER_ENABLED;
 	const labels = ROUTE_HEADER_LABELS[locale === "fr" ? "fr" : "en"];
 
@@ -73,61 +76,65 @@ export default function RouteHeader() {
 		? localizedPath(locale, parentParts)
 		: null;
 
-	function handleLocaleChange(event: ChangeEvent<HTMLSelectElement>) {
-		const nextLocale = event.target.value;
-		const hasHtmlSuffix = pathname.endsWith(".html");
-		const targetParts = [...parts];
-		if (hasHtmlSuffix && targetParts.length) {
-			targetParts[targetParts.length - 1] += ".html";
-		}
-		router.replace(localizedPath(nextLocale, targetParts));
-	}
-
-	const headerClassName = showNavigation
+	const headerClassName = parentHref
 		? styles.header
 		: `${styles.header} ${styles.root}`;
 
 	return (
 		<header className={headerClassName}>
 			<Container className={styles.inner}>
-				{showNavigation ? (
+				{parentHref && parentSegment ? (
 					<nav className={styles.nav} aria-label={labels.breadcrumb}>
-						<Link
-							className={styles.home}
-							href={homeHref}
-							aria-label={labels.home}
-						>
-							<i className="fas fa-home" aria-hidden="true" />
-							<span>{labels.home}</span>
+						<Link className={styles.parent} href={parentHref}>
+							<i className="fas fa-arrow-left" aria-hidden="true" />
+							<span>{parentLabel(parentSegment, locale)}</span>
 						</Link>
-						{parentHref && parentSegment ? (
-							<>
-								<span className={styles.separator} aria-hidden="true">
-									/
-								</span>
-								<Link className={styles.parent} href={parentHref}>
-									<i className="fas fa-arrow-left" aria-hidden="true" />
-									<span>{parentLabel(parentSegment, locale)}</span>
-								</Link>
-							</>
-						) : null}
 					</nav>
 				) : null}
-				{showLanguageSwitcher ? (
-					<label htmlFor="route-header-locale" className={styles.locale}>
-						<span>{t("localeSwitcherLabel")}</span>
-						<select
+				<div className={styles.controls}>
+					<a
+						className={styles.control}
+						href="/feed.xml"
+						aria-label={t("rssFeedAria")}
+						title={t("rssFeedAria")}
+					>
+						<i className="fas fa-rss" aria-hidden="true" />
+					</a>
+					<Link
+						className={styles.control}
+						href={homeHref}
+						aria-label={labels.home}
+						title={labels.home}
+						aria-current={!parts.length ? "page" : undefined}
+					>
+						<i className="fas fa-home" aria-hidden="true" />
+					</Link>
+					{showLanguageSwitcher ? (
+						<nav
 							id="route-header-locale"
-							value={locale}
-							onChange={handleLocaleChange}
+							className={styles.locale}
 							aria-label={t("switchLanguage")}
-							className={styles.select}
 						>
-							<option value="en">{t("languageName.en")}</option>
-							<option value="fr">{t("languageName.fr")}</option>
-						</select>
-					</label>
-				) : null}
+							{LOCALES.map(({ code, name }) => (
+								<Link
+									key={code}
+									className={styles.control}
+									// Sans suffixe .html : les pages historiques y redirigent elles-mêmes.
+									href={localizedPath(code, parts)}
+									prefetch={false}
+									lang={code}
+									hrefLang={code}
+									aria-label={name}
+									title={name}
+									aria-current={locale === code ? "true" : undefined}
+								>
+									{code.toUpperCase()}
+								</Link>
+							))}
+						</nav>
+					) : null}
+					<ThemeToggle locale={locale === "fr" ? "fr" : "en"} />
+				</div>
 				<nav className={styles.primary} aria-label={t("navigation.label")}>
 					<ul className={styles.primaryList}>
 						{PRIMARY_PAGES.map((slug) => {
@@ -135,9 +142,8 @@ export default function RouteHeader() {
 								slug,
 								locale === "fr" ? "fr" : "en",
 							);
-							const current =
-								slug === "index" ? !parts.length : parts.join("/") === slug;
-							const activeSection = slug !== "index" && parts[0] === slug;
+							const current = parts.join("/") === slug;
+							const activeSection = parts[0] === slug;
 							return (
 								<li key={slug}>
 									<Link

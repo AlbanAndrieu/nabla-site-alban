@@ -1,9 +1,9 @@
 import { expect, type Page, test } from "@playwright/test";
 
-/** Home layout injects `site-widgets.js` via Next `<Script strategy="afterInteractive">`; `load` can fire before it runs. */
+/** Rendu par l’en-tête ; site-widgets.js ne doit pas en ajouter un second. */
 async function expectThemeToggleMounted(page: Page) {
 	const root = page.locator("#theme-toggle-root");
-	await expect(root).toBeAttached({ timeout: 15_000 });
+	await expect(root).toHaveCount(1, { timeout: 15_000 });
 	await expect(root).toBeVisible();
 	return root;
 }
@@ -30,7 +30,7 @@ test.describe("Theme Toggle Tests", () => {
 		await page.goto("/");
 
 		const root = await expectThemeToggleMounted(page);
-		await expect(root).toHaveAttribute("role", "region");
+		await expect(root).toHaveRole("region");
 		await expect(root).toHaveAttribute("aria-label", "Display theme");
 
 		const buttons = root.locator(".theme-toggle__btn");
@@ -176,5 +176,20 @@ test.describe("Theme Toggle Tests", () => {
 		expect(darkTextPrimary).not.toBe(lightTextPrimary);
 		expect(lightTextPrimary.length).toBeGreaterThan(0);
 		expect(darkTextPrimary.length).toBeGreaterThan(0);
+	});
+
+	test("header theme works on a page without site-widgets.js", async ({
+		page,
+	}) => {
+		await page.goto("/fr/contact");
+		const root = await expectThemeToggleMounted(page);
+		await expect(page.locator("header #theme-toggle-root")).toHaveCount(1);
+		const dark = root.getByRole("button", { name: "Sombre" });
+		await dark.click();
+		await expect(dark).toHaveAttribute("aria-pressed", "true");
+		await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+		await page.reload();
+		await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+		await expect(dark).toHaveAttribute("aria-pressed", "true");
 	});
 });

@@ -23,7 +23,7 @@ test("priority keyboard surfaces expose visible focus contracts", async () => {
 	);
 	assert.match(
 		routeHeader,
-		/\.select:focus-visible\s*{[^}]*outline:\s*3px solid var\(--ui-focus-ring\)/s,
+		/\.control:focus-visible\s*{[^}]*outline:\s*3px solid var\(--ui-focus-ring\)/s,
 	);
 	assert.match(
 		policy,
@@ -48,6 +48,6 @@ test("priority keyboard surfaces expose visible focus contracts", async () => {
 	assert.match(e2e, /outlineWidth > 0 \|\| hasBoxShadow/);
 	assert.match(e2e, /inViewport/);
 	assert.match(e2e, /#route-header-locale/);
-	assert.match(e2e, /tabUntilFocused\(page, localeSelect, 40\)/);
+	assert.match(e2e, /tabUntilFocused\(page, localeLink, 40\)/);
 	assert.match(e2e, /main a\[href\]:visible/);
 });

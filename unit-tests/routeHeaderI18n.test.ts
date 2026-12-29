@@ -13,3 +13,41 @@ test("route header keeps breadcrumb labels local without requesting a missing si
 	assert.match(source, /aria-label={labels\.breadcrumb}/);
 	assert.doesNotMatch(source, /t\("breadcrumbLabel"\)/);
 });
+
+test("route header groups RSS, the only home link, locale links and theme", async () => {
+	const source = await readFile(
+		new URL("../components/RouteHeader.tsx", import.meta.url),
+		"utf8",
+	);
+	const controls = source.indexOf("className={styles.controls}");
+	const order = [
+		'href="/feed.xml"',
+		"href={homeHref}",
+		"{showLanguageSwitcher ?",
+		"<ThemeToggle",
+	].map((marker) => source.indexOf(marker, controls));
+	assert.ok(controls >= 0 && order.every((index) => index > controls));
+	assert.deepEqual(
+		order,
+		[...order].sort((a, b) => a - b),
+	);
+	assert.equal(source.match(/href={homeHref}/g)?.length, 1);
+	assert.match(source, /aria-label={t\("rssFeedAria"\)}/);
+	assert.match(source, /aria-current={!parts\.length \? "page" : undefined}/);
+	assert.match(source, /href={localizedPath\(code, parts\)}/);
+	assert.doesNotMatch(source, /<select/);
+});
+
+test("header theme keeps the shared preference key and the element id reused by site-widgets", async () => {
+	const read = (path: string) =>
+		readFile(new URL(path, import.meta.url), "utf8");
+	const toggle = await read("../components/ThemeToggle.tsx");
+	const widgets = await read("../public/site-widgets.js");
+	assert.match(toggle, /"site-theme-preference"/);
+	assert.match(toggle, /id="theme-toggle-root"/);
+	assert.match(widgets, /const ROOT_ID = "theme-toggle-root"/);
+	assert.match(
+		widgets,
+		/if \(document\.getElementById\(ROOT_ID\)\) {\s*return;/,
+	);
+});
