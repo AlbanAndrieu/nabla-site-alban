@@ -1,6 +1,7 @@
 import type { AppLocale } from "@/i18n/routing";
 import type { CtidItem } from "@/lib/ctidDigest";
 import { type NewsFilters, recentSummary } from "@/lib/ctidView";
+import { type NewsType, newsTypes } from "@/lib/newsType";
 import { type CtidCopy, initialFilters } from "./CtidFilters";
 import styles from "./CtidIntelligence.module.css";
 
@@ -68,5 +69,42 @@ export default function CtidOverview({
 				))}
 			</div>
 		</section>
+	);
+}
+
+/** Slack-like split: one tab per editorial type, keeping every other filter. */
+export function CtidTypeTabs({
+	locale,
+	copy,
+	counts,
+	active,
+	onSelect,
+}: {
+	locale: AppLocale;
+	copy: CtidCopy;
+	counts: Record<NewsType, number>;
+	active: NewsFilters;
+	onSelect: (filters: NewsFilters) => void;
+}) {
+	const current = active.type ?? "all";
+	const total = newsTypes.reduce((sum, type) => sum + counts[type], 0);
+	return (
+		<div className={styles.overview} role="group" aria-label={copy.type}>
+			{(["all", ...newsTypes] as const).map((type) => {
+				const count = type === "all" ? total : counts[type];
+				return (
+					<button
+						key={type}
+						type="button"
+						aria-pressed={current === type}
+						data-empty={count === 0 || undefined}
+						onClick={() => onSelect({ ...active, type })}
+					>
+						<strong>{new Intl.NumberFormat(locale).format(count)}</strong>
+						<span>{type === "all" ? copy.all : copy.types[type]}</span>
+					</button>
+				);
+			})}
+		</div>
 	);
 }

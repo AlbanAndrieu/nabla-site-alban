@@ -855,6 +855,12 @@
 			"catalogDomains": "Catalog V2 domains",
 			"securityTopics": "Security topics",
 			"taxonomyNote": "Catalog V2 categories and security topics; an article can belong to several domains, without evidence of service impact.",
+			"type": "Signal type",
+			"types": {
+				"vulnerability": "Vulnerabilities",
+				"incident": "Incidents",
+				"watch": "Watch"
+			},
 			"categories": {
 				"ai": "AI, LLM and GPU",
 				"automation": "Automation",

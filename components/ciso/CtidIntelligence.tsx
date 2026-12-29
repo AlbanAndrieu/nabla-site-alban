@@ -4,7 +4,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AppLocale } from "@/i18n/routing";
 import { type FeedItem, normalizeArticle } from "@/lib/cisoThreatFeed";
 import { type CtidItem, selectCtidDigest } from "@/lib/ctidDigest";
-import { categoryCounts, filterNews, type NewsFilters } from "@/lib/ctidView";
+import {
+	categoryCounts,
+	filterNews,
+	type NewsFilters,
+	typeCounts,
+} from "@/lib/ctidView";
+import { newsType } from "@/lib/newsType";
 import { type CatalogCategory, newsCategories } from "@/lib/securityTaxonomy";
 import CtidFilters, {
 	type CtidCopy,
@@ -12,7 +18,7 @@ import CtidFilters, {
 	signalLabels,
 } from "./CtidFilters";
 import styles from "./CtidIntelligence.module.css";
-import CtidOverview from "./CtidOverview";
+import CtidOverview, { CtidTypeTabs } from "./CtidOverview";
 
 type Language = AppLocale;
 
@@ -141,6 +147,7 @@ function CtidCard({
 				<span className={styles.severity} data-level={item.severity}>
 					{signalLabels[locale][item.severity]}
 				</span>
+				<span className={styles.categoryTag}>{copy.types[newsType(item)]}</span>
 				<span>{item.source}</span>
 				{item.sourceKind === "project" && (
 					<span className={styles.categoryTag}>{copy.projectSource}</span>
@@ -267,6 +274,10 @@ export default function CtidIntelligence({
 		() => categoryCounts(all, filters, fetchedAt),
 		[all, filters, fetchedAt],
 	);
+	const types = useMemo(
+		() => typeCounts(all, filters, fetchedAt),
+		[all, filters, fetchedAt],
+	);
 	function refresh() {
 		setStatus("loading");
 		setAttempt((value) => value + 1);
@@ -295,6 +306,13 @@ export default function CtidIntelligence({
 				now={fetchedAt}
 				locale={locale}
 				copy={copy}
+				active={filters}
+				onSelect={setFilters}
+			/>
+			<CtidTypeTabs
+				locale={locale}
+				copy={copy}
+				counts={types}
 				active={filters}
 				onSelect={setFilters}
 			/>

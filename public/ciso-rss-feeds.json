@@ -3,6 +3,12 @@
 		"https://www.cisa.gov/cybersecurity-advisories/all.xml",
 		"https://cert.cyber.gouv.fr/feed/",
 		"https://www.kb.cert.org/vulfeed/",
+		"https://api.msrc.microsoft.com/update-guide/rss",
+		"https://security.paloaltonetworks.com/rss.xml",
+		"https://nodejs.org/en/feed/vulnerability.xml",
+		"https://kubernetes.io/docs/reference/issues-security/official-cve-feed/feed.xml",
+		"https://github.blog/tag/security/feed/",
+		"https://blog.aquasec.com/rss.xml",
 		"https://blogs.jpcert.or.jp/en/atom.xml",
 		"https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed",
 		"https://isc.sans.edu/rssfeed.xml",
@@ -109,6 +115,42 @@
 		{
 			"url": "https://www.kb.cert.org/vulfeed/",
 			"title": "CERT/CC",
+			"category": "security",
+			"kind": "security"
+		},
+		{
+			"url": "https://api.msrc.microsoft.com/update-guide/rss",
+			"title": "Microsoft Security Update Guide",
+			"category": "security",
+			"kind": "security"
+		},
+		{
+			"url": "https://security.paloaltonetworks.com/rss.xml",
+			"title": "Palo Alto Networks Security Advisories",
+			"category": "network",
+			"kind": "security"
+		},
+		{
+			"url": "https://nodejs.org/en/feed/vulnerability.xml",
+			"title": "Node.js Security Releases",
+			"category": "development",
+			"kind": "security"
+		},
+		{
+			"url": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/feed.xml",
+			"title": "Kubernetes Official CVE Feed",
+			"category": "infrastructure",
+			"kind": "security"
+		},
+		{
+			"url": "https://github.blog/tag/security/feed/",
+			"title": "GitHub Blog Security",
+			"category": "development",
+			"kind": "security"
+		},
+		{
+			"url": "https://blog.aquasec.com/rss.xml",
+			"title": "Aqua Security Blog",
 			"category": "security",
 			"kind": "security"
 		},

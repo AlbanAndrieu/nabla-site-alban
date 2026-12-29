@@ -1,4 +1,5 @@
 import type { CtidItem, PrioritySignal } from "./ctidDigest";
+import { type NewsType, newsType, newsTypes } from "./newsType";
 
 import {
 	type NewsCategory,
@@ -18,6 +19,7 @@ export type NewsFilters = {
 	source?: string;
 	sourceKind?: SourceKind | "all";
 	category: NewsCategory | "all";
+	type?: NewsType | "all";
 	severity: PrioritySignal | "all";
 	days: number;
 	sort: "risk" | "date";
@@ -48,6 +50,12 @@ export function filterNews(
 			)
 				return false;
 			if (filters.severity !== "all" && item.severity !== filters.severity)
+				return false;
+			if (
+				filters.type &&
+				filters.type !== "all" &&
+				newsType(item) !== filters.type
+			)
 				return false;
 			const aliases = item.technologies.flatMap((name) => {
 				if (name === "Azure API Management") return ["APIM"];
@@ -107,5 +115,19 @@ export function categoryCounts(
 		for (const category of newsCategories(item))
 			counts[category] = (counts[category] ?? 0) + 1;
 	}
+	return counts;
+}
+
+/** Count each article once by type, keeping every other active filter. */
+export function typeCounts(
+	items: CtidItem[],
+	filters: NewsFilters,
+	now: number,
+) {
+	const counts = Object.fromEntries(
+		newsTypes.map((type) => [type, 0]),
+	) as Record<NewsType, number>;
+	for (const item of filterNews(items, { ...filters, type: "all" }, now))
+		counts[newsType(item)] += 1;
 	return counts;
 }
