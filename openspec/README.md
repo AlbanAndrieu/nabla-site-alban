@@ -42,6 +42,7 @@ La [roadmap canonique](../docs/quality-roadmap.md) conserve l'ordre, les preuves
 | A2/S1–S9/H17/H05 | [receive-homelab-v2-a2](changes/receive-homelab-v2-a2/tasks.md) |
 | SEC-08 / CB-04 (CyberBench, P1) | [add-security-atlas](changes/add-security-atlas/tasks.md) |
 | SEC-09 (CTEM et gestion des risques) | [add-security-risk-management](changes/add-security-risk-management/tasks.md) |
+| SEC-10 (méthodologies sécurité) | [add-security-methodology](changes/add-security-methodology/tasks.md) |
 | SEC-01–07 | [receive-cyber-portal-sec](changes/receive-cyber-portal-sec/tasks.md) |
 | A6/SEO-CHATGPT | [receive-ux-seo-a6](changes/receive-ux-seo-a6/tasks.md) |
 | A9/H12 | [add-support-security-profiles](changes/add-support-security-profiles/tasks.md) |

@@ -89,6 +89,10 @@ tâches OpenSpec portent les preuves ; ne pas relancer uniquement pour un reçu 
 
 **CODED / TESTED (source) / RUNTIME_WAIT** : guides publics FR/EN, matrice illustrative, vocabulaire, traitements et liens de navigation/recherche/SEO. [OpenSpec](../openspec/changes/add-security-risk-management/tasks.md) porte les critères de réception. Aucun chiffre réel, collecte, scan ou décision d’acceptation automatique. Réception navigateur et L3 NOT_RUN.
 
+## SEC-10 — Méthodologies de sécurité (30/12)
+
+**CODED / TESTED (source) / RUNTIME_WAIT** : guide statique FR/EN, références publiques, 19 méthodes et recherche par ancre ; cadrage NIST CSF et trajectoire pédagogique. [OpenSpec](../openspec/changes/add-security-methodology/tasks.md) porte les critères de réception. Aucune exposition de documentation privée, mesure réelle ou collecte. Réception navigateur et L3 NOT_RUN.
+
 ## Priorités validées le 13 décembre 2026
 
 **Ordre Site : A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6. A5 différé.**

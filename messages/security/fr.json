@@ -910,7 +910,8 @@
 		"yubikey": "YubiKey",
 		"atlas": "Atlas",
 		"atlasModels": "Modèles cyber",
-		"risk": "Gestion des risques"
+		"risk": "Gestion des risques",
+		"methodology": "Méthodologies"
 	},
 	"ctidView": {
 		"filters": {
@@ -1409,5 +1410,189 @@
 			"epss": "FIRST — EPSS",
 			"kev": "CISA — Known Exploited Vulnerabilities"
 		}
+	},
+	"methodologyPage": {
+		"title": "Méthodologies et référentiels de cybersécurité",
+		"description": "NIST CSF 2.0, ISO 27001, Three Lines, CIS Controls, CTEM, OWASP SAMM, DSOMM, SSDF, MITRE ATT&CK, résilience, Security Champions, Security Belts et sécurité de l’IA.",
+		"lead": "Choisir le bon référentiel pour gouverner le risque, vérifier les contrôles, faire progresser le DevSecOps et démontrer la résilience.",
+		"discover": "Explorer les méthodologies",
+		"csfTitle": "Cadre directeur : NIST CSF 2.0",
+		"csfLead": "Les six fonctions organisent les résultats de cybersécurité, pas une suite d'étapes obligatoire. Chaque initiative peut être rattachée à une fonction principale et à des fonctions complémentaires.",
+		"functions": {
+			"govern": {
+				"name": "Gouverner (GV)",
+				"question": "Qui décide du risque, des priorités et des responsabilités ?"
+			},
+			"identify": {
+				"name": "Identifier (ID)",
+				"question": "Quels actifs, dépendances et risques faut-il connaître ?"
+			},
+			"protect": {
+				"name": "Protéger (PR)",
+				"question": "Comment limiter la vraisemblance ou l'impact ?"
+			},
+			"detect": {
+				"name": "Détecter (DE)",
+				"question": "Comment reconnaître une activité suspecte ?"
+			},
+			"respond": {
+				"name": "Répondre (RS)",
+				"question": "Comment qualifier, contenir et traiter un incident ?"
+			},
+			"recover": {
+				"name": "Récupérer (RC)",
+				"question": "Comment restaurer et vérifier le retour à un état acceptable ?"
+			}
+		},
+		"chain": "Risque métier → résultat de sécurité → initiative → contrôle → preuve datée → indicateur → nouvelle décision.",
+		"boundary": "Ce guide présente des cadres et des exemples de mise en œuvre. Il ne constitue ni une certification, ni une évaluation du homelab, ni une preuve que les contrôles sont déployés. Les correspondances sont pédagogiques, non normatives.",
+		"groups": {
+			"governance": "Gouvernance, responsabilités et risque",
+			"exposure": "Socle technique et exposition",
+			"appsec": "AppSec, SDLC et maturité",
+			"operations": "Détection, réponse et continuité",
+			"enablement": "Compétences, delivery et sécurité de l’IA"
+		},
+		"application": "Application pratique",
+		"evidence": "Preuve attendue",
+		"reference": "Référence — {name}",
+		"guide": "Guide du site — {name}",
+		"methods": {
+			"csf": {
+				"name": "NIST CSF 2.0",
+				"purpose": "Cadre de résultats pour organiser un programme de cybersécurité, communiquer les priorités et définir des profils actuel et cible.",
+				"application": "Associer les initiatives à une fonction et à un résultat attendu. Identifier les écarts avant de choisir un outil.",
+				"evidence": "Profil actuel/cible, responsables, preuves et évolution des écarts."
+			},
+			"iso27001": {
+				"name": "ISO/IEC 27001:2022",
+				"purpose": "Norme d’exigences d’un système de management de la sécurité de l’information (SMSI). Elle relie périmètre, risques, objectifs, contrôles et amélioration continue.",
+				"application": "Utiliser la logique Plan–Do–Check–Act : planifier, opérer, vérifier, améliorer ; formaliser les décisions et les exceptions.",
+				"evidence": "Périmètre, registre, déclaration d’applicabilité, audits, revues et actions correctives. Une certification nécessite une évaluation indépendante."
+			},
+			"threeLines": {
+				"name": "IIA — Three Lines Model",
+				"purpose": "Modèle de gouvernance des responsabilités : l’organe de gouvernance supervise ; la première ligne gère les activités et risques ; la deuxième apporte expertise, suivi et challenge ; la troisième fournit une assurance indépendante par l’audit interne.",
+				"application": "Attribuer qui possède et traite chaque risque, qui fixe ou challenge les standards et qui vérifie indépendamment. La séparation peut être proportionnée, sans prétendre à l'indépendance si elle n’existe pas.",
+				"evidence": "Matrice de responsabilités, décisions d’acceptation, revues et assurance distincte."
+			},
+			"risk": {
+				"name": "EBIOS Risk Manager",
+				"purpose": "Méthode d’appréciation et de traitement des risques numériques de l’ANSSI, par socle de sécurité et scénarios.",
+				"application": "Cadrer le périmètre et les valeurs métier ; apprécier sources de risque, scénarios stratégiques et opérationnels ; définir le traitement.",
+				"evidence": "Scénarios, mesures, risque résiduel, décision et date de revue ; la matrice du site est illustrative, pas la méthode officielle."
+			},
+			"cis": {
+				"name": "CIS Controls v8.1",
+				"purpose": "Catalogue de mesures techniques et opérationnelles, priorisées par Implementation Groups (IG1, IG2, IG3).",
+				"application": "Commencer par l’hygiène essentielle (IG1) ; étendre les mesures selon données, ressources et risque. Les IG ne sont pas les tiers de criticité des actifs.",
+				"evidence": "Inventaire, durcissement, MFA, patching, logs ou sauvegardes testées ; couverture et écarts par safeguard."
+			},
+			"ctem": {
+				"name": "CTEM — Continuous Threat Exposure Management",
+				"purpose": "Démarche de réduction continue des expositions : cadrage, découverte, priorisation, validation et mobilisation.",
+				"application": "Dans un périmètre autorisé, réconcilier inventaire et observations, prioriser avec le contexte métier puis vérifier les corrections. Pas de SOC requis pour commencer.",
+				"evidence": "Expositions validées, traitements attribués, retests datés et réapparitions ; le CTEM alimente la gestion des risques."
+			},
+			"samm": {
+				"name": "OWASP SAMM — Software Assurance Maturity Model",
+				"purpose": "Modèle de maturité des pratiques AppSec sur cinq fonctions : Governance, Design, Implementation, Verification et Operations.",
+				"application": "Évaluer chaque pratique, fixer une cible par service et décliner un backlog de progression. Le nombre de scanners n’est pas une mesure de maturité.",
+				"evidence": "Évaluation actuelle/cible par pratique, threat models, contrôles de build et tests documentés."
+			},
+			"dsomm": {
+				"name": "OWASP DSOMM — DevSecOps Maturity Model",
+				"purpose": "Grille de maturité des activités DevSecOps plus opérationnelles et techniques, complémentaire de SAMM.",
+				"application": "Sélectionner les activités de sécurité à intégrer progressivement aux pipelines et à l’exploitation ; mesurer leur adoption effective.",
+				"evidence": "Activités vérifiées, contrôles automatisés, exceptions et trajectoire de progression."
+			},
+			"ssdf": {
+				"name": "NIST SSDF — SP 800-218",
+				"purpose": "Pratiques de développement logiciel sécurisé intégrables à un SDLC existant : préparer l’organisation, protéger le logiciel, produire un logiciel sécurisé et répondre aux vulnérabilités.",
+				"application": "Définir les exigences, contrôler les accès au code et au build, intégrer revues et tests, traiter les défauts de manière traçable.",
+				"evidence": "Contrôles de provenance, revues, résultats de tests et preuves de remédiation."
+			},
+			"asvs": {
+				"name": "OWASP ASVS — Application Security Verification Standard",
+				"purpose": "Exigences de vérification de sécurité applicative qui permettent de définir ce qui doit être contrôlé.",
+				"application": "Choisir les exigences et le niveau adaptés au risque ; relier les exigences aux tests, notamment d'authentification, d'autorisation et de validation des entrées.",
+				"evidence": "Matrice exigences/tests, verdicts vérifiés et écarts documentés."
+			},
+			"wstg": {
+				"name": "OWASP WSTG — Web Security Testing Guide",
+				"purpose": "Guide de tests de sécurité web qui décrit comment examiner les contrôles d’une application, notamment à l'exécution.",
+				"application": "Construire un plan de test autorisé avec scénarios, comptes de test et critères de réussite. Compléter le DAST automatisé par des tests ciblés.",
+				"evidence": "Rapports reproductibles et expurgés, résultats de retest, limites de couverture."
+			},
+			"attack": {
+				"name": "MITRE ATT&CK — Detection Engineering",
+				"purpose": "Base de connaissances des comportements adverses. Les Detection Strategies organisent les approches et analytics de détection.",
+				"application": "Partir du modèle de menace et des techniques pertinentes ; associer télémétrie, stratégie, règle, test et amélioration. Ne pas viser une couverture universelle d’ATT&CK.",
+				"evidence": "Couverture des techniques pertinentes, détections testées, bruit et délais observés. Télémétrie absente = couverture non évaluée."
+			},
+			"incident": {
+				"name": "NIST SP 800-61 Rev. 3 — Incident Response",
+				"purpose": "Profil communautaire CSF 2.0 intégrant la réponse à incident dans les activités de gestion du risque.",
+				"application": "Préparer les rôles, critères d’escalade et playbooks ; réaliser des exercices contrôlés de qualification, confinement, réponse et récupération.",
+				"evidence": "Compte rendu d’exercice, décision, délais mesurés et plan d’amélioration. Sans SOC, un processus manuel peut précéder l’automatisation."
+			},
+			"continuity": {
+				"name": "ISO 22301 — Continuité et PRA/PCA",
+				"purpose": "Norme de management de la continuité d’activité. BIA identifie les impacts ; RTO fixe un objectif de délai de reprise ; RPO fixe un objectif de perte de données exprimée en temps.",
+				"application": "Prioriser les activités et dépendances, établir PCA/PRA, tester la restauration en environnement isolé et organiser des exercices de crise proportionnés.",
+				"evidence": "Résultats de restauration, intégrité, RTO/RPO observés, écarts aux objectifs et actions ; une sauvegarde déclarée n’est pas une reprise prouvée."
+			},
+			"champions": {
+				"name": "Security Champions",
+				"purpose": "Programme de relais sécurité intégrés aux équipes, soutenus par la fonction sécurité et le management.",
+				"application": "Définir le rôle, allouer du temps, former, faciliter les revues et les escalades ; ne pas transférer la responsabilité globale aux Champions.",
+				"evidence": "Rôle documenté, formations et ateliers réalisés, risques remontés et revue de l’efficacité du programme."
+			},
+			"belts": {
+				"name": "Security Belts",
+				"purpose": "Parcours open source de progression collective, inspiré de DSOMM et SAMM. La progression White, Yellow, Orange, Green, Blue puis niveaux avancés est un repère d’équipe.",
+				"application": "Prioriser organisation, feedback CI, compétences, analyse statique et sécurité par conception selon les critères publiés. Ne pas inventer d’exigences pour les niveaux non stabilisés.",
+				"evidence": "Activités réalisées et preuves par équipe ; pas de classement individuel ni de certification fictive."
+			},
+			"dora": {
+				"name": "DORA — performance du delivery logiciel",
+				"purpose": "Indicateurs de débit et de stabilité du delivery, à suivre en parallèle des résultats sécurité ; distincts du règlement européen DORA.",
+				"application": "Suivre fréquence de déploiement, délai du changement, délai de récupération après échec de déploiement, taux d’échec et taux de retravail des déploiements, sur un périmètre constant.",
+				"evidence": "Séries mesurées avec périodes et dénominateurs ; vérifier qu’un nouveau contrôle ne crée pas une dégradation non maîtrisée."
+			},
+			"ai": {
+				"name": "NIST AI RMF — AI Risk Management Framework",
+				"purpose": "Cadre de gestion des risques spécifiques à l’IA au long de son cycle de vie, organisé autour de Govern, Map, Measure et Manage.",
+				"application": "Cartographier usages, données, limites et acteurs ; définir les évaluations, critères d’acceptation et supervision humaine selon le risque.",
+				"evidence": "Résultats d’évaluations, provenance des données, risques résiduels et décisions datées."
+			},
+			"mcp": {
+				"name": "Sécurité des agents et de MCP",
+				"purpose": "Approche applicative pour les agents outillés : modéliser les menaces (injection de prompt, abus d’outil, exfiltration, privilèges et dépendances) et appliquer le moindre privilège.",
+				"application": "Deny-by-default, allowlist d’outils, isolation, validation des entrées, confirmation des actions sensibles, secrets hors contexte et journaux minimisés. Les contrôles sont une proposition, pas une certification MCP.",
+				"evidence": "Tests de refus, limites d’accès, journaux expurgés, scénario d’incident et vérification de révocation ; aucune attaque réelle requise."
+			}
+		},
+		"roadmapTitle": "Trajectoire méthodologique sur 90 jours",
+		"roadmapLead": "Exemple de séquencement adaptable aux ressources d’un homelab ou d’une équipe, pas un calendrier d’exécution ni un état de déploiement.",
+		"phases": {
+			"baseline": {
+				"title": "Jours 0–30 — Inventorier et gouverner",
+				"actions": "Définir actifs, criticité, responsables, dépendances, risques et couverture de contrôles existante. Mesurer la baseline avant de proposer des outils.",
+				"deliverable": "Inventaire, profil cible, écarts priorisés et critères de preuve."
+			},
+			"pilot": {
+				"title": "Jours 31–60 — Protéger et détecter",
+				"actions": "Piloter les mesures prioritaires avec CIS, SAMM/DSOMM et CTEM ; vérifier les résultats sur un périmètre autorisé. Définir les scénarios de détection et la télémétrie nécessaire.",
+				"deliverable": "PoC comparables, preuves datées et backlog de traitement."
+			},
+			"standardize": {
+				"title": "Jours 61–90 — Standardiser, répondre et récupérer",
+				"actions": "Stabiliser les contrôles validés, calibrer les gates selon le risque, tester les playbooks et la restauration ; mesurer l’impact sur le delivery et réévaluer le risque.",
+				"deliverable": "Contrôles vérifiés, exercices de reprise, indicateurs, exceptions et prochain cycle."
+			}
+		},
+		"deliverable": "Livrable attendu :",
+		"guardrails": "Réutiliser l’existant avant achat, proportionner les contrôles à la criticité, distinguer déclaré et vérifié, et ne jamais confondre absence de preuve avec absence de risque."
 	}
 }

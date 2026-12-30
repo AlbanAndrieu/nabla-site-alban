@@ -7,6 +7,7 @@ const links = [
 	["ciso", "/security/ciso"],
 	["ctem", "/security/ctem"],
 	["risk", "/security/risk-management"],
+	["methodology", "/security/methodology"],
 	["atlas", "/security/atlas"],
 	["atlasModels", "/security/atlas/models"],
 	["ctid", "/security/ctid"],

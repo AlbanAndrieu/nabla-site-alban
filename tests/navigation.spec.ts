@@ -144,6 +144,7 @@ for (const { prefix, label } of [
 			"/security/ciso",
 			"/security/ctem",
 			"/security/risk-management",
+			"/security/methodology",
 			"/security/atlas",
 			"/security/atlas/models",
 			"/security/ctid",
@@ -208,6 +209,33 @@ for (const { prefix, label } of [
 		await page
 			.locator('[aria-labelledby="risk-signals"] a[href$="/security/ctem"]')
 			.click();
+		await expect(page).toHaveURL(`${prefix}/security/ctem`);
+	});
+
+	test(`Methodology guide and related pages are readable at mobile width (${label})`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 320, height: 640 });
+		await page.goto(`${prefix}/security`);
+		await page.locator('[aria-labelledby="methodology-heading"] a').click();
+		await expect(page).toHaveURL(`${prefix}/security/methodology`);
+		await expect(page.locator("main h1")).toHaveCount(1);
+		await expect(
+			page.locator('[aria-labelledby="methodology-csf"] dt'),
+		).toHaveCount(6);
+		await expect(page.locator('article[id^="method-"]')).toHaveCount(19);
+		await expect(
+			page.locator('[aria-labelledby="methodology-roadmap"] ol li'),
+		).toHaveCount(3);
+		await expect(
+			page
+				.getByRole("navigation", { name: label, exact: true })
+				.locator('a[aria-current="page"]'),
+		).toHaveAttribute("href", `${prefix}/security/methodology`);
+		expect(
+			await page.evaluate(() => document.documentElement.scrollWidth),
+		).toBeLessThanOrEqual(321);
+		await page.locator('#method-ctem a[href$="/security/ctem"]').click();
 		await expect(page).toHaveURL(`${prefix}/security/ctem`);
 	});
 
