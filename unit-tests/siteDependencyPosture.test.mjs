@@ -51,9 +51,11 @@ test("installed Next.js and image stack satisfy documented October 2026 security
 	}
 });
 
-test("Renovate is bounded, review-only and delays non-security updates", () => {
+test("Renovate is bounded, automerges patch/minor and delays non-security updates", () => {
 	const config = read("renovate.json");
 	assert.equal(config.automerge, false);
+	assert.equal(config.packageRules[0].automerge, true);
+	assert.equal(config.ignoreTests, false);
 	assert.equal(config.prConcurrentLimit, 2);
 	assert.equal(config.branchConcurrentLimit, 2);
 	assert.equal(config.prHourlyLimit, 1);
