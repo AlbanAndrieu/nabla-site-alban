@@ -1,0 +1,76 @@
+.trigger {
+	min-width: 44px;
+	min-height: 44px;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	background: transparent;
+	color: inherit;
+	font-size: 1.6rem;
+}
+
+.dialog {
+	width: min(40rem, calc(100% - 2rem));
+	max-height: calc(100dvh - 2rem);
+	box-sizing: border-box;
+	padding: 1rem;
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius-control);
+	background: var(--ui-surface);
+	color: var(--ui-text-primary);
+	overflow-wrap: anywhere;
+}
+
+.dialog::backdrop {
+	background: rgb(0 0 0 / 60%);
+}
+
+.heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.dialog input {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	min-height: 44px;
+	background: var(--ui-surface);
+	color: var(--ui-text-primary);
+	border: 1px solid var(--ui-border);
+	padding: 0.5rem;
+}
+
+.dialog button {
+	min-height: 44px;
+	padding: 0.5rem;
+	background: var(--ui-surface-muted);
+	color: var(--ui-text-primary);
+	border: 1px solid var(--ui-border);
+}
+
+.dialog a {
+	color: var(--ui-link);
+}
+
+.trigger:focus-visible,
+.dialog :focus-visible {
+	outline: 3px solid var(--ui-focus-ring);
+	outline-offset: 2px;
+}
+
+.results {
+	padding-inline-start: 1.25rem;
+}
+
+.results li {
+	margin-block: 1rem;
+}
+
+.results a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import SiteSearch from "@/components/SiteSearch";
 import ThemeToggle from "@/components/ThemeToggle";
 import Container from "@/components/ui/Container";
 import { canonicalPagePath } from "@/lib/sitePageCatalog";
@@ -92,6 +93,7 @@ export default function RouteHeader() {
 					</nav>
 				) : null}
 				<div className={styles.controls}>
+					<SiteSearch key={locale} locale={locale === "fr" ? "fr" : "en"} />
 					<a
 						className={styles.control}
 						href="/feed.xml"

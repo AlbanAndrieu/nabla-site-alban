@@ -9,7 +9,7 @@
 
 ## PT-01/R2 — delta de conformité (25/12/2026)
 
-- [ ] 1.5 [CODE] Étendre les fixtures du triage Site : CODE_READY, RUNTIME_WAIT, Ready indépendante, UX/code versus format/doc, conservation 404/noindex, gate ou SHA absent, A5 différé ; routes attendues comparables avec Bababou. Réutiliser les tests Python/Node existants, pas de routeur local.
+- [ ] 1.5 [CODE] Étendre les fixtures du triage Site : CODE_READY, RUNTIME_WAIT, Ready indépendante, UX/code versus format/doc, conservation 404/noindex, gate ou SHA absent, A5 différé ; routes attendues comparables avec Bababou. Réutiliser les tests Python/Node existants, pas de routeur local. Tranche 30/12 CODED/TESTED : reprise des seules Draft confirmées, Ready et statut absent exclus (deux régressions rouges avant correction), A5 différé, gate NOT_RUN et reçu sans SHA ; 35 tests Python PASS. États CODE_READY/RUNTIME_WAIT déjà couverts. Quatre contrats Node existants de portée maintenance/application et 404/noindex PASS (`ciScope.test.ts`, `maintenanceScopeParity.test.ts`, `staticLocaleRouting.test.ts`) ; lecture pure de roadmap extraite sans nouveau routeur. La comparaison des routes FORMAT/DOC/CODE avec l'adaptateur commun reste NOT_RUN : contrat/version compatible non reçu dans le dépôt Site ; cette tâche reste ouverte, sans inventer un routeur local.
 - [ ] 1.6 Lorsque le contrat PT-01/R2 est disponible, vérifier adaptateur Site/politiques communes et rapport à SHA exact avec Bababou ; corriger seulement les écarts de parité. Réception réelle (trois passes, temps/coût/fiabilité, gates et rollback) NOT_RUN ; complète 1.2.
 
 Les statuts et preuves historiques résident dans la roadmap liée. Ne cocher qu'après preuve de la tâche ; conserver les limites et NOT_RUN. Aucun changement de priorité.

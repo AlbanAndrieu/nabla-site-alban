@@ -823,7 +823,80 @@
 		"policyTitle": "Exposure policy",
 		"policy": "Secrets, technical files, administrative interfaces and metrics are private by default. LiteLLM and Ollama are LAN-only. Scanners operate within authorized scope.",
 		"evidenceTitle": "Evidence status",
-		"evidence": "This page describes a target architecture, not a security attestation or verified deployment. Missing, expired or incomplete reports never prove zero vulnerabilities. Detailed findings remain private."
+		"evidence": "This page describes a target architecture, not a security attestation or verified deployment. Missing, expired or incomplete reports never prove zero vulnerabilities. Detailed findings remain private.",
+		"education": {
+			"familiesTitle": "Map of CTEM tool families",
+			"familiesLead": "CTEM is an ongoing operating approach, not a single product. These capabilities overlap and support the five stages; a tool need not cover its entire family.",
+			"families": {
+				"easm": {
+					"term": "EASM — External Attack Surface Management",
+					"definition": "Discover the externally visible surface: domains, public services, certificates and unexpected exposures.",
+					"role": "External discovery: outside-in viewpoint."
+				},
+				"caasm": {
+					"term": "CAASM — Cyber Asset Attack Surface Management",
+					"definition": "Reconcile inventories and security data from authorized internal and external sources; identify unknown assets and coverage gaps.",
+					"role": "Discovery and context: notably the inside-out viewpoint."
+				},
+				"bas": {
+					"term": "BAS — Breach and Attack Simulation",
+					"definition": "Simulate controlled and authorized attack behaviors to test prevention and detection controls.",
+					"role": "Validation: evidence limited to the tested scenario and scope, not a blanket guarantee."
+				},
+				"rbvm": {
+					"term": "RBVM / EAP — Risk-Based Vulnerability Management / Exposure Assessment Platform",
+					"definition": "Prioritize vulnerabilities or exposures using context, exploitation signals, asset criticality and possible paths.",
+					"role": "Prioritization and tracking: inform treatment, not replace business decisions."
+				},
+				"aspm": {
+					"term": "ASPM — Application Security Posture Management",
+					"definition": "Aggregate and contextualize application security findings from code to deployment.",
+					"role": "Discovery and prioritization: connect components, applications and findings."
+				},
+				"cnapp": {
+					"term": "CNAPP — Cloud-Native Application Protection Platform",
+					"definition": "Combine posture, identity, workload and cloud-native security capabilities depending on the solution.",
+					"role": "Cloud posture discovery, prioritization and validation; coverage varies."
+				}
+			},
+			"comparisonTitle": "Vulnerability management (VM) and CTEM",
+			"comparisonLead": "VM remains a building block of CTEM. Mature VM may already include context, prioritization and verification; CTEM extends this to exposure risk and cross-team coordination.",
+			"comparison": {
+				"scope": {
+					"criterion": "Scope",
+					"vm": "Vulnerabilities of inventoried assets.",
+					"ctem": "Exposures, identities, configurations and attack paths of critical activities."
+				},
+				"priority": {
+					"criterion": "Prioritization",
+					"vm": "Severity, exploitability, criticality and remediation deadlines.",
+					"ctem": "Business risk, reachability, paths and control effectiveness in addition to VM signals."
+				},
+				"validation": {
+					"criterion": "Validation",
+					"vm": "Finding triage and remediation retesting.",
+					"ctem": "Verification of exposure conditions and controls in authorized tests."
+				},
+				"output": {
+					"criterion": "Outcome",
+					"vm": "Vulnerability remediation backlog.",
+					"ctem": "Coordinated treatments, evidence of reduction and reassessment loop."
+				}
+			},
+			"scenarioTitle": "Example operational loop",
+			"scenarioLead": "Fictitious example for an isolated lab without a SOC, SOAR or XDR:",
+			"scenario": {
+				"scope": "Scope a demonstration service and its expected exposure.",
+				"discover": "Compare declared inventory with authorized observation; record source and date.",
+				"prioritize": "Correlate findings, CVSS, EPSS and KEV with criticality and actual access; identify the risk scenario.",
+				"validate": "Confirm the finding without intrusive out-of-scope actions; distinguish evidence, assumptions and false positives.",
+				"mobilize": "Assign remediation, verify again, then update the register and decisions."
+			},
+			"metrics": "Useful indicators: covered versus expected assets, validated priority exposures, evidence age, time to verified remediation and recurrence. Show missing data as unknown; no numbers are presented as measured.",
+			"riskRelation": "CTEM produces evidence for risk management, which decides limits and treatments.",
+			"riskLink": "Risk management: definitions, treatments and matrix",
+			"reference": "Further reading: the five stages of CTEM"
+		}
 	},
 	"securityNav": {
 		"label": "Security navigation",
@@ -836,7 +909,9 @@
 		"dsomm": "DevSecOps",
 		"yubikey": "YubiKey",
 		"atlas": "Atlas",
-		"atlasModels": "Cyber models"
+		"atlasModels": "Cyber models",
+		"risk": "Risk management",
+		"methodology": "Methodologies"
 	},
 	"ctidView": {
 		"filters": {
@@ -1190,5 +1265,334 @@
 			"cybersoceval": "Incident reasoning / log analysis",
 			"cybersoceval-cti": "Threat intelligence reasoning"
 		}
+	},
+	"riskPage": {
+		"title": "Cyber risk management",
+		"description": "Definitions, likelihood and impact matrix, residual risk, risk appetite, treatment, EBIOS Risk Manager and the CTEM relationship.",
+		"lead": "Turn security observations into documented decisions: which scenarios threaten activities, which controls work, and what risk remains acceptable?",
+		"discover": "Understand and assess risk",
+		"matrixTitle": "5 × 5 risk matrix",
+		"matrixLead": "Qualitative example: choose likelihood and impact from 1 to 5. Their product is an illustrative score for ordering scenarios.",
+		"matrixCaption": "Score = likelihood × impact; illustrative thresholds: 1–4 low, 5–9 moderate, 10–16 high, 17–25 critical.",
+		"axes": "Likelihood ↓ / Impact →",
+		"bands": {
+			"low": "Low",
+			"moderate": "Moderate",
+			"high": "High",
+			"critical": "Critical"
+		},
+		"scale": "Likelihood: 1 very low, 2 low, 3 possible, 4 likely, 5 very high. Impact: 1 negligible, 2 minor, 3 significant, 4 major, 5 critical (continuity, confidentiality, integrity, cost or individual rights).",
+		"matrixCaveat": "Illustrative ordinal scales and thresholds, not a measured probability or official EBIOS method. Agree criteria, time horizon and thresholds with the risk owner. Missing or stale evidence means unassessed risk, never zero. Critical impact deserves review even when the score is below the critical threshold.",
+		"vocabularyTitle": "Risk management vocabulary",
+		"concepts": {
+			"asset": {
+				"term": "Asset / supporting asset",
+				"definition": "A resource or capability supporting an activity: data, identity, application, infrastructure or process."
+			},
+			"threat": {
+				"term": "Threat",
+				"definition": "A potential cause of a harmful event, intentional or otherwise."
+			},
+			"vulnerability": {
+				"term": "Vulnerability",
+				"definition": "A weakness that can be exploited or contribute to a harmful event."
+			},
+			"exposure": {
+				"term": "Exposure",
+				"definition": "A condition that makes an asset reachable or susceptible to a threat given actual access and circumstances."
+			},
+			"scenario": {
+				"term": "Risk scenario",
+				"definition": "A plausible sequence connecting a threat, a feared event and its business consequences."
+			},
+			"likelihood": {
+				"term": "Likelihood",
+				"definition": "An assessment of how possible a scenario is over a defined time horizon, informed by contextual evidence."
+			},
+			"impact": {
+				"term": "Impact / severity",
+				"definition": "Potential consequences of a scenario for activities, people or obligations."
+			},
+			"risk": {
+				"term": "Risk",
+				"definition": "The effect of uncertainty on objectives; cyber risk is assessed in part through scenario likelihood and impact."
+			},
+			"inherent": {
+				"term": "Inherent (gross) risk",
+				"definition": "Estimated risk before accounting for the selected controls."
+			},
+			"current": {
+				"term": "Current risk",
+				"definition": "Estimated risk with existing controls whose effectiveness is supported by evidence."
+			},
+			"residual": {
+				"term": "Residual (net) risk",
+				"definition": "Risk remaining after treatment; distinguish a forecast from a verified outcome."
+			},
+			"target": {
+				"term": "Target risk",
+				"definition": "Desired risk level after planned actions, consistent with the agreed limits."
+			},
+			"appetite": {
+				"term": "Risk appetite",
+				"definition": "The nature and level of risk an organization is willing to take to achieve its objectives."
+			},
+			"tolerance": {
+				"term": "Risk tolerance",
+				"definition": "Operational boundaries or acceptable deviations from agreed objectives and limits."
+			},
+			"owner": {
+				"term": "Risk owner",
+				"definition": "Role accountable for monitoring risk, coordinating treatment and submitting or making decisions within its mandate."
+			},
+			"control": {
+				"term": "Control",
+				"definition": "A measure that modifies risk; distinguish declared existence from demonstrated effectiveness."
+			},
+			"register": {
+				"term": "Risk register",
+				"definition": "Governed inventory of scenarios, assessments, decisions, responsibilities, deadlines and evidence."
+			},
+			"kri": {
+				"term": "KRI — key risk indicator",
+				"definition": "A signal of changing exposure or risk, such as the proportion of overdue high risks."
+			},
+			"kpi": {
+				"term": "KPI — key performance indicator",
+				"definition": "A measure of process delivery or effectiveness, such as median time to validate remediation."
+			}
+		},
+		"glossaryLink": "Read the security glossary",
+		"treatmentTitle": "From risk to decision",
+		"process": "Set objectives and scope, identify scenarios, assess likelihood and impact, compare with risk criteria, treat, then monitor and reassess.",
+		"treatments": {
+			"avoid": {
+				"term": "Avoid",
+				"definition": "Do not start or discontinue the activity giving rise to the risk."
+			},
+			"reduce": {
+				"term": "Reduce",
+				"definition": "Change likelihood or impact through preventive, detective or resilience controls."
+			},
+			"share": {
+				"term": "Share / transfer",
+				"definition": "Allocate part of the consequences through contracts or insurance without eliminating all accountability."
+			},
+			"accept": {
+				"term": "Accept / retain",
+				"definition": "Explicitly retain risk within the decision mandate, with rationale, deadline and review."
+			}
+		},
+		"record": "Minimum register: identifier, asset and objective, scenario, horizon, risk owner, likelihood, impact, dated controls and evidence, current and target risk, treatment, deadline, decision and review date.",
+		"monitoring": "Track risks outside tolerance, evidence age and overdue treatments. Acceptance is neither technical remediation nor a guarantee of security.",
+		"exampleTitle": "Worked example: exposed demonstration service",
+		"exampleLead": "Fictitious scenario: an Internet-facing test service could be compromised and disrupt an activity. Values are invented to explain the method; they do not describe any homelab service.",
+		"examples": {
+			"inherent": "Before controls",
+			"residual": "Residual if controls proven",
+			"target": "Target risk"
+		},
+		"exampleDecision": "Restrict access, check configuration and repeat an authorized test. If evidence confirms a lower likelihood, the score moves from 20 to 10; it remains high. A target of 5 has not been reached. If a limit of 9 were approved, continue treatment or submit a documented exception for decision. Without evidence, do not claim a reduction.",
+		"signalsTitle": "Technical severity ≠ business risk",
+		"signals": {
+			"cvss": "Technical vulnerability severity score (0–10). CVSS 4.0 Threat and Environmental groups can contextualize the score; it is not a probability.",
+			"epss": "Estimated probability of observing exploitation of a vulnerability in the wild over the next 30 days; not the probability of compromise of your asset.",
+			"kev": "CISA catalog of vulnerabilities known to have been exploited in the wild. Absence from the catalog does not demonstrate absence of exploitation."
+		},
+		"context": "Combine these signals with asset reachability, business criticality, exploitation conditions and control evidence. They inform decisions without being added into a universal score.",
+		"ctemRelation": "CTEM feeds the risk register with validated exposures and remediation evidence. Risk management sets objectives and limits, decides treatments and tracks risks beyond CTEM's scope.",
+		"ctemLink": "Explore the CTEM cycle and tools",
+		"sourcesTitle": "References",
+		"sources": {
+			"ebios": "ANSSI — EBIOS Risk Manager method",
+			"nist": "NIST SP 800-30 Rev. 1 — Risk assessment",
+			"cvss": "FIRST — CVSS 4.0",
+			"epss": "FIRST — EPSS",
+			"kev": "CISA — Known Exploited Vulnerabilities"
+		}
+	},
+	"methodologyPage": {
+		"title": "Cybersecurity methodologies and frameworks",
+		"description": "NIST CSF 2.0, ISO 27001, Three Lines, CIS Controls, CTEM, OWASP SAMM, DSOMM, SSDF, MITRE ATT&CK, resilience, Security Champions, Security Belts and AI security.",
+		"lead": "Choose the right framework to govern risk, verify controls, improve DevSecOps and demonstrate resilience.",
+		"discover": "Explore methodologies",
+		"csfTitle": "Organizing framework: NIST CSF 2.0",
+		"csfLead": "The six functions organize cybersecurity outcomes, not a mandatory sequence. An initiative can be associated with a primary function and complementary functions.",
+		"functions": {
+			"govern": {
+				"name": "Govern (GV)",
+				"question": "Who decides on risk, priorities and responsibilities?"
+			},
+			"identify": {
+				"name": "Identify (ID)",
+				"question": "Which assets, dependencies and risks must be understood?"
+			},
+			"protect": {
+				"name": "Protect (PR)",
+				"question": "How can likelihood or impact be reduced?"
+			},
+			"detect": {
+				"name": "Detect (DE)",
+				"question": "How can suspicious activity be recognized?"
+			},
+			"respond": {
+				"name": "Respond (RS)",
+				"question": "How can an incident be qualified, contained and handled?"
+			},
+			"recover": {
+				"name": "Recover (RC)",
+				"question": "How can service be restored and an acceptable state verified?"
+			}
+		},
+		"chain": "Business risk → security outcome → initiative → control → dated evidence → indicator → new decision.",
+		"boundary": "This guide presents frameworks and implementation examples. It is not a certification, homelab assessment or proof of deployed controls. Mappings are educational, not normative.",
+		"groups": {
+			"governance": "Governance, accountability and risk",
+			"exposure": "Technical baseline and exposure",
+			"appsec": "AppSec, SDLC and maturity",
+			"operations": "Detection, response and continuity",
+			"enablement": "Skills, delivery and AI security"
+		},
+		"application": "Practical application",
+		"evidence": "Expected evidence",
+		"reference": "Reference — {name}",
+		"guide": "Site guide — {name}",
+		"methods": {
+			"csf": {
+				"name": "NIST CSF 2.0",
+				"purpose": "An outcomes framework for organizing a cybersecurity program, communicating priorities and defining current and target profiles.",
+				"application": "Associate initiatives with a function and expected outcome. Identify gaps before choosing a tool.",
+				"evidence": "Current/target profiles, owners, evidence and change in gaps."
+			},
+			"iso27001": {
+				"name": "ISO/IEC 27001:2022",
+				"purpose": "Requirements for an information security management system (ISMS), connecting scope, risks, objectives, controls and continual improvement.",
+				"application": "Use a Plan–Do–Check–Act approach: plan, operate, verify and improve; document decisions and exceptions.",
+				"evidence": "Scope, risk register, statement of applicability, audits, reviews and corrective actions. Certification requires independent assessment."
+			},
+			"threeLines": {
+				"name": "IIA — Three Lines Model",
+				"purpose": "A governance model for accountability: the governing body oversees; first-line roles manage activities and risks; second-line roles provide expertise, monitoring and challenge; the third line provides independent assurance through internal audit.",
+				"application": "Assign who owns and treats each risk, who defines or challenges standards, and who verifies independently. Separation can be proportionate without claiming independence where it does not exist.",
+				"evidence": "Responsibility matrix, risk acceptance decisions, reviews and distinct assurance."
+			},
+			"risk": {
+				"name": "EBIOS Risk Manager",
+				"purpose": "ANSSI's approach to cyber risk assessment and treatment, combining a security baseline with scenarios.",
+				"application": "Scope business values; assess risk sources and strategic and operational scenarios; define treatment.",
+				"evidence": "Scenarios, measures, residual risk, decisions and review dates; the site's matrix is illustrative, not the official method."
+			},
+			"cis": {
+				"name": "CIS Controls v8.1",
+				"purpose": "Catalog of technical and operational safeguards prioritized through Implementation Groups (IG1, IG2, IG3).",
+				"application": "Start with essential cyber hygiene (IG1); expand safeguards according to data, resources and risk. IGs are not asset criticality tiers.",
+				"evidence": "Inventory, hardening, MFA, patching, logs or tested backups; coverage and gaps per safeguard."
+			},
+			"ctem": {
+				"name": "CTEM — Continuous Threat Exposure Management",
+				"purpose": "An ongoing exposure reduction approach: scoping, discovery, prioritization, validation and mobilization.",
+				"application": "Within authorized scope, reconcile inventories and observations, prioritize with business context, then verify fixes. A SOC is not required to start.",
+				"evidence": "Validated exposures, assigned treatments, dated retests and recurrence; CTEM feeds risk management."
+			},
+			"samm": {
+				"name": "OWASP SAMM — Software Assurance Maturity Model",
+				"purpose": "AppSec practice maturity model across five functions: Governance, Design, Implementation, Verification and Operations.",
+				"application": "Assess practices, set targets per service and define a progression backlog. Scanner count is not a maturity measure.",
+				"evidence": "Current/target assessment by practice, threat models, build controls and documented tests."
+			},
+			"dsomm": {
+				"name": "OWASP DSOMM — DevSecOps Maturity Model",
+				"purpose": "A more operational and technical maturity grid for DevSecOps activities, complementing SAMM.",
+				"application": "Select security activities to integrate progressively into pipelines and operations; measure actual adoption.",
+				"evidence": "Verified activities, automated controls, exceptions and improvement trajectory."
+			},
+			"ssdf": {
+				"name": "NIST SSDF — SP 800-218",
+				"purpose": "Secure software development practices integrated into an existing SDLC: prepare the organization, protect software, produce well-secured software and respond to vulnerabilities.",
+				"application": "Define requirements, control access to code and builds, integrate reviews and testing, and track defect management.",
+				"evidence": "Provenance controls, reviews, test results and remediation evidence."
+			},
+			"asvs": {
+				"name": "OWASP ASVS — Application Security Verification Standard",
+				"purpose": "Application security verification requirements that define what needs to be checked.",
+				"application": "Select requirements and a level appropriate to risk; map them to tests including authentication, authorization and input validation.",
+				"evidence": "Requirements/test matrix, verified outcomes and documented gaps."
+			},
+			"wstg": {
+				"name": "OWASP WSTG — Web Security Testing Guide",
+				"purpose": "Web security testing guide explaining how to examine application controls, including at runtime.",
+				"application": "Build an authorized test plan with scenarios, test accounts and success criteria. Complement automated DAST with targeted tests.",
+				"evidence": "Reproducible, sanitized reports, retest results and coverage limits."
+			},
+			"attack": {
+				"name": "MITRE ATT&CK — Detection Engineering",
+				"purpose": "Knowledge base of adversary behaviors. Detection Strategies organize detection approaches and analytics.",
+				"application": "Start with the threat model and relevant techniques; connect telemetry, strategy, rule, test and improvement. Do not aim for universal ATT&CK coverage.",
+				"evidence": "Relevant technique coverage, tested detections, observed noise and latency. Missing telemetry means unassessed coverage."
+			},
+			"incident": {
+				"name": "NIST SP 800-61 Rev. 3 — Incident Response",
+				"purpose": "A CSF 2.0 community profile integrating incident response into risk management activities.",
+				"application": "Prepare roles, escalation criteria and playbooks; run controlled exercises in triage, containment, response and recovery.",
+				"evidence": "Exercise record, decisions, measured timing and improvement plan. Without a SOC, manual process can precede automation."
+			},
+			"continuity": {
+				"name": "ISO 22301 — Business continuity and recovery",
+				"purpose": "Business continuity management standard. BIA identifies impacts; RTO sets a recovery time objective; RPO sets a data loss objective expressed in time.",
+				"application": "Prioritize activities and dependencies, establish continuity/recovery plans, test restores in isolation and arrange proportionate exercises.",
+				"evidence": "Restore results, integrity, observed RTO/RPO, gaps against objectives and actions; a declared backup is not proven recovery."
+			},
+			"champions": {
+				"name": "Security Champions",
+				"purpose": "A program of embedded security contacts supported by the security function and management.",
+				"application": "Define the role, allocate time, train, facilitate reviews and escalation; do not transfer overall security accountability to Champions.",
+				"evidence": "Documented role, completed training and workshops, raised risks and effectiveness review."
+			},
+			"belts": {
+				"name": "Security Belts",
+				"purpose": "Open-source progression for teams, inspired by DSOMM and SAMM. White, Yellow, Orange, Green, Blue and advanced belts are team milestones.",
+				"application": "Prioritize organization, CI feedback, skills, static analysis and secure design according to published criteria. Do not invent requirements for unfinished levels.",
+				"evidence": "Completed activities and evidence per team; no individual ranking or fictitious certification."
+			},
+			"dora": {
+				"name": "DORA — software delivery performance",
+				"purpose": "Throughput and stability indicators tracked alongside security outcomes; distinct from the European DORA regulation.",
+				"application": "Track deployment frequency, change lead time, failed deployment recovery time, change fail rate and deployment rework rate, using consistent scope.",
+				"evidence": "Measured time series with periods and denominators; check that a new control does not introduce unmanaged delivery degradation."
+			},
+			"ai": {
+				"name": "NIST AI RMF — AI Risk Management Framework",
+				"purpose": "A framework for managing AI-specific risks through the lifecycle, organized around Govern, Map, Measure and Manage.",
+				"application": "Map uses, data, limitations and actors; define assessments, acceptance criteria and human oversight according to risk.",
+				"evidence": "Assessment results, data provenance, residual risks and dated decisions."
+			},
+			"mcp": {
+				"name": "Agentic AI and MCP security",
+				"purpose": "An application-oriented approach for tool-using agents: model threats (prompt injection, tool abuse, exfiltration, privileges and dependencies) and apply least privilege.",
+				"application": "Deny by default, allowlist tools, isolate, validate inputs, confirm sensitive actions, keep secrets out of context and minimize logs. These are proposed controls, not MCP certification.",
+				"evidence": "Denial tests, access boundaries, sanitized logs, incident scenario and revocation verification; no real attack required."
+			}
+		},
+		"roadmapTitle": "90-day methodology roadmap",
+		"roadmapLead": "An example sequence adaptable to homelab or team resources, not an execution schedule or deployment status.",
+		"phases": {
+			"baseline": {
+				"title": "Days 0–30 — Inventory and govern",
+				"actions": "Define assets, criticality, owners, dependencies, risks and existing control coverage. Measure the baseline before proposing tools.",
+				"deliverable": "Inventory, target profile, prioritized gaps and evidence criteria."
+			},
+			"pilot": {
+				"title": "Days 31–60 — Protect and detect",
+				"actions": "Pilot priority measures with CIS, SAMM/DSOMM and CTEM; verify results in authorized scope. Define detection scenarios and the telemetry needed.",
+				"deliverable": "Comparable proofs of concept, dated evidence and treatment backlog."
+			},
+			"standardize": {
+				"title": "Days 61–90 — Standardize, respond and recover",
+				"actions": "Stabilize validated controls, calibrate gates by risk, test playbooks and restores; measure delivery impact and reassess risk.",
+				"deliverable": "Verified controls, recovery exercises, indicators, exceptions and next cycle."
+			}
+		},
+		"deliverable": "Expected deliverable:",
+		"guardrails": "Reuse existing capabilities before buying, proportion controls to criticality, distinguish declared from verified, and never confuse absence of evidence with absence of risk."
 	}
 }
