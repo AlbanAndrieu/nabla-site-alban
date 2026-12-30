@@ -263,7 +263,11 @@ test("YubiKey inherits consistent header/footer Home and Back to Top icons", () 
 test("YubiKey E2E preflight reports Vercel challenges without masking app failures", () => {
 	const e2e = read("tests/yubikey.spec.ts");
 	assert.equal(e2e.split("async function openGuide").length - 1, 1);
-	assert.equal(e2e.split("import { expect, test").length - 1, 1);
+	const playwrightImports =
+		e2e.match(/import\s*\{[^}]*\}\s*from\s*"@playwright\/test"/g) ?? [];
+	assert.equal(playwrightImports.length, 1);
+	assert.match(playwrightImports[0], /\bexpect\b/);
+	assert.match(playwrightImports[0], /\btest\b/);
 	assert.equal(e2e.split("await openGuide(page, path)").length - 1, 6);
 	assert.equal(e2e.split('new RegExp(path + "$")').length - 1, 1);
 	assert.match(e2e, /x-vercel-mitigated/);
