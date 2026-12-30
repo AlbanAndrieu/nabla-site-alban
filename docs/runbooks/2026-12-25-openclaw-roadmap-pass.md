@@ -21,6 +21,7 @@ Le `ResourceWarning` de la suite Python est préexistant ; aucun échec de test.
 
 | A8 | RUNTIME | Comparaison commune FORMAT/DOC/CODE et mesures PT-01 NOT_RUN : adaptateur/version compatible non reçus ; contrats locaux PASS le 30/12, aucun wrapper retiré | docs/recettes/a8.md |
 
+| UX-02 | DEPENDENCY | UX-01 non livré sur master : `git merge-base --is-ancestor f96e1caf origin/master` retourne 1 le 30/12 ; même en-tête, ordre séquentiel explicite | openspec/changes/add-site-profile-menu/tasks.md |
 | UX-01 | RUNTIME | Dialogue et 15 contrats locaux PASS le 30/12 ; navigateur/Preview NOT_RUN : Workstation indisponible | docs/recettes/ux-01.md |
 | A6 | RUNTIME | Réception navigateur, SHA déployé et matériel NOT_RUN : Workstation indisponible ; dix contrats locaux PASS le 30/12 | docs/recettes/a6.md |
 | A9 | RUNTIME | Réception 1.4 NOT_RUN : budget opérationnel, SHA déployé et traces privées absents ; 1.1 vérifiée hors ligne, 1.2/1.3 hors périmètre OWNER autorisé | docs/recettes/a9.md |
@@ -82,3 +83,12 @@ chargement à l’ouverture, délai borné et retour du focus. Aucun nouveau
 correctif ni gain de performance inventé. La gate L3 locale PASS de cette
 Draft est distincte de la tâche navigateur 2.3, toujours ouverte. Fiche
 UX-01 existante conservée, parquée séparément de SEC pour éviter les doublons.
+
+## Dépendance UX-02 — 30 décembre
+
+La conception et les tâches ont été relues ; aucun code ni contrôle d’accès
+modifié. La roadmap exige UX-01 livré avant UX-02 sur le même en-tête.
+La Draft #463 porte toujours UX-01 ; `origin/master` est `229e73c8` et ne
+contient pas son commit. Coder reprend 1.1 après livraison revue de UX-01,
+sans demander ni exécuter une fusion dans cette passe. Ceci est une dépendance
+de livraison, pas une panne runtime ni une réception exécutée.
