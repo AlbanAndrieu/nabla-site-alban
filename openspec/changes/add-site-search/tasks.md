@@ -14,7 +14,7 @@ Aucune tâche n'est cochée sans preuve propre.
 - [x] 2.1 [CODE] Regrouper dans `RouteHeader` flux RSS, accueil, langue FR/EN et thème existant, sans doublon ; adapter `routeHeaderI18n.test.ts` et les tests de thème.
   Preuve : `unit-tests/routeHeaderI18n.test.ts` ; Playwright `responsive`, `theme-toggle`, `accessibility-keyboard`.
 - [x] 2.2 [CODE] Ajouter la loupe et la boîte de dialogue de recherche : `Ctrl+K`/`⌘K`, chargement à l'ouverture, états chargement, vide, aucun résultat et échec, messages FR/EN. Dépend de 1.1, 1.2 et 2.1. Preuve 30/12 : `SiteSearch.tsx`, 15 contrats recherche/en-tête PASS et typecheck PASS ; délai de 5 s, reprise, recherche locale et retour du focus. Réception navigateur NOT_RUN.
-- [ ] 2.3 [CODE] Tests Playwright : clavier, retour du focus, axe-core en clair et sombre, 320/390 px, aucune requête contenant la saisie. Dépend de 2.2. Scénarios écrits dans `tests/site-search.spec.ts` le 30/12 ; exécution navigateur/Preview NOT_RUN dans la devbox, donc tâche non cochée.
+- [x] 2.3 [CODE] Tests Playwright : clavier, retour du focus, axe-core en clair et sombre, 320/390 px, aucune requête contenant la saisie. Dépend de 2.2. Preuve 30/12 : `tests/site-search.spec.ts` PASS sous Chromium, build de production local ; Preview NOT_RUN.
 
 ## Recette
 

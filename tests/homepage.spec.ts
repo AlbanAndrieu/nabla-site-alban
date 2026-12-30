@@ -114,6 +114,6 @@ test.describe("Homepage Tests", () => {
 		await expect(page.locator("footer .footer-copyright")).toHaveText(
 			`© ${year} Alban Andrieu. Professionnel DevSecOps indépendant.`,
 		);
-		await expect(page.getByRole("link", { name: "Flux RSS de ce site" })).toBeVisible();
+		await expect(page.getByRole("contentinfo").getByRole("link", { name: "Flux RSS de ce site" })).toBeVisible();
 	});
 });
