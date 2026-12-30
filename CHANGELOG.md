@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.24.0...v0.24.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **recherche:** fermer la boîte au premier Échap et réparer Playwright (UX-01) ([#467](https://github.com/AlbanAndrieu/nabla-site-alban/issues/467)) ([7ffb2e5](https://github.com/AlbanAndrieu/nabla-site-alban/commit/7ffb2e5ee189fc240afda51a20ac3192baf20020))
+
 # [0.24.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.23.0...v0.24.0) (2026-12-30)
 
 
