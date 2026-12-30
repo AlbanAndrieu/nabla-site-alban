@@ -19,6 +19,8 @@ Le `ResourceWarning` de la suite Python est préexistant ; aucun échec de test.
 | A4/A7 | RUNTIME | A4 CLOSED ; A7 navigateur et attribution par route NOT_RUN : candidat et mesures comparables indisponibles | docs/recettes/a7.md |
 | A2/S1–S7 | RUNTIME | Réception OWNER/SERVICE et mesures S7 NOT_RUN : versions déployées et environnement comparable indisponibles ; les deux scripts candidats ont des consommateurs locaux | docs/recettes/a2.md |
 
+| A8 | RUNTIME | Comparaison commune FORMAT/DOC/CODE et mesures PT-01 NOT_RUN : adaptateur/version compatible non reçus ; contrats locaux PASS le 30/12, aucun wrapper retiré | docs/recettes/a8.md |
+
 ## Consolidation
 
 1. Statuts et preuves : distinguer le contrôle local corrigé du contrôle distant encore non reçu ; garder A1 et A3 en attente de réception.
@@ -26,6 +28,8 @@ Le `ResourceWarning` de la suite Python est préexistant ; aucun échec de test.
 3. A4/A7 : part code historique vérifiée par 28 contrats locaux PASS ; fiche A7 distincte pour ne pas rouvrir A4 ni dupliquer ses preuves. Aucun retrait CSS sans mesure représentative.
 4. A2/S1–S7 : catalogue V2 et 5 tests d'inventaire PASS ; imports et commandes just prouvent que les deux candidats doivent rester. Preuves dans la roadmap homelab, recette A2 réutilisée plutôt que dupliquée.
 5. Priorité : A1 avant tout nouveau lot. Aucun workflow ni contrôle de sécurité modifié. Optimisation de performance non entreprise : correction de formatage sans coût applicatif mesurable ; A4 conserve les mesures via sa recette.
+
+6. A8 (30/12) : reprise des seules Draft confirmées, lecture pure de roadmap extraite et contrats locaux vérifiés ; réutilisation de la fiche A8 existante. Aucune réimplémentation des routes communes ni gain de performance revendiqué. Mainteneurs Site/OpenClaw : reprendre la comparaison lorsque les versions compatibles sont reçues.
 
 ## Limite du diagnostic distant
 

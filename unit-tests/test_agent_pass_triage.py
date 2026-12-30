@@ -20,6 +20,7 @@ SPEC = importlib.util.spec_from_file_location("alban_agent_pass_triage", SOURCE)
 assert SPEC and SPEC.loader
 T = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(T)
+R = sys.modules["agent_pass_roadmap"]
 
 ROADMAP = "| **A1** | P0 | corrigé ; reste : OWNER_WAIT |\n| **A3** | P0 | à faire |\n| **A2** | P1 | à faire |\n"
 
@@ -111,7 +112,7 @@ class Selection(unittest.TestCase):
         self.assertEqual(self.pick("| A2 | P1 | x |\n| A3 | P0 | x |\n"), "ROADMAP_A3")
 
     def test_sub_rows_never_match_an_item(self):
-        self.assertEqual(T._row("SEC", ["| SEC-01 | x |"]), {})
+        self.assertEqual(R._row("SEC", ["| SEC-01 | x |"]), {})
         self.assertEqual(self.pick("| **A1** | CLOSED |\n"), "ROADMAP_IDLE")
 
     def test_cited_issue_state_is_not_the_row_status(self):
@@ -169,8 +170,8 @@ class Selection(unittest.TestCase):
         )
         self.assertEqual(self.pick(rows), "ROADMAP_A8")
         self.assertEqual(
-            T._row("A8", rows.splitlines()),
-            T._row("A8", rows.splitlines()[1:]),
+            R._row("A8", rows.splitlines()),
+            R._row("A8", rows.splitlines()[1:]),
         )
 
     def test_waiting_rows_and_conflicting_tags_do_not_trigger_model(self):
@@ -187,7 +188,7 @@ class Selection(unittest.TestCase):
                     "ROADMAP_IDLE",
                 )
         self.assertFalse(
-            T._row(
+            R._row(
                 "A1",
                 [
                     "| **A1** | P0 | **CODE_READY** code |",
@@ -242,7 +243,7 @@ class Selection(unittest.TestCase):
             self.assertIn("ACTIONABLE : non", out.getvalue())
 
     def test_auth_comes_after_the_validated_ranks(self):
-        self.assertEqual(T.PRIORITIES[-1], "AUTH")
+        self.assertEqual(R.PRIORITIES[-1], "AUTH")
         both = self.pick("| **AUTH** | P1 | client |\n| **A6** | P2 | x |\n")
         self.assertEqual(both, "ROADMAP_A6")
         alone = self.pick("| **AUTH** | P1 | client |\n")
