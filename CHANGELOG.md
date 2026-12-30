@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.23.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.22.0...v0.23.0) (2026-12-30)
+
+
+### Features
+
+* **security:** compléter CTEM, gestion des risques et méthodologies ([#463](https://github.com/AlbanAndrieu/nabla-site-alban/issues/463)) ([5ebcca2](https://github.com/AlbanAndrieu/nabla-site-alban/commit/5ebcca2c9cf242fda6fd8f79a44a814634420c02))
+
 # [0.22.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.21.0...v0.22.0) (2026-12-29)
 
 
