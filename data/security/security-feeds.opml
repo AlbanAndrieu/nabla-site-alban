@@ -5,6 +5,12 @@
     <outline type="rss" text="CISA Alerts" xmlUrl="https://www.cisa.gov/cybersecurity-advisories/all.xml" category="security" nablaCtidPriority="1" nablaScope="global" />
     <outline type="rss" text="CERT-FR" xmlUrl="https://cert.cyber.gouv.fr/feed/" category="security" nablaCtidPriority="2" nablaScope="global" />
     <outline type="rss" text="CERT/CC" xmlUrl="https://www.kb.cert.org/vulfeed/" category="security" nablaCtidPriority="3" nablaScope="global" />
+    <outline type="rss" text="Microsoft Security Update Guide" xmlUrl="https://api.msrc.microsoft.com/update-guide/rss" category="security" />
+    <outline type="rss" text="Palo Alto Networks Security Advisories" xmlUrl="https://security.paloaltonetworks.com/rss.xml" category="network" />
+    <outline type="rss" text="Node.js Security Releases" xmlUrl="https://nodejs.org/en/feed/vulnerability.xml" category="development" />
+    <outline type="rss" text="Kubernetes Official CVE Feed" xmlUrl="https://kubernetes.io/docs/reference/issues-security/official-cve-feed/feed.xml" category="infrastructure" />
+    <outline type="rss" text="GitHub Blog Security" xmlUrl="https://github.blog/tag/security/feed/" category="development" />
+    <outline type="rss" text="Aqua Security Blog" xmlUrl="https://blog.aquasec.com/rss.xml" category="security" />
     <outline type="rss" text="blogs.jpcert.or.jp" xmlUrl="https://blogs.jpcert.or.jp/en/atom.xml" category="security" />
     <outline type="rss" text="www.incibe.es" xmlUrl="https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed" category="security" />
     <outline type="rss" text="isc.sans.edu" xmlUrl="https://isc.sans.edu/rssfeed.xml" category="security" />

@@ -31,8 +31,8 @@ test("Node 24.22.1 LTS is the single Docker, Dagger and local runtime", () => {
 	assert.match(source("justfile"), /dagger call check-node-lts --source=\./);
 });
 
-test("Next.js 16.4.6 Active LTS and runtime lock metadata remain coherent", () => {
-	assert.equal(pkg.dependencies.next, "16.4.6");
+test("Next.js 16.5.3 Active LTS and runtime lock metadata remain coherent", () => {
+	assert.equal(pkg.dependencies.next, "16.5.3");
 	assert.equal(packages[""].dependencies.next, pkg.dependencies.next);
 	assert.deepEqual(packages[""].engines, pkg.engines);
 	assert.equal(packages["node_modules/next"].version, pkg.dependencies.next);

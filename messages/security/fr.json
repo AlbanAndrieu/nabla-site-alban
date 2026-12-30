@@ -930,6 +930,12 @@
 			"catalogDomains": "Domaines du catalogue V2",
 			"securityTopics": "Thèmes de sécurité",
 			"taxonomyNote": "Catégories du catalogue V2 et thèmes de sécurité ; un article peut relever de plusieurs domaines, sans preuve d'impact sur un service.",
+			"type": "Type de signal",
+			"types": {
+				"vulnerability": "Vulnérabilités",
+				"incident": "Incidents",
+				"watch": "Veille"
+			},
 			"categories": {
 				"ai": "IA, LLM et GPU",
 				"automation": "Automatisation",

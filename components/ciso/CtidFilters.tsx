@@ -2,6 +2,7 @@
 
 import type { AppLocale } from "@/i18n/routing";
 import type { NewsFilters } from "@/lib/ctidView";
+import type { NewsType } from "@/lib/newsType";
 import {
 	catalogCategories,
 	type NewsCategory,
@@ -50,6 +51,8 @@ export type CtidCopy = {
 	catalogDomains: string;
 	securityTopics: string;
 	taxonomyNote: string;
+	type: string;
+	types: Record<NewsType, string>;
 };
 
 export const initialFilters: NewsFilters = {
@@ -57,6 +60,7 @@ export const initialFilters: NewsFilters = {
 	source: "",
 	sourceKind: "all",
 	category: "all",
+	type: "all",
 	severity: "all",
 	days: 7,
 	sort: "risk",

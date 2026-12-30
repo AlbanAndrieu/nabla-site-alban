@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -43,7 +43,8 @@ function parseArgs(argv) {
 	};
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// realpath: on macOS the temp dir /var is a symlink to /private/var.
+if (realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const args = parseArgs(process.argv.slice(2));
 	const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 	const repoRoot = path.resolve(scriptDir, "..");

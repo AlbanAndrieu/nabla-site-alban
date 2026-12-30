@@ -103,3 +103,56 @@ test("24-hour counters and source filters count only the retrieved recent articl
 		1,
 	);
 });
+
+test("CTID splits news into vulnerability, incident and watch like the Slack digest", async () => {
+	const { newsType } = await import("../lib/newsType");
+	const { typeCounts } = await import("../lib/ctidView");
+	assert.equal(
+		newsType({ title: "Ransomware gang exploits CVE-2026-12345" }),
+		"vulnerability",
+	);
+	assert.equal(
+		newsType({
+			title: "Multiples vulnérabilités",
+			link: "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-0001/",
+		}),
+		"vulnerability",
+	);
+	assert.equal(
+		newsType({ title: "Retailer confirms data breach after cyberattack" }),
+		"incident",
+	);
+	assert.equal(newsType({ title: "Kubernetes v1.36 release" }), "watch");
+	const digest = selectCtidDigest([
+		{
+			title: "CVE-2026-10001 in Grafana",
+			source: "A",
+			link: "https://example.com/a",
+			pubDate: "2026-11-28T10:00:00Z",
+		},
+		{
+			title: "Hospital hit by ransomware attack",
+			source: "B",
+			link: "https://example.com/b",
+			pubDate: "2026-11-28T10:00:00Z",
+		},
+		{
+			title: "Zero trust guidance",
+			source: "C",
+			link: "https://example.com/c",
+			pubDate: "2026-11-28T10:00:00Z",
+		},
+	]);
+	const all = [...digest.homelab, ...digest.global, ...digest.other];
+	assert.deepEqual(typeCounts(all, filters, now), {
+		vulnerability: 1,
+		incident: 1,
+		watch: 1,
+	});
+	assert.deepEqual(
+		filterNews(all, { ...filters, type: "incident" }, now).map(
+			(item) => item.source,
+		),
+		["B"],
+	);
+});
