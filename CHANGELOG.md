@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.25.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.24.1...v0.25.0) (2026-12-30)
+
+
+### Features
+
+* **ctid:** type Vulnérabilités / Incidents / Veille, flux d'avis et Next 16.5.3 ([#464](https://github.com/AlbanAndrieu/nabla-site-alban/issues/464)) ([a4491c0](https://github.com/AlbanAndrieu/nabla-site-alban/commit/a4491c0d9132547913d3ccebb39569f07e881e7d))
+
 ## [0.24.1](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.24.0...v0.24.1) (2026-12-30)
 
 
