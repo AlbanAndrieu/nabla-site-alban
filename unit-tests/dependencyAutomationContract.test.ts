@@ -15,6 +15,7 @@ type RenovateRule = {
 	minimumReleaseAge?: string;
 	internalChecksFilter?: string;
 	dependencyDashboardApproval?: boolean;
+	automerge?: boolean;
 };
 
 type RenovateConfig = {
@@ -23,6 +24,9 @@ type RenovateConfig = {
 	enabledManagers?: string[];
 	dependencyDashboard?: boolean;
 	automerge?: boolean;
+	automergeType?: string;
+	platformAutomerge?: boolean;
+	ignoreTests?: boolean;
 	rebaseWhen?: string;
 	prConcurrentLimit?: number;
 	branchConcurrentLimit?: number;
@@ -56,6 +60,12 @@ test("routine dependency updates have one conservative Renovate owner", async ()
 	assert.equal(config.timezone, "Europe/Paris");
 	assert.equal(config.dependencyDashboard, true);
 	assert.equal(config.automerge, false);
+	assert.equal(config.automergeType, "pr");
+	assert.equal(config.platformAutomerge, false);
+	assert.equal(config.ignoreTests, false);
+	const automatic = config.packageRules?.[0];
+	assert.deepEqual(automatic?.matchUpdateTypes, ["minor", "patch"]);
+	assert.equal(automatic?.automerge, true);
 	assert.equal(config.rebaseWhen, "conflicted");
 	assert.equal(config.prConcurrentLimit, 2);
 	assert.equal(config.branchConcurrentLimit, 2);
@@ -141,4 +151,15 @@ test("automation tooling shares one monthly Renovate group", async () => {
 	assert.equal(automation.groupName, "automation toolchain");
 	assert.equal(automation.groupSlug, "automation-toolchain");
 	assert.deepEqual(automation.schedule, ["* 0-3 1 * *"]);
+});
+
+test("Dependabot auto-merge requires semver patch/minor and enforced checks", async () => {
+	const workflow = await readFile(".github/workflows/dependabot-automerge.yml", "utf8");
+	assert.match(workflow, /version-update:semver-patch/);
+	assert.match(workflow, /version-update:semver-minor/);
+	assert.match(workflow, /required_status_checks/);
+	assert.match(workflow, /allow_auto_merge/);
+	assert.match(workflow, /--match-head-commit/);
+	assert.match(workflow, /steps.app-token.outputs.token/);
+	assert.doesNotMatch(workflow, /pull_request_target/);
 });

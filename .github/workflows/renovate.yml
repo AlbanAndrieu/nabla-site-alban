@@ -1,0 +1,62 @@
+---
+name: Renovate
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # Fail closed: a missing App credential must never look like a green scan.
+      - name: Require Renovate App credentials
+        env:
+          CLIENT_ID: ${{ vars.RENOVATE_APP_CLIENT_ID }}
+          # Boolean only: the private key itself never enters this step's environment.
+          HAS_PRIVATE_KEY: ${{ secrets.RENOVATE_APP_PRIVATE_KEY != '' }}
+        run: |
+          if [ -z "${CLIENT_ID}" ] || [ "${HAS_PRIVATE_KEY}" != "true" ]; then
+            echo "::error::RENOVATE_APP_CLIENT_ID (variable) or RENOVATE_APP_PRIVATE_KEY (secret) is missing; no dependency scan ran."
+            exit 1
+          fi
+
+      # Short-lived token scoped to this repository installation.
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+          permission-checks: write
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+          permission-statuses: write
+          permission-vulnerability-alerts: read
+          permission-workflows: write
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Renovate
+        uses: renovatebot/github-action@6207c0d561960041bfbfef7521f6603c895b286a # v48.0.4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          # L'image par défaut de l'action (40) rejette minimumReleaseAgeBehaviour.
+          renovate-version: 45.32.2
+        env:
+          RENOVATE_REPOSITORIES: AlbanAndrieu/nabla-site-alban
+          RENOVATE_CONFIG_FILE: renovate.json
