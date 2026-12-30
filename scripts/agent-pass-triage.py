@@ -349,7 +349,9 @@ def _row(item: str, lines: list[str]) -> dict[str, str]:
         if len(tagged) != 1 or tagged[0][1] != "CODE_READY":
             return {}
         matches = [tagged[0][0]]
-    elif not matches or any(CLOSED.search(LINK_STATE.sub("]", line)) for line in matches):
+    elif not matches or any(
+        CLOSED.search(LINK_STATE.sub("]", line)) for line in matches
+    ):
         return {}
     return {item: hashlib.sha256("\n".join(matches).encode()).hexdigest()}
 
@@ -391,11 +393,12 @@ def select(
                 "MASTER_CI_RED",
                 f"gh run view {int(r.get('databaseId'))} --log-failed",
             )
-    # Une PR roadmap/agent déjà ouverte est la cible de reprise, jamais une micro-PR de plus.
+    # Seule une Draft confirmée est reprise ; une Ready indépendante reste intacte.
     for p in prs:
         name = p.get("headRefName", "")
         if (
             name != branch
+            and p.get("isDraft") is True
             and name.startswith(BRANCH_PREFIXES)
             and any(
                 t in str(p.get("title", "")).lower()
@@ -419,7 +422,10 @@ def select(
             f"ROADMAP_{item}",
             f"grep -nE {shlex.quote(f'^[|] *[*]*{item}[*]* [|]')} {shlex.quote(str(root / source))}",
         )
-    return "ROADMAP_IDLE", "echo 'aucune tâche autonome disponible ; reçus en attente conservés'"
+    return (
+        "ROADMAP_IDLE",
+        "echo 'aucune tâche autonome disponible ; reçus en attente conservés'",
+    )
 
 
 def help_link(anchor: str = "", style: str = "markdown") -> str:

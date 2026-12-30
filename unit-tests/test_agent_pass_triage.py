@@ -311,10 +311,36 @@ class Selection(unittest.TestCase):
         pr = {
             "number": 400,
             "title": "docs(roadmap): x",
+            "isDraft": True,
             "headRefName": "docs/roadmap-x",
             "mergeable": "MERGEABLE",
         }
         self.assertEqual(self.pick(ROADMAP, prs=[pr]), "REUSE_PR_#400")
+
+    def test_ready_or_unknown_pr_is_not_reused(self):
+        for draft in (False, None):
+            with self.subTest(isDraft=draft):
+                pr = {
+                    "number": 400,
+                    "title": "docs(roadmap): lot indépendant",
+                    "headRefName": "docs/roadmap-autre",
+                    "mergeable": "MERGEABLE",
+                }
+                if draft is not None:
+                    pr["isDraft"] = draft
+                self.assertEqual(self.pick(ROADMAP, prs=[pr]), "ROADMAP_A3")
+
+    def test_a5_stays_deferred_even_with_code_ready(self):
+        self.assertEqual(
+            self.pick("| **A5** | P0 | **CODE_READY** paiement |\n"),
+            "ROADMAP_IDLE",
+        )
+
+    def test_missing_gate_blocks_code_ready(self):
+        self.assertEqual(
+            self.pick("| **A8** | P1 | **CODE_READY** fixtures |\n", gate("NOT_RUN")),
+            "GATE_NOT_RUN",
+        )
 
     def test_incomplete_observation_is_not_an_empty_one(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -446,6 +472,19 @@ class Report(unittest.TestCase):
             with patch.object(T, "observe", return_value=([], [])):
                 text = T.report(root, state, "feat/x", sha, "")
             self.assertIn("Porte : NOT_RUN", text)
+            self.assertNotIn("✅", text)
+
+    def test_missing_sha_cannot_validate_a_passing_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            sha = sh(root, "git", "rev-parse", "HEAD")
+            state = Path(tmp) / "state"
+            state.mkdir()
+            (state / "result.json").write_text(json.dumps({"status": "PASS"}))
+            with patch.object(T, "observe", return_value=([], [])):
+                text = T.report(root, state, "feat/x", sha, "")
+            self.assertIn("Porte : NOT_RUN", text)
+            self.assertIn("TESTED : NOT_RUN", text)
             self.assertNotIn("✅", text)
 
     def test_help_links_follow_the_requested_style(self):
