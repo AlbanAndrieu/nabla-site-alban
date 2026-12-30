@@ -21,6 +21,7 @@ Le `ResourceWarning` de la suite Python est préexistant ; aucun échec de test.
 
 | A8 | RUNTIME | Comparaison commune FORMAT/DOC/CODE et mesures PT-01 NOT_RUN : adaptateur/version compatible non reçus ; contrats locaux PASS le 30/12, aucun wrapper retiré | docs/recettes/a8.md |
 
+| UX-01 | RUNTIME | Dialogue et 15 contrats locaux PASS le 30/12 ; navigateur/Preview NOT_RUN : Workstation indisponible | docs/recettes/ux-01.md |
 | A6 | RUNTIME | Réception navigateur, SHA déployé et matériel NOT_RUN : Workstation indisponible ; dix contrats locaux PASS le 30/12 | docs/recettes/a6.md |
 | A9 | RUNTIME | Réception 1.4 NOT_RUN : budget opérationnel, SHA déployé et traces privées absents ; 1.1 vérifiée hors ligne, 1.2/1.3 hors périmètre OWNER autorisé | docs/recettes/a9.md |
 | SEC | RUNTIME | CTID/FreshRSS NOT_RUN : SHAs déployés, preuve H21 et accès privé absents ; 21 contrats locaux et rss:check PASS le 30/12 | docs/recettes/sec.md |
@@ -72,3 +73,12 @@ Dix contrats hors ligne de clavier, mouvement réduit, navigation, locale et
 locales ne mesurent ni contraste réel ni débordement navigateur. Aucun code
 applicatif modifié et aucune fausse validation WCAG. Réception au SHA servi
 réservée au mainteneur Site lorsque Workstation et candidat sont disponibles.
+
+## Consolidation UX-01 — 30 décembre
+
+Les 15 contrats du dialogue, de la recherche pure et de l’en-tête passent
+à nouveau ; inspection de `SiteSearch.tsx` : requête index sans saisie,
+chargement à l’ouverture, délai borné et retour du focus. Aucun nouveau
+correctif ni gain de performance inventé. La gate L3 locale PASS de cette
+Draft est distincte de la tâche navigateur 2.3, toujours ouverte. Fiche
+UX-01 existante conservée, parquée séparément de SEC pour éviter les doublons.

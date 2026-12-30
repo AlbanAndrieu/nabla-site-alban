@@ -18,5 +18,5 @@ Aucune tâche n'est cochée sans preuve propre.
 
 ## Recette
 
-- [ ] **Porte complète** — accès requis : poste Node 24/npm 12. Commande : `npm run quality:agent:publish` sur le commit livré. Attendu : `QG_PUBLISH_PROOF_WRITTEN`. Retour arrière : annuler le commit de la tranche.
+- [x] **Porte complète** — preuve locale `QG_PUBLISH_PROOF_OK` sur `b3be2cb13fcd53fe0b4156ef39fc96b9e42df5d2` le 30/12 ; ne vaut pas réception navigateur. accès requis : poste Node 24/npm 12. Commande : `npm run quality:agent:publish` sur le commit livré. Attendu : `QG_PUBLISH_PROOF_WRITTEN`. Retour arrière : annuler le commit de la tranche.
 - [ ] **Site déployé** — accès requis : navigateur public. Sur `/` et `/fr`, ouvrir la recherche, saisir `securite`, suivre un résultat, puis changer langue et thème, au clavier et à 390 px. Attendu : lien dans la bonne langue, thème conservé, aucune requête contenant la saisie. Retour arrière : annuler la fusion.
