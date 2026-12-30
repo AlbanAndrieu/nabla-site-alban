@@ -2,7 +2,7 @@
 
 ## Item
 
-SEC P1, SEC-01–07 : code historique conservé ; 21 tests ciblés PASS le 23/12.
+SEC P1, SEC-01–07 : code historique conservé ; 21 contrats ciblés et `npm run rss:check` PASS le 30/12 sur le candidat.
 Le contrat `unit-tests/securityRssOpml.test.mjs` confirme 92 flux et 12 domaines,
 avec le flux Atlas ajouté par #422, non une réalisation de cette passe.
 
@@ -44,4 +44,4 @@ Suivre les résidus [OpenSpec SEC](../../openspec/changes/receive-cyber-portal-s
 NOT_RUN : déploiements candidats, preuve H21 et accès privé FreshRSS non reçus
 ici. Responsables : mainteneurs Site/FastAPI/Compose ; déclencheur : SHAs déployés
 et preuves producteur disponibles sur Workstation. Conserver les preuves privées
-localement, joindre seulement un reçu expurgé à la PR #429.
+localement, joindre seulement un reçu expurgé à la PR du candidat réceptionné.

@@ -21,6 +21,7 @@ Le `ResourceWarning` de la suite Python est préexistant ; aucun échec de test.
 
 | A8 | RUNTIME | Comparaison commune FORMAT/DOC/CODE et mesures PT-01 NOT_RUN : adaptateur/version compatible non reçus ; contrats locaux PASS le 30/12, aucun wrapper retiré | docs/recettes/a8.md |
 
+| SEC | RUNTIME | CTID/FreshRSS NOT_RUN : SHAs déployés, preuve H21 et accès privé absents ; 21 contrats locaux et rss:check PASS le 30/12 | docs/recettes/sec.md |
 | SEC / UX | RUNTIME | CTID/FreshRSS et WebMCP réel NOT_RUN (producteurs absents) ; dialogue UX-01 CODED/TESTED, navigateur/Preview NOT_RUN (Workstation indisponible) | docs/recettes/sec.md ; docs/recettes/ux-01.md |
 
 ## Consolidation
@@ -39,3 +40,14 @@ Le téléchargement du journal GitHub redirige vers un stockage refusé par le
 proxy (403). Aucun contournement ni relance payante : la reproduction locale
 utilise les hooks verrouillés du dépôt. Le résultat de publication exact sera
 consigné dans la Draft ; ce fichier n'atteste ni L3 ni CI verte par anticipation.
+
+## Réexamen SEC — 30 décembre
+
+Les 21 contrats CTID/FreshRSS et `npm run rss:check` passent sur le candidat.
+Inspection de `lib/server/freshRssPublic.ts` et `lib/server/rssRelevancePublic.ts` :
+publication fermée sans opt-in, abonnements limités au registre canonique,
+classification optionnelle validée avant jointure ; aucun appel LLM ajouté.
+La fiche SEC existante est conservée, sans dupliquer les tâches OpenSpec ni
+cocher leur réception. SEC est parqué séparément de UX pour que son reçu absent
+ne masque pas A9, prochain lot de code. Aucun gain de performance revendiqué :
+les mesures de fraîcheur nécessitent les producteurs réellement déployés.
