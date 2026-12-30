@@ -11,11 +11,6 @@
 		"backHome": "Back to home",
 		"backToTop": "Back to top",
 		"backToTopAria": "Back to top of page",
-		"localeSwitcherLabel": "Language",
-		"languageName": {
-			"en": "English",
-			"fr": "French"
-		},
 		"switchLanguage": "Switch language",
 		"rssFeedAria": "RSS feed for this site",
 		"copyright": "© {year} Alban Andrieu. Independent DevSecOps Professional.",
@@ -28,6 +23,18 @@
 			"nabla": "Nabla",
 			"truenas": "TrueNAS",
 			"contact": "Contact"
+		},
+		"search": {
+			"open": "Search this site",
+			"title": "Site search",
+			"close": "Close",
+			"label": "Your search",
+			"loading": "Loading the index…",
+			"error": "Index unavailable. Please retry.",
+			"empty": "Enter words to find a page.",
+			"count": "{count, plural, =0 {No results} one {# result} other {# results}}",
+			"retry": "Retry",
+			"contact": "Contact Alban"
 		}
 	},
 	"checkout": {
@@ -1437,7 +1444,9 @@
 		}
 	},
 	"account": {
-		"meta": { "title": "Account" },
+		"meta": {
+			"title": "Account"
+		},
 		"heading": "Account",
 		"intro": "Sign in with your Nabla account through Keycloak.",
 		"submit": "Sign in with Keycloak",

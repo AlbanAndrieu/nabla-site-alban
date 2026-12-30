@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.22.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.21.0...v0.22.0) (2026-12-29)
+
+
+### Features
+
+* **en-tête:** RSS, accueil, langue et thème regroupés à droite (UX-01) ([#462](https://github.com/AlbanAndrieu/nabla-site-alban/issues/462)) ([1b1d1cc](https://github.com/AlbanAndrieu/nabla-site-alban/commit/1b1d1cca8c4db166516e91ec55861c16cb731a60))
+
 # [0.21.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.20.0...v0.21.0) (2026-12-28)
 
 

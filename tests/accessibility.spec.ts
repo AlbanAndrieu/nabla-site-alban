@@ -337,7 +337,7 @@ test.describe("Accessibility Tests", () => {
 		await page.goto("/");
 
 		// Use the server-rendered locale switcher instead of a widget injected asynchronously.
-		const focusTarget = page.locator("#route-header-locale");
+		const focusTarget = page.locator("#route-header-locale a").first();
 		await expect(focusTarget).toBeVisible();
 		await focusTarget.focus();
 

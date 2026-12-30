@@ -96,41 +96,37 @@ test.describe("Responsive Design Tests", () => {
 		await page.goto("/architecture", { waitUntil: "domcontentloaded" });
 		await expectNoHorizontalOverflow(page);
 
-		const nav = page.locator("header nav").first();
-		const locale = page.locator('header label[for="route-header-locale"]');
-		const localeLabel = locale.locator(":scope > span");
-		const localeSelect = page.locator("#route-header-locale");
+		const nav = page.locator("header nav").last();
+		const locale = page.locator("#route-header-locale");
+		await expect(page.locator('header a[href="/feed.xml"]')).toHaveCount(1);
 		await expect(nav).toBeVisible();
 		await expect(locale).toBeVisible();
-		await expect(localeLabel).toBeVisible();
-		await expect(localeSelect).toBeVisible();
+		await expect(locale.getByRole("link", { name: "English" })).toHaveAttribute(
+			"aria-current",
+			"true",
+		);
+		await expect(
+			locale.getByRole("link", { name: "Français" }),
+		).toHaveAttribute("href", "/fr/architecture");
 
 		const tabletNavBox = await nav.boundingBox();
 		const tabletLocaleBox = await locale.boundingBox();
 		expect(tabletNavBox).not.toBeNull();
 		expect(tabletLocaleBox).not.toBeNull();
 		if (tabletNavBox && tabletLocaleBox) {
-			expect(tabletNavBox.y + tabletNavBox.height).toBeLessThanOrEqual(
-				tabletLocaleBox.y + 1,
+			expect(tabletLocaleBox.y + tabletLocaleBox.height).toBeLessThanOrEqual(
+				tabletNavBox.y + 1,
 			);
 		}
 
-		await page.setViewportSize({ width: 375, height: 667 });
+		await page.setViewportSize({ width: 390, height: 844 });
 		await expectNoHorizontalOverflow(page);
-		await expect(localeLabel).toBeVisible();
-		const mobileLocaleBox = await locale.boundingBox();
-		const mobileSelectBox = await localeSelect.boundingBox();
-		expect(mobileLocaleBox).not.toBeNull();
-		expect(mobileSelectBox).not.toBeNull();
-		if (mobileLocaleBox && mobileSelectBox) {
-			expect(mobileSelectBox.width).toBeGreaterThanOrEqual(
-				mobileLocaleBox.width - 2,
-			);
-		}
+		await expectContainedInViewport(page, "#theme-toggle-root", 390);
 
 		await page.setViewportSize({ width: 320, height: 568 });
 		await expectNoHorizontalOverflow(page);
 		await expectContainedInViewport(page, "#route-header-locale", 320);
+		await expectContainedInViewport(page, "#theme-toggle-root", 320);
 	});
 
 	test("shared contact, policy, and footer chrome stays width-safe", async ({

@@ -11,11 +11,6 @@
 		"backHome": "Retour à l’accueil",
 		"backToTop": "Retour en haut",
 		"backToTopAria": "Retour en haut de la page",
-		"localeSwitcherLabel": "Langue",
-		"languageName": {
-			"en": "Anglais",
-			"fr": "Français"
-		},
 		"switchLanguage": "Changer de langue",
 		"rssFeedAria": "Flux RSS de ce site",
 		"copyright": "© {year} Alban Andrieu. Professionnel DevSecOps indépendant.",
@@ -28,6 +23,18 @@
 			"nabla": "Nabla",
 			"truenas": "TrueNAS",
 			"contact": "Contact"
+		},
+		"search": {
+			"open": "Rechercher dans le site",
+			"title": "Recherche du site",
+			"close": "Fermer",
+			"label": "Votre recherche",
+			"loading": "Chargement de l’index…",
+			"error": "Index indisponible. Réessayez.",
+			"empty": "Saisissez des mots pour rechercher une page.",
+			"count": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+			"retry": "Réessayer",
+			"contact": "Contacter Alban"
 		}
 	},
 	"checkout": {
@@ -1437,7 +1444,9 @@
 		}
 	},
 	"account": {
-		"meta": { "title": "Compte" },
+		"meta": {
+			"title": "Compte"
+		},
 		"heading": "Compte",
 		"intro": "Connectez-vous avec votre compte Nabla via Keycloak.",
 		"submit": "Se connecter avec Keycloak",

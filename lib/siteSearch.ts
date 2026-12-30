@@ -3,6 +3,10 @@ import { GUIDE_COPY } from "@/app/[locale]/security/yubikey/content";
 import type { AppLocale } from "@/i18n/routing";
 import { architectureMetadata } from "@/lib/architectureMetadata";
 import {
+	METHODOLOGY_METHODS,
+	methodologyAnchor,
+} from "@/lib/securityMethodology";
+import {
 	canonicalPagePath,
 	SEO_PAGE_SLUGS,
 	type SeoPageSlug,
@@ -56,6 +60,14 @@ export function buildSiteSearchIndex(locale: AppLocale): SiteSearchPage[] {
 			title: security.ctemPage.title,
 			description: security.ctemPage.description,
 		},
+		"security/risk-management": {
+			title: security.riskPage.title,
+			description: security.riskPage.description,
+		},
+		"security/methodology": {
+			title: security.methodologyPage.title,
+			description: security.methodologyPage.description,
+		},
 		"security/yubikey": GUIDE_COPY[locale].meta,
 		ai: ai.ai.meta,
 		architecture: architectureMetadata(locale),
@@ -91,7 +103,18 @@ export function buildSiteSearchIndex(locale: AppLocale): SiteSearchPage[] {
 							description: copy.description,
 						};
 					})
-				: [];
+				: slug === "security/methodology"
+					? METHODOLOGY_METHODS.map(({ id }) => {
+							const copy = security.methodologyPage.methods[id];
+							const anchor = methodologyAnchor(id);
+							return {
+								anchor,
+								href: `${href}#${anchor}`,
+								title: copy.name,
+								description: copy.purpose,
+							};
+						})
+					: [];
 		return { slug, href, title, description, sections };
 	});
 }

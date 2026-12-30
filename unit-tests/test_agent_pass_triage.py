@@ -20,6 +20,7 @@ SPEC = importlib.util.spec_from_file_location("alban_agent_pass_triage", SOURCE)
 assert SPEC and SPEC.loader
 T = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(T)
+R = sys.modules["agent_pass_roadmap"]
 
 ROADMAP = "| **A1** | P0 | corrigé ; reste : OWNER_WAIT |\n| **A3** | P0 | à faire |\n| **A2** | P1 | à faire |\n"
 
@@ -111,7 +112,7 @@ class Selection(unittest.TestCase):
         self.assertEqual(self.pick("| A2 | P1 | x |\n| A3 | P0 | x |\n"), "ROADMAP_A3")
 
     def test_sub_rows_never_match_an_item(self):
-        self.assertEqual(T._row("SEC", ["| SEC-01 | x |"]), {})
+        self.assertEqual(R._row("SEC", ["| SEC-01 | x |"]), {})
         self.assertEqual(self.pick("| **A1** | CLOSED |\n"), "ROADMAP_IDLE")
 
     def test_cited_issue_state_is_not_the_row_status(self):
@@ -169,8 +170,8 @@ class Selection(unittest.TestCase):
         )
         self.assertEqual(self.pick(rows), "ROADMAP_A8")
         self.assertEqual(
-            T._row("A8", rows.splitlines()),
-            T._row("A8", rows.splitlines()[1:]),
+            R._row("A8", rows.splitlines()),
+            R._row("A8", rows.splitlines()[1:]),
         )
 
     def test_waiting_rows_and_conflicting_tags_do_not_trigger_model(self):
@@ -187,7 +188,7 @@ class Selection(unittest.TestCase):
                     "ROADMAP_IDLE",
                 )
         self.assertFalse(
-            T._row(
+            R._row(
                 "A1",
                 [
                     "| **A1** | P0 | **CODE_READY** code |",
@@ -242,7 +243,7 @@ class Selection(unittest.TestCase):
             self.assertIn("ACTIONABLE : non", out.getvalue())
 
     def test_auth_comes_after_the_validated_ranks(self):
-        self.assertEqual(T.PRIORITIES[-1], "AUTH")
+        self.assertEqual(R.PRIORITIES[-1], "AUTH")
         both = self.pick("| **AUTH** | P1 | client |\n| **A6** | P2 | x |\n")
         self.assertEqual(both, "ROADMAP_A6")
         alone = self.pick("| **AUTH** | P1 | client |\n")
@@ -311,10 +312,36 @@ class Selection(unittest.TestCase):
         pr = {
             "number": 400,
             "title": "docs(roadmap): x",
+            "isDraft": True,
             "headRefName": "docs/roadmap-x",
             "mergeable": "MERGEABLE",
         }
         self.assertEqual(self.pick(ROADMAP, prs=[pr]), "REUSE_PR_#400")
+
+    def test_ready_or_unknown_pr_is_not_reused(self):
+        for draft in (False, None):
+            with self.subTest(isDraft=draft):
+                pr = {
+                    "number": 400,
+                    "title": "docs(roadmap): lot indépendant",
+                    "headRefName": "docs/roadmap-autre",
+                    "mergeable": "MERGEABLE",
+                }
+                if draft is not None:
+                    pr["isDraft"] = draft
+                self.assertEqual(self.pick(ROADMAP, prs=[pr]), "ROADMAP_A3")
+
+    def test_a5_stays_deferred_even_with_code_ready(self):
+        self.assertEqual(
+            self.pick("| **A5** | P0 | **CODE_READY** paiement |\n"),
+            "ROADMAP_IDLE",
+        )
+
+    def test_missing_gate_blocks_code_ready(self):
+        self.assertEqual(
+            self.pick("| **A8** | P1 | **CODE_READY** fixtures |\n", gate("NOT_RUN")),
+            "GATE_NOT_RUN",
+        )
 
     def test_incomplete_observation_is_not_an_empty_one(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -446,6 +473,19 @@ class Report(unittest.TestCase):
             with patch.object(T, "observe", return_value=([], [])):
                 text = T.report(root, state, "feat/x", sha, "")
             self.assertIn("Porte : NOT_RUN", text)
+            self.assertNotIn("✅", text)
+
+    def test_missing_sha_cannot_validate_a_passing_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(tmp)
+            sha = sh(root, "git", "rev-parse", "HEAD")
+            state = Path(tmp) / "state"
+            state.mkdir()
+            (state / "result.json").write_text(json.dumps({"status": "PASS"}))
+            with patch.object(T, "observe", return_value=([], [])):
+                text = T.report(root, state, "feat/x", sha, "")
+            self.assertIn("Porte : NOT_RUN", text)
+            self.assertIn("TESTED : NOT_RUN", text)
             self.assertNotIn("✅", text)
 
     def test_help_links_follow_the_requested_style(self):

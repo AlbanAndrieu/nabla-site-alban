@@ -86,7 +86,7 @@ for (const locale of ["en", "fr"] as const) {
 		assert.match(page, /<SecurityCoreSections locale=\{locale\}/);
 	});
 
-	test(`${locale}: cybersecurity Atlas pages reuse their public metadata`, async () => {
+	test(`${locale}: cybersecurity Atlas and risk pages reuse their public metadata`, async () => {
 		const index = buildSiteSearchIndex(locale);
 		const copy = JSON.parse(
 			await readFile(
@@ -97,6 +97,7 @@ for (const locale of ["en", "fr"] as const) {
 		for (const [slug, pageCopy] of [
 			["security/atlas", copy.atlasPage],
 			["security/atlas/models", copy.atlasModelsPage],
+			["security/risk-management", copy.riskPage],
 		] as const) {
 			assert.deepEqual(
 				index.find((page) => page.slug === slug),
