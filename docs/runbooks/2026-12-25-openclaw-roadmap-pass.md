@@ -21,6 +21,8 @@ Le `ResourceWarning` de la suite Python est préexistant ; aucun échec de test.
 
 | A8 | RUNTIME | Comparaison commune FORMAT/DOC/CODE et mesures PT-01 NOT_RUN : adaptateur/version compatible non reçus ; contrats locaux PASS le 30/12, aucun wrapper retiré | docs/recettes/a8.md |
 
+| SEC / UX | RUNTIME | CTID/FreshRSS et WebMCP réel NOT_RUN (producteurs absents) ; dialogue UX-01 CODED/TESTED, navigateur/Preview NOT_RUN (Workstation indisponible) | docs/recettes/sec.md ; docs/recettes/ux-01.md |
+
 ## Consolidation
 
 1. Statuts et preuves : distinguer le contrôle local corrigé du contrôle distant encore non reçu ; garder A1 et A3 en attente de réception.
