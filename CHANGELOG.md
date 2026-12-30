@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.24.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.23.0...v0.24.0) (2026-12-30)
+
+
+### Features
+
+* **deps:** enable guarded patch/minor automerge ([#466](https://github.com/AlbanAndrieu/nabla-site-alban/issues/466)) ([96e89c6](https://github.com/AlbanAndrieu/nabla-site-alban/commit/96e89c6768ea178fa67088af3454367810c34161))
+
 # [0.23.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.22.0...v0.23.0) (2026-12-30)
 
 
