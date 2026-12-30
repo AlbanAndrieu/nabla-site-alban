@@ -21,6 +21,7 @@ Le `ResourceWarning` de la suite Python est préexistant ; aucun échec de test.
 
 | A8 | RUNTIME | Comparaison commune FORMAT/DOC/CODE et mesures PT-01 NOT_RUN : adaptateur/version compatible non reçus ; contrats locaux PASS le 30/12, aucun wrapper retiré | docs/recettes/a8.md |
 
+| A9 | RUNTIME | Réception 1.4 NOT_RUN : budget opérationnel, SHA déployé et traces privées absents ; 1.1 vérifiée hors ligne, 1.2/1.3 hors périmètre OWNER autorisé | docs/recettes/a9.md |
 | SEC | RUNTIME | CTID/FreshRSS NOT_RUN : SHAs déployés, preuve H21 et accès privé absents ; 21 contrats locaux et rss:check PASS le 30/12 | docs/recettes/sec.md |
 | SEC / UX | RUNTIME | CTID/FreshRSS et WebMCP réel NOT_RUN (producteurs absents) ; dialogue UX-01 CODED/TESTED, navigateur/Preview NOT_RUN (Workstation indisponible) | docs/recettes/sec.md ; docs/recettes/ux-01.md |
 
@@ -51,3 +52,14 @@ La fiche SEC existante est conservée, sans dupliquer les tâches OpenSpec ni
 cocher leur réception. SEC est parqué séparément de UX pour que son reçu absent
 ne masque pas A9, prochain lot de code. Aucun gain de performance revendiqué :
 les mesures de fraîcheur nécessitent les producteurs réellement déployés.
+
+## Consolidation A9 — 30 décembre
+
+Tâche 1.1 cartographiée et testée : neuf nouveaux contrats négatifs, 34 tests
+support PASS. La route publique ne contient pas d’autorisation OWNER/V3 :
+aucune branche positive ni nouveau droit ajouté. OpenSpec reste le backlog
+détaillé ; 1.2/1.3 hors périmètre, 1.4 dans la fiche A9 existante.
+Les preuves historiques ne sont pas rejouées comme réalisations. Priorité
+suivante : A6 selon le moteur ; ni activation ni mesure de performance sans
+environnement de réception. Mainteneur support : reprendre sur candidat et
+preuves autorisées, sans solliciter d’opération pendant cette passe.

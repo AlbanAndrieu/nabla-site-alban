@@ -11,7 +11,7 @@ Les tests locaux ne prouvent ni déploiement ni réception métier. Cette file d
 | A2 | [Catalogue V2](recettes/a2.md) (`docs/recettes/a2.md`) | S1–S7 tranches fusionnées ; NOT_RUN : versions déployées, audit SHA et accès OWNER/LAN | Mainteneurs Site/FastAPI/Compose, versions candidates accessibles |
 | A8 | [Parité PT-01](recettes/a8.md) (`docs/recettes/a8.md`) | 35 contrats Python et 4 contrats Node de portée/404 PASS le 30/12 ; NOT_RUN : adaptateur commun, routes FORMAT/DOC/CODE et métriques PT-01 ; #428/#430/#432/#433/#444 fusionnées | Mainteneurs Site/OpenClaw, versions compatibles après revue |
 | SEC | [Portail et FreshRSS](recettes/sec.md) (`docs/recettes/sec.md`) | 21 contrats locaux et rss:check PASS le 30/12 ; réception NOT_RUN : SHAs déployés, preuve H21 et import privé absents | Mainteneurs Site/FastAPI/Compose, candidats déployés et preuves reçues |
-| A9 | [Support FR/EN](recettes/a9.md) (`docs/recettes/a9.md`) | NOT_RUN : budget, SHA candidat et traces privées absents | Propriétaire et mainteneur support/Compose, budget et candidat reçus |
+| A9 | [Support FR/EN](recettes/a9.md) (`docs/recettes/a9.md`) | 34 tests locaux PASS le 30/12 ; réception NOT_RUN : budget, SHA candidat et traces privées absents | Propriétaire et mainteneur support/Compose, budget et candidat reçus |
 | A6 | [Navigation et accessibilité](recettes/a6.md) (`docs/recettes/a6.md`) | NOT_RUN : navigateur, SHA déployé et matériel absents | Mainteneur Site et propriétaire, candidat et Workstation disponibles |
 | SEO-CHATGPT | [Business Hub](recettes/seo-chatgpt.md) (`docs/recettes/seo-chatgpt.md`) | NOT_RUN : SHA servi, profil privé et statistiques absents | Propriétaire, candidat et accès Business Hub reçus |
 
