@@ -124,7 +124,7 @@ for (const locale of ["fr", "en"] as const) {
 			await expect(page.locator(".react-flow__edge[tabindex='0']")).toHaveCount(0);
 			await expect(page.locator('section[aria-labelledby="yubikey-graph-title"] [aria-live="polite"]')).toContainText(backupLabel);
 
-			const headerHome = page.locator('header nav a:has(i.fa-home)').first();
+			const headerHome = page.locator('header a:has(i.fa-home)').first();
 			await expect(headerHome).toHaveAttribute("href", homePath);
 			await expect(headerHome).toBeVisible();
 			const footer = page.locator('footer[role="contentinfo"]');

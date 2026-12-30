@@ -5,6 +5,8 @@ for (const locale of ["en", "fr"] as const) {
 	for (const width of [320, 390]) {
 		test(`recherche privée ${locale}, ${width}px`, async ({ page }) => {
 			await page.setViewportSize({ width, height: 800 });
+			// Sans transition : axe lirait sinon des couleurs intermédiaires au changement de thème.
+			await page.emulateMedia({ reducedMotion: "reduce" });
 			const urls: string[] = [];
 			page.on("request", (request) => urls.push(request.url()));
 			await page.goto(locale === "fr" ? "/fr" : "/");

@@ -109,6 +109,12 @@ export default function SiteSearch({ locale }: { locale: "en" | "fr" }) {
 					type="search"
 					value={query}
 					onChange={(event) => setQuery(event.target.value)}
+					onKeyDown={(event) => {
+						// Un champ « search » rempli absorbe le premier Échap pour se vider.
+						if (event.key !== "Escape") return;
+						event.preventDefault();
+						dialog.current?.close();
+					}}
 					autoComplete="off"
 					maxLength={200}
 				/>
