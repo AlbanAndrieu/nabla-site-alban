@@ -85,6 +85,10 @@ tâches OpenSpec portent les preuves ; ne pas relancer uniquement pour un reçu 
 
 **Preview #460 (28/12)** : correctifs ciblés accessibilité, filtres et navigation ; recette Preview au nouveau SHA NOT_RUN. 404 : `no-store` et `noindex` rétablis sur les `.html` inconnues par une règle `headers()` statique (le proxy supprimé dans #385 les posait), sans proxy ni changement du rendu ; réception Preview NOT_RUN.
 
+## SEC-09 — CTEM et gestion des risques (30/12)
+
+**CODED / TESTED (source) / RUNTIME_WAIT** : guides publics FR/EN, matrice illustrative, vocabulaire, traitements et liens de navigation/recherche/SEO. [OpenSpec](../openspec/changes/add-security-risk-management/tasks.md) porte les critères de réception. Aucun chiffre réel, collecte, scan ou décision d’acceptation automatique. Réception navigateur et L3 NOT_RUN.
+
 ## Priorités validées le 13 décembre 2026
 
 **Ordre Site : A1 → A3 → A4/A7 → A2 → A8 → SEC → A9 → A6. A5 différé.**

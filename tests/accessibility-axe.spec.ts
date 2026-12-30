@@ -16,6 +16,7 @@ const localizedRoutePairs = [
 	["/security/ciso", "/fr/security/ciso"],
 	["/security/ctid", "/fr/security/ctid"],
 	["/security/ctem", "/fr/security/ctem"],
+	["/security/risk-management", "/fr/security/risk-management"],
 	["/security/compliance", "/fr/security/compliance"],
 	["/security/dsomm", "/fr/security/dsomm"],
 	["/security/lexique", "/fr/security/lexique"],

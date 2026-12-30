@@ -7,6 +7,7 @@ import TopAnchor from "@/components/TopAnchor";
 import ExternalLink from "@/components/ui/ExternalLink";
 import { routing } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/socialMetadata";
+import CtemEducation from "./CtemEducation";
 import styles from "./page.module.css";
 
 export const dynamic = "force-static";
@@ -130,6 +131,7 @@ export default async function CtemPage({
 						</ol>
 						<p className={styles.feedback}>{t("feedback")}</p>
 					</section>
+					<CtemEducation locale={locale} />
 					<section
 						className="ciso-card ciso-card--wide"
 						aria-labelledby="ctem-tools"

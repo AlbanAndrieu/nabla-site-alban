@@ -23,6 +23,7 @@ const expectedSeoSlugs = [
 	"security/lexique",
 	"security/compliance",
 	"security/ctem",
+	"security/risk-management",
 	"security/yubikey",
 	"ai",
 	"architecture",

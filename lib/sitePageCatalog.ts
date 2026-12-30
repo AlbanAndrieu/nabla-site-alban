@@ -60,6 +60,10 @@ export const SITE_PAGES = {
 		category: "editorialShowcase",
 		seo: { priority: 0.73, changeFrequency: "monthly" },
 	},
+	"security/risk-management": {
+		category: "editorialShowcase",
+		seo: { priority: 0.73, changeFrequency: "monthly" },
+	},
 	"security/yubikey": {
 		category: "editorialShowcase",
 		seo: { priority: 0.72, changeFrequency: "monthly" },

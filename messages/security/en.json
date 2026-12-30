@@ -823,7 +823,80 @@
 		"policyTitle": "Exposure policy",
 		"policy": "Secrets, technical files, administrative interfaces and metrics are private by default. LiteLLM and Ollama are LAN-only. Scanners operate within authorized scope.",
 		"evidenceTitle": "Evidence status",
-		"evidence": "This page describes a target architecture, not a security attestation or verified deployment. Missing, expired or incomplete reports never prove zero vulnerabilities. Detailed findings remain private."
+		"evidence": "This page describes a target architecture, not a security attestation or verified deployment. Missing, expired or incomplete reports never prove zero vulnerabilities. Detailed findings remain private.",
+		"education": {
+			"familiesTitle": "Map of CTEM tool families",
+			"familiesLead": "CTEM is an ongoing operating approach, not a single product. These capabilities overlap and support the five stages; a tool need not cover its entire family.",
+			"families": {
+				"easm": {
+					"term": "EASM — External Attack Surface Management",
+					"definition": "Discover the externally visible surface: domains, public services, certificates and unexpected exposures.",
+					"role": "External discovery: outside-in viewpoint."
+				},
+				"caasm": {
+					"term": "CAASM — Cyber Asset Attack Surface Management",
+					"definition": "Reconcile inventories and security data from authorized internal and external sources; identify unknown assets and coverage gaps.",
+					"role": "Discovery and context: notably the inside-out viewpoint."
+				},
+				"bas": {
+					"term": "BAS — Breach and Attack Simulation",
+					"definition": "Simulate controlled and authorized attack behaviors to test prevention and detection controls.",
+					"role": "Validation: evidence limited to the tested scenario and scope, not a blanket guarantee."
+				},
+				"rbvm": {
+					"term": "RBVM / EAP — Risk-Based Vulnerability Management / Exposure Assessment Platform",
+					"definition": "Prioritize vulnerabilities or exposures using context, exploitation signals, asset criticality and possible paths.",
+					"role": "Prioritization and tracking: inform treatment, not replace business decisions."
+				},
+				"aspm": {
+					"term": "ASPM — Application Security Posture Management",
+					"definition": "Aggregate and contextualize application security findings from code to deployment.",
+					"role": "Discovery and prioritization: connect components, applications and findings."
+				},
+				"cnapp": {
+					"term": "CNAPP — Cloud-Native Application Protection Platform",
+					"definition": "Combine posture, identity, workload and cloud-native security capabilities depending on the solution.",
+					"role": "Cloud posture discovery, prioritization and validation; coverage varies."
+				}
+			},
+			"comparisonTitle": "Vulnerability management (VM) and CTEM",
+			"comparisonLead": "VM remains a building block of CTEM. Mature VM may already include context, prioritization and verification; CTEM extends this to exposure risk and cross-team coordination.",
+			"comparison": {
+				"scope": {
+					"criterion": "Scope",
+					"vm": "Vulnerabilities of inventoried assets.",
+					"ctem": "Exposures, identities, configurations and attack paths of critical activities."
+				},
+				"priority": {
+					"criterion": "Prioritization",
+					"vm": "Severity, exploitability, criticality and remediation deadlines.",
+					"ctem": "Business risk, reachability, paths and control effectiveness in addition to VM signals."
+				},
+				"validation": {
+					"criterion": "Validation",
+					"vm": "Finding triage and remediation retesting.",
+					"ctem": "Verification of exposure conditions and controls in authorized tests."
+				},
+				"output": {
+					"criterion": "Outcome",
+					"vm": "Vulnerability remediation backlog.",
+					"ctem": "Coordinated treatments, evidence of reduction and reassessment loop."
+				}
+			},
+			"scenarioTitle": "Example operational loop",
+			"scenarioLead": "Fictitious example for an isolated lab without a SOC, SOAR or XDR:",
+			"scenario": {
+				"scope": "Scope a demonstration service and its expected exposure.",
+				"discover": "Compare declared inventory with authorized observation; record source and date.",
+				"prioritize": "Correlate findings, CVSS, EPSS and KEV with criticality and actual access; identify the risk scenario.",
+				"validate": "Confirm the finding without intrusive out-of-scope actions; distinguish evidence, assumptions and false positives.",
+				"mobilize": "Assign remediation, verify again, then update the register and decisions."
+			},
+			"metrics": "Useful indicators: covered versus expected assets, validated priority exposures, evidence age, time to verified remediation and recurrence. Show missing data as unknown; no numbers are presented as measured.",
+			"riskRelation": "CTEM produces evidence for risk management, which decides limits and treatments.",
+			"riskLink": "Risk management: definitions, treatments and matrix",
+			"reference": "Further reading: the five stages of CTEM"
+		}
 	},
 	"securityNav": {
 		"label": "Security navigation",
@@ -836,7 +909,8 @@
 		"dsomm": "DevSecOps",
 		"yubikey": "YubiKey",
 		"atlas": "Atlas",
-		"atlasModels": "Cyber models"
+		"atlasModels": "Cyber models",
+		"risk": "Risk management"
 	},
 	"ctidView": {
 		"filters": {
@@ -1189,6 +1263,151 @@
 			"autopatchbench": "Validated patch success",
 			"cybersoceval": "Incident reasoning / log analysis",
 			"cybersoceval-cti": "Threat intelligence reasoning"
+		}
+	},
+	"riskPage": {
+		"title": "Cyber risk management",
+		"description": "Definitions, likelihood and impact matrix, residual risk, risk appetite, treatment, EBIOS Risk Manager and the CTEM relationship.",
+		"lead": "Turn security observations into documented decisions: which scenarios threaten activities, which controls work, and what risk remains acceptable?",
+		"discover": "Understand and assess risk",
+		"matrixTitle": "5 × 5 risk matrix",
+		"matrixLead": "Qualitative example: choose likelihood and impact from 1 to 5. Their product is an illustrative score for ordering scenarios.",
+		"matrixCaption": "Score = likelihood × impact; illustrative thresholds: 1–4 low, 5–9 moderate, 10–16 high, 17–25 critical.",
+		"axes": "Likelihood ↓ / Impact →",
+		"bands": {
+			"low": "Low",
+			"moderate": "Moderate",
+			"high": "High",
+			"critical": "Critical"
+		},
+		"scale": "Likelihood: 1 very low, 2 low, 3 possible, 4 likely, 5 very high. Impact: 1 negligible, 2 minor, 3 significant, 4 major, 5 critical (continuity, confidentiality, integrity, cost or individual rights).",
+		"matrixCaveat": "Illustrative ordinal scales and thresholds, not a measured probability or official EBIOS method. Agree criteria, time horizon and thresholds with the risk owner. Missing or stale evidence means unassessed risk, never zero. Critical impact deserves review even when the score is below the critical threshold.",
+		"vocabularyTitle": "Risk management vocabulary",
+		"concepts": {
+			"asset": {
+				"term": "Asset / supporting asset",
+				"definition": "A resource or capability supporting an activity: data, identity, application, infrastructure or process."
+			},
+			"threat": {
+				"term": "Threat",
+				"definition": "A potential cause of a harmful event, intentional or otherwise."
+			},
+			"vulnerability": {
+				"term": "Vulnerability",
+				"definition": "A weakness that can be exploited or contribute to a harmful event."
+			},
+			"exposure": {
+				"term": "Exposure",
+				"definition": "A condition that makes an asset reachable or susceptible to a threat given actual access and circumstances."
+			},
+			"scenario": {
+				"term": "Risk scenario",
+				"definition": "A plausible sequence connecting a threat, a feared event and its business consequences."
+			},
+			"likelihood": {
+				"term": "Likelihood",
+				"definition": "An assessment of how possible a scenario is over a defined time horizon, informed by contextual evidence."
+			},
+			"impact": {
+				"term": "Impact / severity",
+				"definition": "Potential consequences of a scenario for activities, people or obligations."
+			},
+			"risk": {
+				"term": "Risk",
+				"definition": "The effect of uncertainty on objectives; cyber risk is assessed in part through scenario likelihood and impact."
+			},
+			"inherent": {
+				"term": "Inherent (gross) risk",
+				"definition": "Estimated risk before accounting for the selected controls."
+			},
+			"current": {
+				"term": "Current risk",
+				"definition": "Estimated risk with existing controls whose effectiveness is supported by evidence."
+			},
+			"residual": {
+				"term": "Residual (net) risk",
+				"definition": "Risk remaining after treatment; distinguish a forecast from a verified outcome."
+			},
+			"target": {
+				"term": "Target risk",
+				"definition": "Desired risk level after planned actions, consistent with the agreed limits."
+			},
+			"appetite": {
+				"term": "Risk appetite",
+				"definition": "The nature and level of risk an organization is willing to take to achieve its objectives."
+			},
+			"tolerance": {
+				"term": "Risk tolerance",
+				"definition": "Operational boundaries or acceptable deviations from agreed objectives and limits."
+			},
+			"owner": {
+				"term": "Risk owner",
+				"definition": "Role accountable for monitoring risk, coordinating treatment and submitting or making decisions within its mandate."
+			},
+			"control": {
+				"term": "Control",
+				"definition": "A measure that modifies risk; distinguish declared existence from demonstrated effectiveness."
+			},
+			"register": {
+				"term": "Risk register",
+				"definition": "Governed inventory of scenarios, assessments, decisions, responsibilities, deadlines and evidence."
+			},
+			"kri": {
+				"term": "KRI — key risk indicator",
+				"definition": "A signal of changing exposure or risk, such as the proportion of overdue high risks."
+			},
+			"kpi": {
+				"term": "KPI — key performance indicator",
+				"definition": "A measure of process delivery or effectiveness, such as median time to validate remediation."
+			}
+		},
+		"glossaryLink": "Read the security glossary",
+		"treatmentTitle": "From risk to decision",
+		"process": "Set objectives and scope, identify scenarios, assess likelihood and impact, compare with risk criteria, treat, then monitor and reassess.",
+		"treatments": {
+			"avoid": {
+				"term": "Avoid",
+				"definition": "Do not start or discontinue the activity giving rise to the risk."
+			},
+			"reduce": {
+				"term": "Reduce",
+				"definition": "Change likelihood or impact through preventive, detective or resilience controls."
+			},
+			"share": {
+				"term": "Share / transfer",
+				"definition": "Allocate part of the consequences through contracts or insurance without eliminating all accountability."
+			},
+			"accept": {
+				"term": "Accept / retain",
+				"definition": "Explicitly retain risk within the decision mandate, with rationale, deadline and review."
+			}
+		},
+		"record": "Minimum register: identifier, asset and objective, scenario, horizon, risk owner, likelihood, impact, dated controls and evidence, current and target risk, treatment, deadline, decision and review date.",
+		"monitoring": "Track risks outside tolerance, evidence age and overdue treatments. Acceptance is neither technical remediation nor a guarantee of security.",
+		"exampleTitle": "Worked example: exposed demonstration service",
+		"exampleLead": "Fictitious scenario: an Internet-facing test service could be compromised and disrupt an activity. Values are invented to explain the method; they do not describe any homelab service.",
+		"examples": {
+			"inherent": "Before controls",
+			"residual": "Residual if controls proven",
+			"target": "Target risk"
+		},
+		"exampleDecision": "Restrict access, check configuration and repeat an authorized test. If evidence confirms a lower likelihood, the score moves from 20 to 10; it remains high. A target of 5 has not been reached. If a limit of 9 were approved, continue treatment or submit a documented exception for decision. Without evidence, do not claim a reduction.",
+		"signalsTitle": "Technical severity ≠ business risk",
+		"signals": {
+			"cvss": "Technical vulnerability severity score (0–10). CVSS 4.0 Threat and Environmental groups can contextualize the score; it is not a probability.",
+			"epss": "Estimated probability of observing exploitation of a vulnerability in the wild over the next 30 days; not the probability of compromise of your asset.",
+			"kev": "CISA catalog of vulnerabilities known to have been exploited in the wild. Absence from the catalog does not demonstrate absence of exploitation."
+		},
+		"context": "Combine these signals with asset reachability, business criticality, exploitation conditions and control evidence. They inform decisions without being added into a universal score.",
+		"ctemRelation": "CTEM feeds the risk register with validated exposures and remediation evidence. Risk management sets objectives and limits, decides treatments and tracks risks beyond CTEM's scope.",
+		"ctemLink": "Explore the CTEM cycle and tools",
+		"sourcesTitle": "References",
+		"sources": {
+			"ebios": "ANSSI — EBIOS Risk Manager method",
+			"nist": "NIST SP 800-30 Rev. 1 — Risk assessment",
+			"cvss": "FIRST — CVSS 4.0",
+			"epss": "FIRST — EPSS",
+			"kev": "CISA — Known Exploited Vulnerabilities"
 		}
 	}
 }

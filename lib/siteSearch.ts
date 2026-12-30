@@ -56,6 +56,10 @@ export function buildSiteSearchIndex(locale: AppLocale): SiteSearchPage[] {
 			title: security.ctemPage.title,
 			description: security.ctemPage.description,
 		},
+		"security/risk-management": {
+			title: security.riskPage.title,
+			description: security.riskPage.description,
+		},
 		"security/yubikey": GUIDE_COPY[locale].meta,
 		ai: ai.ai.meta,
 		architecture: architectureMetadata(locale),

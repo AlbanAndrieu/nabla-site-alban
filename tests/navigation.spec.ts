@@ -143,6 +143,7 @@ for (const { prefix, label } of [
 			"/security",
 			"/security/ciso",
 			"/security/ctem",
+			"/security/risk-management",
 			"/security/atlas",
 			"/security/atlas/models",
 			"/security/ctid",
@@ -173,6 +174,41 @@ for (const { prefix, label } of [
 			expect(box.x + box.width).toBeLessThanOrEqual(321);
 			expect(box.height).toBeGreaterThanOrEqual(44);
 		}
+	});
+
+	test(`CTEM and risk management link to each other (${label})`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 320, height: 640 });
+		await page.goto(`${prefix}/security/ctem`);
+		await expect(
+			page.locator('[aria-labelledby="ctem-families"] dt'),
+		).toHaveCount(6);
+		await page
+			.locator(
+				'[aria-labelledby="ctem-scenario"] a[href$="/security/risk-management"]',
+			)
+			.click();
+		await expect(page).toHaveURL(`${prefix}/security/risk-management`);
+		await expect(
+			page.locator('nav a[aria-current="page"][href$="/risk-management"]'),
+		).toBeVisible();
+		await expect(
+			page.locator('section[aria-labelledby="risk-matrix"]').getByRole("cell"),
+		).toHaveCount(25);
+		await expect(
+			page.locator('[aria-labelledby="risk-example"]'),
+		).toContainText("20");
+		await expect(
+			page.locator('[aria-labelledby="risk-vocabulary"] dt'),
+		).toHaveCount(19);
+		expect(
+			await page.evaluate(() => document.documentElement.scrollWidth),
+		).toBeLessThanOrEqual(321);
+		await page
+			.locator('[aria-labelledby="risk-signals"] a[href$="/security/ctem"]')
+			.click();
+		await expect(page).toHaveURL(`${prefix}/security/ctem`);
 	});
 
 	test(`Nabla hub links to localized services (${label})`, async ({ page }) => {

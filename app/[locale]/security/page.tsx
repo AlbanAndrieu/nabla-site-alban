@@ -35,6 +35,7 @@ export default async function SecurityPage({
 
 	setRequestLocale(locale);
 	const ctem = await getTranslations({ locale, namespace: "ctemPage" });
+	const risk = await getTranslations({ locale, namespace: "riskPage" });
 	const contactHref = canonicalPagePath("contact", locale);
 
 	return (
@@ -48,6 +49,13 @@ export default async function SecurityPage({
 					<p>{ctem("lead")}</p>
 					<a href={canonicalPagePath("security/ctem", locale)}>
 						{ctem("discover")}
+					</a>
+				</section>
+				<section className="resource-card" aria-labelledby="risk-heading">
+					<h2 id="risk-heading">{risk("title")}</h2>
+					<p>{risk("lead")}</p>
+					<a href={canonicalPagePath("security/risk-management", locale)}>
+						{risk("discover")}
 					</a>
 				</section>
 				<SecurityCoreSections locale={locale} />
