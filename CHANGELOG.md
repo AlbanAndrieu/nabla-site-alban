@@ -1,5 +1,18 @@
 # Changelog
 
+# [0.26.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.25.0...v0.26.0) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ci:** vérifier le sous-ensemble Font Awesome et le statut pending stable ([#472](https://github.com/AlbanAndrieu/nabla-site-alban/issues/472)) ([62286c2](https://github.com/AlbanAndrieu/nabla-site-alban/commit/62286c2d14b5a1d8a9b737d748e63755cc1ac341))
+
+
+### Features
+
+* CTEM animé, exemples Homelab, profil et convergence UX/UI ([#470](https://github.com/AlbanAndrieu/nabla-site-alban/issues/470)) ([7d0cfe8](https://github.com/AlbanAndrieu/nabla-site-alban/commit/7d0cfe849554e2730c2db7764118432d9c33880b))
+* **ux:** harmoniser les contrastes et la navigation FR/EN ([#468](https://github.com/AlbanAndrieu/nabla-site-alban/issues/468)) ([6d5f2da](https://github.com/AlbanAndrieu/nabla-site-alban/commit/6d5f2dafbbdea536edd8314c54505fb6d28f3735))
+
 # [0.25.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.24.1...v0.25.0) (2026-12-30)
 
 
