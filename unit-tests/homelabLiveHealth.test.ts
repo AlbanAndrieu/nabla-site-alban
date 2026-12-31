@@ -237,8 +237,10 @@ test("pending endpoint state is explicit and motion-safe", async () => {
 	const css = await source("app/components/homelab/EndpointAction.module.css");
 	assert.match(page, /health === "pending"/);
 	assert.match(page, /t\("pending"\)/);
-	assert.match(css, /endpoint-pending-blink/);
-	assert.match(css, /prefers-reduced-motion: reduce/);
+	assert.match(page, /className=\{styles\.pending\} aria-live="polite"/);
+	assert.match(css, /\.pending\s*\{[^}]*font-weight:\s*700/s);
+	// Le libellé reste lisible sans clignotement, quelle que soit la préférence.
+	assert.doesNotMatch(css, /(?:animation(?:-[\w-]+)?|opacity)\s*:|@keyframes/i);
 });
 
 test("OWNER homelab refresh stays at 30s while public SERVICE refresh is throttled", async () => {
