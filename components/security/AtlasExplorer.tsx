@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "@/components/ciso/CtidIntelligence.module.css";
+import styles from "@/components/ui/DataView.module.css";
 import ExternalLink from "@/components/ui/ExternalLink";
 
 export type AtlasEntry = {

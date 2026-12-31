@@ -1,4 +1,5 @@
 :root {
+	color-scheme: light;
 	/* Semantic theme aliases. Keep these mapped to the existing theme.css contract
 	 * so Next.js components can migrate without creating a parallel theme system. */
 	--ui-surface: var(--bg-primary, #fff);
@@ -6,9 +7,9 @@
 	--ui-surface-card: var(--bg-card, #fff);
 	--ui-text-primary: var(--text-primary, #1e293b);
 	--ui-text-secondary: var(--text-secondary, #475569);
-	--ui-text-muted: var(--text-muted, #64748b);
+	--ui-text-muted: var(--text-muted, #58677b);
 	--ui-border: var(--border-color, #dee2e6);
-	--ui-link: var(--link-color, #007bff);
+	--ui-link: var(--link-color, #0b5ed7);
 	--ui-link-hover: var(--link-hover, #0056b3);
 	--ui-info-surface: var(--alert-info-bg, #d1ecf1);
 	--ui-info-border: var(--alert-info-border, #bee5eb);
@@ -22,6 +23,10 @@
 	--ui-danger-surface: #f8d7da;
 	--ui-danger-border: #f1aeb5;
 	--ui-danger-text: #842029;
+	--ui-severity-high-surface: #ffedd5;
+	--ui-severity-high-text: #7c2d12;
+	--ui-scheduled-surface: #ede9fe;
+	--ui-scheduled-text: #5b21b6;
 	--ui-chrome-surface: var(--ui-surface-muted);
 	--ui-chrome-text: var(--ui-text-primary);
 	--ui-chrome-muted: var(--ui-text-secondary);
@@ -52,7 +57,7 @@
 	--ui-font-weight-light: 300;
 	--ui-line-height-heading: 1.2;
 	--ui-font-weight-action: 600;
-	--ui-primary-bg: var(--button-bg, #0d6efd);
+	--ui-primary-bg: var(--button-bg, #0b5ed7);
 	--ui-primary-bg-hover: var(--button-hover, #0b5ed7);
 	--ui-primary-text: var(--button-text, #fff);
 	--ui-secondary-bg: #6c757d;
@@ -66,9 +71,14 @@
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
+		color-scheme: dark;
 		--ui-danger-surface: #4b1f24;
 		--ui-danger-border: #842029;
 		--ui-danger-text: #f5c2c7;
+		--ui-severity-high-surface: #431407;
+		--ui-severity-high-text: #fed7aa;
+		--ui-scheduled-surface: #2e1065;
+		--ui-scheduled-text: #ddd6fe;
 		--ui-chrome-surface: #020617;
 		--ui-chrome-text: #fff;
 		--ui-chrome-muted: #cbd5e1;
@@ -76,18 +86,28 @@
 }
 
 html[data-theme="light"] {
+	color-scheme: light;
 	--ui-danger-surface: #f8d7da;
 	--ui-danger-border: #f1aeb5;
 	--ui-danger-text: #842029;
+	--ui-severity-high-surface: #ffedd5;
+	--ui-severity-high-text: #7c2d12;
+	--ui-scheduled-surface: #ede9fe;
+	--ui-scheduled-text: #5b21b6;
 	--ui-chrome-surface: var(--ui-surface-muted);
 	--ui-chrome-text: var(--ui-text-primary);
 	--ui-chrome-muted: var(--ui-text-secondary);
 }
 
 html[data-theme="dark"] {
+	color-scheme: dark;
 	--ui-danger-surface: #4b1f24;
 	--ui-danger-border: #842029;
 	--ui-danger-text: #f5c2c7;
+	--ui-severity-high-surface: #431407;
+	--ui-severity-high-text: #fed7aa;
+	--ui-scheduled-surface: #2e1065;
+	--ui-scheduled-text: #ddd6fe;
 	--ui-chrome-surface: #020617;
 	--ui-chrome-text: #fff;
 	--ui-chrome-muted: #cbd5e1;

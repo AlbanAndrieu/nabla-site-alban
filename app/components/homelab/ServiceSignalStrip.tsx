@@ -5,10 +5,7 @@ import type {
 	HomelabHealthEntry,
 	HomelabHealthState,
 } from "@/lib/homelabHealth";
-import {
-	homelabHealthColor,
-	homelabHealthTextColor,
-} from "@/lib/homelabHealthPresentation";
+import { homelabHealthTextColor } from "@/lib/homelabHealthPresentation";
 import {
 	type HomelabServiceSignalId,
 	homelabServiceSignals,
@@ -60,18 +57,21 @@ export default function ServiceSignalStrip({ entry }: Readonly<Props>) {
 		>
 			{signals.map((signal) => {
 				const label = LABELS[signal.id][french ? 1 : 0];
-				const borderColor = homelabHealthColor(signal.state);
 				const textColor = homelabHealthTextColor(signal.state);
 				return (
 					<span
 						key={signal.id}
-						className="d-inline-flex align-items-center gap-1 border rounded px-2 py-1"
+						className="d-inline-flex align-items-center gap-1 rounded px-2 py-1"
 						role="listitem"
 						data-service-signal={signal.id}
 						data-service-signal-state={signal.state}
 						title={`${label}: ${signal.detail}`}
 						aria-label={`${label}: ${signal.detail}`}
-						style={{ color: textColor, borderColor }}
+						style={{
+							color: textColor,
+							border: `1px solid ${textColor}`,
+							background: "var(--ui-surface-card)",
+						}}
 					>
 						<i className={SIGNAL_ICON[signal.id]} aria-hidden="true" />
 						<span>{label}</span>

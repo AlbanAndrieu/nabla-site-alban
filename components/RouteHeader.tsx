@@ -6,7 +6,8 @@ import { useLocale, useTranslations } from "next-intl";
 import SiteSearch from "@/components/SiteSearch";
 import ThemeToggle from "@/components/ThemeToggle";
 import Container from "@/components/ui/Container";
-import { canonicalPagePath } from "@/lib/sitePageCatalog";
+import navigationStyles from "@/components/ui/NavigationLink.module.css";
+import { canonicalPagePath, SITE_PAGES } from "@/lib/sitePageCatalog";
 import styles from "./RouteHeader.module.css";
 
 export const ROUTE_HEADER_LANGUAGE_SWITCHER_ENABLED =
@@ -55,6 +56,7 @@ function parentLabel(segment: string, locale: string) {
 		security: { en: "Security", fr: "Sécurité" },
 		cv: { en: "CV", fr: "CV" },
 		jm: { en: "Jus Mundi", fr: "Jus Mundi" },
+		policy: { en: "Policies", fr: "Politiques" },
 	};
 	return (
 		labels[segment]?.[locale === "fr" ? "fr" : "en"] ??
@@ -70,26 +72,39 @@ export default function RouteHeader() {
 	const showLanguageSwitcher = ROUTE_HEADER_LANGUAGE_SWITCHER_ENABLED;
 	const labels = ROUTE_HEADER_LABELS[locale === "fr" ? "fr" : "en"];
 
-	const parentParts = parts.slice(0, -1);
-	const parentSegment = parentParts.at(-1);
+	const ancestors = parts
+		.slice(0, -1)
+		.map((segment, index) => ({ segment, parts: parts.slice(0, index + 1) }))
+		.filter((ancestor) => {
+			const slug = ancestor.parts.join("/");
+			// Policy has its own catalogue and is not included in SITE_PAGES.
+			return Object.hasOwn(SITE_PAGES, slug) || slug === "policy";
+		});
 	const homeHref = localizedPath(locale, []);
-	const parentHref = parentParts.length
-		? localizedPath(locale, parentParts)
-		: null;
 
-	const headerClassName = parentHref
+	const headerClassName = ancestors.length
 		? styles.header
 		: `${styles.header} ${styles.root}`;
 
 	return (
 		<header className={headerClassName}>
 			<Container className={styles.inner}>
-				{parentHref && parentSegment ? (
+				{ancestors.length > 0 ? (
 					<nav className={styles.nav} aria-label={labels.breadcrumb}>
-						<Link className={styles.parent} href={parentHref}>
-							<i className="fas fa-arrow-left" aria-hidden="true" />
-							<span>{parentLabel(parentSegment, locale)}</span>
-						</Link>
+						<ol className={styles.crumbs}>
+							{ancestors.map((ancestor, index) => (
+								<li key={ancestor.parts.join("/")}>
+									{index > 0 ? <span aria-hidden="true">›</span> : null}
+									<Link
+										className={styles.parent}
+										href={localizedPath(locale, ancestor.parts)}
+										prefetch={false}
+									>
+										{parentLabel(ancestor.segment, locale)}
+									</Link>
+								</li>
+							))}
+						</ol>
 					</nav>
 				) : null}
 				<div className={styles.controls}>
@@ -149,7 +164,7 @@ export default function RouteHeader() {
 							return (
 								<li key={slug}>
 									<Link
-										className={styles.primaryLink}
+										className={navigationStyles.link}
 										href={href}
 										prefetch={false}
 										aria-current={

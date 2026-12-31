@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import SecurityNav from "@/components/security/SecurityNav";
 import TopAnchor from "@/components/TopAnchor";
+import Container from "@/components/ui/Container";
 import { routing } from "@/i18n/routing";
 import { canonicalPagePath } from "@/lib/sitePageCatalog";
 import { enrichPageMetadata } from "@/lib/socialMetadata";
@@ -48,30 +49,32 @@ export default async function SecurityPage({
 			<SecurityHero locale={locale} contactHref={contactHref} />
 			<main id="main-content" className="security-resources">
 				<SecurityNav locale={locale} active="overview" />
-				<section className="resource-card" aria-labelledby="ctem-heading">
-					<h2 id="ctem-heading">{ctem("title")}</h2>
-					<p>{ctem("lead")}</p>
-					<a href={canonicalPagePath("security/ctem", locale)}>
-						{ctem("discover")}
-					</a>
-				</section>
-				<section className="resource-card" aria-labelledby="risk-heading">
-					<h2 id="risk-heading">{risk("title")}</h2>
-					<p>{risk("lead")}</p>
-					<a href={canonicalPagePath("security/risk-management", locale)}>
-						{risk("discover")}
-					</a>
-				</section>
-				<section
-					className="resource-card"
-					aria-labelledby="methodology-heading"
-				>
-					<h2 id="methodology-heading">{methodology("title")}</h2>
-					<p>{methodology("lead")}</p>
-					<a href={canonicalPagePath("security/methodology", locale)}>
-						{methodology("discover")}
-					</a>
-				</section>
+				<Container>
+					<section className="resource-card" aria-labelledby="ctem-heading">
+						<h2 id="ctem-heading">{ctem("title")}</h2>
+						<p>{ctem("lead")}</p>
+						<a href={canonicalPagePath("security/ctem", locale)}>
+							{ctem("discover")}
+						</a>
+					</section>
+					<section className="resource-card" aria-labelledby="risk-heading">
+						<h2 id="risk-heading">{risk("title")}</h2>
+						<p>{risk("lead")}</p>
+						<a href={canonicalPagePath("security/risk-management", locale)}>
+							{risk("discover")}
+						</a>
+					</section>
+					<section
+						className="resource-card"
+						aria-labelledby="methodology-heading"
+					>
+						<h2 id="methodology-heading">{methodology("title")}</h2>
+						<p>{methodology("lead")}</p>
+						<a href={canonicalPagePath("security/methodology", locale)}>
+							{methodology("discover")}
+						</a>
+					</section>
+				</Container>
 				<SecurityCoreSections locale={locale} />
 				<SecurityVisualizations locale={locale} />
 			</main>

@@ -114,12 +114,24 @@
 		var(--ui-shadow-sm);
 }
 
+.serviceFirst :global(.service-card-ux[data-effective-health="scheduled"]) {
+	box-shadow:
+		inset 0 3px 0 var(--ui-scheduled-text),
+		var(--ui-shadow-sm);
+}
+
 .serviceFirst :global([data-homelab-health-filter]) {
 	position: relative;
 	min-height: 4.4rem;
 	border-width: 1px;
 	box-shadow: var(--ui-shadow-sm);
 	font-size: 0.9rem;
+}
+
+.serviceFirst :global([data-homelab-health-filter][aria-pressed="true"]) {
+	box-shadow:
+		inset 0 -3px 0 var(--ui-link),
+		var(--ui-shadow-sm);
 }
 
 .serviceFirst :global([data-homelab-health-filter]::before) {
@@ -154,6 +166,12 @@
 	content: "?";
 	background: var(--ui-surface-muted);
 	color: var(--ui-text-secondary);
+}
+
+.serviceFirst :global([data-homelab-health-filter="scheduled"]::before) {
+	content: "◷";
+	background: var(--ui-scheduled-surface);
+	color: var(--ui-scheduled-text);
 }
 
 .serviceFirst :global([data-service-presentation-group]) {

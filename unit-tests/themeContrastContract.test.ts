@@ -15,7 +15,7 @@ test("global Bootstrap bridge keeps text tables and form controls theme-aware", 
 	assert.match(globals, /\.table > :not\(caption\) > \* > \*/);
 	assert.match(globals, /:is\(\.form-control, \.form-select\)/);
 	assert.match(globals, /\.form-select option/);
-	assert.match(globals, /color-scheme: light dark/);
+	assert.match(globals, /color-scheme: inherit/);
 });
 
 test("TrueNAS homelab keeps its palette while GPU options retain the classic Bootstrap card UX", async () => {

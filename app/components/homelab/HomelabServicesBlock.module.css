@@ -67,7 +67,7 @@
 
 .healthSummary {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
 	gap: var(--ui-space-sm);
 	margin-block: var(--ui-space-lg);
 }
@@ -75,7 +75,7 @@
 .healthChip {
 	min-height: var(--ui-control-min-height);
 	padding: var(--ui-space-sm);
-	border: 1px solid var(--ui-border);
+	border: 1px solid var(--ui-text-muted);
 	border-radius: var(--ui-radius-md);
 	background: var(--ui-surface-muted);
 	color: var(--ui-text-primary);
@@ -84,7 +84,8 @@
 
 .healthChip[aria-pressed="true"] {
 	border-color: var(--ui-link);
-	box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-link) 30%, transparent);
+	box-shadow: inset 0 -3px 0 var(--ui-link);
+	text-decoration: underline;
 }
 
 .controls {
@@ -108,19 +109,15 @@
 }
 
 .filterSelect {
-	min-height: var(--ui-control-min-height);
-	padding: 0.5rem 2.25rem 0.5rem 0.75rem;
-	border: 1px solid var(--ui-border);
-	border-radius: var(--ui-radius-control);
-	background: var(--ui-surface-card);
-	color: var(--ui-text-primary);
+	width: 100%;
+	min-width: 0;
 }
 
 .filterSelect:focus-visible,
 .controlButton:focus-visible,
 .groupSummary:focus-visible,
 .healthChip:focus-visible {
-	outline: 3px solid var(--ui-focus-ring);
+	outline: 3px solid var(--ui-link);
 	outline-offset: 3px;
 }
 
@@ -133,7 +130,7 @@
 .controlButton {
 	min-height: var(--ui-control-min-height);
 	padding: 0.5rem 0.85rem;
-	border: 1px solid var(--ui-border);
+	border: 1px solid var(--ui-text-muted);
 	border-radius: var(--ui-radius-control);
 	background: var(--ui-secondary-bg);
 	color: var(--ui-secondary-text);
@@ -320,7 +317,7 @@
 
 .serviceCard
 	:global([data-service-operator-diagnostics] > summary:focus-visible) {
-	outline: 3px solid var(--ui-focus-ring);
+	outline: 3px solid var(--ui-link);
 	outline-offset: 2px;
 }
 
@@ -357,7 +354,9 @@
 	font-size: 0.75rem;
 	font-weight: 700;
 	line-height: 1.2;
-	white-space: nowrap;
+	max-inline-size: 100%;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 
 .serviceHealthBadge[data-health-state="ok"] {
@@ -376,6 +375,21 @@
 	border-color: var(--ui-danger-border);
 	background: var(--ui-danger-surface);
 	color: var(--ui-danger-text);
+}
+
+.serviceHealthBadge[data-health-state="scheduled"] {
+	border-color: var(--ui-scheduled-text);
+	background: var(--ui-scheduled-surface);
+	color: var(--ui-scheduled-text);
+}
+
+.healthChip[data-homelab-health-filter="scheduled"] {
+	background: var(--ui-scheduled-surface);
+	color: var(--ui-scheduled-text);
+}
+
+.serviceCard[data-effective-health="scheduled"] {
+	border-color: var(--ui-scheduled-text);
 }
 
 .serviceFreshness {

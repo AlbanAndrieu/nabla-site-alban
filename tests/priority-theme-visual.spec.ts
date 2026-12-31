@@ -28,12 +28,14 @@ function parseRgb(value: string): [number, number, number] {
 	return [Number(match[1]), Number(match[2]), Number(match[3])];
 }
 
-function relativeLuminance([red, green, blue]: [number, number, number]): number {
+function relativeLuminance([red, green, blue]: [
+	number,
+	number,
+	number,
+]): number {
 	const linear = [red, green, blue].map((channel) => {
 		const value = channel / 255;
-		return value <= 0.03928
-			? value / 12.92
-			: ((value + 0.055) / 1.055) ** 2.4;
+		return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 	});
 	return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
 }
@@ -89,7 +91,10 @@ async function expectPriorityPageVisualContract(
 	expectedTheme: Theme,
 ) {
 	await page.goto(route);
-	await expect(page.locator("html")).toHaveAttribute("data-theme", expectedTheme);
+	await expect(page.locator("html")).toHaveAttribute(
+		"data-theme",
+		expectedTheme,
+	);
 	await expect(page.locator("main").first()).toBeVisible();
 
 	const overflow = await page.evaluate(() => ({
@@ -121,7 +126,11 @@ test.describe("priority page light/dark visual contracts", () => {
 		test(`priority pages retain semantic contrast in explicit ${theme} mode`, async ({
 			page,
 		}) => {
-			await selectThemePreference(page, theme, theme);
+			await selectThemePreference(
+				page,
+				theme,
+				theme === "light" ? "dark" : "light",
+			);
 			for (const route of PRIORITY_ROUTES) {
 				await expectPriorityPageVisualContract(page, route, theme);
 			}
@@ -139,3 +148,132 @@ test.describe("priority page light/dark visual contracts", () => {
 		});
 	}
 });
+
+// Check actual rendered elements, not only tokens, across the editorial security flow.
+for (const { theme, system, prefix, breadcrumb, mainNav, securityNav } of [
+	{
+		theme: "light",
+		system: "dark",
+		prefix: "/fr",
+		breadcrumb: "Fil d’Ariane",
+		mainNav: "Navigation principale",
+		securityNav: "Navigation sécurité",
+	},
+	{
+		theme: "dark",
+		system: "light",
+		prefix: "",
+		breadcrumb: "Breadcrumb",
+		mainNav: "Main navigation",
+		securityNav: "Security navigation",
+	},
+] as const) {
+	test(`security links, cards and breadcrumbs retain contrast and context (${theme})`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await selectThemePreference(page, theme, system);
+		await page.goto(`${prefix}/security`);
+		await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+		const overview = page.locator('[aria-labelledby="methodology-heading"]');
+		const cardColors = await overview.evaluate((card) => {
+			const paragraph = card.querySelector("p");
+			const link = card.querySelector("a");
+			if (!paragraph || !link) throw new Error("Missing card content");
+			return {
+				background: getComputedStyle(card).backgroundColor,
+				foreground: getComputedStyle(paragraph).color,
+				link: getComputedStyle(link).color,
+			};
+		});
+		expect(
+			contrastRatio(cardColors.foreground, cardColors.background),
+		).toBeGreaterThanOrEqual(4.5);
+		expect(
+			contrastRatio(cardColors.link, cardColors.background),
+		).toBeGreaterThanOrEqual(4.5);
+
+		const section = page.getByRole("navigation", {
+			name: securityNav,
+			exact: true,
+		});
+		await section.locator(`a[href="${prefix}/security/atlas/models"]`).click();
+		await expect(page).toHaveURL(`${prefix}/security/atlas/models`);
+		const selected = section.locator('a[aria-current="page"]');
+		await expect(selected).toHaveCount(1);
+		await expect(selected).toHaveAttribute(
+			"href",
+			`${prefix}/security/atlas/models`,
+		);
+		const primary = page.getByRole("navigation", {
+			name: mainNav,
+			exact: true,
+		});
+		await expect(primary.locator('a[aria-current="location"]')).toHaveAttribute(
+			"href",
+			`${prefix}/security`,
+		);
+		const crumbs = page.getByRole("navigation", {
+			name: breadcrumb,
+			exact: true,
+		});
+		expect(
+			await crumbs
+				.getByRole("link")
+				.evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
+		).toEqual([`${prefix}/security`, `${prefix}/security/atlas`]);
+		const linkColors = await section.getByRole("link").evaluateAll((links) =>
+			links.map((link) => {
+				const style = getComputedStyle(link);
+				return {
+					foreground: style.color,
+					background: style.backgroundColor,
+					height: link.getBoundingClientRect().height,
+				};
+			}),
+		);
+		for (const link of linkColors) {
+			expect(
+				contrastRatio(link.foreground, link.background),
+			).toBeGreaterThanOrEqual(4.5);
+			expect(link.height).toBeGreaterThanOrEqual(44);
+		}
+		await page.keyboard.press("Tab");
+		await selected.focus();
+		await expect(selected).toBeFocused();
+		const focus = await selected.evaluate((link) => ({
+			outline: getComputedStyle(link).outlineWidth,
+			underline: getComputedStyle(link).textDecorationLine,
+		}));
+		expect(Number.parseFloat(focus.outline)).toBeGreaterThanOrEqual(3);
+		expect(focus.underline).toContain("underline");
+
+		await section.locator(`a[href="${prefix}/security/methodology"]`).click();
+		await expect(page).toHaveURL(`${prefix}/security/methodology`);
+		const hero = page.locator(".ciso-hero");
+		await expect(hero).toBeVisible();
+		const heroColors = await hero.evaluate((element) => {
+			const heading = element.querySelector("h1");
+			if (!heading) throw new Error("Missing page heading");
+			return {
+				foreground: getComputedStyle(heading).color,
+				background: getComputedStyle(element).backgroundImage,
+			};
+		});
+		const stops = heroColors.background.match(/rgba?\([^)]*\)/g) ?? [];
+		expect(stops.length).toBeGreaterThanOrEqual(2);
+		for (const stop of stops) {
+			expect(contrastRatio(heroColors.foreground, stop)).toBeGreaterThanOrEqual(
+				4.5,
+			);
+		}
+		await expect(section.locator('a[aria-current="page"]')).toHaveAttribute(
+			"href",
+			`${prefix}/security/methodology`,
+		);
+		expect(
+			await page.evaluate(() => document.documentElement.scrollWidth),
+		).toBeLessThanOrEqual(391);
+	});
+}

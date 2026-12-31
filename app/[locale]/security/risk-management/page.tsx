@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import SecurityNav from "@/components/security/SecurityNav";
 import TopAnchor from "@/components/TopAnchor";
+import dataStyles from "@/components/ui/DataView.module.css";
 import ExternalLink from "@/components/ui/ExternalLink";
 import { routing } from "@/i18n/routing";
 import { illustrativeRisk, RISK_LEVELS } from "@/lib/securityRisk";
@@ -103,7 +104,7 @@ export default async function RiskManagementPage({
 						<h2 id="risk-matrix">{t("matrixTitle")}</h2>
 						<p>{t("matrixLead")}</p>
 						<div
-							className={styles.tableScroll}
+							className={dataStyles.tableScroll}
 							role="region"
 							aria-labelledby="risk-matrix"
 							tabIndex={0}

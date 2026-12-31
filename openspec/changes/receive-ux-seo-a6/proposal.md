@@ -6,7 +6,7 @@ Recettes navigateur historiques présentes, réception déployée et association
 
 ## What Changes
 
-Migrer les résidus A6/SEO-CHATGPT de la roadmap en exigences et tâches traçables. Conserver les preuves datées et l'ordre du propriétaire, sans refaire les acquis.
+Migrer les résidus A6/SEO-CHATGPT de la roadmap en exigences et tâches traçables. Harmoniser les palettes clair/sombre et la navigation globale et Sécurité, suite à la demande du 31/12/2026. Conserver les preuves datées et l'ordre du propriétaire, sans refaire les acquis.
 
 ## Capabilities
 
@@ -16,7 +16,7 @@ Migrer les résidus A6/SEO-CHATGPT de la roadmap en exigences et tâches traçab
 
 ### Modified Capabilities
 
-Aucune modification de service par cette proposition.
+Aucune modification des services, autorisations ou contrats réseau. La correction porte sur la présentation et la navigation publiques.
 
 ## Impact
 

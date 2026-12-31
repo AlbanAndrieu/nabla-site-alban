@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "@/components/ui/DataView.module.css";
 import type { AppLocale } from "@/i18n/routing";
 import type { NewsFilters } from "@/lib/ctidView";
 import type { NewsType } from "@/lib/newsType";
@@ -8,7 +9,6 @@ import {
 	type NewsCategory,
 	securityTopics,
 } from "@/lib/securityTaxonomy";
-import styles from "./CtidIntelligence.module.css";
 
 export const signalLabels = {
 	fr: {

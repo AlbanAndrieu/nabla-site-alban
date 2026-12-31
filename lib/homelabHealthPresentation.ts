@@ -13,12 +13,12 @@ const HEALTH_COLORS: Record<HomelabPresentationState, string> = {
 };
 
 const HEALTH_TEXT_COLORS: Record<HomelabPresentationState, string> = {
-	pending: "#075985",
-	ok: "#166534",
-	warn: "#92400e",
-	fail: "#b91c1c",
-	unknown: "#475569",
-	scheduled: "#5b21b6",
+	pending: "var(--ui-info-text)",
+	ok: "var(--ui-success-text)",
+	warn: "var(--ui-warning-text)",
+	fail: "var(--ui-danger-text)",
+	unknown: "var(--ui-text-secondary)",
+	scheduled: "var(--ui-scheduled-text)",
 };
 
 export function homelabHealthColor(state: HomelabPresentationState): string {

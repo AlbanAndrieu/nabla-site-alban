@@ -25,6 +25,7 @@ import {
 import type { SiteHealthDisplay } from "@/lib/siteHealthPresentation";
 import type { SiteHealthObservationV2 } from "@/lib/siteHealthV2";
 import EndpointAction from "./EndpointAction";
+import endpointStyles from "./EndpointAction.module.css";
 import HomelabCatalogMetadata from "./HomelabCatalogMetadata";
 import styles from "./HomelabServicesBlock.module.css";
 import {
@@ -338,7 +339,8 @@ export default function HomelabServiceCard({
 						)}
 						{hasInternal && internalRouteMismatch && (
 							<small
-								className="text-warning text-start"
+								className="text-start"
+								style={{ color: "var(--ui-warning-text)" }}
 								data-owner-lan-route-mismatch
 							>
 								{t("endpoint.cloudflareRouteDrift")}
@@ -347,7 +349,7 @@ export default function HomelabServiceCard({
 						{hasInternal && (
 							<a
 								href={`${svc.internalSecure ? "https" : "http"}://${svc.internalHost}:${svc.internalPort}`}
-								className={`btn ${INTERNAL_HEALTH_CLASS[internalState]} btn-sm d-block`}
+								className={`btn ${INTERNAL_HEALTH_CLASS[internalState]} btn-sm d-block ${endpointStyles.endpoint}`}
 								target="_blank"
 								rel="noopener noreferrer"
 								style={{
