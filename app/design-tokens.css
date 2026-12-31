@@ -6,9 +6,9 @@
 	--ui-surface-card: var(--bg-card, #fff);
 	--ui-text-primary: var(--text-primary, #1e293b);
 	--ui-text-secondary: var(--text-secondary, #475569);
-	--ui-text-muted: var(--text-muted, #64748b);
+	--ui-text-muted: var(--text-muted, #58677b);
 	--ui-border: var(--border-color, #dee2e6);
-	--ui-link: var(--link-color, #007bff);
+	--ui-link: var(--link-color, #0b5ed7);
 	--ui-link-hover: var(--link-hover, #0056b3);
 	--ui-info-surface: var(--alert-info-bg, #d1ecf1);
 	--ui-info-border: var(--alert-info-border, #bee5eb);
@@ -52,7 +52,7 @@
 	--ui-font-weight-light: 300;
 	--ui-line-height-heading: 1.2;
 	--ui-font-weight-action: 600;
-	--ui-primary-bg: var(--button-bg, #0d6efd);
+	--ui-primary-bg: var(--button-bg, #0b5ed7);
 	--ui-primary-bg-hover: var(--button-hover, #0b5ed7);
 	--ui-primary-text: var(--button-text, #fff);
 	--ui-secondary-bg: #6c757d;

@@ -6,8 +6,8 @@
 /* remove double scroll */
 body.site-content-page.page-contact {
 	/* the element was body.site-content-page.page-contact.page-nabla-best-practices.page-ciso.page-ctid.page-login.page-dark */
-	--contact-primary: #007bff;
-	--contact-secondary: #6610f2;
+	--contact-primary: var(--hero-bg-start, #0b5ed7);
+	--contact-secondary: var(--hero-bg-end, #5b21b6);
 	--contact-dark: #343a40;
 	--contact-light: #f8f9fa;
 
@@ -341,57 +341,56 @@ body.site-content-page.page-contact .contact-info-item a:hover {
 }
 
 .site-content-page.page-security .hero-section {
+	min-height: auto;
 	text-align: center;
-	padding: 4rem 2rem;
-	background: linear-gradient(
-		135deg,
-		var(--security-danger) 0%,
-		var(--security-info) 100%
-	);
-	color: white;
+	padding: clamp(3rem, 8vw, 5rem) 1rem;
+	background: linear-gradient(135deg, var(--hero-bg-start, #0b5ed7), var(--hero-bg-end, #5b21b6));
+	color: var(--hero-fg, #ffffff);
 }
 
 .site-content-page.page-security .hero-section h1 {
-	font-size: 3rem;
+	color: var(--hero-fg, #ffffff);
+	font-size: clamp(2rem, 5vw, 3rem);
 	font-weight: bold;
 	margin-bottom: 1rem;
+	overflow-wrap: anywhere;
 }
 
 .site-content-page.page-security .hero-section p {
-	font-size: 1.25rem;
-	margin-bottom: 2rem;
+	color: var(--hero-fg, #ffffff);
+	font-size: clamp(1rem, 2vw, 1.25rem);
+	margin-bottom: 1rem;
+}
+
+.site-content-page.page-security .hero-section p:last-child {
+	margin-bottom: 0;
 }
 
 .site-content-page.page-security .security-resources {
-	padding: 3rem 0;
+	padding: clamp(1rem, 3vw, 2rem) 0;
 }
 
 .site-content-page.page-security .resource-card {
-	background: white;
-	border: 1px solid #ddd;
-	border-radius: 8px;
-	padding: 2rem;
-	margin-bottom: 2rem;
-	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-	transition:
-		transform 0.3s ease,
-		box-shadow 0.3s ease;
-}
-
-.site-content-page.page-security .resource-card:hover {
-	transform: translateY(-5px);
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+	background: var(--bg-card);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	border-radius: 12px;
+	padding: clamp(1rem, 3vw, 2rem);
+	margin-bottom: var(--ui-space-lg, 1.5rem);
+	box-shadow: 0 4px 12px var(--shadow-color);
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 .site-content-page.page-security .resource-card h3 {
-	color: var(--security-danger);
+	color: var(--text-primary);
 	margin-bottom: 1rem;
 	font-size: 1.5rem;
 }
 
 .site-content-page.page-security .resource-card .icon {
 	font-size: 2rem;
-	color: var(--security-info);
+	color: var(--link-color);
 	margin-bottom: 1rem;
 }
 
@@ -402,7 +401,7 @@ body.site-content-page.page-contact .contact-info-item a:hover {
 
 .site-content-page.page-security .resource-list li {
 	padding: 0.5rem 0;
-	border-bottom: 1px solid #eee;
+	border-bottom: 1px solid var(--border-color);
 }
 
 .site-content-page.page-security .resource-list li:last-child {
@@ -410,15 +409,16 @@ body.site-content-page.page-contact .contact-info-item a:hover {
 }
 
 .site-content-page.page-security .resource-list a {
-	color: var(--security-info);
-	text-decoration: none;
+	color: var(--link-color);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 }
 
 .site-content-page.page-security .resource-list a:hover {
-	color: var(--security-danger);
+	color: var(--link-hover);
 	text-decoration: underline;
 }
 
@@ -664,7 +664,7 @@ body.site-content-page.page-ciso .feed-item p {
 
 .page-ciso .ciso-hero .hero-description,
 .page-ciso .ciso-hero .hero-description a {
-	color: rgb(255 255 255 / 90%);
+	color: var(--hero-fg, #ffffff);
 }
 
 .page-ciso .ciso-hero .hero-description a {

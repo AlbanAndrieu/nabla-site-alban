@@ -40,7 +40,8 @@ test("security navigation and config consume the migrated routes", () => {
 	const nav = readFileSync("components/security/SecurityNav.tsx", "utf8");
 	const ctid = readFileSync("app/[locale]/security/ctid/page.tsx", "utf8");
 	assert.match(config, /\.\.\.SECURITY_ROUTE_REDIRECTS/);
-	assert.match(nav, /"\/security\/ciso"/);
-	assert.match(nav, /"\/security\/ctid"/);
+	assert.match(nav, /"security\/ciso"/);
+	assert.match(nav, /"security\/ctid"/);
+	assert.match(nav, /href=\{canonicalPagePath\(path, locale\)\}/);
 	assert.match(ctid, /robots: NON_INDEXABLE_ROBOTS/);
 });

@@ -1,0 +1,38 @@
+/* Identical affordances in primary and section navigation. */
+.link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--ui-control-min-height);
+	height: 100%;
+	padding: var(--ui-space-xs);
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius-control);
+	background: var(--ui-surface-card);
+	color: var(--ui-text-primary);
+	font-weight: var(--ui-font-weight-action);
+	text-align: center;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.link:hover {
+	color: var(--ui-link-hover);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.link[aria-current] {
+	border-color: var(--ui-link);
+	background: var(--ui-surface-muted);
+	color: var(--ui-link);
+	box-shadow: inset 0 -3px var(--ui-link);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.link:focus-visible {
+	outline: 3px solid var(--ui-link);
+	outline-offset: 3px;
+}

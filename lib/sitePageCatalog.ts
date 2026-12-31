@@ -175,7 +175,7 @@ export function seoSettings(slug: SeoPageSlug): SeoSettings {
  * - French is namespaced under `/fr` (`/fr/nabla`).
  * - SEO URLs never expose implementation extensions such as `.html`.
  */
-export function canonicalPagePath(slug: SeoPageSlug, locale: "en" | "fr") {
+export function canonicalPagePath(slug: SitePageSlug, locale: "en" | "fr") {
 	if (slug === "index") return locale === "fr" ? "/fr" : "/";
 	return `${locale === "fr" ? "/fr" : ""}/${slug}`;
 }

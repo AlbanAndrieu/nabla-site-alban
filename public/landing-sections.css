@@ -4,6 +4,10 @@
 	--primary-color: #2563eb;
 	--secondary-color: #1e40af;
 	--accent-color: #f59e0b;
+	/* Opaque, theme-independent banner pair (white text). */
+	--hero-bg-start: #0b5ed7;
+	--hero-bg-end: #5b21b6;
+	--hero-fg: #ffffff;
 	--text-dark: #1f2937;
 	--text-light: #6b7280;
 	--bg-light: #f9fafb;
@@ -87,7 +91,7 @@ body {
 	min-height: 100vh;
 	display: flex;
 	align-items: center;
-	background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
+	background: linear-gradient(135deg, var(--hero-bg-start), var(--hero-bg-end));
 	color: white;
 	position: relative;
 	overflow: hidden;
@@ -99,7 +103,7 @@ body {
 
 /* Homepage: match the contact hero gradient without the animated square overlay. */
 .hero-section.home-hero {
-	background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
+	background: linear-gradient(135deg, var(--hero-bg-start), var(--hero-bg-end));
 }
 
 .hero-section.home-hero::before {
@@ -115,6 +119,10 @@ body {
 	text-align: center;
 }
 
+.hero-section :is(.hero-title, .hero-subtitle, .hero-description) {
+	color: var(--hero-fg);
+}
+
 .hero-title {
 	font-size: 3.5rem;
 	font-weight: 700;
@@ -125,14 +133,12 @@ body {
 .hero-subtitle {
 	font-size: 1.5rem;
 	margin-bottom: 1rem;
-	opacity: 0.95;
 	animation: fadeInUp 1s ease 0.2s both;
 }
 
 .hero-description {
 	font-size: 1.1rem;
 	margin-bottom: 2.5rem;
-	opacity: 0.9;
 	max-width: 700px;
 	margin-left: auto;
 	margin-right: auto;
@@ -528,8 +534,8 @@ body {
 }
 
 .contact-method:hover {
-	background: var(--primary-color);
-	color: white;
+	background: var(--button-bg);
+	color: var(--button-text);
 	transform: translateY(-3px);
 	box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
 }
@@ -539,14 +545,15 @@ body {
 }
 
 .contact-info h3 {
+	color: inherit;
 	font-size: 1rem;
 	margin-bottom: 0.25rem;
 	font-weight: 600;
 }
 
 .contact-info p {
+	color: inherit;
 	font-size: 0.9rem;
-	opacity: 0.8;
 }
 
 /* Tools Section */
