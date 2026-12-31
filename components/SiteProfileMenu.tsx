@@ -137,34 +137,38 @@ export default function SiteProfileMenu({ locale }: { locale: "fr" | "en" }) {
 				</span>
 			</button>
 			<div id="site-profile-panel" className={styles.panel} hidden={!open}>
-				<p role="status">{status}</p>
-				{session.kind === "connected" && <p>{session.email}</p>}
-				<p role="status">
-					<strong>{t(role)}</strong> — {t(`${role}Detail`)}
-				</p>
-				{connected ? (
+				{open && (
 					<>
-						<a className={styles.action} href={account}>
-							{t("account")}
-						</a>
-						<button
-							className={styles.action}
-							type="button"
-							disabled={busy}
-							onClick={signOut}
-						>
-							{t("signOut")}
-						</button>
-						{failed && <p role="alert">{t("logoutError")}</p>}
+						<p role="status">{status}</p>
+						{session.kind === "connected" && <p>{session.email}</p>}
+						<p role="status">
+							<strong>{t(role)}</strong> — {t(`${role}Detail`)}
+						</p>
+						{connected ? (
+							<>
+								<a className={styles.action} href={account}>
+									{t("account")}
+								</a>
+								<button
+									className={styles.action}
+									type="button"
+									disabled={busy}
+									onClick={signOut}
+								>
+									{t("signOut")}
+								</button>
+								{failed && <p role="alert">{t("logoutError")}</p>}
+							</>
+						) : session.kind !== "disabled" && session.kind !== "loading" ? (
+							<a
+								className={styles.action}
+								href={`/api/auth/login?locale=${locale}`}
+							>
+								{t("anonymous")}
+							</a>
+						) : null}
 					</>
-				) : session.kind !== "disabled" && session.kind !== "loading" ? (
-					<a
-						className={styles.action}
-						href={`/api/auth/login?locale=${locale}`}
-					>
-						{t("anonymous")}
-					</a>
-				) : null}
+				)}
 			</div>
 		</div>
 	);

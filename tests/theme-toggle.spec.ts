@@ -187,8 +187,10 @@ test.describe("Theme Toggle Tests", () => {
 		await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 		await page.reload();
 		await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-		await (await expectThemeToggleMounted(page))
-			.getByRole("button", { name: "Sombre" })
-			.toHaveAttribute("aria-pressed", "true");
+		await expect(
+			(await expectThemeToggleMounted(page)).getByRole("button", {
+				name: "Sombre",
+			}),
+		).toHaveAttribute("aria-pressed", "true");
 	});
 });

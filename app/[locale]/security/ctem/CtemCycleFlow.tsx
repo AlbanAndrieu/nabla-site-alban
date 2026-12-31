@@ -111,8 +111,16 @@ export default function CtemCycleFlow({ copy }: { copy: CtemCycleCopy }) {
 				),
 			},
 			className: styles.node,
-			sourcePosition: narrow ? Position.Bottom : source[index],
-			targetPosition: narrow ? Position.Top : target[index],
+			sourcePosition: narrow
+				? index === stages.length - 1
+					? Position.Left
+					: Position.Bottom
+				: source[index],
+			targetPosition: narrow
+				? index === 0
+					? Position.Left
+					: Position.Top
+				: target[index],
 			draggable: false,
 			selectable: false,
 		}));
