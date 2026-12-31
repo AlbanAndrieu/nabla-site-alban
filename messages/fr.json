@@ -1460,5 +1460,24 @@
 			"email_not_verified": "Votre adresse e-mail n'est pas vérifiée. Vérifiez-la dans Keycloak, puis réessayez.",
 			"unavailable": "La connexion est momentanément indisponible. Réessayez plus tard."
 		}
+	},
+	"profileMenu": {
+		"loading": "Chargement",
+		"anonymous": "Se connecter",
+		"expired": "Session expirée",
+		"unavailable": "Session indisponible",
+		"disabled": "Connexion désactivée",
+		"connected": "Connecté",
+		"trigger": "Profil : {status}",
+		"profile": "Profil",
+		"account": "Mon compte",
+		"signOut": "Se déconnecter",
+		"logoutError": "Déconnexion non confirmée. Réessayer.",
+		"owner": "OWNER",
+		"ownerDetail": "Diagnostics et sondes privées autorisés par le réseau de confiance ou Cloudflare Access.",
+		"service": "SERVICE — lecture seule",
+		"serviceDetail": "Annuaire et statuts agrégés, sans diagnostic OWNER.",
+		"public": "Public",
+		"publicDetail": "Informations publiques uniquement."
 	}
 }

@@ -25,3 +25,12 @@ Preuves du 31/12 : 20 contrats ciblés PASS sur un instantané source vérifié 
 - [ ] 3.4 Recetter les scénarios réels FR/EN sur le Preview au SHA de ce lot (clavier, graphiques et tables, 320/390 px et desktop, axe), CI complète et L3.
 
 Preuves ciblées du lot 2 : 13 contrats source PASS (palettes, matrice 25 cellules, provenance des modèles, i18n et filtre Homelab). Chromium local, fixture HTML/CSS synthétique avec Bootstrap 5.3.9 : 24 configurations, 648 mesures de contraste, minimum 4,96:1, focus 3 px, contrôles 44 px et absence de débordement global. Ce n'est pas le rendu Next.js de la PR ; Preview/L3 NOT_RUN.
+
+## Harmonisation UX/UI exhaustive (parité Alban ↔ Bababou)
+
+- [ ] Inventorier toutes les routes et locales du site ; identifier les exceptions historiques et protégées (aucune modification de contenu privé).
+- [ ] Uniformiser le shell, menus, fil d'Ariane, thème clair/sombre/auto, états actifs et focus ; conserver les routes canoniques et les identités visuelles.
+- [ ] Auditer/corriger cartes, titres, liens, tableaux, formulaires, filtres et graphes sur chaque page ; contraste texte 4,5:1, graphes 3:1, cible 44 px nominale.
+- [ ] Ajouter et exécuter des scénarios Playwright/axe par route et locale, 320/390/768/1024/1440 px, zoom 200 %, thèmes opposés au système, clavier, animation réduite et impression.
+- [ ] Vérifier les budgets de performance, SEO, liens, protection des données et régressions ; conserver les contrôles Quality et sécurité natifs.
+- [ ] Enregistrer les reçus au SHA exact par page, avec exceptions motivées et résultats attendus/observés ; ne clôturer que les pages réellement reçues. L3/Preview restent NOT_RUN sans preuve.

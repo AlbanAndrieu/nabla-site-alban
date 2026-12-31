@@ -831,35 +831,41 @@
 				"easm": {
 					"term": "EASM — External Attack Surface Management",
 					"definition": "Discover the externally visible surface: domains, public services, certificates and unexpected exposures.",
-					"role": "External discovery: outside-in viewpoint."
+					"role": "External discovery: outside-in viewpoint.",
+					"example": "Example: OASM and Nuclei check authorized public services behind Cloudflare Tunnel."
 				},
 				"caasm": {
 					"term": "CAASM — Cyber Asset Attack Surface Management",
 					"definition": "Reconcile inventories and security data from authorized internal and external sources; identify unknown assets and coverage gaps.",
-					"role": "Discovery and context: notably the inside-out viewpoint."
+					"role": "Discovery and context: notably the inside-out viewpoint.",
+					"example": "Example: Backstage, NetBox and Scanopy reconcile the service catalog and declared TrueNAS/Talos assets."
 				},
 				"bas": {
 					"term": "BAS — Breach and Attack Simulation",
 					"definition": "Simulate controlled and authorized attack behaviors to test prevention and detection controls.",
-					"role": "Validation: evidence limited to the tested scenario and scope, not a blanket guarantee."
+					"role": "Validation: evidence limited to the tested scenario and scope, not a blanket guarantee.",
+					"example": "Example: a controlled simulation in the isolated Deception Lab verifies an expected alert; a SOC/SOAR/XDR remains a future target."
 				},
 				"rbvm": {
 					"term": "RBVM / EAP — Risk-Based Vulnerability Management / Exposure Assessment Platform",
 					"definition": "Prioritize vulnerabilities or exposures using context, exploitation signals, asset criticality and possible paths.",
-					"role": "Prioritization and tracking: inform treatment, not replace business decisions."
+					"role": "Prioritization and tracking: inform treatment, not replace business decisions.",
+					"example": "Example: DefectDojo triages a Trivy finding using criticality and intended exposure, then tracks remediation."
 				},
 				"aspm": {
 					"term": "ASPM — Application Security Posture Management",
 					"definition": "Aggregate and contextualize application security findings from code to deployment.",
-					"role": "Discovery and prioritization: connect components, applications and findings."
+					"role": "Discovery and prioritization: connect components, applications and findings.",
+					"example": "Example: aggregate SAST, Trivy and ZAP for FastAPI Sample in DefectDojo."
 				},
 				"cnapp": {
 					"term": "CNAPP — Cloud-Native Application Protection Platform",
 					"definition": "Combine posture, identity, workload and cloud-native security capabilities depending on the solution.",
-					"role": "Cloud posture discovery, prioritization and validation; coverage varies."
+					"role": "Cloud posture discovery, prioritization and validation; coverage varies.",
+					"example": "Example: Prowler and Trivy assess Kubernetes/Talos posture and images; this partial coverage is not a full CNAPP."
 				}
 			},
-			"comparisonTitle": "Vulnerability management (VM) and CTEM",
+			"comparisonTitle": "Vulnerability Management (VM) and CTEM",
 			"comparisonLead": "VM remains a building block of CTEM. Mature VM may already include context, prioritization and verification; CTEM extends this to exposure risk and cross-team coordination.",
 			"comparison": {
 				"scope": {
@@ -884,18 +890,41 @@
 				}
 			},
 			"scenarioTitle": "Example operational loop",
-			"scenarioLead": "Fictitious example for an isolated lab without a SOC, SOAR or XDR:",
+			"scenarioLead": "Fictional Homelab example without a SOC, SOAR or XDR; no actual finding is asserted.",
 			"scenario": {
-				"scope": "Scope a demonstration service and its expected exposure.",
-				"discover": "Compare declared inventory with authorized observation; record source and date.",
-				"prioritize": "Correlate findings, CVSS, EPSS and KEV with criticality and actual access; identify the risk scenario.",
-				"validate": "Confirm the finding without intrusive out-of-scope actions; distinguish evidence, assumptions and false positives.",
-				"mobilize": "Assign remediation, verify again, then update the register and decisions."
+				"scope": "Backstage: FastAPI service and intended exposure",
+				"discover": "Trivy, Nuclei and ZAP: authorized findings",
+				"prioritize": "DefectDojo: context and criticality",
+				"validate": "FastAPI Sample: verify exposure and evidence",
+				"mobilize": "Remediation PR, retest and updated register"
 			},
 			"metrics": "Useful indicators: covered versus expected assets, validated priority exposures, evidence age, time to verified remediation and recurrence. Show missing data as unknown; no numbers are presented as measured.",
 			"riskRelation": "CTEM produces evidence for risk management, which decides limits and treatments.",
 			"riskLink": "Risk management: definitions, treatments and matrix",
-			"reference": "Further reading: the five stages of CTEM"
+			"reference": "Further reading: the five stages of CTEM",
+			"vmLabel": "VM (Vulnerability Management)",
+			"comparisonExample": "Fictional example: Trivy detects a vulnerable FastAPI Sample dependency. VM triages the finding and tracks the patch in DefectDojo. CTEM adds Backstage context, verifies actual reachability through Cloudflare Tunnel, prioritizes using criticality and control effectiveness, then requires reduction evidence after remediation."
+		},
+		"diagram": {
+			"description": "Continuous loop: mobilization triggers a new scoping round. Homelab mode illustrates a fictional scenario, not an actual finding.",
+			"referenceMode": "CTEM cycle",
+			"exampleMode": "Homelab example",
+			"pause": "Pause animation",
+			"resume": "Resume animation",
+			"reference": {
+				"scope": "Critical activities and authorized scope",
+				"discovery": "Assets, configurations and exposures",
+				"prioritization": "Risk, exploitability and impact",
+				"validation": "Evidence and controls",
+				"mobilization": "Remediate, retest and track"
+			},
+			"homelab": {
+				"scope": "Backstage: FastAPI service and intended exposure",
+				"discovery": "Trivy, Nuclei and ZAP: authorized findings",
+				"prioritization": "DefectDojo: context and criticality",
+				"validation": "FastAPI Sample: verify exposure and evidence",
+				"mobilization": "Remediation PR, retest and updated register"
+			}
 		}
 	},
 	"securityNav": {

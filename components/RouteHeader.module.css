@@ -18,7 +18,7 @@
 }
 
 .root .inner {
-	justify-content: flex-end;
+	justify-content: space-between;
 }
 
 .controls {
@@ -40,7 +40,7 @@
 }
 
 .nav {
-	flex: 1 1 auto;
+	flex: 1 0 100%;
 	flex-wrap: wrap;
 	min-width: 0;
 	row-gap: var(--ui-space-2xs);
@@ -114,7 +114,8 @@
 
 /* theme.css le fixe à l'écran sur les pages statiques ; ici il suit l'en-tête. */
 .controls :global(.theme-toggle) {
-	position: static;
+	position: relative;
+	inset: auto;
 	z-index: auto;
 }
 
@@ -126,11 +127,9 @@
 
 	.nav {
 		flex-basis: 100%;
-		order: 1;
 	}
 
 	.controls {
-		order: 2;
 		width: 100%;
 	}
 
@@ -165,10 +164,8 @@
 }
 
 .primary {
-	flex-basis: 100%;
+	flex: 1 1 35rem;
 	min-width: 0;
-	border-top: 1px solid var(--ui-border);
-	padding-block-start: var(--ui-space-xs);
 }
 
 .primaryList {
@@ -178,12 +175,6 @@
 	list-style: none;
 	margin: 0;
 	padding: 0;
-}
-
-@media (max-width: 900px) {
-	.primary {
-		order: 3;
-	}
 }
 
 @media (max-width: 575.98px) {

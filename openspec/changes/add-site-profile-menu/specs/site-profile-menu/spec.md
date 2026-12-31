@@ -26,7 +26,7 @@ Le menu SHALL utiliser exclusivement `/api/auth/login?locale=<fr|en>` et `POST /
 
 #### Scenario: Déconnexion
 - **WHEN** un utilisateur connecté active « Se déconnecter » et que `POST /api/auth/logout` réussit
-- **THEN** le menu passe à l'état anonyme, annonce le changement via une région `status` et rend le focus au déclencheur.
+- **THEN** le menu passe à l'état anonyme puis suit l'URL de fin de session Keycloak renvoyée par le serveur.
 
 #### Scenario: Déconnexion en échec
 - **WHEN** `POST /api/auth/logout` échoue
@@ -46,7 +46,7 @@ Le menu SHALL afficher le rôle effectif issu de `/api/homelab-access` — OWNER
 
 #### Scenario: Connecté mais non OWNER
 - **WHEN** la session Keycloak est active et `/api/homelab-access` ne renvoie pas OWNER
-- **THEN** le panneau affiche l'identité, le rôle public ou SERVICE et un lien vers `/api/homelab-access?diagnose=1`, sans débloquer de vue OWNER.
+- **THEN** le panneau affiche l'identité, le rôle public ou SERVICE et un lien vers le compte et conserve le diagnostic existant dans TrueNAS, sans débloquer de vue OWNER.
 
 #### Scenario: Réponse d'accès invalide
 - **WHEN** `/api/homelab-access` répond un JSON invalide ou une erreur
@@ -54,11 +54,11 @@ Le menu SHALL afficher le rôle effectif issu de `/api/homelab-access` — OWNER
 
 ### Requirement: Accessibilité clavier et lecteur d'écran
 
-Le menu SHALL respecter WCAG 2.2 AA : déclencheur `<button>` avec `aria-expanded` et `aria-controls`, nom accessible incluant l'état (« Profil : connecté », « Profil : anonyme »), contraste ≥ 4,5:1 en thème clair et sombre, focus visible, cible ≥ 24×24 px.
+Le menu SHALL respecter WCAG 2.2 AA : déclencheur `<button>` avec `aria-expanded` et `aria-controls`, nom accessible incluant l'état (« Profil : connecté », « Profil : anonyme »), contraste ≥ 4,5:1 en thème clair et sombre, focus visible, cible ≥ 44×44 px.
 
 #### Scenario: Navigation clavier
 - **WHEN** l'utilisateur atteint le déclencheur par Tab et presse Entrée ou Espace
-- **THEN** le panneau s'ouvre, le focus va au premier élément interactif, Échap le ferme et rend le focus au déclencheur, et Tab ne reste jamais piégé.
+- **THEN** le panneau s'ouvre, Tab accède au premier élément interactif, Échap le ferme et rend le focus au déclencheur, et Tab ne reste jamais piégé.
 
 #### Scenario: Lecteur d'écran
 - **WHEN** l'état de session ou de rôle change après chargement
@@ -74,7 +74,7 @@ Le menu SHALL respecter WCAG 2.2 AA : déclencheur `<button>` avec `aria-expande
 
 #### Scenario: Écran de 320 px
 - **WHEN** la page est affichée à 320 px
-- **THEN** aucun défilement horizontal n'apparaît, le déclencheur reste visible à côté du menu de navigation et le panneau occupe la largeur disponible.
+- **THEN** aucun défilement horizontal n'apparaît, le déclencheur reste visible à côté du menu de navigation et le panneau tient dans la largeur disponible.
 
 #### Scenario: Zoom 200 %
 - **WHEN** le texte est agrandi à 200 %

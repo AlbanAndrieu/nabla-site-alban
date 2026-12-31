@@ -5,6 +5,7 @@ async function expectThemeToggleMounted(page: Page) {
 	const root = page.locator("#theme-toggle-root");
 	await expect(root).toHaveCount(1, { timeout: 15_000 });
 	await expect(root).toBeVisible();
+	await root.locator("button[aria-expanded]").click();
 	return root;
 }
 
@@ -16,17 +17,13 @@ test.describe("Theme Toggle Tests", () => {
 		await page.goto("/");
 
 		// Look for theme toggle button
-		const themeToggle = page.locator(
-			'button[aria-label*="theme" i], .theme-toggle, #theme-toggle',
-		);
+		const themeToggle = page.locator("#theme-toggle-root");
 		if ((await themeToggle.count()) > 0) {
 			await expect(themeToggle).toBeVisible();
 		}
 	});
 
-	test("should render segmented control with explicit modes", async ({
-		page,
-	}) => {
+	test("should reveal explicit theme modes", async ({ page }) => {
 		await page.goto("/");
 
 		const root = await expectThemeToggleMounted(page);
@@ -190,6 +187,8 @@ test.describe("Theme Toggle Tests", () => {
 		await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 		await page.reload();
 		await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-		await expect(dark).toHaveAttribute("aria-pressed", "true");
+		await (await expectThemeToggleMounted(page))
+			.getByRole("button", { name: "Sombre" })
+			.toHaveAttribute("aria-pressed", "true");
 	});
 });

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import SiteProfileMenu from "@/components/SiteProfileMenu";
 import SiteSearch from "@/components/SiteSearch";
 import ThemeToggle from "@/components/ThemeToggle";
 import Container from "@/components/ui/Container";
@@ -89,24 +90,32 @@ export default function RouteHeader() {
 	return (
 		<header className={headerClassName}>
 			<Container className={styles.inner}>
-				{ancestors.length > 0 ? (
-					<nav className={styles.nav} aria-label={labels.breadcrumb}>
-						<ol className={styles.crumbs}>
-							{ancestors.map((ancestor, index) => (
-								<li key={ancestor.parts.join("/")}>
-									{index > 0 ? <span aria-hidden="true">›</span> : null}
+				<nav className={styles.primary} aria-label={t("navigation.label")}>
+					<ul className={styles.primaryList}>
+						{PRIMARY_PAGES.map((slug) => {
+							const href = canonicalPagePath(
+								slug,
+								locale === "fr" ? "fr" : "en",
+							);
+							const current = parts.join("/") === slug;
+							const activeSection = parts[0] === slug;
+							return (
+								<li key={slug}>
 									<Link
-										className={styles.parent}
-										href={localizedPath(locale, ancestor.parts)}
+										className={navigationStyles.link}
+										href={href}
 										prefetch={false}
+										aria-current={
+											current ? "page" : activeSection ? "location" : undefined
+										}
 									>
-										{parentLabel(ancestor.segment, locale)}
+										{t(`navigation.${slug}`)}
 									</Link>
 								</li>
-							))}
-						</ol>
-					</nav>
-				) : null}
+							);
+						})}
+					</ul>
+				</nav>
 				<div className={styles.controls}>
 					<SiteSearch key={locale} locale={locale === "fr" ? "fr" : "en"} />
 					<a
@@ -151,33 +160,27 @@ export default function RouteHeader() {
 						</nav>
 					) : null}
 					<ThemeToggle locale={locale === "fr" ? "fr" : "en"} />
+					<SiteProfileMenu locale={locale === "fr" ? "fr" : "en"} />
 				</div>
-				<nav className={styles.primary} aria-label={t("navigation.label")}>
-					<ul className={styles.primaryList}>
-						{PRIMARY_PAGES.map((slug) => {
-							const href = canonicalPagePath(
-								slug,
-								locale === "fr" ? "fr" : "en",
-							);
-							const current = parts.join("/") === slug;
-							const activeSection = parts[0] === slug;
-							return (
-								<li key={slug}>
+
+				{ancestors.length > 0 ? (
+					<nav className={styles.nav} aria-label={labels.breadcrumb}>
+						<ol className={styles.crumbs}>
+							{ancestors.map((ancestor, index) => (
+								<li key={ancestor.parts.join("/")}>
+									{index > 0 ? <span aria-hidden="true">›</span> : null}
 									<Link
-										className={navigationStyles.link}
-										href={href}
+										className={styles.parent}
+										href={localizedPath(locale, ancestor.parts)}
 										prefetch={false}
-										aria-current={
-											current ? "page" : activeSection ? "location" : undefined
-										}
 									>
-										{t(`navigation.${slug}`)}
+										{parentLabel(ancestor.segment, locale)}
 									</Link>
 								</li>
-							);
-						})}
-					</ul>
-				</nav>
+							))}
+						</ol>
+					</nav>
+				) : null}
 			</Container>
 		</header>
 	);

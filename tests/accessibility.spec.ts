@@ -101,6 +101,7 @@ test.describe("Accessibility Tests", () => {
 			localStorage.setItem("site-theme-preference", "light");
 			window.themeToggle?.set("light");
 		});
+		await themeRoot.locator("button[aria-expanded]").click();
 		const darkBtn = themeRoot.locator('button[data-theme="dark"]');
 		await darkBtn.click();
 		await page.waitForTimeout(300);

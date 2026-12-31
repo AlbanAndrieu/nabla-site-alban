@@ -1460,5 +1460,24 @@
 			"email_not_verified": "Your email address is not verified. Verify it in Keycloak, then try again.",
 			"unavailable": "Sign-in is temporarily unavailable. Please try again later."
 		}
+	},
+	"profileMenu": {
+		"loading": "Loading",
+		"anonymous": "Sign in",
+		"expired": "Session expired",
+		"unavailable": "Session unavailable",
+		"disabled": "Sign-in disabled",
+		"connected": "Signed in",
+		"trigger": "Profile: {status}",
+		"profile": "Profile",
+		"account": "My account",
+		"signOut": "Sign out",
+		"logoutError": "Sign-out not confirmed. Try again.",
+		"owner": "OWNER",
+		"ownerDetail": "Private diagnostics and probes authorized by trusted network or Cloudflare Access.",
+		"service": "SERVICE — read-only",
+		"serviceDetail": "Service directory and aggregate status, without OWNER diagnostics.",
+		"public": "Public",
+		"publicDetail": "Public information only."
 	}
 }

@@ -7,6 +7,8 @@ import TopAnchor from "@/components/TopAnchor";
 import ExternalLink from "@/components/ui/ExternalLink";
 import { routing } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/socialMetadata";
+import CtemCycleDiagram from "./CtemCycleDiagram";
+import type { CtemCycleCopy } from "./CtemCycleFlow";
 import CtemEducation from "./CtemEducation";
 import styles from "./page.module.css";
 
@@ -116,6 +118,12 @@ export default async function CtemPage({
 						aria-labelledby="ctem-cycle"
 					>
 						<h2 id="ctem-cycle">{t("cycleTitle")}</h2>
+						<CtemCycleDiagram
+							copy={{
+								stages: t.raw("stages") as CtemCycleCopy["stages"],
+								diagram: t.raw("diagram") as CtemCycleCopy["diagram"],
+							}}
+						/>
 						<ol className={styles.cycle}>
 							{steps.map((step, index) => (
 								<li key={step}>
