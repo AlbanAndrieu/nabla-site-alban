@@ -13,3 +13,10 @@
 - [ ] 1.6 Lorsque le contrat PT-01/R2 est disponible, vérifier adaptateur Site/politiques communes et rapport à SHA exact avec Bababou ; corriger seulement les écarts de parité. Réception réelle (trois passes, temps/coût/fiabilité, gates et rollback) NOT_RUN ; complète 1.2.
 
 Les statuts et preuves historiques résident dans la roadmap liée. Ne cocher qu'après preuve de la tâche ; conserver les limites et NOT_RUN. Aucun changement de priorité.
+
+## Régression après #470 — 31/12/2026
+
+- [x] Reproduire sur la source de master `7d0cfe849554e2730c2db7764118432d9c33880b` les deux causes de la gate : sous-ensemble Font Awesome sans `fa-user` et contrat de clignotement obsolète. Régénérer le sous-ensemble et imposer sa vérification dès Pre-commit ; vérifier l'état pending textuel, annoncé et sans animation.
+- [ ] Recevoir les gates Quality et Node 24 sur le candidat exact, puis confirmer la stabilité de master selon les règles de réception existantes. L3 et Preview demeurent NOT_RUN sans clone complet.
+
+Preuves ciblées : 16 contrats Homelab PASS avec Node 24 après reproduction du défaut ; génération Font Awesome sur fixture de sélecteurs reconstruite à partir du sous-ensemble antérieur (égalité octet pour octet avant ajout, échec après ajout de l'icône, PASS après génération ; une seule règle CSS ajoutée). Ce n'est pas le contrôle intégral sur tous les fichiers du dépôt.
