@@ -9,6 +9,7 @@ import styles from "@/components/security/CyberModels.module.css";
 import SecurityNav from "@/components/security/SecurityNav";
 import TopAnchor from "@/components/TopAnchor";
 import Container from "@/components/ui/Container";
+import dataStyles from "@/components/ui/DataView.module.css";
 import ExternalLink from "@/components/ui/ExternalLink";
 import profiles from "@/data/security/atlas/cyber-model-profiles.json";
 import forecast from "@/data/security/atlas/forecast-cyber-models.json";
@@ -85,12 +86,12 @@ export default async function CyberModelsPage({ params }: Props) {
 						<h2 id="cyber-benchmarks">{t("benchmarks")}</h2>
 						<p>{t("benchmarkNote")}</p>
 						<div
-							className={styles.tableScroll}
+							className={dataStyles.tableScroll}
 							role="region"
 							aria-label={t("benchmarks")}
 							tabIndex={0}
 						>
-							<table className={styles.referenceTable}>
+							<table className={dataStyles.referenceTable}>
 								<thead>
 									<tr>
 										<th scope="col">{t("benchmark")}</th>

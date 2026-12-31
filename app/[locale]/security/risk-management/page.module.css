@@ -24,16 +24,6 @@
 	margin: 0;
 }
 
-.tableScroll {
-	max-inline-size: 100%;
-	overflow-x: auto;
-}
-
-.tableScroll:focus-visible {
-	outline: 2px solid var(--ui-link);
-	outline-offset: 3px;
-}
-
 .matrix {
 	inline-size: 100%;
 	min-inline-size: 29rem;
@@ -53,6 +43,16 @@
 	vertical-align: middle;
 }
 
+.matrix th {
+	background: var(--ui-surface-muted);
+	color: var(--ui-text-primary);
+}
+
+.matrix th[scope="row"] {
+	position: sticky;
+	inset-inline-start: 0;
+}
+
 .matrix td {
 	border-radius: 0.25rem;
 	font-weight: 700;
@@ -60,29 +60,29 @@
 
 .matrix td span {
 	display: block;
-	font-size: 0.8rem;
+	font-size: var(--ui-font-size-sm);
 	font-weight: 500;
 }
 
-/* Self-contained contrast pairs; text conveys the rating independently of color. */
+/* Shared semantic contrast pairs; text conveys the rating independently of color. */
 .low {
-	background: #d7edda;
-	color: #173c26;
+	background: var(--ui-success-surface);
+	color: var(--ui-success-text);
 }
 
 .moderate {
-	background: #fff0bd;
-	color: #523c00;
+	background: var(--ui-warning-surface);
+	color: var(--ui-warning-text);
 }
 
 .high {
-	background: #ffd9b5;
-	color: #6b2b08;
+	background: var(--ui-severity-high-surface);
+	color: var(--ui-severity-high-text);
 }
 
 .critical {
-	background: #f7c5c6;
-	color: #681b28;
+	background: var(--ui-danger-surface);
+	color: var(--ui-danger-text);
 }
 
 .example {

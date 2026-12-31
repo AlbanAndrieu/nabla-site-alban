@@ -344,7 +344,11 @@ body.site-content-page.page-contact .contact-info-item a:hover {
 	min-height: auto;
 	text-align: center;
 	padding: clamp(3rem, 8vw, 5rem) 1rem;
-	background: linear-gradient(135deg, var(--hero-bg-start, #0b5ed7), var(--hero-bg-end, #5b21b6));
+	background: linear-gradient(
+		135deg,
+		var(--hero-bg-start, #0b5ed7),
+		var(--hero-bg-end, #5b21b6)
+	);
 	color: var(--hero-fg, #ffffff);
 }
 

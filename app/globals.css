@@ -191,7 +191,7 @@ html body :is(.form-control, .form-select) {
 	border-color: var(--ui-border);
 	background-color: var(--ui-surface-muted);
 	color: var(--ui-text-primary);
-	color-scheme: light dark;
+	color-scheme: inherit;
 }
 
 html body :is(.form-control, .form-select):focus {
@@ -243,6 +243,7 @@ html body .btn-outline-secondary {
 
 /* TrueNAS page: keep Bootstrap utility text readable on the dark site surface. */
 .page-truenas {
+	color-scheme: dark;
 	--truenas-text-primary: #f8fafc;
 	--truenas-text-secondary: #d7e0ec;
 	--truenas-text-muted: #c3cfdf;
@@ -283,6 +284,11 @@ html body .btn-outline-secondary {
 	--ui-danger-surface: #450a0a;
 	--ui-danger-border: #ef4444;
 	--ui-danger-text: #fca5a5;
+	--ui-info-surface: #0c4a6e;
+	--ui-info-border: #38bdf8;
+	--ui-info-text: #bae6fd;
+	--ui-scheduled-surface: #2e1065;
+	--ui-scheduled-text: #ddd6fe;
 
 	--truenas-blue-surface: color-mix(
 		in srgb,
@@ -361,21 +367,6 @@ html body .btn-outline-secondary {
 /* Bootstrap's code color is intended for light surfaces. */
 html body .page-truenas code {
 	color: var(--truenas-text-primary);
-}
-
-/* Health signal helpers expose light-surface inline colors. On the dark
- * TrueNAS service cards, promote them to accessible foreground colors. */
-.page-truenas [data-service-signal-state="ok"] {
-	color: #86efac !important;
-}
-.page-truenas [data-service-signal-state="warn"] {
-	color: #fde68a !important;
-}
-.page-truenas [data-service-signal-state="fail"] {
-	color: #fca5a5 !important;
-}
-.page-truenas [data-service-signal-state="unknown"] {
-	color: #cbd5e1 !important;
 }
 
 .page-truenas .border-secondary {

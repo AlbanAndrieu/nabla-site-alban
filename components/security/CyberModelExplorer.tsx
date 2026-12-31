@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dataStyles from "@/components/ui/DataView.module.css";
 import ExternalLink from "@/components/ui/ExternalLink";
 import {
 	type CyberModel,
@@ -66,7 +67,7 @@ export default function CyberModelExplorer({
 
 	return (
 		<div className={styles.explorer}>
-			<div className={styles.filters}>
+			<div className={dataStyles.filters}>
 				<label>
 					{copy.search}
 					<input
@@ -157,6 +158,7 @@ export default function CyberModelExplorer({
 					<label className={styles.modelSelect}>
 						{copy.selectModel}
 						<select
+							className={dataStyles.control}
 							aria-label={copy.selectModel}
 							value={selected.id}
 							onChange={(event) => setSelectedId(event.target.value)}

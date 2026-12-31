@@ -20,6 +20,7 @@ test("Backstage V2 filters announce result count and retain accessible controls"
 		assert.ok(filters.includes(marker), marker);
 	}
 	assert.doesNotMatch(filters, /\bfrench\b/);
+	assert.match(filters, /<option value="scheduled">/);
 });
 
 test("FR/EN filter labels share the same non-empty next-intl contract", () => {
@@ -50,6 +51,7 @@ test("FR/EN filter labels share the same non-empty next-intl contract", () => {
 		assert.deepEqual(Object.keys(locale.healthOptions).sort(), [
 			"fail",
 			"ok",
+			"scheduled",
 			"unknown",
 			"warn",
 		]);

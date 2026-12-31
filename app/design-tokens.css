@@ -1,4 +1,5 @@
 :root {
+	color-scheme: light;
 	/* Semantic theme aliases. Keep these mapped to the existing theme.css contract
 	 * so Next.js components can migrate without creating a parallel theme system. */
 	--ui-surface: var(--bg-primary, #fff);
@@ -22,6 +23,10 @@
 	--ui-danger-surface: #f8d7da;
 	--ui-danger-border: #f1aeb5;
 	--ui-danger-text: #842029;
+	--ui-severity-high-surface: #ffedd5;
+	--ui-severity-high-text: #7c2d12;
+	--ui-scheduled-surface: #ede9fe;
+	--ui-scheduled-text: #5b21b6;
 	--ui-chrome-surface: var(--ui-surface-muted);
 	--ui-chrome-text: var(--ui-text-primary);
 	--ui-chrome-muted: var(--ui-text-secondary);
@@ -66,9 +71,14 @@
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
+		color-scheme: dark;
 		--ui-danger-surface: #4b1f24;
 		--ui-danger-border: #842029;
 		--ui-danger-text: #f5c2c7;
+		--ui-severity-high-surface: #431407;
+		--ui-severity-high-text: #fed7aa;
+		--ui-scheduled-surface: #2e1065;
+		--ui-scheduled-text: #ddd6fe;
 		--ui-chrome-surface: #020617;
 		--ui-chrome-text: #fff;
 		--ui-chrome-muted: #cbd5e1;
@@ -76,18 +86,28 @@
 }
 
 html[data-theme="light"] {
+	color-scheme: light;
 	--ui-danger-surface: #f8d7da;
 	--ui-danger-border: #f1aeb5;
 	--ui-danger-text: #842029;
+	--ui-severity-high-surface: #ffedd5;
+	--ui-severity-high-text: #7c2d12;
+	--ui-scheduled-surface: #ede9fe;
+	--ui-scheduled-text: #5b21b6;
 	--ui-chrome-surface: var(--ui-surface-muted);
 	--ui-chrome-text: var(--ui-text-primary);
 	--ui-chrome-muted: var(--ui-text-secondary);
 }
 
 html[data-theme="dark"] {
+	color-scheme: dark;
 	--ui-danger-surface: #4b1f24;
 	--ui-danger-border: #842029;
 	--ui-danger-text: #f5c2c7;
+	--ui-severity-high-surface: #431407;
+	--ui-severity-high-text: #fed7aa;
+	--ui-scheduled-surface: #2e1065;
+	--ui-scheduled-text: #ddd6fe;
 	--ui-chrome-surface: #020617;
 	--ui-chrome-text: #fff;
 	--ui-chrome-muted: #cbd5e1;

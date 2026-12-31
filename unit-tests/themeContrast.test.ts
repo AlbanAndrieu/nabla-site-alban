@@ -190,3 +190,125 @@ test("banner colors meet AA independently of the selected theme", async () => {
 		/color: var\(--link-color\)/,
 	);
 });
+
+test("data views retain severity, scheduled, signal and control contrast in every theme", async () => {
+	const [theme, tokens, globals] = await Promise.all(
+		["public/theme.css", "app/design-tokens.css", "app/globals.css"].map(
+			(path) => readFile(new URL(`../${path}`, import.meta.url), "utf8"),
+		),
+	);
+	const light = hexVariables(selectorBlock(theme, ":root"));
+	const base = hexVariables(selectorBlock(tokens, ":root"));
+	const dark = hexVariables(
+		selectorBlock(
+			theme.slice(theme.indexOf("@media (prefers-color-scheme: dark)")),
+			":root",
+		),
+	);
+	const autoDark = hexVariables(
+		selectorBlock(tokens, ':root:not([data-theme="light"])'),
+	);
+	const manualLight = hexVariables(
+		selectorBlock(tokens, 'html[data-theme="light"]'),
+	);
+	const manualDark = hexVariables(
+		selectorBlock(tokens, 'html[data-theme="dark"]'),
+	);
+	const aliases = {
+		"ui-info-text": "alert-info-text",
+		"ui-info-surface": "alert-info-bg",
+		"ui-success-text": "alert-success-text",
+		"ui-success-surface": "alert-success-bg",
+		"ui-warning-text": "alert-warning-text",
+		"ui-warning-surface": "alert-warning-bg",
+		"ui-text-muted": "text-muted",
+		"ui-text-secondary": "text-secondary",
+		"ui-text-primary": "text-primary",
+		"ui-link": "link-color",
+		"ui-surface": "bg-primary",
+		"ui-surface-muted": "bg-secondary",
+		"ui-surface-card": "bg-card",
+	};
+	function semantic(variables: ThemeVars): ThemeVars {
+		return {
+			...variables,
+			...Object.fromEntries(
+				Object.entries(aliases).map(([key, value]) => [key, variables[value]]),
+			),
+		};
+	}
+	const palettes = {
+		light: semantic({ ...light, ...base }),
+		autoDark: semantic({ ...light, ...base, ...dark, ...autoDark }),
+		manualLight: semantic({
+			...light,
+			...base,
+			...dark,
+			...autoDark,
+			...hexVariables(selectorBlock(theme, 'html[data-theme="light"]')),
+			...manualLight,
+		}),
+		manualDark: semantic({
+			...light,
+			...base,
+			...hexVariables(selectorBlock(theme, 'html[data-theme="dark"]')),
+			...manualDark,
+		}),
+	};
+	const truenas = selectorBlock(globals, ".page-truenas");
+	const scoped = hexVariables(truenas);
+	const scopedAliases = Object.fromEntries(
+		[...truenas.matchAll(/--(ui-[a-z-]+): var\(--(truenas-[a-z-]+)\);/g)].map(
+			([, key, value]) => [key, scoped[value]],
+		),
+	);
+	for (const [label, palette] of Object.entries(palettes)) {
+		for (const [scope, colors] of Object.entries({
+			site: palette,
+			truenas: { ...palette, ...scoped, ...scopedAliases },
+		})) {
+			for (const state of [
+				"danger",
+				"info",
+				"warning",
+				"success",
+				"scheduled",
+				"severity-high",
+			]) {
+				if (scope === "truenas" && state === "severity-high") continue;
+				requireAa(
+					colors,
+					`ui-${state}-text`,
+					`ui-${state}-surface`,
+					`${label} ${scope} ${state}`,
+				);
+				requireAa(
+					colors,
+					`ui-${state}-text`,
+					"ui-surface-card",
+					`${label} ${scope} signal ${state}`,
+				);
+			}
+			for (const surface of [
+				"ui-surface",
+				"ui-surface-muted",
+				"ui-surface-card",
+			]) {
+				for (const fg of [
+					"ui-link",
+					"ui-text-muted",
+					"ui-text-secondary",
+					"ui-text-primary",
+				])
+					requireAa(colors, fg, surface, `${label} ${scope} control ${fg}`);
+			}
+		}
+	}
+	assert.match(
+		tokens,
+		/:root:not\(\[data-theme="light"\]\)\s*\{\s*color-scheme: dark/,
+	);
+	assert.match(tokens, /html\[data-theme="light"\]\s*\{\s*color-scheme: light/);
+	assert.match(tokens, /html\[data-theme="dark"\]\s*\{\s*color-scheme: dark/);
+	assert.match(truenas, /color-scheme: dark/);
+});

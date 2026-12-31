@@ -231,6 +231,7 @@
 					"scheduled": "night window"
 				},
 				"healthOptions": {
+					"scheduled": "Night window",
 					"ok": "Healthy",
 					"warn": "Degraded",
 					"fail": "Failed",

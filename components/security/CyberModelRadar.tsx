@@ -111,11 +111,11 @@ export default function CyberModelRadar({
 				<figcaption>{copy.radarNote}</figcaption>
 				<div className={styles.legend}>
 					<span>
-						<i className={styles.legendDeclared} />
+						<i className={styles.legendDeclared} aria-hidden="true" />
 						{copy.declared}
 					</span>
 					<span>
-						<i className={styles.legendEvaluated} />
+						<i className={styles.legendEvaluated} aria-hidden="true" />
 						{copy.evaluated}
 					</span>
 				</div>

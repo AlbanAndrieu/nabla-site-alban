@@ -179,11 +179,11 @@ export default function EndpointAction({
 	if (!url || !enabled) {
 		return (
 			<span
-				className="btn btn-outline-secondary btn-sm d-block disabled"
+				className={`btn btn-outline-secondary btn-sm d-block disabled ${styles.endpoint}`}
 				aria-disabled="true"
 				title={detail}
 				data-endpoint-url={url}
-				style={{ color: homelabHealthColor("unknown") }}
+				style={{ color: homelabHealthTextColor("unknown") }}
 			>
 				<i className="fas fa-link" aria-hidden="true" /> {label}{" "}
 				{hydrated && https && (
@@ -202,7 +202,7 @@ export default function EndpointAction({
 		<>
 			<a
 				href={url}
-				className={`btn ${ENDPOINT_HEALTH_CLASS[health]} btn-sm d-block`}
+				className={`btn ${ENDPOINT_HEALTH_CLASS[health]} btn-sm d-block ${styles.endpoint}`}
 				target="_blank"
 				rel="noopener noreferrer"
 				title={`${external ? t("publicKind") : t("privateKind")} — ${detail}`}

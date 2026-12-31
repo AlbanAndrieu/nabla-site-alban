@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import type { Dispatch, SetStateAction } from "react";
+import dataStyles from "@/components/ui/DataView.module.css";
 import type { HomelabEnvironmentFilter } from "@/lib/homelabEnvironments";
 import type { HomelabHealthState } from "@/lib/homelabHealth";
 import type { ServicePresentationGroup } from "@/lib/servicePresentation";
@@ -122,7 +123,7 @@ export default function HomelabServiceFilters({
 							{t("presentation.filters.healthLabel")}
 						</span>
 						<select
-							className={styles.filterSelect}
+							className={`${styles.filterSelect} ${dataStyles.control}`}
 							value={healthFilter}
 							onChange={(event) =>
 								setHealthFilter(event.currentTarget.value as HealthFilter)
@@ -142,6 +143,9 @@ export default function HomelabServiceFilters({
 							<option value="unknown">
 								{t("presentation.filters.healthOptions.unknown")}
 							</option>
+							<option value="scheduled">
+								{t("presentation.filters.healthOptions.scheduled")}
+							</option>
 						</select>
 					</label>
 					<label className={styles.filterField}>
@@ -150,7 +154,7 @@ export default function HomelabServiceFilters({
 						</span>
 						<input
 							type="search"
-							className={styles.filterSelect}
+							className={`${styles.filterSelect} ${dataStyles.control}`}
 							value={searchQuery}
 							onChange={(event) => setSearchQuery(event.currentTarget.value)}
 							placeholder={t("presentation.searchPlaceholder")}
@@ -162,7 +166,7 @@ export default function HomelabServiceFilters({
 							{t("presentation.filters.environmentLabel")}
 						</span>
 						<select
-							className={styles.filterSelect}
+							className={`${styles.filterSelect} ${dataStyles.control}`}
 							value={environmentFilter}
 							onChange={(event) =>
 								setEnvironmentFilter(
@@ -190,7 +194,7 @@ export default function HomelabServiceFilters({
 							{t("presentation.filterLabel")}
 						</span>
 						<select
-							className={styles.filterSelect}
+							className={`${styles.filterSelect} ${dataStyles.control}`}
 							value={groupFilter}
 							onChange={(event) => {
 								const next = event.currentTarget.value as GroupFilter;

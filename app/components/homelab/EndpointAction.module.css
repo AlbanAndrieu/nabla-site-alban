@@ -2,21 +2,21 @@
 	display: inline-block;
 	margin-left: 0.35rem;
 	font-weight: 700;
-	animation: endpoint-pending-blink 1s ease-in-out infinite;
 }
 
-@keyframes endpoint-pending-blink {
-	0%,
-	100% {
-		opacity: 1;
-	}
-	50% {
-		opacity: 0.25;
-	}
+:global(.btn).endpoint {
+	min-height: var(--ui-control-min-height);
+	background: var(--ui-surface-card);
+	overflow-wrap: anywhere;
+	white-space: normal;
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.pending {
-		animation: none;
-	}
+:global(.btn).endpoint:is(:hover, :active) {
+	background: var(--ui-surface-muted);
+	text-decoration: underline;
+}
+
+:global(.btn).endpoint:focus-visible {
+	outline: 3px solid var(--ui-link);
+	outline-offset: 3px;
 }

@@ -231,6 +231,7 @@
 					"scheduled": "en fenêtre de nuit"
 				},
 				"healthOptions": {
+					"scheduled": "Fenêtre de nuit",
 					"ok": "Sain",
 					"warn": "Dégradé",
 					"fail": "En échec",

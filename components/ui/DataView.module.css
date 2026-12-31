@@ -1,0 +1,102 @@
+/* Shared data controls and keyboard-scrollable reference tables. */
+.filters {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+	gap: var(--ui-space-sm);
+	align-items: end;
+}
+
+.filters label {
+	display: grid;
+	gap: var(--ui-space-2xs);
+	min-width: 0;
+	color: var(--ui-text-primary);
+	font-size: var(--ui-font-size-sm);
+	font-weight: var(--ui-font-weight-action);
+}
+
+.filters :is(input, select, button),
+.control {
+	width: 100%;
+	min-width: 0;
+	min-height: var(--ui-control-min-height);
+	padding: var(--ui-space-xs);
+	border: 1px solid var(--ui-text-muted);
+	border-radius: var(--ui-radius-control);
+	background: var(--ui-surface-card);
+	color: var(--ui-text-primary);
+	color-scheme: inherit;
+	font-size: var(--ui-font-size-md);
+	font-weight: 400;
+}
+
+.filters :is(input, select, button):hover,
+.control:hover {
+	border-color: var(--ui-link);
+}
+
+.filters :focus-visible,
+.control:focus-visible,
+.tableScroll:focus-visible {
+	outline: var(--ui-focus-width) solid var(--ui-link);
+	outline-offset: var(--ui-focus-offset);
+}
+
+.filters option,
+.control option {
+	background: var(--ui-surface-card);
+	color: var(--ui-text-primary);
+}
+
+.filters input::placeholder,
+.control::placeholder {
+	color: var(--ui-text-muted);
+	opacity: 1;
+}
+
+.filters button,
+button.control {
+	font-weight: var(--ui-font-weight-action);
+	cursor: pointer;
+}
+
+.filters button:disabled,
+.control:disabled {
+	cursor: not-allowed;
+}
+
+.tableScroll {
+	max-inline-size: 100%;
+	min-inline-size: 0;
+	overflow-x: auto;
+}
+
+.referenceTable {
+	width: 100%;
+	min-inline-size: 34rem;
+	border-collapse: separate;
+	border-spacing: 0;
+	text-align: start;
+	color: var(--ui-text-primary);
+	background: var(--ui-surface-card);
+}
+
+.referenceTable th,
+.referenceTable td {
+	padding: var(--ui-space-sm);
+	border-block-end: 1px solid var(--ui-border);
+	vertical-align: top;
+	overflow-wrap: anywhere;
+	text-align: start;
+}
+
+.referenceTable thead th,
+.referenceTable tbody tr:nth-child(even) {
+	background: var(--ui-surface-muted);
+}
+
+.referenceTable a {
+	color: var(--ui-link);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}

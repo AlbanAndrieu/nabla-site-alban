@@ -16,3 +16,10 @@ Conserver routes EN sans préfixe et FR /fr, 404 statique, pages Security et auc
 ## Réception et retour arrière
 
 Réutiliser les scripts, contrats et gates natifs. Preuve au SHA exact, UTC, environnement, périmètre et résultat attendu/réel. Aucun apply, activation, changement de droits, rotation de secret, scan connecté ou dépense supplémentaire implicite. Ne pas clôturer sur le seul merge ; conserver NOT_RUN et blocages. Tout changement réel suit le runbook revu, l'autorisation opérateur et le rollback.
+
+## Lot 2 — Vues de données et états opérationnels
+
+- `DataView.module.css` mutualise les champs, sélecteurs, boutons de filtre, conteneurs de tableaux défilables et tables de référence. Le focus est un contour opaque de 3 px, les contrôles font 44 px et l'état sélectionné reste souligné.
+- Les paires sémantiques haut/planifié complètent les paires existantes information/succès/avertissement/danger ; le mode natif des formulaires suit le thème effectif. TrueNAS garde sa palette sombre. Les textes des signaux et liens d'accès se résolvent dans la surface, sans modifier la réconciliation. L'état en attente demeure visible sans clignotement.
+- CTID, radar des modèles et matrice des risques partagent ces règles. Le radar conserve la distinction déclaré/évalué, ses axes sans preuve et sa liste textuelle ; la matrice conserve ses 25 scores et son échelle illustrative. Les tables se défilent localement et le premier en-tête de ligne de la matrice reste visible.
+- Le filtre Homelab ajoute la fenêtre de nuit, déjà présentée dans les compteurs. Aucune nouvelle dépendance du site, requête réseau ni modification des données. Rejouer la recette sur le Preview au SHA exact avant de recevoir A6.
