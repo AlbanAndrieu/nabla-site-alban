@@ -23,6 +23,7 @@ export default async function CtemEducation({ locale }: { locale: AppLocale }) {
 							<dt>{t(`families.${key}.term`)}</dt>
 							<dd>{t(`families.${key}.definition`)}</dd>
 							<dd className={styles.feedback}>{t(`families.${key}.role`)}</dd>
+							<dd>{t(`families.${key}.example`)}</dd>
 						</div>
 					))}
 				</dl>
@@ -33,12 +34,13 @@ export default async function CtemEducation({ locale }: { locale: AppLocale }) {
 			>
 				<h2 id="ctem-comparison">{t("comparisonTitle")}</h2>
 				<p>{t("comparisonLead")}</p>
+				<p>{t("comparisonExample")}</p>
 				<div className={styles.glossary}>
 					{comparisons.map((key) => (
 						<article key={key}>
 							<h3>{t(`comparison.${key}.criterion`)}</h3>
 							<p>
-								<strong>VM :</strong> {t(`comparison.${key}.vm`)}
+								<strong>{t("vmLabel")} :</strong> {t(`comparison.${key}.vm`)}
 							</p>
 							<p>
 								<strong>CTEM :</strong> {t(`comparison.${key}.ctem`)}

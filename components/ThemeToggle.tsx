@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import styles from "./HeaderDisclosure.module.css";
 
 const STORAGE_KEY = "site-theme-preference";
 const SYSTEM_DARK = "(prefers-color-scheme: dark)";
@@ -73,6 +74,9 @@ function subscribe(onChange: () => void) {
 /** Même identifiant et mêmes classes que site-widgets.js, qui n'injecte alors pas son propre bouton. */
 export default function ThemeToggle({ locale }: { locale: "en" | "fr" }) {
 	const labels = LABELS[locale];
+	const [open, setOpen] = useState(false);
+	const root = useRef<HTMLElement>(null);
+	const trigger = useRef<HTMLButtonElement>(null);
 	const preference = useSyncExternalStore(
 		subscribe,
 		readPreference,
@@ -88,30 +92,67 @@ export default function ThemeToggle({ locale }: { locale: "en" | "fr" }) {
 		return () => media.removeEventListener("change", onSystemChange);
 	}, []);
 
+	useEffect(() => {
+		if (!open) return;
+		const closeOutside = (event: PointerEvent) => {
+			if (event.target instanceof Node && !root.current?.contains(event.target))
+				setOpen(false);
+		};
+		const escape = (event: KeyboardEvent) => {
+			if (event.key === "Escape") {
+				setOpen(false);
+				trigger.current?.focus();
+			}
+		};
+		document.addEventListener("pointerdown", closeOutside);
+		document.addEventListener("keydown", escape);
+		return () => {
+			document.removeEventListener("pointerdown", closeOutside);
+			document.removeEventListener("keydown", escape);
+		};
+	}, [open]);
+
 	return (
 		<section
 			id="theme-toggle-root"
-			className="theme-toggle"
+			ref={root}
+			className={`theme-toggle ${styles.root}`}
 			aria-label={labels.region}
 		>
-			<fieldset className="theme-toggle__track" aria-label={labels.group}>
+			<button
+				ref={trigger}
+				type="button"
+				className={styles.trigger}
+				aria-label={labels.region}
+				aria-expanded={open}
+				aria-controls="theme-options"
+				onClick={() => setOpen(!open)}
+			>
+				<span aria-hidden="true">
+					{MODES.find(({ theme }) => theme === preference)?.icon ?? "🌓"}
+				</span>
+				<span className={styles.label}>{labels[preference ?? "auto"]}</span>
+			</button>
+			<div
+				id="theme-options"
+				className={`${styles.panel} ${styles.themePanel}`}
+				hidden={!open}
+			>
 				{MODES.map(({ theme, icon }) => (
 					<button
 						key={theme}
 						type="button"
-						className={`theme-toggle__btn${preference === theme ? " is-active" : ""}`}
+						className={`theme-toggle__btn ${styles.action}`}
 						data-theme={theme}
 						aria-label={labels[theme]}
 						aria-pressed={preference === theme}
-						title={labels[theme]}
 						onClick={() => choosePreference(theme)}
 					>
-						<span className="theme-toggle__icon" aria-hidden="true">
-							{icon}
-						</span>
+						<span aria-hidden="true">{icon}</span>
+						{labels[theme]}
 					</button>
 				))}
-			</fieldset>
+			</div>
 		</section>
 	);
 }

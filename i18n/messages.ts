@@ -73,6 +73,7 @@ export const CLIENT_MESSAGE_NAMESPACES = [
 	"homelab",
 	"operations",
 	"account",
+	"profileMenu",
 ] as const;
 
 export function pickClientMessages(

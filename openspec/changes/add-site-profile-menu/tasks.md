@@ -1,16 +1,16 @@
 # Tâches — Menu profil en haut à droite
 
-Spécification seule à ce stade : aucune tâche n'est cochée sans preuve propre.
+Implémentation candidate dans RouteHeader ; réception au SHA exact encore ouverte.
 
 ## 1. Contrat et données
 
-- [ ] 1.1 [CODE] Ajouter un hook client `useSiteProfile` combinant `/api/auth/session` et `/api/homelab-access` (fail closed, délai 5 s, dernier état conservé pendant la revérification), avec tests unitaires des cinq états de session et des trois rôles.
-- [ ] 1.2 [CODE] Ajouter les messages next-intl FR/EN (`header.profile.*`) avec parité vérifiée par le test existant.
+- [ ] 1.1 [CODE] Ajouter un hook client la lecture client de `/api/auth/session` et `/api/homelab-access` (fail closed, délai 5 s, dernier état conservé pendant la revérification), avec tests unitaires des cinq états de session et des trois rôles.
+- [ ] 1.2 [CODE] Ajouter les messages next-intl FR/EN (`profileMenu.*`) avec parité vérifiée par le test existant.
 
 ## 2. Interface
 
 - [ ] 2.1 [CODE] Ajouter `SiteProfileMenu` dans `components/RouteHeader.tsx` (îlot client, déclencheur `<button aria-expanded aria-controls>`, panneau natif, région `status`).
-- [ ] 2.2 [CODE] Remplacer le bandeau d'accès provisoire de `/truenas` (`HomelabPrivateServices`) par un lien vers le menu, sans retirer le diagnostic d'accès.
+- [ ] 2.2 [CODE] Après réception réelle du nouveau menu, remplacer le bandeau d'accès provisoire de `/truenas` (`HomelabPrivateServices`) par un lien vers le menu, sans retirer le diagnostic d'accès.
 
 ## 3. Preuves
 
