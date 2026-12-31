@@ -67,3 +67,12 @@ Chaque site SHALL inventorier toutes ses routes publiques et locales, y compris 
 - **WHEN** une amélioration de composant partagé est proposée
 - **THEN** l'inventaire de réception associe route, locale, thème, largeur, parcours clavier, axe, contraste, régression SEO/performance et preuve au SHA exact
 - **AND** aucune page n'est déclarée reçue sur la seule foi d'un test synthétique, d'une CI absente ou d'une autre page ; les gates de sécurité, confidentialité et qualité restent inchangées.
+
+### Requirement: État de sonde en attente sans clignotement
+
+L'état pending SHALL rester textuel, visible, stable et annoncé poliment par le lecteur d'écran, quel que soit le réglage de mouvement réduit. Le rafraîchissement MUST NOT introduire de clignotement ni modifier la logique de calcul de santé.
+
+#### Scenario: Sonde en cours
+- **WHEN** une sonde est en attente
+- **THEN** le statut est identifiable par son libellé et reste affiché sans animation de clignotement
+- **AND** les contrats de test vérifient explicitement l'absence d'animation et l'annonce accessible.

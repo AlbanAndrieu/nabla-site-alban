@@ -232,13 +232,18 @@ test("TLS indicator is shown for HTTPS and follows API trust evidence", async ()
 	assert.match(presentation, /trusted === false\) return HEALTH_COLORS\.fail/);
 });
 
-test("pending endpoint state is explicit and motion-safe", async () => {
+test("pending endpoint state is explicit, announced and stable without blinking", async () => {
 	const page = await endpointSource();
 	const css = await source("app/components/homelab/EndpointAction.module.css");
 	assert.match(page, /health === "pending"/);
+	assert.match(page, /className=\{styles\.pending\} aria-live="polite"/);
 	assert.match(page, /t\("pending"\)/);
-	assert.match(css, /endpoint-pending-blink/);
-	assert.match(css, /prefers-reduced-motion: reduce/);
+	assert.match(
+		css,
+		/\.pending \{[^}]*display: inline-block;[^}]*font-weight: 700;/,
+	);
+	// A6: no flashing status, including when reduced motion is not requested.
+	assert.doesNotMatch(css, /@keyframes|\banimation(?:-[a-z-]+)?\s*:/);
 });
 
 test("OWNER homelab refresh stays at 30s while public SERVICE refresh is throttled", async () => {

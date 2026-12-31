@@ -629,6 +629,13 @@ repos:
         pass_filenames: false
         stages: [pre-commit]
         files: ^(scripts/github-actions-usage[.]py|unit-tests/test_github_actions_usage[.]py|justfile)$
+    -   id: fontawesome-subset-contract
+        name: "🎨 UI · Verify generated Font Awesome icon subset"
+        entry: node scripts/build-fontawesome-subset.mjs --check
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+        files: ^((app|components|lib|data|messages)/.*\.(tsx?|m?js|json|html)$|public/.*\.(js|html)$|public/assets/fontawesome/css/.*\.css$|scripts/build-fontawesome-subset\.mjs$|\.pre-commit-config\.yaml$)
     -   id: generate-security-rss
         name: "📰 RSS · Regenerate public JSON from authoritative OPML"
         entry: node scripts/generate-security-rss.mjs

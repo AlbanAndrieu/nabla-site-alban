@@ -461,6 +461,7 @@ color: var(--fa-inverse, #fff);
 .fa-circle-nodes{--fa: "e4e2";}
 .fa-magnifying-glass-chart{--fa: "e522";}
 .fa-search{--fa: "\f002";}
+.fa-user{--fa: "\f007";}
 .fa-house{--fa: "\f015";}
 .fa-home{--fa: "\f015";}
 .fa-clock{--fa: "\f017";}
