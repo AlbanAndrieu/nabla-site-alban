@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 async function expectNoHorizontalOverflow(page: Page) {
 	const dimensions = await page.evaluate(() => ({
@@ -6,7 +6,9 @@ async function expectNoHorizontalOverflow(page: Page) {
 		scrollWidth: document.documentElement.scrollWidth,
 	}));
 
-	expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth + 1);
+	expect(dimensions.scrollWidth).toBeLessThanOrEqual(
+		dimensions.clientWidth + 1,
+	);
 }
 
 async function expectContainedInViewport(
@@ -92,48 +94,105 @@ test.describe("Responsive Design Tests", () => {
 	test("route header reflows at tablet and narrow-mobile breakpoints", async ({
 		page,
 	}) => {
-		await page.setViewportSize({ width: 768, height: 1024 });
-		await page.goto("/architecture", { waitUntil: "domcontentloaded" });
-		await expectNoHorizontalOverflow(page);
+		const routes = [
+			{
+				path: "/architecture",
+				primaryLabel: "Main navigation",
+				breadcrumbLabel: "Breadcrumb",
+				activeLanguage: "English",
+				alternateLanguage: "Français",
+				alternatePath: "/fr/architecture",
+				hasBreadcrumb: false,
+			},
+			{
+				path: "/fr/policy/legal",
+				primaryLabel: "Navigation principale",
+				breadcrumbLabel: "Fil d’Ariane",
+				activeLanguage: "Français",
+				alternateLanguage: "English",
+				alternatePath: "/policy/legal",
+				hasBreadcrumb: true,
+			},
+		] as const;
 
-		const nav = page.locator("header nav").last();
-		const locale = page.locator("#route-header-locale");
-		await expect(page.locator('header a[href="/feed.xml"]')).toHaveCount(1);
-		await expect(nav).toBeVisible();
-		await expect(locale).toBeVisible();
-		await expect(locale.getByRole("link", { name: "English" })).toHaveAttribute(
-			"aria-current",
-			"true",
-		);
-		await expect(
-			locale.getByRole("link", { name: "Français" }),
-		).toHaveAttribute("href", "/fr/architecture");
+		for (const route of routes) {
+			await page.setViewportSize({ width: 768, height: 1024 });
+			await page.goto(route.path, { waitUntil: "domcontentloaded" });
 
-		const tabletNavBox = await nav.boundingBox();
-		const tabletLocaleBox = await locale.boundingBox();
-		expect(tabletNavBox).not.toBeNull();
-		expect(tabletLocaleBox).not.toBeNull();
-		if (tabletNavBox && tabletLocaleBox) {
-			expect(tabletLocaleBox.y + tabletLocaleBox.height).toBeLessThanOrEqual(
-				tabletNavBox.y + 1,
-			);
+			const locale = page.locator("#route-header-locale");
+			const header = page.locator("header").filter({ has: locale });
+			// A top-level page has no breadcrumb: header nav.last() then
+			// selects the language switcher itself, not another navigation.
+			const primary = header.getByRole("navigation", {
+				name: route.primaryLabel,
+				exact: true,
+			});
+			const breadcrumb = header.getByRole("navigation", {
+				name: route.breadcrumbLabel,
+				exact: true,
+			});
+			await expect(header.locator('a[href="/feed.xml"]')).toHaveCount(1);
+			await expect(primary).toBeVisible();
+			await expect(locale).toBeVisible();
+			await expect(breadcrumb).toHaveCount(route.hasBreadcrumb ? 1 : 0);
+			await expect(
+				locale.getByRole("link", { name: route.activeLanguage }),
+			).toHaveAttribute("aria-current", "true");
+			await expect(
+				locale.getByRole("link", { name: route.alternateLanguage }),
+			).toHaveAttribute("href", route.alternatePath);
+
+			for (const viewport of [
+				{ width: 768, height: 1024 },
+				{ width: 390, height: 844 },
+				{ width: 320, height: 568 },
+			]) {
+				await page.setViewportSize(viewport);
+				await expectNoHorizontalOverflow(page);
+				await expectContainedInViewport(
+					page,
+					"#route-header-locale",
+					viewport.width,
+				);
+				await expectContainedInViewport(
+					page,
+					"#theme-toggle-root",
+					viewport.width,
+				);
+
+				const primaryBox = await primary.boundingBox();
+				const localeBox = await locale.boundingBox();
+				expect(primaryBox).not.toBeNull();
+				expect(localeBox).not.toBeNull();
+				if (primaryBox && localeBox) {
+					expect(
+						primaryBox.y + primaryBox.height,
+						`${route.path} ${viewport.width}px: primary navigation above language controls`,
+					).toBeLessThanOrEqual(localeBox.y + 1);
+				}
+
+				if (route.hasBreadcrumb) {
+					await expect(breadcrumb).toBeVisible();
+					const breadcrumbBox = await breadcrumb.boundingBox();
+					expect(breadcrumbBox).not.toBeNull();
+					if (breadcrumbBox && localeBox) {
+						expect(
+							localeBox.y + localeBox.height,
+							`${route.path} ${viewport.width}px: language controls above breadcrumb`,
+						).toBeLessThanOrEqual(breadcrumbBox.y + 1);
+					}
+				}
+			}
 		}
-
-		await page.setViewportSize({ width: 390, height: 844 });
-		await expectNoHorizontalOverflow(page);
-		await expectContainedInViewport(page, "#theme-toggle-root", 390);
-
-		await page.setViewportSize({ width: 320, height: 568 });
-		await expectNoHorizontalOverflow(page);
-		await expectContainedInViewport(page, "#route-header-locale", 320);
-		await expectContainedInViewport(page, "#theme-toggle-root", 320);
 	});
 
 	test("shared contact, policy, and footer chrome stays width-safe", async ({
 		page,
 	}) => {
 		const viewports = sharedViewports.filter(
-			(viewport) => viewport.name !== "mobile landscape" && viewport.name !== "wide desktop",
+			(viewport) =>
+				viewport.name !== "mobile landscape" &&
+				viewport.name !== "wide desktop",
 		);
 		const paths = ["/contact", "/fr/contact", "/policy"] as const;
 
@@ -175,7 +234,9 @@ test.describe("Responsive Design Tests", () => {
 					const link = socialLinks.nth(index);
 					if (!(await link.isVisible())) continue;
 					const box = await link.boundingBox();
-					expect(Math.min(box?.width ?? 0, box?.height ?? 0)).toBeGreaterThanOrEqual(44);
+					expect(
+						Math.min(box?.width ?? 0, box?.height ?? 0),
+					).toBeGreaterThanOrEqual(44);
 				}
 
 				if (viewport.width <= 575.98) {
@@ -208,7 +269,9 @@ test.describe("Responsive Design Tests", () => {
 		await page.setViewportSize({ width: 375, height: 667 });
 		await page.goto("/architecture", { waitUntil: "domcontentloaded" });
 		await expect(page.locator("#architecture-title")).toBeVisible();
-		await expect(page.locator("[data-mobile-architecture-hierarchy]")).toHaveCount(0);
+		await expect(
+			page.locator("[data-mobile-architecture-hierarchy]"),
+		).toHaveCount(0);
 		await expect(page.locator("#service-architecture-explorer")).toHaveCount(0);
 		await expectNoHorizontalOverflow(page);
 		await expect(
@@ -218,5 +281,4 @@ test.describe("Responsive Design Tests", () => {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await expectNoHorizontalOverflow(page);
 	});
-
 });
