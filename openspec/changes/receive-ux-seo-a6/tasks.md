@@ -28,9 +28,18 @@ Preuves ciblées du lot 2 : 13 contrats source PASS (palettes, matrice 25 cellul
 
 ## Harmonisation UX/UI exhaustive (parité Alban ↔ Bababou)
 
-- [ ] Inventorier toutes les routes et locales du site ; identifier les exceptions historiques et protégées (aucune modification de contenu privé).
+- [x] Inventorier les gabarits App Router FR/EN et les variantes canoniques publiques ; isoler les frontières OWNER/portfolio, transaction, identité et support. Comptage HTML sans noms de fichiers.
+- [ ] Compléter la réception manuelle des anciennes URL HTML, redirections et 404 statique, sans déduire leur disponibilité du comptage.
 - [ ] Uniformiser le shell, menus, fil d'Ariane, thème clair/sombre/auto, états actifs et focus ; conserver les routes canoniques et les identités visuelles.
 - [ ] Auditer/corriger cartes, titres, liens, tableaux, formulaires, filtres et graphes sur chaque page ; contraste texte 4,5:1, graphes 3:1, cible 44 px nominale.
-- [ ] Ajouter et exécuter des scénarios Playwright/axe par route et locale, 320/390/768/1024/1440 px, zoom 200 %, thèmes opposés au système, clavier, animation réduite et impression.
+- [x] Préparer un smoke Playwright/axe isolé et opt-in pour les variantes de shell public, avec cinq profils bornés (320/390/768/1024/1440 px).
+- [ ] Exécuter ce smoke sur instance locale synthétique puis compléter les combinaisons restantes, zoom navigateur 200 %, clavier, impression, graphes et recette réelle par route/locale.
 - [ ] Vérifier les budgets de performance, SEO, liens, protection des données et régressions ; conserver les contrôles Quality et sécurité natifs.
 - [ ] Enregistrer les reçus au SHA exact par page, avec exceptions motivées et résultats attendus/observés ; ne clôturer que les pages réellement reçues. L3/Preview restent NOT_RUN sans preuve.
+
+
+### Lot audit UX local — 01/01/2027
+
+`node --import tsx scripts/ux-route-inventory.ts` inventorie les chemins sans ouvrir les contenus ; `npx playwright test -c playwright.ux.config.ts --list` énumère le smoke. La commande sans `--list` requiert une instance **locale de test isolée**, sans secrets ni services connectés, à 127.0.0.1 (port `UX_AUDIT_PORT`, défaut 3000). Aucune mise en route automatique, aucun changement de gate CI. Le test Chromium vérifie présence du main, HTTP/canonical, locale, thème effectif, reflow et règles axe A/AA. Cinq profils couvrent thèmes opposés au système et auto, texte 200 % sur 320 px et mouvement réduit ; ce n'est pas le produit cartésien, ni un zoom navigateur réel. Pas de traces/captures, pas de sortie DOM ; seules les règles axe sont rapportées. Les requêtes navigateur externes, redirections, écritures, API/fetch/XHR et navigation vers d'autres pages sont bloquées ; l'isolation réseau du serveur reste un prérequis, pas une garantie du navigateur. Les routes manuelles restent hors smoke, sans génération de paramètres.
+
+Preuves locales du lot : 6 tests unitaires ciblés PASS, typecheck strict ciblé et Biome PASS, OpenSpec strict PASS ; 250 cas listés au total sur instantané des gabarits et catalogues (versions Playwright/axe épinglées au lock source). Aucune de ces exécutions ne vaut recette du site ; navigateur Next.js, Preview, production et L3 NOT_RUN.
