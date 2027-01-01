@@ -155,7 +155,7 @@ test("pending coverage never presents source rows as current", () => {
 	);
 });
 
-test("both health surfaces share the same coverage component without polling", async () => {
+test("Services renders coverage without separate polling", async () => {
 	const { readFile } = await import("node:fs/promises");
 	const source = (path: string) =>
 		readFile(new URL(`../${path}`, import.meta.url), "utf8");
@@ -168,7 +168,7 @@ test("both health surfaces share the same coverage component without polling", a
 		block,
 		/<SiteHealthCoverage\s+catalog=\{state.catalog\}\s+health=\{state.siteHealth\}/,
 	);
-	assert.match(
+	assert.doesNotMatch(
 		architecture,
 		/<SiteHealthCoverage\s+catalog=\{catalog\}\s+health=\{siteHealth\}/,
 	);

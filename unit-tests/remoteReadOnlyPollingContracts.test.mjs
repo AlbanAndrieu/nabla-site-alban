@@ -38,7 +38,7 @@ test("remote architecture uses the v2 read model and never polls OWNER runtime",
 	assert.match(graph, /useArchitectureHealthPolling\(readOnly\)/);
 	assert.match(
 		graph,
-		/indexHealth\(health, siteHealth, catalog.catalogRevision\)/,
+		/<HierarchicalArchitectureExplorer[^>]*healthStatus=\{health\}[^>]*siteHealth=\{siteHealth\}[^>]*readOnly=\{readOnly\}/,
 	);
 	assert.match(
 		poll,

@@ -504,3 +504,14 @@
 		padding-inline: var(--ui-space-sm);
 	}
 }
+
+.fastApiLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 44px;
+	padding-inline: 0.65rem;
+	color: var(--ui-link);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}

@@ -19,19 +19,15 @@ async function blockSource() {
 	return `${block}\n${filters}\n${health}\n${fetchers}\n${hierarchy}`;
 }
 
-test("TrueNAS keeps homelab topology before services and moves Nabla project near the footer", async () => {
+test("TrueNAS is a compact summary; editorial hardware and diagrams move to Architecture", async () => {
 	const page = await source("app/[locale]/truenas/page.tsx");
-	const visualIndex = page.indexOf("<HomeLabSection");
-	const servicesIndex = page.indexOf("<HomelabServicesSection");
-	const toolsIndex = page.indexOf("<ToolsSection");
-	const nablaIndex = page.indexOf("<NablaProjectSection");
-
-	assert.ok(visualIndex >= 0);
-	assert.ok(servicesIndex >= 0);
-	assert.ok(toolsIndex >= 0);
-	assert.ok(nablaIndex >= 0);
-	assert.ok(visualIndex < servicesIndex);
-	assert.ok(nablaIndex > toolsIndex);
+	const architecture = await source("app/[locale]/architecture/page.tsx");
+	assert.match(page, /<HomelabServicesSection[^>]*summary/);
+	assert.doesNotMatch(page, /<HomeLabSection|<ToolsSection|<NablaProjectSection|<HardwareSection/);
+	assert.match(architecture, /<HomeLabSection showNetwork=\{false\}/);
+	assert.match(architecture, /<HardwareSection/);
+	assert.match(architecture, /<ToolsSection/);
+	assert.match(architecture, /<NablaProjectSection/);
 });
 
 test("public TrueNAS no longer renders network exposure details", async () => {

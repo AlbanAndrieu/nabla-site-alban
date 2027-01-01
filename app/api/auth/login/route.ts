@@ -20,11 +20,13 @@ export async function GET(req: NextRequest) {
 	if (!cfg) return authJson({ error: "disabled" }, 404);
 	const flow = newFlow();
 	const locale = authLocale(req.nextUrl.searchParams.get("locale"));
+	const requestedPage = req.nextUrl.searchParams.get("returnPage");
+	const returnPage = requestedPage === "services" || requestedPage === "truenas" ? requestedPage : null;
 	const response = NextResponse.redirect(authorizationUrl(cfg, flow), 302);
 	response.headers.set("Cache-Control", "no-store");
 	response.cookies.set(
 		OIDC_FLOW_COOKIE,
-		seal("flow", { ...flow, locale }, cfg.secret, OIDC_FLOW_SECONDS),
+		seal("flow", { ...flow, locale, returnPage }, cfg.secret, OIDC_FLOW_SECONDS),
 		sessionCookieOptions(OIDC_FLOW_SECONDS),
 	);
 	return response;

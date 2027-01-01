@@ -1,9 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import ActionLink from "@/components/ui/ActionLink";
 import SectionHeading from "@/components/SectionHeading";
 import HomelabPrivateServices from "./HomelabPrivateServices";
 import styles from "./HomelabServicesSection.module.css";
 
-type Props = { headingId?: string };
+type Props = { headingId?: string; summary?: boolean };
 
 /**
  * Anonymous visitors see only the editorial platform overview; the owner
@@ -11,8 +12,10 @@ type Props = { headingId?: string };
  */
 export default async function HomelabServicesSection({
 	headingId = "homelab-services",
+	summary = false,
 }: Props) {
-	const t = await getTranslations("homelab.section");
+	const [t, locale] = await Promise.all([getTranslations("homelab.section"), getLocale()]);
+	const prefix = locale === "fr" ? "/fr" : "";
 	return (
 		<section
 			className="stack-page-hero py-5 homelab-services-section page-truenas-apps"
@@ -24,7 +27,13 @@ export default async function HomelabServicesSection({
 						{t("title")}
 					</SectionHeading>
 				</div>
-				<HomelabPrivateServices />
+				{summary && (
+					<div className="d-flex flex-wrap gap-2 mb-3">
+						<ActionLink href={`${prefix}/architecture`}>{t("architectureLink")}</ActionLink>
+						<ActionLink href={`${prefix}/services`} variant="secondary">{t("servicesLink")}</ActionLink>
+					</div>
+				)}
+				<HomelabPrivateServices summary={summary} />
 			</div>
 		</section>
 	);

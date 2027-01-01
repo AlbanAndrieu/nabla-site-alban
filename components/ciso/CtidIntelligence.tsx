@@ -209,7 +209,7 @@ function CtidCard({
 					<a
 						key={id}
 						className={styles.serviceLink}
-						href={`${locale === "fr" ? "/fr" : ""}/truenas#homelab-service-${id}`}
+						href={`${locale === "fr" ? "/fr" : ""}/services#homelab-service-${id}`}
 					>
 						{t.service} : {id} ↗
 					</a>

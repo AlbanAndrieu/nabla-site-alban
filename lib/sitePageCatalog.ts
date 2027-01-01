@@ -124,6 +124,7 @@ export const SITE_PAGES = {
 	"quality-glossary": { category: "technicalFlow" },
 	login: { category: "technicalFlow" },
 	support: { category: "technicalFlow" },
+	services: { category: "technicalFlow" },
 	test: { category: "technicalFlow" },
 } as const satisfies Record<string, SitePageDefinition>;
 

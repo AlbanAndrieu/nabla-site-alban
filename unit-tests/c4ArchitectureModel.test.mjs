@@ -13,6 +13,7 @@ const sample = {
 			id: "component:default/fastapi",
 			name: "FastAPI",
 			kind: "API",
+			criticality: "critical",
 			category: "app",
 			url: "http://172.17.0.24",
 			description: "secret",
@@ -21,6 +22,7 @@ const sample = {
 			id: "resource:default/truenas",
 			name: "TrueNAS",
 			kind: "storage",
+			criticality: "critical",
 			category: "platform",
 			internalUrl: "http://172.17.0.24",
 		},
@@ -133,6 +135,7 @@ test("C4 L2 has a strict size bound and deterministic order", () => {
 			id: "component:default/app-" + i,
 			name: "App " + i,
 			kind: "app",
+			criticality: "critical",
 			category: "app",
 		})),
 		relations: [],
@@ -164,7 +167,7 @@ test("C4 view reuses React Flow with keyboard switches and accessible text", () 
 	assert.doesNotMatch(component, /<iframe|dangerouslySetInnerHTML/);
 	assert.match(
 		page,
-		/<C4ArchitectureView\s+locale=\{locale\}\s+topology=\{topology\}\s+readOnly=\{readOnly\}/,
+		/<C4ArchitectureView\s+locale=\{locale\}\s+topology=\{topology\}\s+catalog=\{catalog\}\s+readOnly=\{readOnly\}/,
 	);
 });
 
@@ -193,4 +196,13 @@ test("C4 focus/selection and dependent navigation are keyboard-accessible", () =
 	assert.match(component, /aria-live="polite"/);
 	assert.match(component, /setSelectedId\(other\)/);
 	assert.match(component, /role="region"/);
+});
+
+ test("C4 excludes noncritical applications and retired components", () => {
+	const result = projectC4Topology({ ...sample, nodes: [...sample.nodes,
+		{ ...sample.nodes[0], id: "component:default/chat", criticality: "low" },
+		{ ...sample.nodes[0], id: "component:default/old", operationalState: "retired" },
+		{ ...sample.nodes[1], id: "resource:default/router", criticality: "low", kind: "router" },
+	] }, "containers");
+	assert.deepEqual(result.nodes.map((node) => node.id), ["component:default/fastapi", "resource:default/truenas", "resource:default/router"]);
 });

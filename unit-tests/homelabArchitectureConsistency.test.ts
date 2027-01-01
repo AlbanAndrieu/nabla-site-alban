@@ -2,37 +2,24 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-test("architecture renders the same homelab service cards as TrueNAS", async () => {
-	const hierarchy = await readFile(
-		new URL(
-			"../app/[locale]/architecture/ArchitectureServiceHierarchy.tsx",
-			import.meta.url,
-		),
-		"utf8",
-	);
-	const topology = await readFile(
-		new URL(
-			"../app/[locale]/architecture/ArchitectureTopologyView.tsx",
-			import.meta.url,
-		),
-		"utf8",
-	);
-	const page = await readFile(
-		new URL("../app/[locale]/architecture/page.tsx", import.meta.url),
-		"utf8",
-	);
-
-	assert.match(hierarchy, /HomelabServiceGrid/);
-	assert.match(hierarchy, /HomelabServicesBlock\.module\.css/);
-	assert.match(hierarchy, /data-homelab-service-hierarchy/);
-	assert.match(hierarchy, /id="architecture-services"/);
-	assert.match(hierarchy, /id="service-directory"/);
-	assert.match(topology, /<ArchitectureServiceHierarchy/);
-	assert.match(topology, /className="container"/);
-	assert.doesNotMatch(page, /ArchitectureServiceDirectory/);
+test("TrueNAS summary links to dedicated Services; Architecture retains diagrams", async () => {
+	const source = (path: string) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+	const [truenas, services, summary, topology] = await Promise.all([
+		source("app/[locale]/truenas/page.tsx"),
+		source("app/[locale]/services/page.tsx"),
+		source("app/components/homelab/HomelabServiceSummary.tsx"),
+		source("app/[locale]/architecture/ArchitectureTopologyView.tsx"),
+	]);
+	assert.match(truenas, /<HomelabServicesSection[^>]*summary/);
+	assert.match(services, /<HomelabServicesSection/);
+	assert.doesNotMatch(services, /<HomelabServicesSection[^>]*summary/);
+	assert.match(summary, /data-homelab-service-summary/);
+	assert.match(summary, /\/services#homelab-service-/);
+	assert.match(topology, /<HierarchicalArchitectureExplorer/);
+	assert.doesNotMatch(topology, /<ArchitectureServiceHierarchy|<HomelabServiceGrid/);
 });
 
-test("TrueNAS provides health and service-presentation filters without a standalone DNS panel", async () => {
+test("Services provides health and service-presentation filters without a standalone DNS panel", async () => {
 	const [block, filters] = await Promise.all([
 		readFile(new URL("../app/components/homelab/HomelabServicesBlock.tsx", import.meta.url), "utf8"),
 		readFile(new URL("../app/components/homelab/HomelabServiceFilters.tsx", import.meta.url), "utf8"),

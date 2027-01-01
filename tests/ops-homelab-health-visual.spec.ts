@@ -204,7 +204,7 @@ test.describe("authenticated ops-only health states (private runner)", () => {
 			page,
 		}) => {
 			await forceTheme(page, theme);
-			await page.goto("/en/truenas#truenas-services");
+			await page.goto("/en/services#architecture-services");
 
 			await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 			await expectHealthStates(page);
@@ -214,15 +214,15 @@ test.describe("authenticated ops-only health states (private runner)", () => {
 	test("Architecture keeps the same health states readable on mobile", async ({ page }) => {
 		await page.setViewportSize({ width: 375, height: 812 });
 		await forceTheme(page, "dark");
-		await page.goto("/en/architecture#architecture-services");
+		await page.goto("/en/services#architecture-services");
 
 		await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 		await expectHealthStates(page);
 		await expectNoHorizontalOverflow(page);
 
-		const healthDashboard = page.locator("#architecture-health-dashboard");
+		const healthDashboard = page.locator(".homelab-services-section");
 		await expect(healthDashboard).toBeVisible();
-		const chips = healthDashboard.locator("[data-health-filter]");
+		const chips = healthDashboard.locator("[data-homelab-health-filter]");
 		for (let index = 0; index < (await chips.count()); index += 1) {
 			const box = await chips.nth(index).boundingBox();
 			expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);

@@ -9,6 +9,11 @@ import ActionLink from "@/components/ui/ActionLink";
 import { routing } from "@/i18n/routing";
 import { architectureMetadata } from "@/lib/architectureMetadata";
 import { buildPageMetadata } from "@/lib/socialMetadata";
+import BillOfMaterialsSection from "@/app/components/truenas/BillOfMaterialsSection";
+import HardwareSection from "@/app/components/truenas/HardwareSection";
+import HomeLabSection from "@/app/components/truenas/HomeLabSection";
+import NablaProjectSection from "@/app/components/truenas/NablaProjectSection";
+import ToolsSection from "@/app/components/truenas/ToolsSection";
 import ArchitecturePrivateViews from "./ArchitecturePrivateViews";
 
 type ArchitecturePageProps = { params: Promise<{ locale: string }> };
@@ -35,7 +40,7 @@ export default async function ArchitecturePage({
 	const prefix = french ? "/fr" : "";
 
 	return (
-		<div className="site-content-page page-dark architecture-page">
+		<div className="site-content-page page-dark page-truenas architecture-page">
 			<TopAnchor />
 			<main id="main-content">
 				<section
@@ -59,6 +64,7 @@ export default async function ArchitecturePage({
 							<ActionLink href={`${prefix}/truenas`} variant="secondary">
 								TrueNAS
 							</ActionLink>
+							<span id="architecture-services"><ActionLink href={`${prefix}/services`} variant="secondary">Services</ActionLink></span>
 							<ActionLink href={`${prefix}/nabla`} variant="secondary">
 								Nabla
 							</ActionLink>
@@ -83,15 +89,16 @@ export default async function ArchitecturePage({
 								? "La plateforme distingue configuration déclarative, exécution et observation. Les relations détaillées, chemins réseau et preuves de santé sont réservés au propriétaire."
 								: "The platform separates declared configuration, runtime and observation. Detailed dependencies, network paths and health evidence are owner-only."}
 						</p>
-						<p>
-							<a href="https://ops.albandrieu.com/" rel="nofollow noreferrer">
-								{french
-									? "Consulter l’espace privé"
-									: "Open private operations"}
-							</a>
-						</p>
 					</div>
 				</section>
+				<details className="container py-4">
+					<summary className="h5">{french ? "Matériel et outils du homelab" : "Homelab hardware and tools"}</summary>
+					<HomeLabSection showNetwork={false} />
+					<HardwareSection />
+					<BillOfMaterialsSection />
+					<ToolsSection />
+					<NablaProjectSection nablaHref={`${prefix}/nabla`} />
+				</details>
 			</main>
 			<SiteWidgetsScript />
 		</div>

@@ -22,8 +22,8 @@ const HELP: Record<CatalogFailureReason, { fr: string; en: string }> = {
 		en: "Catalog access was denied. Check the SERVICE identity and its FastAPI permissions without broadening OWNER access.",
 	},
 	unavailable: {
-		fr: "Le catalogue n’a pas pu être chargé. Vérifiez le déploiement de la source v2 et le contrat de réponse ; aucune donnée de remplacement n’est inventée.",
-		en: "The catalog could not be loaded. Check the v2 source deployment and response contract; no substitute data is invented.",
+		fr: "Le catalogue n’a pas pu être chargé. Vérifiez le déploiement de la source et le contrat de réponse ; aucune donnée de remplacement n’est inventée.",
+		en: "The catalog could not be loaded. Check the catalog source deployment and response contract; no substitute data is invented.",
 	},
 };
 
@@ -62,8 +62,8 @@ export default function ArchitectureCatalogNotice({
 				<div className={styles.body}>
 					<p className={styles.eyebrow}>
 						{french
-							? "Vue privée · Backstage v2"
-							: "Private view · Backstage v2"}
+							? "Vue privée"
+							: "Private view"}
 					</p>
 					<h2
 						id="architecture-catalog-unavailable-title"

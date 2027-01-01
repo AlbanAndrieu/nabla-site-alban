@@ -1,16 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { HomelabEnvironmentFilter } from "@/lib/homelabEnvironments";
 import { indexOwnerNavigation } from "@/lib/homelabOwnerServiceNavigation";
 import type { ServicePresentationGroup } from "@/lib/servicePresentation";
-import type { ServiceTopology } from "@/lib/serviceTopology";
 import CriticalDependencyHierarchy, {
 	CRITICAL_DEPENDENCY_HIERARCHY_ID,
 } from "./CriticalDependencyHierarchy";
-import { buildDeclaredServiceTopology } from "./declaredServiceTopology";
 import HomelabCatalogUnavailable from "./HomelabCatalogUnavailable";
 import HomelabObservationCoverage from "./HomelabObservationCoverage";
 import HomelabProbeDiagnostics from "./HomelabProbeDiagnostics";
@@ -28,7 +25,6 @@ import {
 	METRICS_PROFILE_KEY,
 } from "./homelabServiceHierarchy";
 import {
-	useGraphNearViewport,
 	useServiceDeepLink,
 } from "./homelabServicesBlockEffects";
 import SiteHealthCoverage from "./SiteHealthCoverage";
@@ -38,12 +34,6 @@ import {
 	healthIndex,
 	useHomelabHealth,
 } from "./useHomelabHealth";
-
-// Reuse the existing ReactFlow explorer without requesting private data in public mode.
-const HierarchicalArchitectureExplorer = dynamic(
-	() => import("@/app/[locale]/architecture/HierarchicalArchitectureExplorer"),
-	{ ssr: false },
-);
 
 const NO_HEALTH_INDEX = healthIndex(null);
 
@@ -73,14 +63,6 @@ export default function HomelabServicesBlock({
 			/* stockage désactivé */
 		}
 	}, []);
-
-	// If FastAPI provides cards but no matching relation graph, still show the
-	// declared services. Never invent relations or assert dependency health.
-	const graphTopology = useMemo<ServiceTopology | null>(() => {
-		if (!state.catalog) return null;
-		return state.topology ?? buildDeclaredServiceTopology(state.catalog);
-	}, [state.catalog, state.topology]);
-	const [graphRef, graphInView] = useGraphNearViewport(Boolean(graphTopology));
 
 	const ownerNavigationIndex = useMemo(
 		() =>
@@ -362,55 +344,6 @@ export default function HomelabServicesBlock({
 					);
 				})}
 			</div>
-
-			{graphTopology ? (
-				<section
-					data-homelab-service-reactflow
-					ref={graphRef}
-					aria-labelledby="truenas-service-graph-title"
-				>
-					<h3 id="truenas-service-graph-title">
-						{french
-							? "Graphe interactif des services"
-							: "Interactive service graph"}
-					</h3>
-					{!state.topology ? (
-						<p role="status">
-							{french
-								? "Relations indisponibles : seuls les services déclarés sont affichés."
-								: "Relations unavailable: showing declared services only."}
-						</p>
-					) : null}
-					{graphInView ? (
-						<HierarchicalArchitectureExplorer
-							locale={locale}
-							catalog={state.catalog}
-							catalogSource="backstage-v2"
-							topology={graphTopology}
-							topologySource={state.topology ? "fastapi" : "local-fallback"}
-							healthStatus={readOnly ? null : state.snapshot}
-							siteHealth={state.siteHealth}
-							healthSource={
-								readOnly
-									? "site-v2"
-									: state.snapshot
-										? "fastapi"
-										: state.siteHealth
-											? "site-v2"
-											: "unavailable"
-							}
-							readOnly={readOnly}
-							initialMode="services"
-						/>
-					) : (
-						<p role="status" data-homelab-graph-deferred>
-							{french
-								? "Graphe chargé à l’approche de la section."
-								: "Graph loads near the viewport."}
-						</p>
-					)}
-				</section>
-			) : null}
 
 			{state.topology ? (
 				<CriticalDependencyHierarchy

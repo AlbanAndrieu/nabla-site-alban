@@ -53,14 +53,14 @@ async function mockV2Coverage(page: Page, boardState: "pending" | "fresh", misma
 
 for (const { path, summary, message } of [
 	{
-		path: "/fr/truenas",
+		path: "/fr/services",
 		summary: "0/1 statuts confirmés",
-		message: "En attente des observations du tableau FastAPI V2.",
+		message: "En attente des observations du tableau FastAPI.",
 	},
 	{
-		path: "/architecture",
+		path: "/services",
 		summary: "0/1 confirmed statuses",
-		message: "Waiting for observations from the FastAPI V2 board.",
+		message: "Waiting for observations from the FastAPI board.",
 	},
 ]) {
 	test(`pending FastAPI coverage is explicit on ${path}`, async ({ page }) => {
@@ -77,19 +77,19 @@ for (const { path, summary, message } of [
 
 for (const { path, readOnly, summary, message } of [
 	{
-		path: "/fr/truenas",
+		path: "/fr/services",
 		readOnly: false,
 		summary: "0/1 statuts confirmés",
 		message: "Révision du catalogue différente : rapprochement refusé.",
 	},
 	{
-		path: "/truenas",
+		path: "/services",
 		readOnly: true,
 		summary: "0/1 confirmed statuses",
 		message: "Catalog revision mismatch: join rejected.",
 	},
 	{
-		path: "/architecture",
+		path: "/services",
 		readOnly: true,
 		summary: "0/1 confirmed statuses",
 		message: "Catalog revision mismatch: join rejected.",
@@ -138,7 +138,7 @@ test("owner cards render from the Backstage v2 catalog alone", async ({
 			}),
 		}),
 	);
-	await page.goto("/fr/truenas");
+	await page.goto("/fr/services");
 	await expect(page.locator("[data-homelab-private-view]").first()).toBeVisible();
 	// Lower-priority groups (here "support") start collapsed by design.
 	await page.getByRole("button", { name: "Tout déplier" }).click();
@@ -162,7 +162,7 @@ test("owner gets an explicit unavailable state, not an invented card", async ({
 			}),
 		}),
 	);
-	await page.goto("/fr/truenas");
+	await page.goto("/fr/services");
 	await expect(page.locator("[data-homelab-inventory-unavailable]")).toBeVisible();
 	await expect(page.locator("#homelab-service-homelab")).toHaveCount(0);
 });
@@ -182,7 +182,7 @@ test("anonymous browsers do not request or render a private catalog", async ({
 		privateCatalogRequests += 1;
 		return route.fulfill({ status: 404 });
 	});
-	await page.goto("/fr/truenas");
+	await page.goto("/fr/services");
 	await expect(page.locator("[data-homelab-private-denied]")).toBeVisible();
 	await expect(page.locator("[data-homelab-private-view]")).toHaveCount(0);
 	expect(privateCatalogRequests).toBe(0);
@@ -263,4 +263,15 @@ test("architecture never requests owner catalog without trusted access", async (
 	await expect(page.locator("[data-homelab-private-view]")).toHaveCount(0);
 	await expect(page.locator("[data-architecture-catalog-v2-unavailable]")).toHaveCount(0);
 	expect(catalogRequests).toBe(0);
+});
+
+test("TrueNAS compact summary links to dedicated services without diagnostics", async ({ page }) => {
+	await mockOwner(page);
+	await mockV2Coverage(page, "fresh");
+	await page.goto("/fr/truenas");
+	const summary = page.locator("[data-homelab-service-summary]");
+	await expect(summary).toBeVisible();
+	await expect(summary.getByRole("link", { name: "Prometheus" })).toHaveAttribute("href", "/fr/services#homelab-service-prometheus");
+	await expect(page.locator("[data-service-signal-strip]")).toHaveCount(0);
+	await expect(page.locator(".service-card-ux")).toHaveCount(0);
 });

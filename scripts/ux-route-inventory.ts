@@ -14,7 +14,7 @@ export function albanUxRouteInventory(root = ROOT) {
 	const publicPaths = new Map<string, RouteVariant[]>();
 	// Runtime homelab and portfolio access boundaries require an independent
 	// receipt, not an unattended public-shell browser visit.
-	const accessBoundaries = new Set(["architecture", "truenas", "cv", "jm"]);
+	const accessBoundaries = new Set(["architecture", "truenas", "services", "cv", "jm"]);
 	for (const slug of SEO_PAGE_SLUGS) {
 		if (accessBoundaries.has(slug)) continue;
 		publicPaths.set(
@@ -52,6 +52,7 @@ export function albanUxRouteInventory(root = ROOT) {
 		manualReasons: {
 			"/[locale]/architecture": "homelab-access-boundary",
 			"/[locale]/truenas": "homelab-access-boundary",
+			"/[locale]/services": "homelab-access-boundary",
 			"/[locale]/cv": "portfolio-access-boundary",
 			"/[locale]/cv/[...path]": "portfolio-access-boundary",
 			"/[locale]/jm": "portfolio-access-boundary",

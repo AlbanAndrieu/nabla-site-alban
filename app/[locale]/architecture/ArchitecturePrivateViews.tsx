@@ -33,10 +33,6 @@ import ArchitectureSectionNav from "./ArchitectureSectionNav";
 
 // Loaded only after the server confirmed owner access, so anonymous visitors
 // never download nor render the operational views.
-const HomelabOperationalEvidence = dynamic(
-	() => import("@/app/components/homelab/HomelabOperationalEvidence"),
-	{ ssr: false },
-);
 const ArchitectureImpactInspector = dynamic(
 	() => import("./ArchitectureImpactInspector"),
 	{ ssr: false },
@@ -350,9 +346,6 @@ export default function ArchitecturePrivateViews({
 		<div ref={regionRef} data-homelab-access-region>
 			<div data-homelab-private-view>
 				<ArchitectureSectionNav locale={locale} />
-				<div className="container">
-					<HomelabOperationalEvidence />
-				</div>
 				<ArchitectureImpactInspector
 					locale={locale}
 					initialTopology={data.topology}

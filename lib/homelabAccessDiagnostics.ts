@@ -21,7 +21,7 @@ export function diagnoseHomelabAccessNetwork(
 		family === 4 ? "ipv4" : family === 6 ? "ipv6" : "unknown";
 	const networkAllowed = ip !== null && isIpInCidrs(ip, cidrs);
 	const identityRequired = Boolean(
-		env.CF_ACCESS_TEAM_DOMAIN || env.CF_ACCESS_AUD,
+		env.CF_ACCESS_TEAM_DOMAIN || env.CF_ACCESS_AUD || env.HOMELAB_OWNER_KEYCLOAK_SUBJECTS,
 	);
 	const signedRemoteOwner =
 		trusted &&

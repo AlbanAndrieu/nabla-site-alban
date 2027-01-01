@@ -12,7 +12,7 @@ test("all eight OWNER service metrics live inside the collapsed diagnostics disc
 
   assert.doesNotMatch(card, /<ServiceOwnerEvidenceSummary/);
   assert.match(card, /<ServiceHealthReasons/);
-  assert.match(card, /ownerView=\{!readOnly\}/);
+  assert.match(card, /ownerView=\{ownerView\}/);
   assert.match(reasons, /<ServiceOperatorDiagnostics entry=\{entry\}>/);
   assert.match(reasons, /\{ownerView \? <>\{probeEvidence\}\{ownerEvidence\}<\/> : null\}/);
   assert.match(reasons, /<ServiceOwnerEvidenceSummary/);

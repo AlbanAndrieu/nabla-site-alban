@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { fastApiServiceUrl } from "@/lib/fastApiServiceUrl";
 import { homelabServiceIconSrc } from "@/lib/homelabCatalogIcons";
 import type {
 	HomelabHealthSnapshot,
@@ -16,6 +17,7 @@ import {
 	hasFreshRuntimeInventoryConflict,
 	resolveEffectiveServiceState,
 } from "@/lib/homelabHealthResolver";
+import { declaredPublicWebsite } from "@/lib/homelabOwnerServiceNavigation";
 import { homelabIconFallback } from "@/lib/homelabIconFallback";
 import { describeServiceProbe } from "@/lib/homelabProbeEvidencePresentation";
 import {
@@ -59,6 +61,7 @@ type Props = {
 	truenasRuntimeUnavailable: boolean;
 	truenasRuntimeStale: boolean;
 	readOnly?: boolean;
+	ownerView?: boolean;
 	externalUrlDerived?: boolean;
 	internalProtocolObserved?: boolean;
 	internalRouteMismatch?: boolean;
@@ -80,6 +83,7 @@ export default function HomelabServiceCard({
 	truenasRuntimeUnavailable,
 	truenasRuntimeStale,
 	readOnly = false,
+	ownerView = !readOnly,
 	externalUrlDerived = false,
 	internalProtocolObserved = false,
 	internalRouteMismatch = false,
@@ -254,6 +258,11 @@ export default function HomelabServiceCard({
 					)}
 					<p className="card-text text-muted small mb-0">{svc.description}</p>
 					<HomelabCatalogMetadata service={svc} />
+					{!readOnly && (
+						<a className={styles.fastApiLink} href={fastApiServiceUrl(serviceId)} target="_blank" rel="noopener noreferrer">
+							<i className="fas fa-external-link-alt" aria-hidden="true" /> {t("section.fastApiDetails")}
+						</a>
+					)}
 					{!initialHealth &&
 						(siteState === undefined || siteState === "unknown") && (
 							<p
@@ -265,9 +274,10 @@ export default function HomelabServiceCard({
 						)}
 
 					<ServiceHealthReasons
+						serviceId={serviceId}
 						entry={initialHealth}
 						snapshot={snapshot}
-						ownerView={!readOnly}
+						ownerView={ownerView}
 						healthUnavailable={healthUnavailable}
 						state={presentationState}
 						tunnelExpected={svc.tunnelSecure === true}
@@ -315,6 +325,9 @@ export default function HomelabServiceCard({
 								{t("endpoint.internal")}
 								{privateExposureDebt ? ` · ${t("endpoint.exposureToFix")}` : ""}
 							</span>
+						)}
+						{ownerView && readOnly && endpointUrl && endpointUrl === declaredPublicWebsite(svc) && (
+							<a href={endpointUrl} target="_blank" rel="noopener noreferrer" className={styles.fastApiLink}>{t("endpoint.external")} · {endpointUrl}</a>
 						)}
 						<EndpointAction
 							url={readOnly ? "" : endpointUrl}

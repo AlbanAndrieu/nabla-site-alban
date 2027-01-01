@@ -19,6 +19,7 @@ import ServiceSignalStrip from "./ServiceSignalStrip";
 
 type Props = {
 	entry?: HomelabHealthEntry;
+	serviceId: string;
 	state: HomelabHealthState;
 	tunnelExpected: boolean;
 	cloudflareConfigured?: boolean;
@@ -76,6 +77,7 @@ function reasonKey(reason: HomelabHealthReason): HealthReasonMessageKey {
 
 export default function ServiceHealthReasons({
 	entry,
+	serviceId,
 	state,
 	tunnelExpected,
 	cloudflareConfigured,
@@ -86,7 +88,7 @@ export default function ServiceHealthReasons({
 }: Props) {
 	const t = useTranslations("homelab");
 	const french = useLocale() === "fr";
-	const signalStrip = <ServiceSignalStrip entry={entry} />;
+	const signalStrip = <ServiceSignalStrip entry={entry} serviceId={serviceId} snapshot={snapshot} ownerView={ownerView} unavailable={healthUnavailable} />;
 	const probeEvidence = <ServiceProbeEvidence entry={entry} />;
 	const ownerEvidence = ownerView ? snapshot ? (
 		<ServiceOwnerEvidenceSummary

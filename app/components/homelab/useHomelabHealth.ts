@@ -1,3 +1,4 @@
+import { retainBoardProbeStates } from "@/lib/homelabBoardProbeSignals";
 import { useEffect, useState } from "react";
 import { reconcileCatalogFailure } from "@/lib/homelabCatalogFailureReconciliation";
 import type { CatalogFailureStage } from "@/lib/homelabCatalogFailureStage";
@@ -104,7 +105,7 @@ export function applyProbeSnapshot(
 	if (!probes.snapshot) return current;
 	return {
 		...current,
-		snapshot: probes.snapshot,
+		snapshot: retainBoardProbeStates(probes.snapshot, current.snapshot),
 		healthUnavailable: false,
 		healthStatus: probes.status,
 		// Un cycle d'arrière-plan ne repasse jamais en « chargement ».
@@ -123,7 +124,7 @@ export function applyHealthCycle(
 		...current,
 		snapshot: aggregate.snapshot
 			? mergeHomelabProbeDiagnostics(aggregate.snapshot, probes.snapshot)
-			: (probes.snapshot ?? current.snapshot),
+			: (probes.snapshot ? retainBoardProbeStates(probes.snapshot, current.snapshot) : current.snapshot),
 		healthUnavailable: aggregate.snapshot === null && probes.snapshot === null,
 		healthStatus: aggregate.status ?? probes.status,
 		ownerBoundary:

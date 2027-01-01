@@ -43,7 +43,7 @@ test("Backstage v2 cards do not revive legacy endpoint links without OWNER evide
 	assert.doesNotMatch(grid, /homelabServiceEndpointUrl\(svc\)/);
 	assert.match(
 		grid,
-		/!readOnly && !healthUnavailable \? observed\.externalUrl : ""/,
+		/!readOnly \? fallbackUrl \|\| \(!ownerBoundary && !healthUnavailable \? observed\.externalUrl : ""\) : ""/,
 	);
 });
 

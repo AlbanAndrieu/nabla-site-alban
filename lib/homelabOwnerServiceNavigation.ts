@@ -47,6 +47,20 @@ export function indexOwnerNavigation(snapshot: HomelabHealthSnapshot): OwnerNavi
 	};
 }
 
+// Exact public sites declared in FastAPI's canonical inventory (test_external_hosted_sites_from_canonical_snapshot).
+const PUBLIC_SITE_URLS: Readonly<Record<string, string>> = {
+	"component:default/site-alban": "https://www.albanandrieu.com/",
+	"component:default/site-bababou": "https://www.bababou.com/",
+};
+
+/** OWNER navigation fallback only; a declared public website is not a health verdict. */
+export function declaredPublicWebsite(service: HomelabService): string {
+	if (service.operationalState && service.operationalState !== "active") return "";
+	return service.entityRef && Object.hasOwn(PUBLIC_SITE_URLS, service.entityRef)
+		? PUBLIC_SITE_URLS[service.entityRef]
+		: "";
+}
+
 const EMPTY_SOURCE = {
 	externalUrl: "",
 	externalUrlDerived: false,
@@ -149,17 +163,29 @@ export function observedOwnerServiceNavigation(
 
 	const ownerIndex = index ?? indexOwnerNavigation(snapshot);
 	const entry = observedEntry(service, ownerIndex);
-	if (!entry) return { service, ...EMPTY_SOURCE };
+	if (!entry) {
+		const website = declaredPublicWebsite(service);
+		// Missing public website row is different from an ambiguous or denied one.
+		if (website && !snapshot.services.some((row) => row.id === ownerRowId(service))) {
+			return {
+				service: { ...service, external: true, endpointEnabled: true },
+				...EMPTY_SOURCE,
+				externalUrl: website,
+			};
+		}
+		return { service, ...EMPTY_SOURCE };
+	}
 	const declared = entry.exposure?.declared;
 	const observed = entry.exposure?.observed;
+	const knownWebsite = declaredPublicWebsite(service);
 	const configuredPublic =
 		declared?.external === true ||
-		(declared?.external !== false && entry.exposure_intent === "public");
+		(declared?.external !== false && (entry.exposure_intent === "public" || (entry.exposure_intent === undefined && Boolean(knownWebsite))));
 	const enabled = declared?.endpoint_enabled !== false;
 	const canonical = validUrl(entry.url);
 	const externalUrl =
-		configuredPublic && enabled && canonical && !isLanHost(canonical.hostname)
-			? canonical.href
+		configuredPublic && enabled && (knownWebsite || (canonical && !isLanHost(canonical.hostname)))
+			? knownWebsite || canonical?.href || ""
 			: "";
 	const internalFromUrl =
 		canonical && isLanHost(canonical.hostname) ? canonical : null;

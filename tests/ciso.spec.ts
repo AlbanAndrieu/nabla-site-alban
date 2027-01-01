@@ -151,7 +151,7 @@ test("CTID displays a filtered priority digest and service links", async ({
 	await page.locator("article details").first().locator("summary").click();
 	await expect(
 		page.getByRole("link", { name: /Voir le service dans TrueNAS/ }).first(),
-	).toHaveAttribute("href", "/fr/truenas#homelab-service-postgresql");
+	).toHaveAttribute("href", "/fr/services#homelab-service-postgresql");
 });
 
 test("CISO shows DORA scope disclaimer and CTID navigation", async ({

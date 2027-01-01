@@ -78,47 +78,24 @@ test("architecture exposes stable anchors for every major section", async () => 
 	assert.match(hierarchy, /id="service-directory"/);
 });
 
-test("architecture dashboard filters declared services by health and operator presentation", async () => {
-	const topology = await topologyViewSource();
-
-	assert.match(topology, /type HealthFilter = "all" \| SiteHealthDisplayState/);
-	assert.match(
-		topology,
-		/type GroupFilter = "all" \| ServicePresentationGroup/,
-	);
-	assert.match(topology, /resolveEffectiveServiceState/);
-	assert.match(topology, /analyzeServicePresentation/);
-	assert.match(topology, /filteredCatalog/);
-	assert.match(topology, /data-health-filter/);
-	assert.match(topology, /data-architecture-presentation-filter/);
-	assert.match(topology, /data-architecture-service-search/);
-	assert.match(topology, /Reset filters/);
-	assert.match(topology, /HomelabServicesBlock\.module\.css/);
+test("service directory owns the health and presentation filters", async () => {
+	const topology = await source("app/[locale]/architecture/ArchitectureTopologyView.tsx");
+	const block = await source("app/components/homelab/HomelabServicesBlock.tsx");
+	const filters = await source("app/components/homelab/HomelabServiceFilters.tsx");
+	assert.doesNotMatch(topology, /<ArchitectureHealthDashboard|<ArchitectureServiceHierarchy/);
+	assert.match(block, /<HomelabServiceFilters/);
+	assert.match(filters, /data-homelab-health-filter/);
+	assert.match(filters, /data-homelab-presentation-filter/);
+	assert.match(filters, /data-homelab-service-search/);
 });
 
-test("architecture places TrueNAS-style services between filters and critical hierarchy", async () => {
-	const topology = await source(
-		"app/[locale]/architecture/ArchitectureTopologyView.tsx",
-	);
-	const hierarchy = await source(
-		"app/[locale]/architecture/ArchitectureServiceHierarchy.tsx",
-	);
-	const criticality = await source(
-		"app/components/homelab/CriticalDependencyHierarchy.tsx",
-	);
-
-	const dashboardIndex = topology.indexOf('id="architecture-health-dashboard"');
-	const servicesIndex = topology.indexOf("<ArchitectureServiceHierarchy");
-	const criticalityIndex = topology.indexOf("<CriticalDependencyHierarchy");
-	const explorerIndex = topology.indexOf('id="service-architecture-explorer"');
-
-	assert.ok(dashboardIndex >= 0);
-	assert.ok(servicesIndex > dashboardIndex);
-	assert.ok(criticalityIndex > servicesIndex);
-	assert.ok(explorerIndex > criticalityIndex);
-	assert.match(hierarchy, /<HomelabServiceGrid/);
-	assert.match(hierarchy, /className={styles\.groupDetails}/);
-	assert.match(hierarchy, /className={styles\.groupSummary}/);
+test("architecture retains the critical hierarchy and diagrams without service cards", async () => {
+	const topology = await source("app/[locale]/architecture/ArchitectureTopologyView.tsx");
+	const criticality = await source("app/components/homelab/CriticalDependencyHierarchy.tsx");
+	assert.match(topology, /<CriticalDependencyHierarchy/);
+	assert.match(topology, /<C4ArchitectureView/);
+	assert.match(topology, /<HierarchicalArchitectureExplorer/);
+	assert.doesNotMatch(topology, /<ArchitectureServiceHierarchy|<HomelabServiceGrid/);
 	assert.match(criticality, /<details/);
 	assert.match(criticality, /data-criticality-toggle/);
 	assert.doesNotMatch(criticality, /defaultOpen|open=\{true\}/);

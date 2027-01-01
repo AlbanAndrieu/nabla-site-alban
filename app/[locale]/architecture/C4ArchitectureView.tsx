@@ -3,11 +3,12 @@
 import { useMemo, useState } from "react";
 import { Background, Controls, ReactFlow, type Edge, type Node } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
+import type { HomelabServicesCatalog } from "@/lib/homelabServices";
 import type { ServiceTopology } from "@/lib/serviceTopology";
 import { c4NodeRelations, projectC4Topology, type C4Level, type C4Item } from "./c4ArchitectureModel";
 import styles from "./C4ArchitectureView.module.css";
 
-type Props = { locale: string; topology: ServiceTopology; readOnly: boolean };
+type Props = { locale: string; topology: ServiceTopology; catalog: HomelabServicesCatalog; readOnly: boolean };
 
 function position(item: C4Item, index: number, level: C4Level) {
   if (level === "context") {
@@ -21,11 +22,18 @@ function position(item: C4Item, index: number, level: C4Level) {
   return { x: (index % 4) * 285, y: Math.floor(index / 4) * 185 };
 }
 
-export default function C4ArchitectureView({ locale, topology, readOnly }: Readonly<Props>) {
+export default function C4ArchitectureView({ locale, topology, catalog, readOnly }: Readonly<Props>) {
   const french = locale === "fr";
   const [level, setLevel] = useState<C4Level>("context");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const projection = useMemo(() => projectC4Topology(topology, level), [topology, level]);
+  const projection = useMemo(() => {
+    const lifecycle = new Map(catalog.services.map((service) => [service.entityRef, service.operationalState]));
+    const matchingRevision = catalog.catalogRevision === topology.catalogRevision;
+    return projectC4Topology({
+      ...topology,
+      nodes: topology.nodes.map((node) => ({ ...node, operationalState: matchingRevision ? lifecycle.get(node.id) : undefined })),
+    }, level);
+  }, [catalog, topology, level]);
   const selected = projection.nodes.find((node) => node.id === selectedId);
   const related = selected ? c4NodeRelations(projection, selected.id) : [];
   const nodes = useMemo<Node[]>(() => projection.nodes.map((item, index) => ({
@@ -67,8 +75,8 @@ export default function C4ArchitectureView({ locale, topology, readOnly }: Reado
         <div>
           <h2 id="architecture-c4-title">{french ? "Architecture C4" : "C4 architecture"}</h2>
           <p>{french
-            ? "Vues d'architecture déclarées, et non sondes en temps réel. Les données L2 proviennent du catalogue Backstage v2."
-            : "Declared architecture, not live probes. L2 uses the Backstage v2 topology."}</p>
+            ? "Services critiques et composants d’infrastructure déclarés."
+            : "Declared critical services and infrastructure components."}</p>
         </div>
         <div className={styles.switcher} role="group" aria-label={french ? "Niveau C4" : "C4 level"}>
           <button type="button" aria-pressed={level === "context"} onClick={() => { setLevel("context"); setSelectedId(null); }}>

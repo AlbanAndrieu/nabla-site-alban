@@ -92,7 +92,7 @@ test("runtime warnings stay visible outside collapsed service groups", () => {
 	assert.doesNotMatch(grid, /data-truenas-runtime-warning|showRuntimeWarnings/);
 });
 
-test("Architecture readOnly flows to cards, health joins and runtime warnings", () => {
+test("Services readOnly flows to cards; Architecture passes it to diagrams", () => {
 	const topology = source(
 		"app/[locale]/architecture/ArchitectureTopologyView.tsx",
 	);
@@ -103,7 +103,7 @@ test("Architecture readOnly flows to cards, health joins and runtime warnings", 
 	const warnings = source("app/components/homelab/HomelabRuntimeWarnings.tsx");
 	assert.match(
 		topology,
-		/<ArchitectureServiceHierarchy\s+readOnly=\{readOnly\}/,
+		/<C4ArchitectureView[^>]*readOnly=\{readOnly\}/,
 	);
 	assert.match(hierarchy, /<HomelabRuntimeWarnings\s+readOnly=\{readOnly\}/);
 	assert.match(

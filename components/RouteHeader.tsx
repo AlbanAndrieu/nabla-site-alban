@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import SiteProfileMenu from "@/components/SiteProfileMenu";
 import SiteSearch from "@/components/SiteSearch";
@@ -36,6 +37,8 @@ const PRIMARY_PAGES = [
 	"security",
 	"nabla",
 	"truenas",
+	"architecture",
+	"services",
 	"contact",
 ] as const;
 
@@ -69,6 +72,7 @@ export default function RouteHeader() {
 	const locale = useLocale();
 	const t = useTranslations("site");
 	const pathname = usePathname();
+	const menuRef = useRef<HTMLDetailsElement>(null);
 	const parts = routeParts(pathname);
 	const showLanguageSwitcher = ROUTE_HEADER_LANGUAGE_SWITCHER_ENABLED;
 	const labels = ROUTE_HEADER_LABELS[locale === "fr" ? "fr" : "en"];
@@ -90,7 +94,25 @@ export default function RouteHeader() {
 	return (
 		<header className={headerClassName}>
 			<Container className={styles.inner}>
-				<nav className={styles.primary} aria-label={t("navigation.label")}>
+				<details
+					key={pathname}
+					ref={menuRef}
+					className={styles.primary}
+					onKeyDown={(event) => {
+						if (event.key === "Escape" && menuRef.current?.open) {
+							menuRef.current.open = false;
+							menuRef.current.querySelector("summary")?.focus();
+						}
+					}}
+					onBlur={(event) => {
+						if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+					}}
+				>
+					<summary className={styles.menuToggle} aria-label={t("navigation.label")}>
+						<i className="fas fa-bars" aria-hidden="true" />
+						<span>Menu</span>
+					</summary>
+					<nav className={styles.menuPanel} aria-label={t("navigation.label")}>
 					<ul className={styles.primaryList}>
 						{PRIMARY_PAGES.map((slug) => {
 							const href = canonicalPagePath(
@@ -105,6 +127,7 @@ export default function RouteHeader() {
 										className={navigationStyles.link}
 										href={href}
 										prefetch={false}
+										onClick={() => { if (menuRef.current) menuRef.current.open = false; }}
 										aria-current={
 											current ? "page" : activeSection ? "location" : undefined
 										}
@@ -116,6 +139,7 @@ export default function RouteHeader() {
 						})}
 					</ul>
 				</nav>
+				</details>
 				<div className={styles.controls}>
 					<SiteSearch key={locale} locale={locale === "fr" ? "fr" : "en"} />
 					<a

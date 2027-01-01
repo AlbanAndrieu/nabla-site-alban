@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { HomelabServicesState } from "./useHomelabHealth";
 
-/** Loading or failure state shown until the Backstage v2 catalog renders. */
+/** Loading or failure state shown until the catalog renders. */
 export default function HomelabCatalogUnavailable({
 	error,
 	failure,
@@ -26,12 +26,12 @@ export default function HomelabCatalogUnavailable({
 				? t("loading")
 				: failure === "access-denied"
 					? french
-						? "Clé de diagnostic refusée par FastAPI : le catalogue Backstage v2 reste privé."
-						: "FastAPI rejected the diagnostics key: the Backstage v2 catalog remains private."
+						? "Clé de diagnostic refusée par FastAPI : le catalogue reste privé."
+						: "FastAPI rejected the diagnostics key: the catalog remains private."
 					: failure === "key-missing"
 						? french
-							? "Clé serveur manquante : catalogue Backstage v2 indisponible."
-							: "Missing server key: Backstage v2 catalog unavailable."
+							? "Clé serveur manquante : catalogue indisponible."
+							: "Missing server key: catalog unavailable."
 						: t("unavailable")}
 			{error && incident && (
 				<p

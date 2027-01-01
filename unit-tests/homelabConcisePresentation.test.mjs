@@ -91,7 +91,7 @@ test("Architecture remains status-first without redundant privacy or graph instr
 	);
 	assert.doesNotMatch(hierarchy, /GROUP_DESCRIPTION_KEY/);
 	assert.match(privateViews, /access === "readonly"/);
-	assert.match(topology, /<ArchitectureHealthDashboard/);
+	assert.doesNotMatch(topology, /<ArchitectureHealthDashboard/);
 	assert.match(dashboard, /data-health-filter=\{state\}/);
 	assert.match(hierarchy, /data-needs-attention=\{issueCount > 0/);
 	assert.match(dashboard, /Published status/);

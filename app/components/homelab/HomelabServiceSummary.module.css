@@ -1,0 +1,58 @@
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: 0.65rem;
+	list-style: none;
+	padding: 0;
+	margin: 1rem 0;
+}
+
+.item {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	min-width: 0;
+	padding: 0.75rem;
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-radius-card);
+	background: var(--ui-surface-card);
+	color: var(--ui-text-primary);
+}
+
+.status {
+	flex-shrink: 0;
+	font-size: 1.2rem;
+}
+
+.icon {
+	display: grid;
+	place-items: center;
+	flex: 0 0 36px;
+	width: 36px;
+	height: 36px;
+	object-fit: contain;
+	border-radius: 0.35rem;
+	color: #fff;
+}
+
+.identity {
+	display: grid;
+	min-width: 0;
+	gap: 0.15rem;
+}
+
+.identity a {
+	color: var(--ui-link);
+	overflow-wrap: anywhere;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.url {
+	font-size: 0.78rem;
+}
+
+.identity a:focus-visible {
+	outline: 3px solid var(--ui-link);
+	outline-offset: 2px;
+}

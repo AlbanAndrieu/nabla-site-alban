@@ -17,6 +17,8 @@ test("primary navigation uses existing canonical paths and localized labels", ()
 		"security",
 		"nabla",
 		"truenas",
+		"architecture",
+		"services",
 		"contact",
 	];
 	assert.match(header, /canonicalPagePath\(\s*slug,/);

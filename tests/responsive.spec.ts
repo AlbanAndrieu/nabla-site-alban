@@ -132,7 +132,11 @@ test.describe("Responsive Design Tests", () => {
 				exact: true,
 			});
 			await expect(header.locator('a[href="/feed.xml"]')).toHaveCount(1);
+			const menu = header.locator("summary").filter({ hasText: "Menu" });
+			await expect(menu).toBeVisible();
+			await menu.click();
 			await expect(primary).toBeVisible();
+			await menu.click();
 			await expect(locale).toBeVisible();
 			await expect(breadcrumb).toHaveCount(route.hasBreadcrumb ? 1 : 0);
 			await expect(
@@ -160,16 +164,8 @@ test.describe("Responsive Design Tests", () => {
 					viewport.width,
 				);
 
-				const primaryBox = await primary.boundingBox();
+				await expectContainedInViewport(page, "header summary", viewport.width);
 				const localeBox = await locale.boundingBox();
-				expect(primaryBox).not.toBeNull();
-				expect(localeBox).not.toBeNull();
-				if (primaryBox && localeBox) {
-					expect(
-						primaryBox.y + primaryBox.height,
-						`${route.path} ${viewport.width}px: primary navigation above language controls`,
-					).toBeLessThanOrEqual(localeBox.y + 1);
-				}
 
 				if (route.hasBreadcrumb) {
 					await expect(breadcrumb).toBeVisible();
@@ -275,7 +271,7 @@ test.describe("Responsive Design Tests", () => {
 		await expect(page.locator("#service-architecture-explorer")).toHaveCount(0);
 		await expectNoHorizontalOverflow(page);
 		await expect(
-			page.locator('a[href="https://ops.albandrieu.com/"]'),
+			page.locator('a[href="/services"]'),
 		).toBeVisible();
 
 		await page.setViewportSize({ width: 1280, height: 900 });

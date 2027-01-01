@@ -1,3 +1,4 @@
+import { projectBoardProbeStates } from "@/lib/homelabBoardProbeSignals";
 import { NextResponse } from "next/server";
 import {
 	OWNER_BOUNDARY_REASON,
@@ -25,6 +26,7 @@ function withHealthBoardMetadata(
 	if (!board) return snapshot;
 	return {
 		...snapshot,
+		operator_probe_states: projectBoardProbeStates(board),
 		health_board: {
 			state: board.state,
 			refreshing: board.refreshing,

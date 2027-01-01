@@ -14,7 +14,7 @@ export default function SiteHealthObservations({
 	return (
 		<ul
 			className="list-unstyled small text-muted text-start mb-2"
-			aria-label={french ? "Observations FastAPI V2" : "FastAPI V2 observations"}
+			aria-label={french ? "Observations FastAPI" : "FastAPI observations"}
 		>
 			{observations.map((observation) => {
 				const historical = observation.freshness === "stale";

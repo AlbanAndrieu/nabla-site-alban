@@ -9,9 +9,10 @@ test("Backstage v2 metadata renders in the canonical service card, not a legacy 
 	const metadata = read("app/components/homelab/HomelabCatalogMetadata.tsx");
 	assert.match(card, /<HomelabCatalogMetadata service=\{svc\}/);
 	assert.match(card, /data-catalog-without-fresh-evidence/);
-	for (const field of ["catalogEntityKind", "lifecycle", "criticality", "businessCriticality"])
+	for (const field of ["criticality", "businessCriticality"])
 		assert.ok(metadata.includes(field), field);
 	assert.match(metadata, /data-backstage-v2-metadata/);
+	assert.doesNotMatch(metadata, /catalogEntityKind|serviceType|lifecycle/);
 	assert.doesNotMatch(metadata, /endpointUrl|internalHost|tunnelUrl|DATA_SOURCE_NAME/);
 });
 

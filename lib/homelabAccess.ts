@@ -11,7 +11,7 @@
  * Hiding UI is not access control: every data route must call this gate too.
  */
 
-export type HomelabAccessVia = "trusted-network" | "cloudflare-access";
+export type HomelabAccessVia = "trusted-network" | "cloudflare-access" | "keycloak";
 
 export type HomelabAccessDecision =
 	| { trusted: true; via: HomelabAccessVia }
@@ -259,6 +259,25 @@ export async function verifyCloudflareAccessJwt(
 	}
 }
 
+/** Opt-in OWNER identity: a signed Site session, current issuer/client and an exact subject allowlist. */
+async function hasKeycloakOwnerSession(
+	headers: Headers,
+	env: Record<string, string | undefined>,
+	now?: number,
+): Promise<boolean> {
+	const allowed = (env.HOMELAB_OWNER_KEYCLOAK_SUBJECTS ?? "").split(/[,\s]+/).filter(Boolean);
+	if (!allowed.length) return false;
+	const { oidcConfig, SITE_SESSION_COOKIE, unseal } = await import("./siteAuth");
+	const config = oidcConfig(env);
+	if (!config) return false;
+	const cookies = (headers.get("cookie") ?? "").split(";").map((part) => part.trim());
+	const matches = cookies.filter((part) => part.startsWith(`${SITE_SESSION_COOKIE}=`));
+	if (matches.length !== 1) return false;
+	const session = unseal("session", matches[0].slice(SITE_SESSION_COOKIE.length + 1), config.secret, now);
+	return typeof session?.sub === "string" && allowed.includes(session.sub) &&
+		session.issuer === config.issuer && session.clientId === config.clientId;
+}
+
 export async function decideHomelabAccess(
 	headers: Headers,
 	options: {
@@ -276,9 +295,13 @@ export async function decideHomelabAccess(
 		env.VERCEL === "1" &&
 		(env.HOMELAB_OWNER_REMOTE_ACCESS_ENABLED === undefined ||
 			env.HOMELAB_OWNER_REMOTE_ACCESS_ENABLED.trim().toLowerCase() === "true");
-	// Without a home-network match, ONLY a verified Access identity can admit
+	// Without a home-network match, ONLY an explicitly authorized identity can admit
 	// an operator. This temporary flag never makes raw OWNER data anonymous.
 	if (!homeAllowed && !remoteOwnerEnabled) return PUBLIC;
+	// Never infer OWNER privileges from an ordinary Keycloak account.
+	if (env.VERCEL === "1" && (homeAllowed || remoteOwnerEnabled) &&
+		await hasKeycloakOwnerSession(headers, env, options.now))
+		return { trusted: true, via: "keycloak" };
 
 	// No configured Access app? Trusted home network remains the sole owner
 	// identity signal. A remote request without signed JWT is still rejected.

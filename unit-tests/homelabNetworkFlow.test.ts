@@ -124,5 +124,5 @@ test("network flow is retained as private-only component and not mounted publicl
 		architecture,
 		/<HomeLabNetworkFlow|import HomeLabNetworkFlow/,
 	);
-	assert.match(architecture, /ops\.albandrieu\.com/);
+	assert.doesNotMatch(architecture, /ops\.albandrieu\.com/);
 });
