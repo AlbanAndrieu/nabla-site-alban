@@ -33,6 +33,7 @@ on:
       - ".github/copilot-instructions.md"
       - ".github/workflows/ci.yml"
       - ".github/workflows/ci-policy.yml"
+      - ".github/workflows/dependabot-automerge.yml"
       - ".github/workflows/copilot-setup-steps.yml"
       - ".github/workflows/docker-build.yml"
       - ".github/workflows/node24-compat.yml"
@@ -81,6 +82,7 @@ on:
       - ".github/copilot-instructions.md"
       - ".github/workflows/ci.yml"
       - ".github/workflows/ci-policy.yml"
+      - ".github/workflows/dependabot-automerge.yml"
       - ".github/workflows/copilot-setup-steps.yml"
       - ".github/workflows/docker-build.yml"
       - ".github/workflows/node24-compat.yml"
@@ -190,24 +192,38 @@ jobs:
           SMOKE_RECOVERY: ${{ steps.verified-production-baseline.outputs.smoke_recovery }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           BASE_URL: "https://www.albanandrieu.com"
+          SMOKE_PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -z "${VERCEL_AUTOMATION_BYPASS_SECRET:-}" ]]; then
-            echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET is required for the pre-merge production smoke."
+          if [[ ! "$PRODUCTION_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Production smoke requires the verified deployed SHA."
             exit 1
           fi
+          if [[ -z "${VERCEL_AUTOMATION_BYPASS_SECRET:-}" ]]; then
+            if [[ "${SMOKE_PR_AUTHOR:-}" != "dependabot[bot]" ]]; then
+              echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET is required for the pre-merge production smoke."
+              exit 1
+            fi
+            # Dependabot cannot read Actions secrets. Test the same canonical
+            # origin anonymously; a WAF challenge, HTTP error or stale SHA
+            # still fails the gate. Never skip or downgrade the smoke.
+            echo "::notice::Dependabot: running the mandatory production smoke without a bypass credential."
+          fi
 
-          baseline_smoke="${RUNNER_TEMP}/post-deploy-smoke.baseline.mjs"
-          baseline_log="${RUNNER_TEMP}/post-deploy-smoke.baseline.log"
+          # Preserve the actual CLI filename: the deployed entrypoint tests
+          # whether argv[1] ends with post-deploy-smoke.mjs.
+          baseline_dir="${RUNNER_TEMP}/production-smoke-baseline"
+          baseline_smoke="${baseline_dir}/post-deploy-smoke.mjs"
+          baseline_log="${baseline_dir}/production-smoke.log"
           candidate_smoke="${GITHUB_WORKSPACE}/scripts/post-deploy-smoke.mjs"
           # Reconstruct the exact deployed Git smoke module graph. The old
           # pre-merge runner used to copy only the entrypoint to RUNNER_TEMP,
           # which made its relative ESM import fail even on a healthy site.
-          mkdir -p "${RUNNER_TEMP}/lib"
+          mkdir -p "${baseline_dir}/lib"
           git show "${PRODUCTION_SHA}:scripts/post-deploy-smoke.mjs" > "$baseline_smoke"
-          git show "${PRODUCTION_SHA}:scripts/lib/production-smoke-html.mjs" > "${RUNNER_TEMP}/lib/production-smoke-html.mjs"
+          git show "${PRODUCTION_SHA}:scripts/lib/production-smoke-html.mjs" > "${baseline_dir}/lib/production-smoke-html.mjs"
 
           if [[ "${SMOKE_RECOVERY:-}" == "module-import" ]]; then
             # The known failing status is not relabeled as success. Prove the
@@ -235,6 +251,11 @@ jobs:
           baseline_status="${PIPESTATUS[0]}"
           set -e
           if [[ "$baseline_status" -eq 0 ]]; then
+            if ! grep -Fxq "PASS /api/deployment ${PRODUCTION_SHA}" "$baseline_log" ||
+               ! grep -Fxq "Production post-deploy smoke passed" "$baseline_log"; then
+              echo "::error::Production smoke exited without exact deployment and completion evidence."
+              exit 1
+            fi
             if [[ "${SMOKE_RECOVERY:-}" == "module-import" ]]; then
               echo "::warning::PROD_BASE_SMOKE_RECHECK_PASSED: real production smoke passed using the unchanged deployed source; historic GitHub status remains failed until post-merge."
             fi
