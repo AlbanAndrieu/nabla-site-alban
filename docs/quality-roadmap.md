@@ -24,6 +24,11 @@ Backlog transverse canonique : qualité, sécurité applicative, SEO, expérienc
 
 **Lecture des preuves :** MERGED = intégré dans Git ; CODED = implémenté mais non réceptionné ; PASS = contrôle exécuté sur le SHA indiqué ; NOT_RUN / NOT_VERIFIED / NOT_MEASURED = aucune preuve équivalente. Un contrôle ignoré ne vaut pas PASS. Les preuves historiques ne sont pas transférables à un nouveau SHA.
 
+## Réconciliation du 01/01/2027 — A1 / A6
+
+- #472 fusionnée : master `62286c2d14b5a1d8a9b737d748e63755cc1ac341`, [Quality and Security 53058416629](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/53058416629) **quality PASS** ; Preview security gates ignorées (pas de preuve de Preview). Incident de #470 corrigé ; pas de réouverture de la correction.
+- A6 : inventaire natif (43 gabarits, 50 variantes publiques FR/EN, 23 gabarits manuels, 71 fichiers HTML comptés sans noms), smoke local opt-in (250 scénarios générés). Code/test de génération distincts de la recette ; Next.js, Preview, production et L3 NOT_RUN. Prochaine tranche : exécuter le smoke dans un environnement local isolé, corriger les écarts par composants et compléter le registre des exceptions. [OpenSpec A6](../openspec/changes/receive-ux-seo-a6/tasks.md).
+
 ## Réconciliation factuelle — 22 au 24 décembre 2026
 
 31 PR fusionnées (6 le 22, 15 le 23, 10 le 24) ; #437 clôturée sans fusion. Base observée : master `6c3dd627e4807af5790239dfcb48a9fa52750760`, release 0.19.0 ; dernier commit fonctionnel `50d82ce` ([#455](https://github.com/AlbanAndrieu/nabla-site-alban/pull/455)). Aucun lot reçu ne doit être rejoué.
