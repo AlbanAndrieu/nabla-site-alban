@@ -22,18 +22,68 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
+      pull-requests: read
     steps:
       - name: Read Dependabot metadata
         id: metadata
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
-      - name: Create release App token
-        id: app-token
+      - name: Verify native auto-merge eligibility
+        id: eligibility
         if: >-
           steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
           steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RELEASE_APP_CONFIGURED: ${{ vars.RELEASE_APP_CLIENT_ID != '' && secrets.RELEASE_APP_PRIVATE_KEY != '' }}
+        with:
+          script: |
+            core.setOutput('eligible', 'false');
+            // Bot-triggered PRs cannot read Actions secrets unless separately
+            // configured. Auto-merge is optional; missing credentials do not
+            // imply that quality/security checks passed.
+            if (process.env.RELEASE_APP_CONFIGURED !== 'true') {
+              core.notice('DEPENDABOT_AUTOMERGE_NOT_ARMED: release App credentials unavailable.');
+              return;
+            }
+
+            const params = {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number,
+              per_page: 100,
+            };
+            const { data: pr } = await github.rest.pulls.get(params);
+            if (
+              pr.state !== 'open' || pr.draft ||
+              pr.user.login !== 'dependabot[bot]' ||
+              pr.head.sha !== context.payload.pull_request.head.sha ||
+              pr.head.repo?.full_name !== context.repo.owner + '/' + context.repo.repo ||
+              pr.base.ref !== 'master' ||
+              pr.commits > 250 || pr.changed_files > 2
+            ) {
+              core.notice('DEPENDABOT_AUTOMERGE_NOT_ARMED: stale or ineligible PR.');
+              return;
+            }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, params);
+            const commits = await github.paginate(github.rest.pulls.listCommits, params);
+            const dependencyFiles = new Set(['package.json', 'package-lock.json']);
+            if (
+              files.length < 1 || files.length !== pr.changed_files ||
+              files.some(file => !dependencyFiles.has(file.filename) || file.status !== 'modified') ||
+              commits.length < 1 || commits.length !== pr.commits ||
+              commits.some(commit => commit.author?.login !== 'dependabot[bot]' || !commit.commit.verification?.verified)
+            ) {
+              core.notice('DEPENDABOT_AUTOMERGE_NOT_ARMED: non-dependency files or manually modified commits.');
+              return;
+            }
+            core.setOutput('eligible', 'true');
+
+      - name: Create release App token
+        id: app-token
+        if: steps.eligibility.outputs.eligible == 'true'
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}

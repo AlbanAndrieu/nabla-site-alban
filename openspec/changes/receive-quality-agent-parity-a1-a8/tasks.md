@@ -20,3 +20,12 @@ Les statuts et preuves historiques résident dans la roadmap liée. Ne cocher qu
 - [ ] Recevoir les gates Quality et Node 24 sur le candidat exact, puis confirmer la stabilité de master selon les règles de réception existantes. L3 et Preview demeurent NOT_RUN sans clone complet.
 
 Preuves ciblées : 16 contrats Homelab PASS avec Node 24 après reproduction du défaut ; génération Font Awesome sur fixture de sélecteurs reconstruite à partir du sous-ensemble antérieur (égalité octet pour octet avant ajout, échec après ajout de l'icône, PASS après génération ; une seule règle CSS ajoutée). Ce n'est pas le contrôle intégral sur tous les fichiers du dépôt.
+
+## A1 — PR #474 Dependabot (01/01/2027)
+
+- [x] Diagnostiquer les deux premiers échecs au HEAD `c43dc4e72acf0109156483ae3b21fe7704483526` : [Quality 53059098062](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/53059098062), secret bypass absent ; [auto-merge 53059098066](https://github.com/AlbanAndrieu/nabla-site-alban/actions/runs/53059098066), clé App absente. La base est déjà `81d971e18c41610e6382f60d5d6df1ddc2cd9794`.
+- [x] Corriger la reconstruction du CLI smoke de production (nom exact et helper ESM), imposer les marqueurs de SHA/complétion, traiter l'absence du secret Dependabot par une vraie vérification anonyme obligatoire et conserver le refus normal des autres PR sans secret.
+- [x] Prévenir un armement automatique sans credentials, sur HEAD obsolète ou après ajout de code manuel ; garder les portes natives, ajouter la couverture CI du fichier workflow auto-merge.
+- [ ] Confirmer Quality, Preview et Pre-commit au nouveau SHA, et les preuves de production réelles. Un challenge WAF sans bypass, un token en lecture seule ou une preuve absente demeure BLOCKED/FAIL ; aucun PASS déduit du test synthétique, aucune relance manuelle.
+
+Preuves sur instantané source vérifié du HEAD de départ : 5 nouveaux tests rouges sur les workflows initiaux, puis 22 tests ciblés PASS (5 nouveaux et 17 existants) ; Actionlint 1.7.12, Zizmor 1.30.1 offline (aucun nouveau finding), Biome et OpenSpec strict PASS. SHA candidat et CI distante à observer séparément ; L3, Preview et production live NOT_RUN.
