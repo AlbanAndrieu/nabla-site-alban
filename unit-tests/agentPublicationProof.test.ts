@@ -113,9 +113,21 @@ test("publication proof reuses an exact HEAD/base/toolchain pass and invalidates
 			);
 		}
 		const buildCounter = path.join(cwd, ".git", "build-count.txt");
+		const browserCounter = path.join(cwd, ".git", "browser-count.txt");
 		await makeExecutable(
 			path.join(bin, "npm"),
-			`#!/usr/bin/env bash\nset -euo pipefail\nif [[ "\${1:-}" == "--version" ]]; then printf '%s\\n' '12.2.0'; exit 0; fi\nif [[ "\${1:-}" == "run" && "\${2:-}" == "build" ]]; then printf '1\\n' >> "\${QUALITY_TEST_BUILD_COUNTER}"; exit 0; fi\nexit 2\n`,
+			`#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$1" == --version ]]; then printf '%s\\n' '12.2.0'; exit 0; fi
+if [[ "$1" == run && "$2" == build ]]; then printf '1\\n' >> "\${QUALITY_TEST_BUILD_COUNTER}"; exit 0; fi
+if [[ "$1" == test && "$2" == -- ]]; then
+    [[ "$CI" == 1 && -z "$BASE_URL" && -z "$VERCEL_AUTOMATION_BYPASS_SECRET" && "$PLAYWRIGHT_REUSE_SERVER" == false ]]
+    [[ "$*" == *tests/accessibility-axe.spec.ts*tests/priority-theme-visual.spec.ts* ]]
+    printf '1\\n' >> "\${QUALITY_TEST_BROWSER_COUNTER}"
+    exit "\${QUALITY_TEST_BROWSER_STATUS:-0}"
+fi
+exit 2
+`,
 		);
 		const env = {
 			...process.env,
@@ -123,6 +135,9 @@ test("publication proof reuses an exact HEAD/base/toolchain pass and invalidates
 			QUALITY_BASE_REF: "",
 			QUALITY_TEST_COUNTER: counter,
 			QUALITY_TEST_BUILD_COUNTER: buildCounter,
+			QUALITY_TEST_BROWSER_COUNTER: browserCounter,
+			BASE_URL: "https://example.invalid",
+			VERCEL_AUTOMATION_BYPASS_SECRET: "unused-test-value",
 		};
 
 		await assert.rejects(
@@ -142,6 +157,7 @@ test("publication proof reuses an exact HEAD/base/toolchain pass and invalidates
 		assert.match(first.stdout, /Next build intentionally skipped/);
 		assert.match(first.stdout, /QG_PUBLISH_PROOF_WRITTEN/);
 		await assert.rejects(readFile(buildCounter, "utf8"));
+		await assert.rejects(readFile(browserCounter, "utf8"));
 		const status = await execFileAsync("bash", [SCRIPT, "--status"], {
 			cwd,
 			env,
@@ -257,16 +273,38 @@ test("publication proof reuses an exact HEAD/base/toolchain pass and invalidates
 		);
 		await git(cwd, "add", "app/page.tsx");
 		await git(cwd, "commit", "-m", "deployable-head");
+		await assert.rejects(
+			execFileAsync("bash", [SCRIPT], {
+				cwd,
+				env: { ...env, QUALITY_TEST_BROWSER_STATUS: "1" },
+			}),
+			(error: unknown) =>
+				Boolean(
+					error &&
+						typeof error === "object" &&
+						"stderr" in error &&
+						String(error.stderr).includes("QG_PUBLISH_BROWSER_FAILED"),
+				),
+		);
+		await assert.rejects(
+			execFileAsync("bash", [SCRIPT, "--status"], { cwd, env }),
+			/QG_PUBLISH_PROOF_STALE/,
+		);
 		const fourth = await execFileAsync("bash", [SCRIPT], { cwd, env });
 		assert.match(fourth.stdout, /deploy-relevant Next build passed/);
+		assert.match(fourth.stdout, /local browser Axe and contrast gates passed/);
 		assert.match(fourth.stdout, /QG_PUBLISH_PROOF_WRITTEN/);
 		assert.equal(
+			(await readFile(browserCounter, "utf8")).trim().split("\n").length,
+			2,
+		);
+		assert.equal(
 			(await readFile(counter, "utf8")).trim().split("\n").length,
-			3,
+			4,
 		);
 		assert.equal(
 			(await readFile(buildCounter, "utf8")).trim().split("\n").length,
-			1,
+			2,
 		);
 	} finally {
 		await rm(cwd, { recursive: true, force: true });

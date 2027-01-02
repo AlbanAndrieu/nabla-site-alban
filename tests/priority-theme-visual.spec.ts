@@ -149,6 +149,37 @@ test.describe("priority page light/dark visual contracts", () => {
 	}
 });
 
+// Scoped prose colors must not override the shared action variants.
+for (const prefix of ["", "/fr"] as const) {
+	for (const theme of ["light", "dark"] as const) {
+		test(`${prefix}/truenas CTA contrast in ${theme} mode`, async ({
+			page,
+		}) => {
+			await selectThemePreference(page, theme);
+			await page.goto(`${prefix}/truenas`);
+			await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+			for (const route of ["architecture", "services"]) {
+				const link = page.locator(
+					`.homelab-services-section a[href="${prefix}/${route}"]`,
+				);
+				await expect(link).toBeVisible();
+				await expect(link).toHaveAttribute("data-ui-action", "");
+				const colors = await link.evaluate((element) => {
+					const style = getComputedStyle(element);
+					return {
+						foreground: style.color,
+						background: style.backgroundColor,
+					};
+				});
+				expect(
+					contrastRatio(colors.foreground, colors.background),
+					`${prefix}/truenas ${theme}: ${route} action must retain WCAG AA contrast`,
+				).toBeGreaterThanOrEqual(4.5);
+			}
+		});
+	}
+}
+
 // Check actual rendered elements, not only tokens, across the editorial security flow.
 for (const { theme, system, prefix, breadcrumb, mainNav, securityNav } of [
 	{
