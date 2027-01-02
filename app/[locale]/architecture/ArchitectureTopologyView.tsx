@@ -82,7 +82,6 @@ export default function ArchitectureTopologyView({
 
 	return (
 		<>
-
 			<div className={styles.criticalitySection}>
 				<CriticalDependencyHierarchy topology={topology} />
 			</div>

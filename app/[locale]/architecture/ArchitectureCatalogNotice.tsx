@@ -1,7 +1,7 @@
 "use client";
 
-import styles from "./ArchitectureCatalogNotice.module.css";
 import type { OwnerCatalogIncident } from "@/lib/homelabCatalogFailureStage";
+import styles from "./ArchitectureCatalogNotice.module.css";
 
 type CatalogFailureReason = "key-missing" | "access-denied" | "unavailable";
 
@@ -34,7 +34,8 @@ export default function ArchitectureCatalogNotice({
 	onRetry,
 }: Readonly<Props>) {
 	const help = HELP[reason];
-	const configurationIssue = reason === "key-missing" || reason === "access-denied";
+	const configurationIssue =
+		reason === "key-missing" || reason === "access-denied";
 	return (
 		<section
 			className="container py-4"
@@ -61,9 +62,7 @@ export default function ArchitectureCatalogNotice({
 				</span>
 				<div className={styles.body}>
 					<p className={styles.eyebrow}>
-						{french
-							? "Vue privée"
-							: "Private view"}
+						{french ? "Vue privée" : "Private view"}
 					</p>
 					<h2
 						id="architecture-catalog-unavailable-title"
@@ -89,7 +88,8 @@ export default function ArchitectureCatalogNotice({
 							<p data-catalog-failure-stage={incident.stage}>
 								{french ? "Phase" : "Stage"} : <code>{incident.stage}</code>
 								{" · "}
-								{french ? "Référence support" : "Support reference"} : <code>{incident.requestId}</code>
+								{french ? "Référence support" : "Support reference"} :{" "}
+								<code>{incident.requestId}</code>
 							</p>
 						) : null}
 					</div>

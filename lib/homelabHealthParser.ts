@@ -90,7 +90,13 @@ export function parseHomelabHealthSnapshot(
 		...(probeSummary ? { probe_summary: probeSummary } : {}),
 		...(probeCache ? { probe_cache: probeCache } : {}),
 		...(healthBoard ? { health_board: healthBoard } : {}),
-		...(normalized.operator_probe_states ? { operator_probe_states: parseBoardProbeStates(normalized.operator_probe_states) } : {}),
+		...(normalized.operator_probe_states
+			? {
+					operator_probe_states: parseBoardProbeStates(
+						normalized.operator_probe_states,
+					),
+				}
+			: {}),
 		...(reconciliation ? { reconciliation } : {}),
 		...(pfsense ? { pfsense } : {}),
 	} as HomelabHealthSnapshot;

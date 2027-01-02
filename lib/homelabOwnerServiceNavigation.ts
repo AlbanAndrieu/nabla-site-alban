@@ -23,7 +23,9 @@ export type OwnerNavigationIndex = {
 };
 
 /** Duplicate row IDs are intentionally omitted rather than arbitrarily selected. */
-function uniqueById<T extends { id?: string }>(entries: readonly T[]): Map<string, T> {
+function uniqueById<T extends { id?: string }>(
+	entries: readonly T[],
+): Map<string, T> {
 	const byId = new Map<string, T>();
 	const ambiguous = new Set<string>();
 	for (const entry of entries) {
@@ -40,7 +42,9 @@ function uniqueById<T extends { id?: string }>(entries: readonly T[]): Map<strin
 }
 
 /** Linear pre-index for all cards in a page; removes repeated snapshot scans. */
-export function indexOwnerNavigation(snapshot: HomelabHealthSnapshot): OwnerNavigationIndex {
+export function indexOwnerNavigation(
+	snapshot: HomelabHealthSnapshot,
+): OwnerNavigationIndex {
 	return {
 		services: uniqueById(snapshot.services),
 		internal: uniqueById(snapshot.internal_services ?? []),
@@ -55,7 +59,8 @@ const PUBLIC_SITE_URLS: Readonly<Record<string, string>> = {
 
 /** OWNER navigation fallback only; a declared public website is not a health verdict. */
 export function declaredPublicWebsite(service: HomelabService): string {
-	if (service.operationalState && service.operationalState !== "active") return "";
+	if (service.operationalState && service.operationalState !== "active")
+		return "";
 	return service.entityRef && Object.hasOwn(PUBLIC_SITE_URLS, service.entityRef)
 		? PUBLIC_SITE_URLS[service.entityRef]
 		: "";
@@ -166,7 +171,10 @@ export function observedOwnerServiceNavigation(
 	if (!entry) {
 		const website = declaredPublicWebsite(service);
 		// Missing public website row is different from an ambiguous or denied one.
-		if (website && !snapshot.services.some((row) => row.id === ownerRowId(service))) {
+		if (
+			website &&
+			!snapshot.services.some((row) => row.id === ownerRowId(service))
+		) {
 			return {
 				service: { ...service, external: true, endpointEnabled: true },
 				...EMPTY_SOURCE,
@@ -180,11 +188,15 @@ export function observedOwnerServiceNavigation(
 	const knownWebsite = declaredPublicWebsite(service);
 	const configuredPublic =
 		declared?.external === true ||
-		(declared?.external !== false && (entry.exposure_intent === "public" || (entry.exposure_intent === undefined && Boolean(knownWebsite))));
+		(declared?.external !== false &&
+			(entry.exposure_intent === "public" ||
+				(entry.exposure_intent === undefined && Boolean(knownWebsite))));
 	const enabled = declared?.endpoint_enabled !== false;
 	const canonical = validUrl(entry.url);
 	const externalUrl =
-		configuredPublic && enabled && (knownWebsite || (canonical && !isLanHost(canonical.hostname)))
+		configuredPublic &&
+		enabled &&
+		(knownWebsite || (canonical && !isLanHost(canonical.hostname)))
 			? knownWebsite || canonical?.href || ""
 			: "";
 	const internalFromUrl =

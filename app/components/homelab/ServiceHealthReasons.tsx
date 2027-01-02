@@ -10,8 +10,8 @@ import {
 	type HomelabHealthReason,
 	homelabHealthReasons,
 } from "@/lib/homelabHealthPresentation";
-import statusStyles from "./HomelabStatusSurface.module.css";
 import styles from "./HomelabServicesBlock.module.css";
+import statusStyles from "./HomelabStatusSurface.module.css";
 import ServiceOperatorDiagnostics from "./ServiceOperatorDiagnostics";
 import ServiceOwnerEvidenceSummary from "./ServiceOwnerEvidenceSummary";
 import ServiceProbeEvidence from "./ServiceProbeEvidence";
@@ -88,34 +88,55 @@ export default function ServiceHealthReasons({
 }: Props) {
 	const t = useTranslations("homelab");
 	const french = useLocale() === "fr";
-	const signalStrip = <ServiceSignalStrip entry={entry} serviceId={serviceId} snapshot={snapshot} ownerView={ownerView} unavailable={healthUnavailable} />;
-	const probeEvidence = <ServiceProbeEvidence entry={entry} />;
-	const ownerEvidence = ownerView ? snapshot ? (
-		<ServiceOwnerEvidenceSummary
+	const signalStrip = (
+		<ServiceSignalStrip
 			entry={entry}
+			serviceId={serviceId}
 			snapshot={snapshot}
+			ownerView={ownerView}
 			unavailable={healthUnavailable}
 		/>
-	) : (
-		<p className="small text-warning mt-2 mb-1" data-service-evidence-unavailable>
-			{t("health.states.unknown")} · {french
-				? "Docker, TLS, Cloudflare, Prometheus et sondes indisponibles"
-				: "Docker, TLS, Cloudflare, Prometheus and probes unavailable"}
-		</p>
+	);
+	const probeEvidence = <ServiceProbeEvidence entry={entry} />;
+	const ownerEvidence = ownerView ? (
+		snapshot ? (
+			<ServiceOwnerEvidenceSummary
+				entry={entry}
+				snapshot={snapshot}
+				unavailable={healthUnavailable}
+			/>
+		) : (
+			<p
+				className="small text-warning mt-2 mb-1"
+				data-service-evidence-unavailable
+			>
+				{t("health.states.unknown")} ·{" "}
+				{french
+					? "Docker, TLS, Cloudflare, Prometheus et sondes indisponibles"
+					: "Docker, TLS, Cloudflare, Prometheus and probes unavailable"}
+			</p>
+		)
 	) : null;
 	const operatorDiagnostics = (
 		<ServiceOperatorDiagnostics entry={entry}>
-			{ownerView ? <>{probeEvidence}{ownerEvidence}</> : null}
+			{ownerView ? (
+				<>
+					{probeEvidence}
+					{ownerEvidence}
+				</>
+			) : null}
 		</ServiceOperatorDiagnostics>
 	);
 	// Keep the diagnostics disclosure at one React position across status
 	// transitions, so a fresh probe does not reset its expanded state.
 	const hasHealthIssue = state === "fail" || state === "warn";
-	const reasons = hasHealthIssue ? homelabHealthReasons(entry, {
-		tunnelExpected,
-		cloudflareConfigured,
-		runtimeStale,
-	}) : [];
+	const reasons = hasHealthIssue
+		? homelabHealthReasons(entry, {
+				tunnelExpected,
+				cloudflareConfigured,
+				runtimeStale,
+			})
+		: [];
 	const severityClass =
 		state === "fail" ? statusStyles.fail : statusStyles.warn;
 
@@ -125,7 +146,9 @@ export default function ServiceHealthReasons({
 				<div className={styles.serviceSignalSlot} data-owner-signal-slot>
 					{signalStrip}
 				</div>
-			) : signalStrip}
+			) : (
+				signalStrip
+			)}
 			{hasHealthIssue ? (
 				<div
 					className={`${statusStyles.surface} ${severityClass} small text-start mt-3 mb-0`}

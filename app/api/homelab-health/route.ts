@@ -1,19 +1,19 @@
-import { projectBoardProbeStates } from "@/lib/homelabBoardProbeSignals";
 import { NextResponse } from "next/server";
-import {
-	OWNER_BOUNDARY_REASON,
-	ownerUpstreamBlocked,
-} from "@/lib/homelabOwnerBoundary";
 import {
 	type FastApiHealthBoardSnapshot,
 	loadFastApiHealthBoard,
 } from "@/lib/fastApiHealthBoard";
+import { projectBoardProbeStates } from "@/lib/homelabBoardProbeSignals";
 import {
 	type HomelabHealthSnapshot,
 	loadHomelabHealthSnapshot,
 	loadHomelabProbeSnapshot,
 	parseHomelabHealthSnapshot,
 } from "@/lib/homelabHealth";
+import {
+	OWNER_BOUNDARY_REASON,
+	ownerUpstreamBlocked,
+} from "@/lib/homelabOwnerBoundary";
 import { gatedHomelabResponse } from "@/lib/privateHomelabResponse";
 
 export const runtime = "nodejs";

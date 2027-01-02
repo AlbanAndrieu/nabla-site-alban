@@ -103,14 +103,27 @@ const CONTEXT_LINKS: C4Link[] = [
 
 const MAX_CONTAINER_NODES = 16;
 const INFRASTRUCTURE_KINDS = new Set([
-	"container-runtime", "control-plane-store", "orchestrator", "kubernetes-os",
-	"storage-platform", "router", "switch", "firewall", "dns-resolver", "edge",
-	"virtual-machine", "host", "hypervisor",
+	"container-runtime",
+	"control-plane-store",
+	"orchestrator",
+	"kubernetes-os",
+	"storage-platform",
+	"router",
+	"switch",
+	"firewall",
+	"dns-resolver",
+	"edge",
+	"virtual-machine",
+	"host",
+	"hypervisor",
 ]);
 function isC4Component(node: C4TopologyInput["nodes"][number]): boolean {
 	if (node.operationalState && node.operationalState !== "active") return false;
-	return node.criticality === "critical" || node.presentationRole === "core" ||
-		INFRASTRUCTURE_KINDS.has(node.kind);
+	return (
+		node.criticality === "critical" ||
+		node.presentationRole === "core" ||
+		INFRASTRUCTURE_KINDS.has(node.kind)
+	);
 }
 const RELATION_TYPES = new Set([
 	"dependsOn",
@@ -154,7 +167,10 @@ export function projectC4Topology(
 		seen.add(node.id);
 		if (!isSafePublicServiceId(node.id) || !isSafePublicText(node.name, 150))
 			continue;
-		if (!isC4Component(node)) { excluded.add(node.id); continue; }
+		if (!isC4Component(node)) {
+			excluded.add(node.id);
+			continue;
+		}
 		const description = isSafePublicText(node.kind, 80)
 			? node.kind
 			: isSafePublicText(node.category, 80)

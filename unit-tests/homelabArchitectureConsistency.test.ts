@@ -3,7 +3,8 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("TrueNAS summary links to dedicated Services; Architecture retains diagrams", async () => {
-	const source = (path: string) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+	const source = (path: string) =>
+		readFile(new URL(`../${path}`, import.meta.url), "utf8");
 	const [truenas, services, summary, topology] = await Promise.all([
 		source("app/[locale]/truenas/page.tsx"),
 		source("app/[locale]/services/page.tsx"),
@@ -16,13 +17,28 @@ test("TrueNAS summary links to dedicated Services; Architecture retains diagrams
 	assert.match(summary, /data-homelab-service-summary/);
 	assert.match(summary, /\/services#homelab-service-/);
 	assert.match(topology, /<HierarchicalArchitectureExplorer/);
-	assert.doesNotMatch(topology, /<ArchitectureServiceHierarchy|<HomelabServiceGrid/);
+	assert.doesNotMatch(
+		topology,
+		/<ArchitectureServiceHierarchy|<HomelabServiceGrid/,
+	);
 });
 
 test("Services provides health and service-presentation filters without a standalone DNS panel", async () => {
 	const [block, filters] = await Promise.all([
-		readFile(new URL("../app/components/homelab/HomelabServicesBlock.tsx", import.meta.url), "utf8"),
-		readFile(new URL("../app/components/homelab/HomelabServiceFilters.tsx", import.meta.url), "utf8"),
+		readFile(
+			new URL(
+				"../app/components/homelab/HomelabServicesBlock.tsx",
+				import.meta.url,
+			),
+			"utf8",
+		),
+		readFile(
+			new URL(
+				"../app/components/homelab/HomelabServiceFilters.tsx",
+				import.meta.url,
+			),
+			"utf8",
+		),
 	]);
 	const source = `${block}\n${filters}`;
 	assert.match(source, /data-homelab-health-filter/);

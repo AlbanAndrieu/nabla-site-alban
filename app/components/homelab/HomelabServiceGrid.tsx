@@ -116,12 +116,17 @@ export default function HomelabServiceGrid({
 						readOnly || healthUnavailable ? null : snapshot,
 						navigationIndex ?? undefined,
 					);
-					const fallbackUrl = !readOnly && !snapshot ? declaredPublicWebsite(svc) : "";
-					const displayService = fallbackUrl ? { ...observed.service, external: true, endpointEnabled: true } : observed.service;
+					const fallbackUrl =
+						!readOnly && !snapshot ? declaredPublicWebsite(svc) : "";
+					const displayService = fallbackUrl
+						? { ...observed.service, external: true, endpointEnabled: true }
+						: observed.service;
 					// Backstage v2 has no publicly navigable endpoint: only verified OWNER
 					// FastAPI exposure can authorize a card link.
-					const endpointUrl =
-						!readOnly ? fallbackUrl || (!ownerBoundary && !healthUnavailable ? observed.externalUrl : "") : "";
+					const endpointUrl = !readOnly
+						? fallbackUrl ||
+							(!ownerBoundary && !healthUnavailable ? observed.externalUrl : "")
+						: "";
 					const occurrence = (serviceOccurrences.get(serviceId) ?? 0) + 1;
 					serviceOccurrences.set(serviceId, occurrence);
 					const firstOccurrence = occurrence === 1;

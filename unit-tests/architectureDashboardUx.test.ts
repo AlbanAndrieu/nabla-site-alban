@@ -79,10 +79,17 @@ test("architecture exposes stable anchors for every major section", async () => 
 });
 
 test("service directory owns the health and presentation filters", async () => {
-	const topology = await source("app/[locale]/architecture/ArchitectureTopologyView.tsx");
+	const topology = await source(
+		"app/[locale]/architecture/ArchitectureTopologyView.tsx",
+	);
 	const block = await source("app/components/homelab/HomelabServicesBlock.tsx");
-	const filters = await source("app/components/homelab/HomelabServiceFilters.tsx");
-	assert.doesNotMatch(topology, /<ArchitectureHealthDashboard|<ArchitectureServiceHierarchy/);
+	const filters = await source(
+		"app/components/homelab/HomelabServiceFilters.tsx",
+	);
+	assert.doesNotMatch(
+		topology,
+		/<ArchitectureHealthDashboard|<ArchitectureServiceHierarchy/,
+	);
 	assert.match(block, /<HomelabServiceFilters/);
 	assert.match(filters, /data-homelab-health-filter/);
 	assert.match(filters, /data-homelab-presentation-filter/);
@@ -90,12 +97,19 @@ test("service directory owns the health and presentation filters", async () => {
 });
 
 test("architecture retains the critical hierarchy and diagrams without service cards", async () => {
-	const topology = await source("app/[locale]/architecture/ArchitectureTopologyView.tsx");
-	const criticality = await source("app/components/homelab/CriticalDependencyHierarchy.tsx");
+	const topology = await source(
+		"app/[locale]/architecture/ArchitectureTopologyView.tsx",
+	);
+	const criticality = await source(
+		"app/components/homelab/CriticalDependencyHierarchy.tsx",
+	);
 	assert.match(topology, /<CriticalDependencyHierarchy/);
 	assert.match(topology, /<C4ArchitectureView/);
 	assert.match(topology, /<HierarchicalArchitectureExplorer/);
-	assert.doesNotMatch(topology, /<ArchitectureServiceHierarchy|<HomelabServiceGrid/);
+	assert.doesNotMatch(
+		topology,
+		/<ArchitectureServiceHierarchy|<HomelabServiceGrid/,
+	);
 	assert.match(criticality, /<details/);
 	assert.match(criticality, /data-criticality-toggle/);
 	assert.doesNotMatch(criticality, /defaultOpen|open=\{true\}/);

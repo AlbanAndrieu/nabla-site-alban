@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 import SectionHeading from "@/components/SectionHeading";
 import HomeLabPrivateNetwork from "./HomeLabPrivateNetwork";
 
-export default async function HomeLabSection({ showNetwork = true }: Readonly<{ showNetwork?: boolean }>) {
+export default async function HomeLabSection({
+	showNetwork = true,
+}: Readonly<{ showNetwork?: boolean }>) {
 	const t = await getTranslations("truenas.page.homelab");
 	return (
 		<section className="py-4 page-truenas-secondary" aria-labelledby="homelab">

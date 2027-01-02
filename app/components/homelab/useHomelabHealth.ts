@@ -1,5 +1,5 @@
-import { retainBoardProbeStates } from "@/lib/homelabBoardProbeSignals";
 import { useEffect, useState } from "react";
+import { retainBoardProbeStates } from "@/lib/homelabBoardProbeSignals";
 import { reconcileCatalogFailure } from "@/lib/homelabCatalogFailureReconciliation";
 import type { CatalogFailureStage } from "@/lib/homelabCatalogFailureStage";
 import {
@@ -124,7 +124,9 @@ export function applyHealthCycle(
 		...current,
 		snapshot: aggregate.snapshot
 			? mergeHomelabProbeDiagnostics(aggregate.snapshot, probes.snapshot)
-			: (probes.snapshot ? retainBoardProbeStates(probes.snapshot, current.snapshot) : current.snapshot),
+			: probes.snapshot
+				? retainBoardProbeStates(probes.snapshot, current.snapshot)
+				: current.snapshot,
 		healthUnavailable: aggregate.snapshot === null && probes.snapshot === null,
 		healthStatus: aggregate.status ?? probes.status,
 		ownerBoundary:

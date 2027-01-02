@@ -24,9 +24,7 @@ import {
 	GROUP_TITLE_KEY,
 	METRICS_PROFILE_KEY,
 } from "./homelabServiceHierarchy";
-import {
-	useServiceDeepLink,
-} from "./homelabServicesBlockEffects";
+import { useServiceDeepLink } from "./homelabServicesBlockEffects";
 import SiteHealthCoverage from "./SiteHealthCoverage";
 import {
 	countHealthStates,

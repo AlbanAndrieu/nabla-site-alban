@@ -8,7 +8,9 @@ const source = (path) =>
 test("ReactFlow belongs to Architecture, not the service directory or summary", () => {
 	const block = source("app/components/homelab/HomelabServicesBlock.tsx");
 	const summary = source("app/components/homelab/HomelabServiceSummary.tsx");
-	const architecture = source("app/[locale]/architecture/ArchitectureTopologyView.tsx");
+	const architecture = source(
+		"app/[locale]/architecture/ArchitectureTopologyView.tsx",
+	);
 	assert.doesNotMatch(block, /HierarchicalArchitectureExplorer/);
 	assert.doesNotMatch(summary, /HierarchicalArchitectureExplorer/);
 	assert.match(architecture, /HierarchicalArchitectureExplorer/);
@@ -40,8 +42,13 @@ test("canonical Backstage entity references are typed rather than unknown", () =
 
 test("Architecture graph retains independent scope selection", () => {
 	const block = source("app/components/homelab/HomelabServicesBlock.tsx");
-	const graph = source("app/[locale]/architecture/useHierarchicalArchitectureGraph.ts");
+	const graph = source(
+		"app/[locale]/architecture/useHierarchicalArchitectureGraph.ts",
+	);
 	assert.doesNotMatch(block, /initialMode="services"/);
 	assert.match(graph, /initialMode === "services" \? "all" : "critical"/);
-	assert.match(graph, /if \(mode !== "services" \|\| scope === "all" \|\| query\.trim\(\)\)/);
+	assert.match(
+		graph,
+		/if \(mode !== "services" \|\| scope === "all" \|\| query\.trim\(\)\)/,
+	);
 });

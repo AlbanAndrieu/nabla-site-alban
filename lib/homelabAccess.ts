@@ -11,7 +11,10 @@
  * Hiding UI is not access control: every data route must call this gate too.
  */
 
-export type HomelabAccessVia = "trusted-network" | "cloudflare-access" | "keycloak";
+export type HomelabAccessVia =
+	| "trusted-network"
+	| "cloudflare-access"
+	| "keycloak";
 
 export type HomelabAccessDecision =
 	| { trusted: true; via: HomelabAccessVia }
@@ -265,17 +268,34 @@ async function hasKeycloakOwnerSession(
 	env: Record<string, string | undefined>,
 	now?: number,
 ): Promise<boolean> {
-	const allowed = (env.HOMELAB_OWNER_KEYCLOAK_SUBJECTS ?? "").split(/[,\s]+/).filter(Boolean);
+	const allowed = (env.HOMELAB_OWNER_KEYCLOAK_SUBJECTS ?? "")
+		.split(/[,\s]+/)
+		.filter(Boolean);
 	if (!allowed.length) return false;
-	const { oidcConfig, SITE_SESSION_COOKIE, unseal } = await import("./siteAuth");
+	const { oidcConfig, SITE_SESSION_COOKIE, unseal } = await import(
+		"./siteAuth"
+	);
 	const config = oidcConfig(env);
 	if (!config) return false;
-	const cookies = (headers.get("cookie") ?? "").split(";").map((part) => part.trim());
-	const matches = cookies.filter((part) => part.startsWith(`${SITE_SESSION_COOKIE}=`));
+	const cookies = (headers.get("cookie") ?? "")
+		.split(";")
+		.map((part) => part.trim());
+	const matches = cookies.filter((part) =>
+		part.startsWith(`${SITE_SESSION_COOKIE}=`),
+	);
 	if (matches.length !== 1) return false;
-	const session = unseal("session", matches[0].slice(SITE_SESSION_COOKIE.length + 1), config.secret, now);
-	return typeof session?.sub === "string" && allowed.includes(session.sub) &&
-		session.issuer === config.issuer && session.clientId === config.clientId;
+	const session = unseal(
+		"session",
+		matches[0].slice(SITE_SESSION_COOKIE.length + 1),
+		config.secret,
+		now,
+	);
+	return (
+		typeof session?.sub === "string" &&
+		allowed.includes(session.sub) &&
+		session.issuer === config.issuer &&
+		session.clientId === config.clientId
+	);
 }
 
 export async function decideHomelabAccess(
@@ -290,7 +310,8 @@ export async function decideHomelabAccess(
 
 	const ip = vercelClientIp(headers, env);
 	const homeAllowed =
-		ip !== null && isIpInCidrs(ip, parseTrustedCidrs(env.HOMELAB_TRUSTED_CIDRS));
+		ip !== null &&
+		isIpInCidrs(ip, parseTrustedCidrs(env.HOMELAB_TRUSTED_CIDRS));
 	const remoteOwnerEnabled =
 		env.VERCEL === "1" &&
 		(env.HOMELAB_OWNER_REMOTE_ACCESS_ENABLED === undefined ||
@@ -299,8 +320,11 @@ export async function decideHomelabAccess(
 	// an operator. This temporary flag never makes raw OWNER data anonymous.
 	if (!homeAllowed && !remoteOwnerEnabled) return PUBLIC;
 	// Never infer OWNER privileges from an ordinary Keycloak account.
-	if (env.VERCEL === "1" && (homeAllowed || remoteOwnerEnabled) &&
-		await hasKeycloakOwnerSession(headers, env, options.now))
+	if (
+		env.VERCEL === "1" &&
+		(homeAllowed || remoteOwnerEnabled) &&
+		(await hasKeycloakOwnerSession(headers, env, options.now))
+	)
 		return { trusted: true, via: "keycloak" };
 
 	// No configured Access app? Trusted home network remains the sole owner

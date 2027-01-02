@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import ActionLink from "@/components/ui/ActionLink";
 import SectionHeading from "@/components/SectionHeading";
+import ActionLink from "@/components/ui/ActionLink";
 import HomelabPrivateServices from "./HomelabPrivateServices";
 import styles from "./HomelabServicesSection.module.css";
 
@@ -14,7 +14,10 @@ export default async function HomelabServicesSection({
 	headingId = "homelab-services",
 	summary = false,
 }: Props) {
-	const [t, locale] = await Promise.all([getTranslations("homelab.section"), getLocale()]);
+	const [t, locale] = await Promise.all([
+		getTranslations("homelab.section"),
+		getLocale(),
+	]);
 	const prefix = locale === "fr" ? "/fr" : "";
 	return (
 		<section
@@ -29,8 +32,12 @@ export default async function HomelabServicesSection({
 				</div>
 				{summary && (
 					<div className="d-flex flex-wrap gap-2 mb-3">
-						<ActionLink href={`${prefix}/architecture`}>{t("architectureLink")}</ActionLink>
-						<ActionLink href={`${prefix}/services`} variant="secondary">{t("servicesLink")}</ActionLink>
+						<ActionLink href={`${prefix}/architecture`}>
+							{t("architectureLink")}
+						</ActionLink>
+						<ActionLink href={`${prefix}/services`} variant="secondary">
+							{t("servicesLink")}
+						</ActionLink>
 					</div>
 				)}
 				<HomelabPrivateServices summary={summary} />

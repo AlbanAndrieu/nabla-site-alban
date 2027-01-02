@@ -12,7 +12,9 @@ import useHomelabAccess from "./useHomelabAccess";
 const HomelabServicesBlock = dynamic(() => import("./HomelabServicesBlock"), {
 	ssr: false,
 });
-const HomelabServiceSummary = dynamic(() => import("./HomelabServiceSummary"), { ssr: false });
+const HomelabServiceSummary = dynamic(() => import("./HomelabServiceSummary"), {
+	ssr: false,
+});
 const HomelabOperationsDisclosure = dynamic(
 	() => import("./HomelabOperationsDisclosure"),
 	{ ssr: false },
@@ -71,7 +73,9 @@ function OwnerAccessBar({
 }
 
 /** Owner-only evidence; visitors receive only the permitted SERVICE directory. */
-export default function HomelabPrivateServices({ summary = false }: Readonly<{ summary?: boolean }>) {
+export default function HomelabPrivateServices({
+	summary = false,
+}: Readonly<{ summary?: boolean }>) {
 	const french = useLocale() === "fr";
 	const access = useHomelabAccess();
 	const { regionRef, reservedHeight } = useAuthorizedLayoutHold(
@@ -89,7 +93,11 @@ export default function HomelabPrivateServices({ summary = false }: Readonly<{ s
 	if (access === "denied")
 		return (
 			<>
-				<OwnerAccessBar trusted={false} showDiagnostic={false} summary={summary} />
+				<OwnerAccessBar
+					trusted={false}
+					showDiagnostic={false}
+					summary={summary}
+				/>
 				<p data-homelab-private-denied>
 					<Link
 						href="/api/homelab-access?diagnose=1"
@@ -107,7 +115,11 @@ export default function HomelabPrivateServices({ summary = false }: Readonly<{ s
 			<div ref={regionRef} data-homelab-access-region>
 				<OwnerAccessBar trusted={false} showDiagnostic summary={summary} />
 				<div data-homelab-public-readonly-view>
-					{summary ? <HomelabServiceSummary readOnly /> : <HomelabServicesBlock readOnly />}
+					{summary ? (
+						<HomelabServiceSummary readOnly />
+					) : (
+						<HomelabServicesBlock readOnly />
+					)}
 				</div>
 			</div>
 		);
@@ -116,7 +128,11 @@ export default function HomelabPrivateServices({ summary = false }: Readonly<{ s
 			<div data-homelab-private-view>
 				<OwnerAccessBar trusted showDiagnostic={false} />
 				<div className={styles.serviceFirst} data-service-first-homelab-view>
-					{summary ? <HomelabServiceSummary readOnly={false} /> : <HomelabServicesBlock />}
+					{summary ? (
+						<HomelabServiceSummary readOnly={false} />
+					) : (
+						<HomelabServicesBlock />
+					)}
 				</div>
 				{!summary && <HomelabOperationsDisclosure />}
 			</div>

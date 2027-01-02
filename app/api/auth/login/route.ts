@@ -21,12 +21,20 @@ export async function GET(req: NextRequest) {
 	const flow = newFlow();
 	const locale = authLocale(req.nextUrl.searchParams.get("locale"));
 	const requestedPage = req.nextUrl.searchParams.get("returnPage");
-	const returnPage = requestedPage === "services" || requestedPage === "truenas" ? requestedPage : null;
+	const returnPage =
+		requestedPage === "services" || requestedPage === "truenas"
+			? requestedPage
+			: null;
 	const response = NextResponse.redirect(authorizationUrl(cfg, flow), 302);
 	response.headers.set("Cache-Control", "no-store");
 	response.cookies.set(
 		OIDC_FLOW_COOKIE,
-		seal("flow", { ...flow, locale, returnPage }, cfg.secret, OIDC_FLOW_SECONDS),
+		seal(
+			"flow",
+			{ ...flow, locale, returnPage },
+			cfg.secret,
+			OIDC_FLOW_SECONDS,
+		),
 		sessionCookieOptions(OIDC_FLOW_SECONDS),
 	);
 	return response;

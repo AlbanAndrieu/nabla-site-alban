@@ -2,7 +2,11 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { fastApiServiceUrl } from "@/lib/fastApiServiceUrl";
-import { BOARD_PROBE_IDS, type BoardProbeId, freshBoardProbeTime } from "@/lib/homelabBoardProbeSignals";
+import {
+	BOARD_PROBE_IDS,
+	type BoardProbeId,
+	freshBoardProbeTime,
+} from "@/lib/homelabBoardProbeSignals";
 import type {
 	HomelabHealthEntry,
 	HomelabHealthSnapshot,
@@ -49,48 +53,103 @@ const STATE_ICON: Record<HomelabHealthState, string> = {
 	scheduled: "fas fa-moon",
 };
 
-export default function ServiceSignalStrip({ entry, serviceId, snapshot, ownerView, unavailable }: Readonly<Props>) {
+export default function ServiceSignalStrip({
+	entry,
+	serviceId,
+	snapshot,
+	ownerView,
+	unavailable,
+}: Readonly<Props>) {
 	const french = useLocale() === "fr";
 	const t = useTranslations("homelab");
 	if (!ownerView) return null;
 	const base = homelabServiceSignals(entry);
 	const states = new Map<SignalId, HomelabHealthState>();
 	for (const signal of base) states.set(signal.id, signal.state);
-	const stale = unavailable || !snapshot || entry?.observation_stale === true ||
-		entry?.probe_stale === true || snapshot.health_board?.state === "stale";
+	const stale =
+		unavailable ||
+		!snapshot ||
+		entry?.observation_stale === true ||
+		entry?.probe_stale === true ||
+		snapshot.health_board?.state === "stale";
 	if (entry && snapshot && !stale) {
 		const http = describeServiceProbe(entry, snapshot, "public");
-		states.set("public", ownerHttpObservationState(http, entry.http_status, false,
-			entry.public_probe_verification === "access_protected_origin_unverified" ||
-			entry.cloudflare_default_deny === true));
+		states.set(
+			"public",
+			ownerHttpObservationState(
+				http,
+				entry.http_status,
+				false,
+				entry.public_probe_verification ===
+					"access_protected_origin_unverified" ||
+					entry.cloudflare_default_deny === true,
+			),
+		);
 		const lan = describeServiceProbe(entry, snapshot, "internal");
-		states.set("internal", ["observed", "failed"].includes(lan.state) ? entry.internal_state ?? "unknown" : "unknown");
-		if (!["observed", "failed"].includes(http.state)) states.set("tls", "unknown");
-		if (entry.cloudflare_status_confirmed !== true) states.set("cloudflare", "unknown");
+		states.set(
+			"internal",
+			["observed", "failed"].includes(lan.state)
+				? (entry.internal_state ?? "unknown")
+				: "unknown",
+		);
+		if (!["observed", "failed"].includes(http.state))
+			states.set("tls", "unknown");
+		if (entry.cloudflare_status_confirmed !== true)
+			states.set("cloudflare", "unknown");
 		if (snapshot.truenas_runtime_stale) states.set("runtime", "unknown");
 	}
 	for (const id of BOARD_PROBE_IDS) {
 		// Exact service identity; a global or similarly named probe is insufficient.
-		states.set(id, entry?.id === serviceId ? snapshot?.operator_probe_states?.[serviceId]?.[id] ?? "unknown" : "unknown");
+		states.set(
+			id,
+			entry?.id === serviceId
+				? (snapshot?.operator_probe_states?.[serviceId]?.[id] ?? "unknown")
+				: "unknown",
+		);
 	}
 	return (
-		<div className="d-flex flex-wrap justify-content-center gap-2 mt-2 small" role="list"
-			aria-label={french ? "Signaux de santé du service" : "Service health signals"} data-service-signal-strip>
+		<div
+			className="d-flex flex-wrap justify-content-center gap-2 mt-2 small"
+			role="list"
+			aria-label={
+				french ? "Signaux de santé du service" : "Service health signals"
+			}
+			data-service-signal-strip
+		>
 			{(Object.keys(SIGNALS) as SignalId[]).map((id) => {
 				const [icon, en, fr] = SIGNALS[id];
 				const label = french ? fr : en;
 				const boardSignal = (BOARD_PROBE_IDS as readonly string[]).includes(id);
-				const boardStale = unavailable || !snapshot || snapshot.health_board?.state !== "fresh" ||
-					!freshBoardProbeTime(snapshot.health_board.generated_at, Date.parse(snapshot.checked_at));
-				const state = (boardSignal ? boardStale : stale) ? "unknown" : states.get(id) ?? "unknown";
+				const boardStale =
+					unavailable ||
+					!snapshot ||
+					snapshot.health_board?.state !== "fresh" ||
+					!freshBoardProbeTime(
+						snapshot.health_board.generated_at,
+						Date.parse(snapshot.checked_at),
+					);
+				const state = (boardSignal ? boardStale : stale)
+					? "unknown"
+					: (states.get(id) ?? "unknown");
 				const description = `${label}: ${t(EFFECTIVE_HEALTH_LABEL_KEY[state])}`;
 				const color = homelabHealthTextColor(state);
 				return (
 					<span key={id} role="listitem">
-						<a href={fastApiServiceUrl(serviceId)} target="_blank" rel="noopener noreferrer"
+						<a
+							href={fastApiServiceUrl(serviceId)}
+							target="_blank"
+							rel="noopener noreferrer"
 							className="d-inline-flex align-items-center gap-1 rounded px-2 py-1 text-decoration-none"
-							data-service-signal={id} data-service-signal-state={state} title={description} aria-label={description}
-							style={{ color, border: `1px solid ${color}`, background: "var(--ui-surface-card)" }}>
+							data-service-signal={id}
+							data-service-signal-state={state}
+							title={description}
+							aria-label={description}
+							style={{
+								color,
+								border: `1px solid ${color}`,
+								background: "var(--ui-surface-card)",
+							}}
+						>
 							<i className={icon} aria-hidden="true" />
 							{label}
 							<i className={STATE_ICON[state]} aria-hidden="true" />

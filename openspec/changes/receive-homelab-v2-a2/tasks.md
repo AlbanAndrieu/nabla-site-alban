@@ -153,4 +153,5 @@ Mesure du rendu ReactFlow et de la taille du catalogue : NOT_RUN, S5 reste ouver
 - [x] Raccorder les badges à la preuve FastAPI existante, sans nouvelle sonde, avec état inconnu en cas d'absence et lien par ID canonique ; corriger les URL publiques canoniques des sites.
 - [x] Navigation hamburger FR/EN, contrastes et retrait du lien ops obsolète.
 - [x] Autoriser la session Keycloak OWNER uniquement via une liste explicite de sujets OIDC (`HOMELAB_OWNER_KEYCLOAK_SUBJECTS`), signée, liée au client et à l'émetteur ; aucun changement de la frontière FastAPI brute.
+- [x] Écarter les échantillons Gatus explicitement périmés, ignorés ou non confirmés ; garder le badge inconnu en l'absence de preuve courante.
 - [ ] Réception du SHA déployé : connexion Keycloak avec sujet autorisé et source OWNER disponible, comparaison de chaque badge avec FastAPI, URL et lien profond, session non autorisée, révocation, clavier et mobile FR/EN. Aucune valeur OWNER ni preuve de production présumée.

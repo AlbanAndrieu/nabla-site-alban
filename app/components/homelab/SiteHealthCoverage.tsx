@@ -63,9 +63,7 @@ export default function SiteHealthCoverage({
 	return (
 		<details className="border rounded p-3 my-3" data-site-v2-coverage={status}>
 			<summary>
-				<strong>
-					{french ? "Couverture FastAPI" : "FastAPI coverage"}
-				</strong>
+				<strong>{french ? "Couverture FastAPI" : "FastAPI coverage"}</strong>
 				{" · "}
 				{french
 					? `${coverage.confirmed}/${coverage.declared} statuts confirmés`

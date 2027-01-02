@@ -12,13 +12,19 @@ const LEVEL_KEYS = {
 } as const;
 
 /** Only source-declared Backstage attributes; never label these as a live probe. */
-export default function HomelabCatalogMetadata({ service }: Readonly<{ service: HomelabService }>) {
+export default function HomelabCatalogMetadata({
+	service,
+}: Readonly<{ service: HomelabService }>) {
 	const t = useTranslations("homelab");
 	const business = service.businessCriticality;
 	const operation = service.criticality;
 	if (!business && !operation) return null;
 	return (
-		<div className={styles.catalogMetadata} data-backstage-v2-metadata title={t("catalog.declarativeOnly")}>
+		<div
+			className={styles.catalogMetadata}
+			data-backstage-v2-metadata
+			title={t("catalog.declarativeOnly")}
+		>
 			<dl className={styles.catalogMetadataList}>
 				{operation && (
 					<div>

@@ -17,8 +17,8 @@ import {
 	hasFreshRuntimeInventoryConflict,
 	resolveEffectiveServiceState,
 } from "@/lib/homelabHealthResolver";
-import { declaredPublicWebsite } from "@/lib/homelabOwnerServiceNavigation";
 import { homelabIconFallback } from "@/lib/homelabIconFallback";
+import { declaredPublicWebsite } from "@/lib/homelabOwnerServiceNavigation";
 import { describeServiceProbe } from "@/lib/homelabProbeEvidencePresentation";
 import {
 	type HomelabService,
@@ -259,8 +259,14 @@ export default function HomelabServiceCard({
 					<p className="card-text text-muted small mb-0">{svc.description}</p>
 					<HomelabCatalogMetadata service={svc} />
 					{!readOnly && (
-						<a className={styles.fastApiLink} href={fastApiServiceUrl(serviceId)} target="_blank" rel="noopener noreferrer">
-							<i className="fas fa-external-link-alt" aria-hidden="true" /> {t("section.fastApiDetails")}
+						<a
+							className={styles.fastApiLink}
+							href={fastApiServiceUrl(serviceId)}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<i className="fas fa-external-link-alt" aria-hidden="true" />{" "}
+							{t("section.fastApiDetails")}
 						</a>
 					)}
 					{!initialHealth &&
@@ -326,9 +332,19 @@ export default function HomelabServiceCard({
 								{privateExposureDebt ? ` · ${t("endpoint.exposureToFix")}` : ""}
 							</span>
 						)}
-						{ownerView && readOnly && endpointUrl && endpointUrl === declaredPublicWebsite(svc) && (
-							<a href={endpointUrl} target="_blank" rel="noopener noreferrer" className={styles.fastApiLink}>{t("endpoint.external")} · {endpointUrl}</a>
-						)}
+						{ownerView &&
+							readOnly &&
+							endpointUrl &&
+							endpointUrl === declaredPublicWebsite(svc) && (
+								<a
+									href={endpointUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={styles.fastApiLink}
+								>
+									{t("endpoint.external")} · {endpointUrl}
+								</a>
+							)}
 						<EndpointAction
 							url={readOnly ? "" : endpointUrl}
 							enabled={endpointEnabled}

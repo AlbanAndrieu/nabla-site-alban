@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import BillOfMaterialsSection from "@/app/components/truenas/BillOfMaterialsSection";
+import HardwareSection from "@/app/components/truenas/HardwareSection";
+import HomeLabSection from "@/app/components/truenas/HomeLabSection";
+import NablaProjectSection from "@/app/components/truenas/NablaProjectSection";
+import ToolsSection from "@/app/components/truenas/ToolsSection";
 import SectionHeading from "@/components/SectionHeading";
 import SiteWidgetsScript from "@/components/SiteWidgetsScript";
 import TopAnchor from "@/components/TopAnchor";
@@ -9,11 +14,6 @@ import ActionLink from "@/components/ui/ActionLink";
 import { routing } from "@/i18n/routing";
 import { architectureMetadata } from "@/lib/architectureMetadata";
 import { buildPageMetadata } from "@/lib/socialMetadata";
-import BillOfMaterialsSection from "@/app/components/truenas/BillOfMaterialsSection";
-import HardwareSection from "@/app/components/truenas/HardwareSection";
-import HomeLabSection from "@/app/components/truenas/HomeLabSection";
-import NablaProjectSection from "@/app/components/truenas/NablaProjectSection";
-import ToolsSection from "@/app/components/truenas/ToolsSection";
 import ArchitecturePrivateViews from "./ArchitecturePrivateViews";
 
 type ArchitecturePageProps = { params: Promise<{ locale: string }> };
@@ -64,7 +64,11 @@ export default async function ArchitecturePage({
 							<ActionLink href={`${prefix}/truenas`} variant="secondary">
 								TrueNAS
 							</ActionLink>
-							<span id="architecture-services"><ActionLink href={`${prefix}/services`} variant="secondary">Services</ActionLink></span>
+							<span id="architecture-services">
+								<ActionLink href={`${prefix}/services`} variant="secondary">
+									Services
+								</ActionLink>
+							</span>
 							<ActionLink href={`${prefix}/nabla`} variant="secondary">
 								Nabla
 							</ActionLink>
@@ -92,7 +96,11 @@ export default async function ArchitecturePage({
 					</div>
 				</section>
 				<details className="container py-4">
-					<summary className="h5">{french ? "Matériel et outils du homelab" : "Homelab hardware and tools"}</summary>
+					<summary className="h5">
+						{french
+							? "Matériel et outils du homelab"
+							: "Homelab hardware and tools"}
+					</summary>
 					<HomeLabSection showNetwork={false} />
 					<HardwareSection />
 					<BillOfMaterialsSection />

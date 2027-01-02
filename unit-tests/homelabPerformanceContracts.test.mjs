@@ -101,10 +101,7 @@ test("Services readOnly flows to cards; Architecture passes it to diagrams", () 
 	);
 	const grid = source("app/components/homelab/HomelabServiceGrid.tsx");
 	const warnings = source("app/components/homelab/HomelabRuntimeWarnings.tsx");
-	assert.match(
-		topology,
-		/<C4ArchitectureView[^>]*readOnly=\{readOnly\}/,
-	);
+	assert.match(topology, /<C4ArchitectureView[^>]*readOnly=\{readOnly\}/);
 	assert.match(hierarchy, /<HomelabRuntimeWarnings\s+readOnly=\{readOnly\}/);
 	assert.match(
 		hierarchy,

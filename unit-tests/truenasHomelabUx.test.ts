@@ -23,7 +23,10 @@ test("TrueNAS is a compact summary; editorial hardware and diagrams move to Arch
 	const page = await source("app/[locale]/truenas/page.tsx");
 	const architecture = await source("app/[locale]/architecture/page.tsx");
 	assert.match(page, /<HomelabServicesSection[^>]*summary/);
-	assert.doesNotMatch(page, /<HomeLabSection|<ToolsSection|<NablaProjectSection|<HardwareSection/);
+	assert.doesNotMatch(
+		page,
+		/<HomeLabSection|<ToolsSection|<NablaProjectSection|<HardwareSection/,
+	);
 	assert.match(architecture, /<HomeLabSection showNetwork=\{false\}/);
 	assert.match(architecture, /<HardwareSection/);
 	assert.match(architecture, /<ToolsSection/);

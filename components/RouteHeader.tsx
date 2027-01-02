@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { useRef } from "react";
 import SiteProfileMenu from "@/components/SiteProfileMenu";
 import SiteSearch from "@/components/SiteSearch";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -105,40 +105,50 @@ export default function RouteHeader() {
 						}
 					}}
 					onBlur={(event) => {
-						if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+						if (!event.currentTarget.contains(event.relatedTarget))
+							event.currentTarget.open = false;
 					}}
 				>
-					<summary className={styles.menuToggle} aria-label={t("navigation.label")}>
+					<summary
+						className={styles.menuToggle}
+						aria-label={t("navigation.label")}
+					>
 						<i className="fas fa-bars" aria-hidden="true" />
 						<span>Menu</span>
 					</summary>
 					<nav className={styles.menuPanel} aria-label={t("navigation.label")}>
-					<ul className={styles.primaryList}>
-						{PRIMARY_PAGES.map((slug) => {
-							const href = canonicalPagePath(
-								slug,
-								locale === "fr" ? "fr" : "en",
-							);
-							const current = parts.join("/") === slug;
-							const activeSection = parts[0] === slug;
-							return (
-								<li key={slug}>
-									<Link
-										className={navigationStyles.link}
-										href={href}
-										prefetch={false}
-										onClick={() => { if (menuRef.current) menuRef.current.open = false; }}
-										aria-current={
-											current ? "page" : activeSection ? "location" : undefined
-										}
-									>
-										{t(`navigation.${slug}`)}
-									</Link>
-								</li>
-							);
-						})}
-					</ul>
-				</nav>
+						<ul className={styles.primaryList}>
+							{PRIMARY_PAGES.map((slug) => {
+								const href = canonicalPagePath(
+									slug,
+									locale === "fr" ? "fr" : "en",
+								);
+								const current = parts.join("/") === slug;
+								const activeSection = parts[0] === slug;
+								return (
+									<li key={slug}>
+										<Link
+											className={navigationStyles.link}
+											href={href}
+											prefetch={false}
+											onClick={() => {
+												if (menuRef.current) menuRef.current.open = false;
+											}}
+											aria-current={
+												current
+													? "page"
+													: activeSection
+														? "location"
+														: undefined
+											}
+										>
+											{t(`navigation.${slug}`)}
+										</Link>
+									</li>
+								);
+							})}
+						</ul>
+					</nav>
 				</details>
 				<div className={styles.controls}>
 					<SiteSearch key={locale} locale={locale === "fr" ? "fr" : "en"} />

@@ -347,11 +347,49 @@ test("one indexed OWNER snapshot serves all cards while duplicate identities fai
 });
 
 test("Only the declared public website can be navigated when its health row is absent", () => {
-	const website = { id: "component:default/site-alban", entityRef: "component:default/site-alban", name: "Site Alban", category: "web", kind: "website", description: "" };
-	const snapshot = { schema_version: 2, checked_at: new Date().toISOString(), services: [] };
-	assert.equal(observedOwnerServiceNavigation(website, snapshot).externalUrl, "https://www.albanandrieu.com/");
-	const denied = { id: "site-alban", name: "Site Alban", url: "https://www.albanandrieu.com/", state: "unknown", http_status: 0, reachable: null, exposure: { declared: { external: false } } };
-	assert.equal(observedOwnerServiceNavigation(website, { ...snapshot, services: [denied] }).externalUrl, "");
-	assert.equal(observedOwnerServiceNavigation(website, { ...snapshot, services: [denied, denied] }).externalUrl, "");
-	assert.equal(observedOwnerServiceNavigation({ ...website, entityRef: "component:default/site-alban-preview" }, snapshot).externalUrl, "");
+	const website = {
+		id: "component:default/site-alban",
+		entityRef: "component:default/site-alban",
+		name: "Site Alban",
+		category: "web",
+		kind: "website",
+		description: "",
+	};
+	const snapshot = {
+		schema_version: 2,
+		checked_at: new Date().toISOString(),
+		services: [],
+	};
+	assert.equal(
+		observedOwnerServiceNavigation(website, snapshot).externalUrl,
+		"https://www.albanandrieu.com/",
+	);
+	const denied = {
+		id: "site-alban",
+		name: "Site Alban",
+		url: "https://www.albanandrieu.com/",
+		state: "unknown",
+		http_status: 0,
+		reachable: null,
+		exposure: { declared: { external: false } },
+	};
+	assert.equal(
+		observedOwnerServiceNavigation(website, { ...snapshot, services: [denied] })
+			.externalUrl,
+		"",
+	);
+	assert.equal(
+		observedOwnerServiceNavigation(website, {
+			...snapshot,
+			services: [denied, denied],
+		}).externalUrl,
+		"",
+	);
+	assert.equal(
+		observedOwnerServiceNavigation(
+			{ ...website, entityRef: "component:default/site-alban-preview" },
+			snapshot,
+		).externalUrl,
+		"",
+	);
 });

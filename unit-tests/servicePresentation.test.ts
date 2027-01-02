@@ -274,7 +274,10 @@ test("Services preserves scalable service-first controls", async () => {
 	for (const source of [truenasSource]) {
 		assert.match(source, /presentation\.searchLabel/);
 		assert.match(source, /presentation\.filterLabel/);
-		assert.match(source, /data-service-presentation-group|ArchitectureServiceHierarchy/);
+		assert.match(
+			source,
+			/data-service-presentation-group|ArchitectureServiceHierarchy/,
+		);
 	}
 	assert.match(truenasSource, /data-service-presentation-group/);
 	assert.match(styles, /metricsProfileBadge/);

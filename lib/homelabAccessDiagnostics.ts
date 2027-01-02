@@ -21,7 +21,9 @@ export function diagnoseHomelabAccessNetwork(
 		family === 4 ? "ipv4" : family === 6 ? "ipv6" : "unknown";
 	const networkAllowed = ip !== null && isIpInCidrs(ip, cidrs);
 	const identityRequired = Boolean(
-		env.CF_ACCESS_TEAM_DOMAIN || env.CF_ACCESS_AUD || env.HOMELAB_OWNER_KEYCLOAK_SUBJECTS,
+		env.CF_ACCESS_TEAM_DOMAIN ||
+			env.CF_ACCESS_AUD ||
+			env.HOMELAB_OWNER_KEYCLOAK_SUBJECTS,
 	);
 	const signedRemoteOwner =
 		trusted &&
@@ -30,7 +32,8 @@ export function diagnoseHomelabAccessNetwork(
 			env.HOMELAB_OWNER_REMOTE_ACCESS_ENABLED.trim().toLowerCase() === "true");
 	let reason: string;
 	if (!platformTrusted) reason = "runtime-unverified";
-	else if (signedRemoteOwner && !networkAllowed) reason = "authorized-remote-identity";
+	else if (signedRemoteOwner && !networkAllowed)
+		reason = "authorized-remote-identity";
 	else if (cidrs.length === 0) reason = "trusted-cidrs-not-configured";
 	else if (family === 0) reason = "client-ip-unavailable";
 	else if (!networkAllowed) reason = "client-ip-outside-trusted-cidrs";

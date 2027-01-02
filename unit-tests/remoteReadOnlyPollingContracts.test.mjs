@@ -95,10 +95,7 @@ test("mode transitions mask previously fetched OWNER snapshots synchronously", (
 		architecture,
 		/const visibleHealth = readOnly \? null : health;/,
 	);
-	assert.match(
-		architecture,
-		/const visibleSiteHealth = siteHealth;/,
-	);
+	assert.match(architecture, /const visibleSiteHealth = siteHealth;/);
 	assert.match(architecture, /health: visibleHealth,/);
 	assert.match(architecture, /siteHealth: visibleSiteHealth,/);
 
@@ -135,15 +132,18 @@ test("Architecture downgrades old SERVICE evidence on return", () => {
 	);
 	assert.match(hook, /fetch\("\/api\/homelab-health-v2"/);
 	assert.match(hook, /hiddenSince = Date\.now\(\)/);
-	assert.match(hook, /Date\.now\(\) - hiddenSince >= PUBLIC_EVIDENCE_STALE_AFTER_MS/);
+	assert.match(
+		hook,
+		/Date\.now\(\) - hiddenSince >= PUBLIC_EVIDENCE_STALE_AFTER_MS/,
+	);
 	assert.match(hook, /current \? markSiteHealthStale\(current\) : null/);
 	assert.match(hook, /setHealthUnavailable\(true\)/);
 	assert.match(hook, /hiddenSince = null;\s*void loadHealth\(\)/);
 	assert.match(hook, /controller\?\.abort\(\)/);
-	assert.match(hook, /if \(!active \|\| requestController\.signal\.aborted\) return;/);
 	assert.match(
 		hook,
-		/current \? markSiteHealthStale\(current\) : null/,
+		/if \(!active \|\| requestController\.signal\.aborted\) return;/,
 	);
+	assert.match(hook, /current \? markSiteHealthStale\(current\) : null/);
 	assert.equal((hook.match(/window\.setTimeout\(/g) ?? []).length, 1);
 });

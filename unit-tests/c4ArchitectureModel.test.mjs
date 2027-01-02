@@ -198,11 +198,38 @@ test("C4 focus/selection and dependent navigation are keyboard-accessible", () =
 	assert.match(component, /role="region"/);
 });
 
- test("C4 excludes noncritical applications and retired components", () => {
-	const result = projectC4Topology({ ...sample, nodes: [...sample.nodes,
-		{ ...sample.nodes[0], id: "component:default/chat", criticality: "low" },
-		{ ...sample.nodes[0], id: "component:default/old", operationalState: "retired" },
-		{ ...sample.nodes[1], id: "resource:default/router", criticality: "low", kind: "router" },
-	] }, "containers");
-	assert.deepEqual(result.nodes.map((node) => node.id), ["component:default/fastapi", "resource:default/truenas", "resource:default/router"]);
+test("C4 excludes noncritical applications and retired components", () => {
+	const result = projectC4Topology(
+		{
+			...sample,
+			nodes: [
+				...sample.nodes,
+				{
+					...sample.nodes[0],
+					id: "component:default/chat",
+					criticality: "low",
+				},
+				{
+					...sample.nodes[0],
+					id: "component:default/old",
+					operationalState: "retired",
+				},
+				{
+					...sample.nodes[1],
+					id: "resource:default/router",
+					criticality: "low",
+					kind: "router",
+				},
+			],
+		},
+		"containers",
+	);
+	assert.deepEqual(
+		result.nodes.map((node) => node.id),
+		[
+			"component:default/fastapi",
+			"resource:default/truenas",
+			"resource:default/router",
+		],
+	);
 });
