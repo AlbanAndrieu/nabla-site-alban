@@ -271,7 +271,7 @@ test.describe("Responsive Design Tests", () => {
 		await expect(page.locator("#service-architecture-explorer")).toHaveCount(0);
 		await expectNoHorizontalOverflow(page);
 		await expect(
-			page.locator('a[href="/services"]'),
+			page.locator('#architecture-services a[href="/services"]'),
 		).toBeVisible();
 
 		await page.setViewportSize({ width: 1280, height: 900 });

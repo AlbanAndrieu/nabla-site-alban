@@ -116,6 +116,16 @@ for (const { prefix, label, security } of [
 		await menu.click();
 		const nav = page.getByRole("navigation", { name: label, exact: true });
 		await expect(nav.getByRole("link")).toHaveCount(7);
+		// All seven canonical destinations must be reachable inside the menu.
+		expect(
+			await nav.getByRole("link").evaluateAll((links) =>
+				links.map((link) => link.getAttribute("href")),
+			),
+		).toEqual(
+			["expertise", "security", "nabla", "truenas", "architecture", "services", "contact"].map(
+				(slug) => `${prefix}/${slug}`,
+			),
+		);
 		await nav.getByRole("link").first().press("Escape");
 		await expect(nav).toBeHidden();
 		await expect(menu).toBeFocused();

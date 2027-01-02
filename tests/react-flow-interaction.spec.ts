@@ -9,7 +9,7 @@ test("public architecture never mounts a private React Flow graph", async ({
 	await expect(page.locator("#architecture-title")).toBeVisible();
 	await expect(page.locator(".react-flow")).toHaveCount(0);
 	await expect(
-		page.locator('a[href="/services"]'),
+		page.locator('#architecture-services a[href="/services"]'),
 	).toBeVisible();
 });
 

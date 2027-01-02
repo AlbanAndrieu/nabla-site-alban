@@ -75,48 +75,63 @@ for (const { path, summary, message } of [
 	});
 }
 
-for (const { path, readOnly, summary, message } of [
+// Keep locale and identity independent: the former architecture scenario
+// migrated to Services, where OWNER and SERVICE share the same route.
+for (const { path, summary, message, expandAll } of [
 	{
 		path: "/fr/services",
-		readOnly: false,
 		summary: "0/1 statuts confirmés",
 		message: "Révision du catalogue différente : rapprochement refusé.",
+		expandAll: "Tout déplier",
 	},
 	{
 		path: "/services",
-		readOnly: true,
 		summary: "0/1 confirmed statuses",
 		message: "Catalog revision mismatch: join rejected.",
-	},
-	{
-		path: "/services",
-		readOnly: true,
-		summary: "0/1 confirmed statuses",
-		message: "Catalog revision mismatch: join rejected.",
+		expandAll: "Expand all groups",
 	},
 ]) {
-	test(`FastAPI revision mismatch stays unconfirmed on ${path}`, async ({ page }) => {
-		if (readOnly) {
-			await page.route("**/api/homelab-access", (route) =>
-				route.fulfill({ json: { trusted: true, mode: "public-readonly" } }),
-			);
-		} else {
-			await mockOwner(page);
-		}
-		await mockV2Coverage(page, "fresh", true);
-		await page.goto(path);
-		const coverage = page.locator('[data-site-v2-coverage="revision-mismatch"]');
-		await expect(coverage.locator("summary")).toContainText(summary);
-		await coverage.locator("summary").click();
-		await expect(coverage.getByText(message)).toBeVisible();
-		await expect(coverage.locator("dl")).toHaveCount(0);
-		if (readOnly) {
-			const healthCached = await page.evaluate(() =>
-				localStorage.getItem("nabla:homelab:health-public-v2:1") !== null,
-			);
-			expect(healthCached).toBe(false);
-		}
-	});
+	for (const readOnly of [false, true]) {
+		test(`FastAPI revision mismatch stays unconfirmed on ${path} (${readOnly ? "SERVICE" : "OWNER"})`, async ({ page }) => {
+			let privateHealthRequests = 0;
+			if (readOnly) {
+				await page.route("**/api/homelab-access", (route) =>
+					route.fulfill({ json: { trusted: true, mode: "public-readonly" } }),
+				);
+				for (const endpoint of ["homelab-health", "homelab-probes"]) {
+					await page.route(`**/api/${endpoint}`, (route) => {
+						privateHealthRequests += 1;
+						return route.fulfill({ status: 404 });
+					});
+				}
+			} else {
+				await mockOwner(page);
+			}
+			await mockV2Coverage(page, "fresh", true);
+			await page.goto(path);
+			const coverage = page.locator('[data-site-v2-coverage="revision-mismatch"]');
+			await expect(coverage.locator("summary")).toContainText(summary);
+			await coverage.locator("summary").click();
+			await expect(coverage.getByText(message)).toBeVisible();
+			await expect(coverage.locator("dl")).toHaveCount(0);
+			await page.getByRole("button", { name: expandAll }).click();
+			await expect(
+				page.locator('[data-homelab-service-id="prometheus"]'),
+			).toHaveAttribute("data-effective-health", "unknown");
+			if (readOnly) {
+				await expect(page.locator("[data-homelab-public-readonly-view]")).toBeVisible();
+				await expect(page.locator("[data-homelab-private-view]")).toHaveCount(0);
+				await expect(page.locator("[data-service-signal-strip]")).toHaveCount(0);
+				const healthCached = await page.evaluate(() =>
+					localStorage.getItem("nabla:homelab:health-public-v2:1") !== null,
+				);
+				expect(healthCached).toBe(false);
+				expect(privateHealthRequests).toBe(0);
+			} else {
+				await expect(page.locator("[data-homelab-private-view]")).toBeVisible();
+			}
+		});
+	}
 }
 
 test("owner cards render from the Backstage v2 catalog alone", async ({

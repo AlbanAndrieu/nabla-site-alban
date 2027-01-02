@@ -93,6 +93,21 @@ test("repository exposes local fix, check and reusable strict publication comman
 	assert.match(publish, /git rev-parse --git-path agent-publication-proof/);
 });
 
+test("agent gate discovers the Preview suite before maintenance or build checks", async () => {
+	const gate = await source("scripts/agent-quality-gate.sh");
+	const pkg = JSON.parse(await source("package.json"));
+	assert.equal(pkg.scripts.test, "playwright test");
+	const discovery = gate.indexOf(
+		"npm test -- --list --project=chromium --reporter=line",
+	);
+	assert.ok(discovery > 0);
+	assert.ok(discovery < gate.indexOf('case "${build}" in'));
+	assert.match(
+		gate,
+		/run_compact "Playwright Chromium test discovery \(no browser\)" \\\s+npm test -- --list --project=chromium --reporter=line/,
+	);
+});
+
 test("project checks fail closed for maintenance and build scopes", async () => {
 	const gate = await source("scripts/agent-quality-gate.sh");
 	const checks = gate.split("run_project_checks() {")[1]?.split("\n}")[0];

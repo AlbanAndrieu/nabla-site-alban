@@ -206,6 +206,8 @@ for (const { theme, system, prefix, breadcrumb, mainNav, securityNav } of [
 			"href",
 			`${prefix}/security/atlas/models`,
 		);
+		const menu = page.locator("header summary").filter({ hasText: "Menu" });
+		await menu.click();
 		const primary = page.getByRole("navigation", {
 			name: mainNav,
 			exact: true,
@@ -214,6 +216,7 @@ for (const { theme, system, prefix, breadcrumb, mainNav, securityNav } of [
 			"href",
 			`${prefix}/security`,
 		);
+		await menu.click();
 		const crumbs = page.getByRole("navigation", {
 			name: breadcrumb,
 			exact: true,
