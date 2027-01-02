@@ -7,10 +7,7 @@ export default function ArchitectureSectionNav({
 	const items = french
 		? [
 				["architecture-overview", "Vue d’ensemble"],
-				["operational-evidence", "Opérations & diagnostic"],
 				["service-impact-inspector", "Impact & cause racine"],
-				["architecture-health-dashboard", "Santé & filtres"],
-				["architecture-services", "Services"],
 				["critical-dependency-hierarchy", "Dépendances critiques"],
 				["architecture-c4", "Diagrammes C4"],
 				["service-architecture-explorer", "Topologie services"],
@@ -19,10 +16,7 @@ export default function ArchitectureSectionNav({
 			]
 		: [
 				["architecture-overview", "Overview"],
-				["operational-evidence", "Operations & troubleshooting"],
 				["service-impact-inspector", "Impact & root cause"],
-				["architecture-health-dashboard", "Health & filters"],
-				["architecture-services", "Services"],
 				["critical-dependency-hierarchy", "Critical dependencies"],
 				["architecture-c4", "C4 diagrams"],
 				["service-architecture-explorer", "Service topology"],

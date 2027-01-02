@@ -287,11 +287,14 @@ test("a valid JWT from outside the home IP is still denied", async () => {
 			"x-real-ip": "203.0.113.50",
 			"x-forwarded-for": HOME_IP,
 		}),
-		{ env: { ...ACCESS_ENV, HOMELAB_OWNER_REMOTE_ACCESS_ENABLED: "false" }, fetchImpl: jwksFetch(), now: NOW },
+		{
+			env: { ...ACCESS_ENV, HOMELAB_OWNER_REMOTE_ACCESS_ENABLED: "false" },
+			fetchImpl: jwksFetch(),
+			now: NOW,
+		},
 	);
 	assert.deepEqual(decision, { trusted: false, via: null });
 });
-
 
 test("temporary remote owner access requires a cryptographically valid Access JWT", async () => {
 	const valid = await signToken(validClaims());
@@ -356,7 +359,8 @@ test("gated responses are a neutral 404 for anonymous visitors", async () => {
 	assert.deepEqual(await response.json(), {
 		error: "Operational homelab data is private",
 	});
-	if (previous === undefined) delete process.env.HOMELAB_PUBLIC_READONLY_ENABLED;
+	if (previous === undefined)
+		delete process.env.HOMELAB_PUBLIC_READONLY_ENABLED;
 	else process.env.HOMELAB_PUBLIC_READONLY_ENABLED = previous;
 });
 
@@ -411,6 +415,62 @@ test("access probe answers only a boolean and is never cached", async () => {
 		/private, no-store/,
 	);
 	assert.deepEqual(await response.json(), { trusted: false });
-	if (previous === undefined) delete process.env.HOMELAB_PUBLIC_READONLY_ENABLED;
+	if (previous === undefined)
+		delete process.env.HOMELAB_PUBLIC_READONLY_ENABLED;
 	else process.env.HOMELAB_PUBLIC_READONLY_ENABLED = previous;
+});
+
+test("Keycloak OWNER requires an allowlisted signed subject and matching issuer/client", async () => {
+	const { seal, SITE_SESSION_COOKIE } = await import("../lib/siteAuth");
+	const env = {
+		...ACCESS_ENV,
+		SITE_OIDC_ISSUER: "https://sso.example.test/realms/nabla",
+		SITE_OIDC_REDIRECT_URI: "https://site.example.test/api/auth/callback",
+		SITE_OIDC_CLIENT_ID: "site",
+		SITE_SESSION_SECRET: "test-secret-at-least-thirty-two-characters",
+		HOMELAB_OWNER_KEYCLOAK_SUBJECTS: "owner-id",
+	};
+	const claims = {
+		sub: "owner-id",
+		issuer: env.SITE_OIDC_ISSUER,
+		clientId: env.SITE_OIDC_CLIENT_ID,
+	};
+	const signed = (patch: Record<string, unknown> = {}, ttl = 60) =>
+		seal("session", { ...claims, ...patch }, env.SITE_SESSION_SECRET, ttl, NOW);
+	const decide = (cookie: string, patch = {}) =>
+		decideHomelabAccess(new Headers({ cookie }), {
+			env: { ...env, ...patch },
+			now: NOW,
+		});
+	const cookie = (value: string) => `${SITE_SESSION_COOKIE}=${value}`;
+	assert.deepEqual(await decide(cookie(signed())), {
+		trusted: true,
+		via: "keycloak",
+	});
+	for (const token of [
+		signed({ sub: "visitor" }),
+		signed({ issuer: "https://other.example.test" }),
+		signed({ clientId: "other" }),
+		signed({}, -1),
+		"forged",
+	]) {
+		assert.equal((await decide(cookie(token))).trusted, false);
+	}
+	assert.equal(
+		(
+			await decide(cookie(signed()), {
+				HOMELAB_OWNER_REMOTE_ACCESS_ENABLED: "false",
+			})
+		).trusted,
+		false,
+	);
+	assert.equal(
+		(await decide(cookie(signed()), { HOMELAB_OWNER_KEYCLOAK_SUBJECTS: "" }))
+			.trusted,
+		false,
+	);
+	assert.equal(
+		(await decide(`${cookie(signed())}; ${cookie(signed())}`)).trusted,
+		false,
+	);
 });

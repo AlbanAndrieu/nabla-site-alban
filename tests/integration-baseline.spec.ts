@@ -44,7 +44,7 @@ test.describe("Public homelab integration boundary", () => {
 		await expect(page.locator("#architecture-title")).toBeVisible();
 		await expect(page.locator("#service-architecture-explorer")).toHaveCount(0);
 		await expect(
-			page.locator('a[href="https://ops.albandrieu.com/"]'),
+			page.locator('#architecture-services a[href="/services"]'),
 		).toBeVisible();
 	});
 });

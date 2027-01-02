@@ -54,6 +54,19 @@ test("link and button actions share the tokenized action style contract", async 
 	assert.match(styles, /\.outlineSecondary \{/);
 });
 
+test("shared action links opt out of legacy prose link cascades", async () => {
+	const [actionLink, globals] = await Promise.all([
+		readFile(actionLinkPath, "utf8"),
+		readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+	]);
+
+	assert.match(actionLink, /<a\s+\{\.\.\.props\}\s+data-ui-action=""/);
+	assert.match(
+		globals,
+		/\.page-truenas a:not\(\.btn\):not\(\[data-ui-action\]\)/,
+	);
+});
+
 test("migrated active actions no longer depend on Bootstrap button classes", async () => {
 	const [startup, startupThanks, threatFeed] = await Promise.all([
 		readFile(startupPath, "utf8"),

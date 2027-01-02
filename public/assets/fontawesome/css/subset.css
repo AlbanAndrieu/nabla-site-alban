@@ -500,6 +500,7 @@ color: var(--fa-inverse, #fff);
 .fa-link{--fa: "\f0c1";}
 .fa-cloud{--fa: "\f0c2";}
 .fa-copy{--fa: "\f0c5";}
+.fa-bars{--fa: "\f0c9";}
 .fa-envelope{--fa: "\f0e0";}
 .fa-sitemap{--fa: "\f0e8";}
 .fa-stethoscope{--fa: "\f0f1";}
@@ -532,6 +533,7 @@ color: var(--fa-inverse, #fff);
 .fa-chart-area{--fa: "\f1fe";}
 .fa-chart-pie{--fa: "\f200";}
 .fa-chart-line{--fa: "\f201";}
+.fa-heart-pulse{--fa: "\f21e";}
 .fa-heartbeat{--fa: "\f21e";}
 .fa-server{--fa: "\f233";}
 .fa-scale-balanced{--fa: "\f24e";}
@@ -552,6 +554,7 @@ color: var(--fa-inverse, #fff);
 .fa-map-marker-alt{--fa: "\f3c5";}
 .fa-mobile-alt{--fa: "\f3cd";}
 .fa-shield-halved{--fa: "\f3ed";}
+.fa-shield-alt{--fa: "\f3ed";}
 .fa-clipboard-check{--fa: "\f46c";}
 .fa-clipboard-list{--fa: "\f46d";}
 .fa-route{--fa: "\f4d7";}

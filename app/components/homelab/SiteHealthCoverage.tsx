@@ -11,16 +11,16 @@ const coverageMessages = {
 		en: "Catalog revision mismatch: join rejected.",
 	},
 	pending: {
-		fr: "En attente des observations du tableau FastAPI V2.",
-		en: "Waiting for observations from the FastAPI V2 board.",
+		fr: "En attente des observations du tableau FastAPI.",
+		en: "Waiting for observations from the FastAPI board.",
 	},
 	legacy: {
 		fr: "Ancien format : provenance détaillée indisponible.",
 		en: "Older format: detailed provenance unavailable.",
 	},
 	unavailable: {
-		fr: "Flux de santé V2 indisponible.",
-		en: "V2 health feed unavailable.",
+		fr: "Flux de santé indisponible.",
+		en: "Health feed unavailable.",
 	},
 };
 
@@ -63,9 +63,7 @@ export default function SiteHealthCoverage({
 	return (
 		<details className="border rounded p-3 my-3" data-site-v2-coverage={status}>
 			<summary>
-				<strong>
-					{french ? "Couverture FastAPI V2" : "FastAPI V2 coverage"}
-				</strong>
+				<strong>{french ? "Couverture FastAPI" : "FastAPI coverage"}</strong>
 				{" · "}
 				{french
 					? `${coverage.confirmed}/${coverage.declared} statuts confirmés`

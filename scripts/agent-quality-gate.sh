@@ -227,6 +227,11 @@ run_project_checks() {
         npm run test:unit
 }
 
+# Discover the exact Preview suite before a deployment or browser install.
+# Playwright rejects duplicate titles and load errors in --list mode.
+run_compact "Playwright Chromium test discovery (no browser)" \
+    npm test -- --list --project=chromium --reporter=line
+
 case "${build}" in
     true)
         run_compact "full pre-build lint, route types, TypeScript and unit gate" run_project_checks

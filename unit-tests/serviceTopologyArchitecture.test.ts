@@ -130,7 +130,7 @@ test("architecture keeps one standalone compact mobile hierarchy beside the desk
 	]);
 
 	assert.match(view, /<MobileArchitectureHierarchy/);
-	assert.match(view, /catalog=\{filteredCatalog\}/);
+	assert.match(view, /catalog=\{catalog\}/);
 	assert.match(view, /topology=\{topology\}/);
 	assert.match(view, /snapshot=\{health\}/);
 	assert.match(view, /<HierarchicalArchitectureExplorer/);

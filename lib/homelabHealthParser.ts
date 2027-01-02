@@ -1,3 +1,4 @@
+import { parseBoardProbeStates } from "./homelabBoardProbeSignals";
 import { parsePfSenseDnsPosture } from "./homelabHealthPfSenseParsing";
 import {
 	parseHealthBoardMetadata,
@@ -77,6 +78,7 @@ export function parseHomelabHealthSnapshot(
 	delete sanitizedValue.probe_summary;
 	delete sanitizedValue.probe_cache;
 	delete sanitizedValue.health_board;
+	delete sanitizedValue.operator_probe_states;
 	delete sanitizedValue.reconciliation;
 
 	const snapshot = {
@@ -88,6 +90,13 @@ export function parseHomelabHealthSnapshot(
 		...(probeSummary ? { probe_summary: probeSummary } : {}),
 		...(probeCache ? { probe_cache: probeCache } : {}),
 		...(healthBoard ? { health_board: healthBoard } : {}),
+		...(normalized.operator_probe_states
+			? {
+					operator_probe_states: parseBoardProbeStates(
+						normalized.operator_probe_states,
+					),
+				}
+			: {}),
 		...(reconciliation ? { reconciliation } : {}),
 		...(pfsense ? { pfsense } : {}),
 	} as HomelabHealthSnapshot;

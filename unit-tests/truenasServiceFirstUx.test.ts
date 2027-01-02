@@ -25,7 +25,9 @@ test("TrueNAS services are the primary surface and operations are secondary", as
 		"app/components/homelab/HomelabPrivateServices.tsx",
 	);
 	assert.doesNotMatch(section, /https:\/\/ops\.albandrieu\.com/);
-	assert.match(deniedView, /https:\/\/ops\.albandrieu\.com/);
+	assert.doesNotMatch(deniedView, /https:\/\/ops\.albandrieu\.com/);
+	assert.match(deniedView, /<HomelabServiceSummary/);
+	assert.match(deniedView, /!summary && <HomelabOperationsDisclosure/);
 	assert.match(deniedView, /if \(access === "denied"\)/);
 
 	assert.match(disclosure, /<details/);

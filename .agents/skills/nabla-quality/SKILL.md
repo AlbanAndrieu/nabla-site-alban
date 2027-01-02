@@ -38,7 +38,9 @@ npm run quality:agent:publish
 npm run quality:agent:publish -- --status
 ```
 
-The first command runs or reuses the strict HEAD/base/toolchain proof. The status command audits an existing proof without rerunning lint/tests/build.
+The first command runs or reuses the strict HEAD/base/toolchain proof. The status command audits an existing proof without rerunning lint/tests/build/browser checks.
+
+For UI changes, inspect the rendered component in its page scope (not just design tokens). The publication gate reuses the production build for local Chromium Axe EN/FR and visual contrast tests before writing proof. Install the pinned Chromium with `npx playwright install chromium` if missing. A discovery-only result (`--list`) is not a browser pass. Auto-fix handles deterministic formatting/lint fixes, not semantic or accessibility defects.
 
 Never publish a dirty tree. Never use `--no-verify`. Never weaken lint, tests, security controls, executable-bit checks, or destructive-diff guards.
 
@@ -49,6 +51,7 @@ Treat the machine-readable outcomes as a decision API:
 - `QG_FIX_DID_NOT_CONVERGE` → stop automatic retries and identify the mutating/failing hook;
 - `QG_FIX_OSCILLATION` → stop; read only the `QG_FIX_OSCILLATION_HOOKS` and `QG_FIX_OSCILLATION_FILES` lines, which name the hooks and files that modified each pass of the cycle, then reconcile those conflicting formatters;
 - `QG_PUBLISH_PROOF_MISSING` / `QG_PUBLISH_PROOF_STALE` → run the strict publication command once; do not pretend the old proof is valid;
+- `QG_PUBLISH_BROWSER_FAILED` → inspect the first failed Axe/contrast test or missing browser prerequisite; do not mark Ready without runtime proof;
 - `QG_PUBLISH_PROTECTED_BRANCH` / `QG_PUBLISH_DETACHED_HEAD` → stop publication; move the intended work to a named non-default branch before retrying;
 - any other `QG_PUBLISH_*` failure → block publication and repair the stated invariant.
 

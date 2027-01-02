@@ -5,21 +5,16 @@ import test from "node:test";
 const source = (path) =>
 	readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("TrueNAS SERVICE ReactFlow uses the existing Backstage v2 graph", () => {
-	const component = source("app/components/homelab/HomelabServicesBlock.tsx");
-	assert.match(component, /data-homelab-service-reactflow/);
-	assert.match(component, /HierarchicalArchitectureExplorer/);
-	assert.match(component, /initialMode="services"/);
-	assert.match(component, /readOnly=\{readOnly\}/);
-	assert.match(
-		component,
-		/healthStatus=\{readOnly \? null : state\.snapshot\}/,
+test("ReactFlow belongs to Architecture, not the service directory or summary", () => {
+	const block = source("app/components/homelab/HomelabServicesBlock.tsx");
+	const summary = source("app/components/homelab/HomelabServiceSummary.tsx");
+	const architecture = source(
+		"app/[locale]/architecture/ArchitectureTopologyView.tsx",
 	);
-	assert.match(component, /buildDeclaredServiceTopology/);
-	const fallback = source("app/components/homelab/declaredServiceTopology.ts");
-	assert.match(fallback, /relations: \[\]/);
-	assert.match(fallback, /catalogRevision: catalog\.catalogRevision/);
-	assert.match(component, /Relations indisponibles/);
+	assert.doesNotMatch(block, /HierarchicalArchitectureExplorer/);
+	assert.doesNotMatch(summary, /HierarchicalArchitectureExplorer/);
+	assert.match(architecture, /HierarchicalArchitectureExplorer/);
+	assert.match(architecture, /readOnly=\{readOnly\}/);
 });
 
 test("ReactFlow does not start raw OWNER runtime polling in read-only mode", () => {
@@ -45,10 +40,15 @@ test("canonical Backstage entity references are typed rather than unknown", () =
 	assert.match(types, /catalogRevision\?: string;/);
 });
 
-test("TrueNAS SERVICE view defaults to all declared graph nodes, not only critical paths", () => {
+test("Architecture graph retains independent scope selection", () => {
 	const block = source("app/components/homelab/HomelabServicesBlock.tsx");
-	const graph = source("app/[locale]/architecture/useHierarchicalArchitectureGraph.ts");
-	assert.match(block, /initialMode="services"/);
+	const graph = source(
+		"app/[locale]/architecture/useHierarchicalArchitectureGraph.ts",
+	);
+	assert.doesNotMatch(block, /initialMode="services"/);
 	assert.match(graph, /initialMode === "services" \? "all" : "critical"/);
-	assert.match(graph, /if \(mode !== "services" \|\| scope === "all" \|\| query\.trim\(\)\)/);
+	assert.match(
+		graph,
+		/if \(mode !== "services" \|\| scope === "all" \|\| query\.trim\(\)\)/,
+	);
 });

@@ -16,7 +16,7 @@
 			"lifecycleLabel": "Lifecycle",
 			"operationalCriticality": "Operational criticality",
 			"businessCriticality": "Business criticality",
-			"declarativeOnly": "Declared catalog V2 metadata only; this does not prove service availability.",
+			"declarativeOnly": "Declared catalog metadata only; this does not prove service availability.",
 			"kinds": {
 				"component": "Component",
 				"resource": "Resource",
@@ -36,6 +36,9 @@
 			}
 		},
 		"section": {
+			"architectureLink": "View architecture",
+			"servicesLink": "Services and diagnostics",
+			"fastApiDetails": "Open in FastAPI",
 			"title": "TrueNAS services",
 			"lead": "Self-hosted applications on TrueNAS Scale.",
 			"iconsBefore": "Service icons are vendored from",
@@ -174,7 +177,7 @@
 			"refreshing": "Refreshing homelab health",
 			"refreshingNote": "The last known snapshot remains visible while the live FastAPI health snapshot is refreshed.",
 			"liveSnapshotUnavailable": "Live FastAPI health refresh failed ({status}); the UI is showing the last known snapshot where available.",
-			"ownerBoundary": "Detailed OWNER diagnostics are inaccessible from Vercel without an authorized relay. SERVICE v2 states remain independent. HTTP 503 does not mean TrueNAS is down.",
+			"ownerBoundary": "Detailed OWNER diagnostics are inaccessible from Vercel without an authorized relay. SERVICE states remain independent. HTTP 503 does not mean TrueNAS is down.",
 			"apiUnavailable": "TrueNAS API probe is unavailable: {error}.",
 			"runtimeUnavailable": "The TrueNAS app.query runtime is unreachable.",
 			"runtimeStale": "The TrueNAS runtime snapshot is stale.",
@@ -308,7 +311,7 @@
 			"trusted": "OWNER access verified: detailed diagnostics available.",
 			"public": "Public read-only view.",
 			"login": "Sign in",
-			"hint": "Keycloak sign-in opens your site account. OWNER diagnostics also require the trusted network or Cloudflare Access; check it with the access diagnostics.",
+			"hint": "OWNER diagnostics require an authorized Keycloak account, the trusted network or Cloudflare Access. Ordinary sign-in is insufficient.",
 			"diagnostic": "Access diagnostics"
 		}
 	}

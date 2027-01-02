@@ -212,9 +212,10 @@ test("public cards cannot show owner evidence or clickable private endpoints", (
 		"utf8",
 	);
 	assert.match(grid, /readOnly \|\| healthUnavailable \? null : snapshot/);
-	assert.match(grid, /readOnly=\{readOnly\}/);
+	assert.match(grid, /readOnly=\{readOnly \|\| ownerBoundary\}/);
+	assert.match(grid, /ownerView=\{!readOnly\}/);
 	assert.match(block, /readOnly=\{readOnly\}/);
-	assert.match(card, /ownerView=\{!readOnly\}/);
+	assert.match(card, /ownerView = !readOnly/);
 	assert.match(card, /!readOnly &&\s+typeof svc.internalHost/);
 	assert.match(card, /!readOnly && svc.endpointEnabled/);
 });
@@ -237,12 +238,10 @@ test("cards precede a deferred ReactFlow and troubleshooting is opt-in", () => {
 		new URL("app/components/homelab/ServiceOwnerEvidenceSummary.tsx", root),
 		"utf8",
 	);
-	assert.ok(
-		block.indexOf("data-homelab-service-hierarchy") <
-			block.indexOf("data-homelab-service-reactflow"),
-	);
+	assert.match(block, /data-homelab-service-hierarchy/);
+	assert.doesNotMatch(block, /data-homelab-service-reactflow/);
 	assert.match(effects, /IntersectionObserver/);
-	assert.match(block, /graphInView \? \(/);
+	assert.doesNotMatch(block, /graphInView/);
 	assert.match(troubleshooting, /if \(!anchoredDetails\.open\) return/);
 	for (const id of [
 		"docker",
@@ -343,6 +342,54 @@ test("one indexed OWNER snapshot serves all cards while duplicate identities fai
 	assert.equal(
 		observedOwnerServiceNavigation(wrongIdentity, snapshot, indexed)
 			.externalUrl,
+		"",
+	);
+});
+
+test("Only the declared public website can be navigated when its health row is absent", () => {
+	const website = {
+		id: "component:default/site-alban",
+		entityRef: "component:default/site-alban",
+		name: "Site Alban",
+		category: "web",
+		kind: "website",
+		description: "",
+	};
+	const snapshot = {
+		schema_version: 2,
+		checked_at: new Date().toISOString(),
+		services: [],
+	};
+	assert.equal(
+		observedOwnerServiceNavigation(website, snapshot).externalUrl,
+		"https://www.albanandrieu.com/",
+	);
+	const denied = {
+		id: "site-alban",
+		name: "Site Alban",
+		url: "https://www.albanandrieu.com/",
+		state: "unknown",
+		http_status: 0,
+		reachable: null,
+		exposure: { declared: { external: false } },
+	};
+	assert.equal(
+		observedOwnerServiceNavigation(website, { ...snapshot, services: [denied] })
+			.externalUrl,
+		"",
+	);
+	assert.equal(
+		observedOwnerServiceNavigation(website, {
+			...snapshot,
+			services: [denied, denied],
+		}).externalUrl,
+		"",
+	);
+	assert.equal(
+		observedOwnerServiceNavigation(
+			{ ...website, entityRef: "component:default/site-alban-preview" },
+			snapshot,
+		).externalUrl,
 		"",
 	);
 });

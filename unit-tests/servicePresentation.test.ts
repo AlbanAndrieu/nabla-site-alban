@@ -262,28 +262,22 @@ test("metric profiles stay role-specific instead of becoming one universal healt
 	assert.equal(metricsProfileForGroup("support"), "support");
 });
 
-test("TrueNAS and Architecture expose the same scalable service-first controls", async () => {
-	const [truenasSource, architectureSource, styles] = await Promise.all([
+test("Services preserves scalable service-first controls", async () => {
+	const [truenasSource, styles] = await Promise.all([
 		Promise.all([
 			readFile("app/components/homelab/HomelabServicesBlock.tsx", "utf8"),
 			readFile("app/components/homelab/HomelabServiceFilters.tsx", "utf8"),
 		]).then((parts) => parts.join("\n")),
-		// The topology view is split into sibling modules (original file first).
-		Promise.all(
-			[
-				"ArchitectureTopologyView.tsx",
-				"ArchitectureHealthDashboard.tsx",
-				"architectureTopologyFilters.ts",
-				"useArchitectureLiveData.ts",
-			].map((file) => readFile(`app/[locale]/architecture/${file}`, "utf8")),
-		).then((parts) => parts.join("\n")),
 		readFile("app/components/homelab/HomelabServicesBlock.module.css", "utf8"),
 	]);
 
-	for (const source of [truenasSource, architectureSource]) {
+	for (const source of [truenasSource]) {
 		assert.match(source, /presentation\.searchLabel/);
 		assert.match(source, /presentation\.filterLabel/);
-		assert.match(source, /data-service-presentation-group|ArchitectureServiceHierarchy/);
+		assert.match(
+			source,
+			/data-service-presentation-group|ArchitectureServiceHierarchy/,
+		);
 	}
 	assert.match(truenasSource, /data-service-presentation-group/);
 	assert.match(styles, /metricsProfileBadge/);

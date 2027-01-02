@@ -34,7 +34,16 @@ export async function GET(req: NextRequest) {
 
 	// Le cookie de flux est à usage unique : effacé quelle que soit l'issue.
 	const done = (error?: AuthError, sessionValue?: string) => {
-		const response = NextResponse.redirect(accountUrl(cfg, locale, error), 302);
+		const target =
+			!error &&
+			sessionValue &&
+			(flow?.returnPage === "services" || flow?.returnPage === "truenas")
+				? new URL(
+						`${locale === "fr" ? "/fr" : ""}/${flow.returnPage}`,
+						cfg.redirectUri,
+					)
+				: accountUrl(cfg, locale, error);
+		const response = NextResponse.redirect(target, 302);
 		response.headers.set("Cache-Control", "no-store");
 		response.cookies.set(OIDC_FLOW_COOKIE, "", sessionCookieOptions(0));
 		if (sessionValue)
@@ -61,6 +70,11 @@ export async function GET(req: NextRequest) {
 
 	return done(
 		undefined,
-		seal("session", result.identity, cfg.secret, SITE_SESSION_SECONDS),
+		seal(
+			"session",
+			{ ...result.identity, issuer: cfg.issuer, clientId: cfg.clientId },
+			cfg.secret,
+			SITE_SESSION_SECONDS,
+		),
 	);
 }

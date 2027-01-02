@@ -7,6 +7,7 @@ import type {
 	HomelabHealthState,
 } from "@/lib/homelabHealth";
 import {
+	declaredPublicWebsite,
 	indexOwnerNavigation,
 	type OwnerNavigationIndex,
 	observedOwnerServiceNavigation,
@@ -115,11 +116,17 @@ export default function HomelabServiceGrid({
 						readOnly || healthUnavailable ? null : snapshot,
 						navigationIndex ?? undefined,
 					);
-					const displayService = observed.service;
+					const fallbackUrl =
+						!readOnly && !snapshot ? declaredPublicWebsite(svc) : "";
+					const displayService = fallbackUrl
+						? { ...observed.service, external: true, endpointEnabled: true }
+						: observed.service;
 					// Backstage v2 has no publicly navigable endpoint: only verified OWNER
 					// FastAPI exposure can authorize a card link.
-					const endpointUrl =
-						!readOnly && !healthUnavailable ? observed.externalUrl : "";
+					const endpointUrl = !readOnly
+						? fallbackUrl ||
+							(!ownerBoundary && !healthUnavailable ? observed.externalUrl : "")
+						: "";
 					const occurrence = (serviceOccurrences.get(serviceId) ?? 0) + 1;
 					serviceOccurrences.set(serviceId, occurrence);
 					const firstOccurrence = occurrence === 1;
@@ -140,7 +147,8 @@ export default function HomelabServiceGrid({
 							}
 							serviceId={serviceId}
 							endpointUrl={endpointUrl}
-							readOnly={readOnly}
+							readOnly={readOnly || ownerBoundary}
+							ownerView={!readOnly}
 							externalUrlDerived={observed.externalUrlDerived}
 							internalProtocolObserved={observed.internalProtocolObserved}
 							internalRouteMismatch={observed.internalRouteMismatch}

@@ -192,7 +192,9 @@ export default function ArchitectureImpactInspector({
 						<div className={styles.result} data-selected-service-impact>
 							<div className="d-flex flex-wrap gap-2 align-items-center justify-content-between">
 								<strong>{names.get(selectedId) ?? selectedId}</strong>
-								<a href={`/${locale}/truenas#service-${selectedSlug}`}>
+								<a
+									href={`${locale === "fr" ? "/fr" : ""}/services#service-${selectedSlug}`}
+								>
 									{french
 										? "Ouvrir la carte TrueNAS"
 										: "Open TrueNAS service card"}

@@ -53,14 +53,14 @@ async function mockV2Coverage(page: Page, boardState: "pending" | "fresh", misma
 
 for (const { path, summary, message } of [
 	{
-		path: "/fr/truenas",
+		path: "/fr/services",
 		summary: "0/1 statuts confirmés",
-		message: "En attente des observations du tableau FastAPI V2.",
+		message: "En attente des observations du tableau FastAPI.",
 	},
 	{
-		path: "/architecture",
+		path: "/services",
 		summary: "0/1 confirmed statuses",
-		message: "Waiting for observations from the FastAPI V2 board.",
+		message: "Waiting for observations from the FastAPI board.",
 	},
 ]) {
 	test(`pending FastAPI coverage is explicit on ${path}`, async ({ page }) => {
@@ -75,48 +75,63 @@ for (const { path, summary, message } of [
 	});
 }
 
-for (const { path, readOnly, summary, message } of [
+// Keep locale and identity independent: the former architecture scenario
+// migrated to Services, where OWNER and SERVICE share the same route.
+for (const { path, summary, message, expandAll } of [
 	{
-		path: "/fr/truenas",
-		readOnly: false,
+		path: "/fr/services",
 		summary: "0/1 statuts confirmés",
 		message: "Révision du catalogue différente : rapprochement refusé.",
+		expandAll: "Tout déplier",
 	},
 	{
-		path: "/truenas",
-		readOnly: true,
+		path: "/services",
 		summary: "0/1 confirmed statuses",
 		message: "Catalog revision mismatch: join rejected.",
-	},
-	{
-		path: "/architecture",
-		readOnly: true,
-		summary: "0/1 confirmed statuses",
-		message: "Catalog revision mismatch: join rejected.",
+		expandAll: "Expand all groups",
 	},
 ]) {
-	test(`FastAPI revision mismatch stays unconfirmed on ${path}`, async ({ page }) => {
-		if (readOnly) {
-			await page.route("**/api/homelab-access", (route) =>
-				route.fulfill({ json: { trusted: true, mode: "public-readonly" } }),
-			);
-		} else {
-			await mockOwner(page);
-		}
-		await mockV2Coverage(page, "fresh", true);
-		await page.goto(path);
-		const coverage = page.locator('[data-site-v2-coverage="revision-mismatch"]');
-		await expect(coverage.locator("summary")).toContainText(summary);
-		await coverage.locator("summary").click();
-		await expect(coverage.getByText(message)).toBeVisible();
-		await expect(coverage.locator("dl")).toHaveCount(0);
-		if (readOnly) {
-			const healthCached = await page.evaluate(() =>
-				localStorage.getItem("nabla:homelab:health-public-v2:1") !== null,
-			);
-			expect(healthCached).toBe(false);
-		}
-	});
+	for (const readOnly of [false, true]) {
+		test(`FastAPI revision mismatch stays unconfirmed on ${path} (${readOnly ? "SERVICE" : "OWNER"})`, async ({ page }) => {
+			let privateHealthRequests = 0;
+			if (readOnly) {
+				await page.route("**/api/homelab-access", (route) =>
+					route.fulfill({ json: { trusted: true, mode: "public-readonly" } }),
+				);
+				for (const endpoint of ["homelab-health", "homelab-probes"]) {
+					await page.route(`**/api/${endpoint}`, (route) => {
+						privateHealthRequests += 1;
+						return route.fulfill({ status: 404 });
+					});
+				}
+			} else {
+				await mockOwner(page);
+			}
+			await mockV2Coverage(page, "fresh", true);
+			await page.goto(path);
+			const coverage = page.locator('[data-site-v2-coverage="revision-mismatch"]');
+			await expect(coverage.locator("summary")).toContainText(summary);
+			await coverage.locator("summary").click();
+			await expect(coverage.getByText(message)).toBeVisible();
+			await expect(coverage.locator("dl")).toHaveCount(0);
+			await page.getByRole("button", { name: expandAll }).click();
+			await expect(
+				page.locator('[data-homelab-service-id="prometheus"]'),
+			).toHaveAttribute("data-effective-health", "unknown");
+			if (readOnly) {
+				await expect(page.locator("[data-homelab-public-readonly-view]")).toBeVisible();
+				await expect(page.locator("[data-homelab-private-view]")).toHaveCount(0);
+				await expect(page.locator("[data-service-signal-strip]")).toHaveCount(0);
+				const healthCached = await page.evaluate(() =>
+					localStorage.getItem("nabla:homelab:health-public-v2:1") !== null,
+				);
+				expect(healthCached).toBe(false);
+				expect(privateHealthRequests).toBe(0);
+			} else {
+				await expect(page.locator("[data-homelab-private-view]")).toBeVisible();
+			}
+		});
+	}
 }
 
 test("owner cards render from the Backstage v2 catalog alone", async ({
@@ -138,7 +153,7 @@ test("owner cards render from the Backstage v2 catalog alone", async ({
 			}),
 		}),
 	);
-	await page.goto("/fr/truenas");
+	await page.goto("/fr/services");
 	await expect(page.locator("[data-homelab-private-view]").first()).toBeVisible();
 	// Lower-priority groups (here "support") start collapsed by design.
 	await page.getByRole("button", { name: "Tout déplier" }).click();
@@ -162,7 +177,7 @@ test("owner gets an explicit unavailable state, not an invented card", async ({
 			}),
 		}),
 	);
-	await page.goto("/fr/truenas");
+	await page.goto("/fr/services");
 	await expect(page.locator("[data-homelab-inventory-unavailable]")).toBeVisible();
 	await expect(page.locator("#homelab-service-homelab")).toHaveCount(0);
 });
@@ -182,7 +197,7 @@ test("anonymous browsers do not request or render a private catalog", async ({
 		privateCatalogRequests += 1;
 		return route.fulfill({ status: 404 });
 	});
-	await page.goto("/fr/truenas");
+	await page.goto("/fr/services");
 	await expect(page.locator("[data-homelab-private-denied]")).toBeVisible();
 	await expect(page.locator("[data-homelab-private-view]")).toHaveCount(0);
 	expect(privateCatalogRequests).toBe(0);
@@ -263,4 +278,15 @@ test("architecture never requests owner catalog without trusted access", async (
 	await expect(page.locator("[data-homelab-private-view]")).toHaveCount(0);
 	await expect(page.locator("[data-architecture-catalog-v2-unavailable]")).toHaveCount(0);
 	expect(catalogRequests).toBe(0);
+});
+
+test("TrueNAS compact summary links to dedicated services without diagnostics", async ({ page }) => {
+	await mockOwner(page);
+	await mockV2Coverage(page, "fresh");
+	await page.goto("/fr/truenas");
+	const summary = page.locator("[data-homelab-service-summary]");
+	await expect(summary).toBeVisible();
+	await expect(summary.getByRole("link", { name: "Prometheus" })).toHaveAttribute("href", "/fr/services#homelab-service-prometheus");
+	await expect(page.locator("[data-service-signal-strip]")).toHaveCount(0);
+	await expect(page.locator(".service-card-ux")).toHaveCount(0);
 });

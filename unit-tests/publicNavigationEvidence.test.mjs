@@ -17,6 +17,8 @@ test("primary navigation uses existing canonical paths and localized labels", ()
 		"security",
 		"nabla",
 		"truenas",
+		"architecture",
+		"services",
 		"contact",
 	];
 	assert.match(header, /canonicalPagePath\(\s*slug,/);
@@ -24,7 +26,7 @@ test("primary navigation uses existing canonical paths and localized labels", ()
 	assert.match(header, /aria-label=\{t\("navigation.label"\)\}/);
 	assert.match(
 		header,
-		/current \? "page" : activeSection \? "location" : undefined/,
+		/current\s*\?\s*"page"\s*:\s*activeSection\s*\?\s*"location"\s*:\s*undefined/,
 	);
 	for (const messages of catalogs) {
 		assert.deepEqual(Object.keys(messages.site.navigation), [

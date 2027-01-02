@@ -54,6 +54,9 @@ test.describe("editorial page localization", () => {
 		await expect(
 			page.getByRole("heading", { name: "Services TrueNAS" }),
 		).toBeVisible();
+		await expect(page.getByRole("link", { name: "Voir l’architecture" })).toHaveAttribute("href", "/fr/architecture");
+		await page.goto("/fr/architecture");
+		await page.getByText("Matériel et outils du homelab", { exact: true }).click();
 		await expect(
 			page.getByRole("heading", {
 				name: "Homelab pour les projets de sécurité, d’IA et freelance",

@@ -114,7 +114,7 @@ if ! TOOLCHAIN_SNAPSHOT="$(toolchain_snapshot)"; then
     exit 1
 fi
 TOOLCHAIN_SHA="$(printf '%s\n' "${TOOLCHAIN_SNAPSHOT}" | sha256sum | awk '{print $1}')"
-PROOF_VERSION="v1"
+PROOF_VERSION="v2"
 PROOF_KEY="${PROOF_VERSION}|${HEAD_SHA}|${BASE_SHA}|${TOOLCHAIN_SHA}"
 PROOF_FILE="$(git rev-parse --git-path agent-publication-proof)"
 
@@ -149,6 +149,22 @@ case "${build}" in
     true)
         npm run build
         echo "✅ deploy-relevant Next build passed."
+        # Reuse the production build and the same browser suites as Preview.
+        # Do not let an inherited remote BASE_URL or bypass secret target another deployment.
+        if ! git diff --quiet "${BASE_SHA}" "${HEAD_SHA}" -- \
+            ':(glob)app/**/*.tsx' ':(glob)app/**/*.css' ':(glob)app/**/*.mdx' \
+            components ':(glob)public/**/*.css' i18n messages \
+            tests/accessibility-axe.spec.ts tests/priority-theme-visual.spec.ts playwright.config.ts; then
+            if ! CI=1 BASE_URL='' VERCEL_AUTOMATION_BYPASS_SECRET='' \
+                VERCEL_PREVIEW_PROTECTED=false PLAYWRIGHT_REUSE_SERVER=false \
+                PLAYWRIGHT_PORT="${PLAYWRIGHT_PORT:-3103}" npm test -- \
+                tests/accessibility-axe.spec.ts tests/priority-theme-visual.spec.ts \
+                --project=chromium --reporter=line --retries=0; then
+                echo "❌ QG_PUBLISH_BROWSER_FAILED: fix local Axe/contrast failures or provision Chromium before publication." >&2
+                exit 1
+            fi
+            echo "✅ local browser Axe and contrast gates passed."
+        fi
         ;;
     false)
         echo "✅ Next build intentionally skipped for non-deployable publication scope."

@@ -112,8 +112,24 @@ for (const { prefix, label, security } of [
 	}) => {
 		await page.setViewportSize({ width: 320, height: 640 });
 		await page.goto(`${prefix}/security/ctem`);
+		const menu = page.locator("summary").filter({ hasText: "Menu" });
+		await menu.click();
 		const nav = page.getByRole("navigation", { name: label, exact: true });
-		await expect(nav.getByRole("link")).toHaveCount(5);
+		await expect(nav.getByRole("link")).toHaveCount(7);
+		// All seven canonical destinations must be reachable inside the menu.
+		expect(
+			await nav.getByRole("link").evaluateAll((links) =>
+				links.map((link) => link.getAttribute("href")),
+			),
+		).toEqual(
+			["expertise", "security", "nabla", "truenas", "architecture", "services", "contact"].map(
+				(slug) => `${prefix}/${slug}`,
+			),
+		);
+		await nav.getByRole("link").first().press("Escape");
+		await expect(nav).toBeHidden();
+		await expect(menu).toBeFocused();
+		await menu.click();
 		const securityLink = nav.getByRole("link", { name: security, exact: true });
 		await expect(securityLink).toHaveAttribute("aria-current", "location");
 		await expect(securityLink).toHaveAttribute("href", `${prefix}/security`);
@@ -125,6 +141,7 @@ for (const { prefix, label, security } of [
 		await expect(securityLink).toBeFocused();
 		await securityLink.press("Enter");
 		await expect(page).toHaveURL(new RegExp(`${prefix}/security/?$`));
+		await menu.click();
 		await expect(securityLink).toHaveAttribute("aria-current", "page");
 	});
 }

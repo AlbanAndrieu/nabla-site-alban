@@ -91,6 +91,12 @@ function assertThemeTextContrast(variables: ThemeVars, label: string) {
 	requireAa(variables, "button-text", "button-bg", label + " primary buttons");
 	requireAa(
 		variables,
+		"button-text",
+		"button-hover",
+		label + " hovered primary buttons",
+	);
+	requireAa(
+		variables,
 		"toggle-segment-muted",
 		"toggle-track-bg",
 		label + " inactive theme segment",

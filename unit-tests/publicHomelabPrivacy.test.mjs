@@ -97,7 +97,7 @@ test("public pages only mount the client access gates", () => {
 			/getStaticHomelabServicesCatalog|getStaticServiceTopology/,
 		);
 	}
-	assert.match(
+	assert.doesNotMatch(
 		read("app/components/homelab/HomelabPrivateServices.tsx"),
 		/https:\/\/ops\.albandrieu\.com/,
 	);

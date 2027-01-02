@@ -145,3 +145,14 @@ Les scripts de publication et d'audit ci-dessous existent dans ce dépôt. Aucun
 - [ ] S5.2 **Recette — NOT_RUN.** Accès requis : site déployé, navigateur et lecteur d'écran. Sur `/architecture` et `/fr/architecture`, parcourir le graphe au clavier (Tab, Entrée, Échap), en clair et sombre, à 320 et 390 px. Attendu : annonces dans la langue de la page, focus visible, aucun défilement horizontal. Retour arrière : annuler le commit de la tranche.
 
 Mesure du rendu ReactFlow et de la taille du catalogue : NOT_RUN, S5 reste ouvert.
+
+## S10 — Séparation de la synthèse, du détail et de l'architecture (2027-01-01)
+
+- [x] Simplifier TrueNAS : icônes, état accessible, URL autorisée et accès aux vues Architecture/Services ; aucune répétition des métadonnées Backstage.
+- [x] Créer `/services` et `/fr/services` sous la même frontière OWNER/SERVICE ; déplacer les cartes et leurs diagnostics hors d'Architecture, conserver les diagrammes et limiter C4 aux composants d'infrastructure actifs et aux services critiques.
+- [x] Raccorder les badges à la preuve FastAPI existante, sans nouvelle sonde, avec état inconnu en cas d'absence et lien par ID canonique ; corriger les URL publiques canoniques des sites.
+- [x] Navigation hamburger FR/EN, contrastes et retrait du lien ops obsolète.
+- [x] Autoriser la session Keycloak OWNER uniquement via une liste explicite de sujets OIDC (`HOMELAB_OWNER_KEYCLOAK_SUBJECTS`), signée, liée au client et à l'émetteur ; aucun changement de la frontière FastAPI brute.
+- [x] Écarter les échantillons Gatus explicitement périmés, ignorés ou non confirmés ; garder le badge inconnu en l'absence de preuve courante.
+- [x] Isoler la matrice FR/EN et OWNER/SERVICE du refus de révision, sans titre de scénario Playwright dupliqué ; collecter les tests avant tout déploiement Preview.
+- [ ] Réception du SHA déployé : connexion Keycloak avec sujet autorisé et source OWNER disponible, comparaison de chaque badge avec FastAPI, URL et lien profond, session non autorisée, révocation, clavier et mobile FR/EN. Aucune valeur OWNER ni preuve de production présumée.

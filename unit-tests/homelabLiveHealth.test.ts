@@ -108,7 +108,10 @@ test("TrueNAS runtime/API failures are explicit even when the public UI remains 
 		block,
 		/mergeHomelabProbeDiagnostics\(aggregate\.snapshot,\s*probes\.snapshot\)/,
 	);
-	assert.match(block, /probes\.snapshot \?\? current\.snapshot/);
+	assert.match(
+		block,
+		/probes\.snapshot\s*\?\s*retainBoardProbeStates\(probes\.snapshot, current\.snapshot\)\s*:\s*current\.snapshot/,
+	);
 	assert.match(health, /export \* from "\.\/homelabHealthTypes"/);
 	assert.match(healthValidation, /validTrueNasApiHealth/);
 });
@@ -260,7 +263,10 @@ test("OWNER homelab refresh stays at 30s while public SERVICE refresh is throttl
 		page,
 		/mergeHomelabProbeDiagnostics\(aggregate\.snapshot,\s*probes\.snapshot\)/,
 	);
-	assert.match(page, /probes\.snapshot \?\? current\.snapshot/);
+	assert.match(
+		page,
+		/probes\.snapshot\s*\?\s*retainBoardProbeStates\(probes\.snapshot, current\.snapshot\)\s*:\s*current\.snapshot/,
+	);
 	assert.match(
 		page,
 		/healthUnavailable:\s*aggregate\.snapshot === null && probes\.snapshot === null/,

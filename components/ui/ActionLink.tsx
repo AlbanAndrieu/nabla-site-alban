@@ -36,5 +36,11 @@ export default function ActionLink({
 	className,
 	...props
 }: ActionLinkProps) {
-	return <a {...props} className={actionClassName(variant, size, className)} />;
+	return (
+		<a
+			{...props}
+			data-ui-action=""
+			className={actionClassName(variant, size, className)}
+		/>
+	);
 }

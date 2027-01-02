@@ -1,3 +1,5 @@
+import type { BoardProbeIndex } from "./homelabBoardProbeSignals";
+
 export type VerifiedHomelabHealthState = "ok" | "warn" | "fail";
 // "scheduled": a night-window App outside its window, an expected stop (purple).
 export type HomelabHealthState =
@@ -308,6 +310,7 @@ export type HomelabHealthSnapshot = {
 	probe_summary?: HomelabProbeSummary;
 	probe_cache?: HomelabProbeCache;
 	health_board?: HomelabHealthBoardMetadata;
+	operator_probe_states?: BoardProbeIndex;
 	reconciliation?: HomelabReconciliationMetadata;
 	truenas_runtime_reachable?: boolean;
 	truenas_runtime_stale?: boolean;

@@ -12,6 +12,9 @@ import useHomelabAccess from "./useHomelabAccess";
 const HomelabServicesBlock = dynamic(() => import("./HomelabServicesBlock"), {
 	ssr: false,
 });
+const HomelabServiceSummary = dynamic(() => import("./HomelabServiceSummary"), {
+	ssr: false,
+});
 const HomelabOperationsDisclosure = dynamic(
 	() => import("./HomelabOperationsDisclosure"),
 	{ ssr: false },
@@ -19,13 +22,14 @@ const HomelabOperationsDisclosure = dynamic(
 
 /**
  * Barre d'accès : rend visible le parcours de connexion existant (Keycloak via
- * /api/auth/login) sans rien changer aux règles OWNER, qui restent décidées par
- * /api/homelab-access (réseau de confiance ou Cloudflare Access).
+ * /api/auth/login) avec une autorisation OWNER explicite, décidée par
+ * /api/homelab-access (réseau de confiance, Cloudflare Access ou sujet Keycloak autorisé).
  */
 function OwnerAccessBar({
 	trusted,
 	showDiagnostic,
-}: Readonly<{ trusted: boolean; showDiagnostic: boolean }>) {
+	summary = false,
+}: Readonly<{ trusted: boolean; showDiagnostic: boolean; summary?: boolean }>) {
 	const t = useTranslations("homelab.access");
 	const locale = useLocale();
 	return (
@@ -39,7 +43,7 @@ function OwnerAccessBar({
 				<>
 					<a
 						className="btn btn-outline-primary btn-sm"
-						href={`/api/auth/login?locale=${locale}`}
+						href={`/api/auth/login?locale=${locale}&returnPage=${summary ? "truenas" : "services"}`}
 						aria-describedby="homelab-owner-access-hint"
 						data-homelab-owner-login
 					>
@@ -68,8 +72,10 @@ function OwnerAccessBar({
 	);
 }
 
-/** Owner-only TrueNAS services; visitors get an operations link, not private data. */
-export default function HomelabPrivateServices() {
+/** Owner-only evidence; visitors receive only the permitted SERVICE directory. */
+export default function HomelabPrivateServices({
+	summary = false,
+}: Readonly<{ summary?: boolean }>) {
 	const french = useLocale() === "fr";
 	const access = useHomelabAccess();
 	const { regionRef, reservedHeight } = useAuthorizedLayoutHold(
@@ -87,11 +93,12 @@ export default function HomelabPrivateServices() {
 	if (access === "denied")
 		return (
 			<>
-				<OwnerAccessBar trusted={false} showDiagnostic={false} />
+				<OwnerAccessBar
+					trusted={false}
+					showDiagnostic={false}
+					summary={summary}
+				/>
 				<p data-homelab-private-denied>
-					<a href="https://ops.albandrieu.com/" rel="nofollow noreferrer">
-						{french ? "Espace opérations privé" : "Private operations"}
-					</a>{" "}
 					<Link
 						href="/api/homelab-access?diagnose=1"
 						prefetch={false}
@@ -106,9 +113,13 @@ export default function HomelabPrivateServices() {
 	if (access === "readonly")
 		return (
 			<div ref={regionRef} data-homelab-access-region>
-				<OwnerAccessBar trusted={false} showDiagnostic />
+				<OwnerAccessBar trusted={false} showDiagnostic summary={summary} />
 				<div data-homelab-public-readonly-view>
-					<HomelabServicesBlock readOnly />
+					{summary ? (
+						<HomelabServiceSummary readOnly />
+					) : (
+						<HomelabServicesBlock readOnly />
+					)}
 				</div>
 			</div>
 		);
@@ -117,9 +128,13 @@ export default function HomelabPrivateServices() {
 			<div data-homelab-private-view>
 				<OwnerAccessBar trusted showDiagnostic={false} />
 				<div className={styles.serviceFirst} data-service-first-homelab-view>
-					<HomelabServicesBlock />
+					{summary ? (
+						<HomelabServiceSummary readOnly={false} />
+					) : (
+						<HomelabServicesBlock />
+					)}
 				</div>
-				<HomelabOperationsDisclosure />
+				{!summary && <HomelabOperationsDisclosure />}
 			</div>
 		</div>
 	);
