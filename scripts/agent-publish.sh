@@ -155,7 +155,7 @@ case "${build}" in
             ':(glob)app/**/*.tsx' ':(glob)app/**/*.css' ':(glob)app/**/*.mdx' \
             components ':(glob)public/**/*.css' i18n messages \
             tests/accessibility-axe.spec.ts tests/priority-theme-visual.spec.ts playwright.config.ts; then
-            if ! CI=1 BASE_URL= VERCEL_AUTOMATION_BYPASS_SECRET= \
+            if ! CI=1 BASE_URL='' VERCEL_AUTOMATION_BYPASS_SECRET='' \
                 VERCEL_PREVIEW_PROTECTED=false PLAYWRIGHT_REUSE_SERVER=false \
                 PLAYWRIGHT_PORT="${PLAYWRIGHT_PORT:-3103}" npm test -- \
                 tests/accessibility-axe.spec.ts tests/priority-theme-visual.spec.ts \
