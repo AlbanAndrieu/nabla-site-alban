@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.27.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.26.0...v0.27.0) (2027-01-02)
+
+
+### Features
+
+* **homelab:** séparer synthèse TrueNAS, Services et Architecture ([#476](https://github.com/AlbanAndrieu/nabla-site-alban/issues/476)) ([758a2c4](https://github.com/AlbanAndrieu/nabla-site-alban/commit/758a2c410182b5136bfc670f463534050e180034))
+
 # [0.26.0](https://github.com/AlbanAndrieu/nabla-site-alban/compare/v0.25.0...v0.26.0) (2026-12-31)
 
 
